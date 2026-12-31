@@ -1,0 +1,78 @@
+{
+ "def-complete-precipitation": {
+  "ask": "还剩一点离子，怎么也敢叫“完全”？",
+  "w": "沉淀析出到 $Q=K_{\\mathrm{sp}}$ 就停，一个不剩永远做不到，只好约定残留 $10^{-5}\\unit{mol\\cdot L^{-1}}$ 以下算完全，这点量在一般定性反应里已经检不出来。",
+  "by": {
+   "thm-ksp-rule": "说明沉淀到 Q 等于 Ksp 就停",
+   "prop-common-ion": "说明沉淀剂过量能压低残留"
+  }
+ },
+ "meth-precipitation-calc": {
+  "ask": "先假定全沉下去再溶回来，这样算不是作弊吗？",
+  "w": "平衡状态只由物质总量和温度决定，与走哪条路无关；沉淀反应的平衡常数极大，从全部沉淀那头出发只需溶回一点点，近似误差很小。",
+  "by": {
+   "thm-ksp-rule": "判断有没有沉淀",
+   "def-complete-precipitation": "给出“完全”的标准",
+   "meth-equilibrium-calc": "允许忽略很小的变化量",
+   "def-reversible": "保证从哪头出发终点都相同"
+  }
+ },
+ "form-hydroxide-ph": {
+  "ask": "沉淀和 pH 怎么扯上关系的？",
+  "w": "沉淀剂 $\\ch{OH^-}$ 的浓度就由 pH 决定，把金属离子浓度代入 $K_{\\mathrm{sp}}$，解出刚好够用的 $[\\ch{OH^-}]$，取对数就换成了 pH。",
+  "by": {
+   "thm-ksp-rule": "定出开始沉淀的条件",
+   "def-complete-precipitation": "沉淀完全时残留取 10⁻⁵",
+   "def-kw": "由氢氧根换到氢离子",
+   "def-ph": "把浓度换成 pH"
+  }
+ },
+ "form-sulfide-acidity": {
+  "ask": "加点酸，凭什么就能管住硫离子？",
+  "w": "$\\ch{S^{2-}}$ 是弱酸 $\\ch{H_2S}$ 的酸根，两步解离相加后 $[\\ch{H^+}]^2[\\ch{S^{2-}}]$ 在饱和溶液里是定值，氢离子浓度大 10 倍，硫离子浓度就降到百分之一。",
+  "by": {
+   "def-ka": "写出硫化氢的两步解离",
+   "thm-multi-eq": "两步相加，常数相乘",
+   "thm-ksp-rule": "定出不生成沉淀的条件",
+   "def-complete-precipitation": "定出沉淀完全的条件"
+  }
+ },
+ "meth-fractional-precipitation": {
+  "ask": "为什么不是一起沉下来？",
+  "w": "沉淀剂的浓度从零慢慢升高，每种离子各有一个让离子积达到溶度积的门槛，门槛低的先到；等升到第二个门槛，第一种离子往往已所剩无几。",
+  "by": {
+   "thm-ksp-rule": "给出每种离子的沉淀门槛",
+   "def-complete-precipitation": "判断先沉的那种是否沉净",
+   "prop-ksp-compare": "提醒类型不同不能直接比 Ksp"
+  }
+ },
+ "thm-acid-dissolution": {
+  "ask": "同样是硫化物，为什么有的溶于酸有的不溶？",
+  "w": "酸溶是沉淀的溶解减去弱酸的解离，常数等于 $K_{\\mathrm{sp}}$ 除以 $K_{\\mathrm{a1}}K_{\\mathrm{a2}}$；硫化物的分母都一样，能不能溶就看各自的 $K_{\\mathrm{sp}}$。",
+  "by": {
+   "def-ksp": "提供沉淀溶解那一步的常数",
+   "thm-multi-eq": "方程式相减，常数相除",
+   "def-ka": "提供弱酸解离的常数",
+   "def-kw": "提供氢氧根与酸中和的常数"
+  }
+ },
+ "cor-dissolution-ways": {
+  "ask": "酸溶、氨水溶、硝酸溶，它们有什么共同点？",
+  "w": "沉淀要溶，离子积必须小于 $K_{\\mathrm{sp}}$，也就是得有离子被拿走；变成弱电解质、变成配离子、被氧化还原，是拿走离子的三种常用办法。",
+  "by": {
+   "thm-ksp-rule": "给出溶解的条件 Q 小于 Ksp",
+   "thm-acid-dissolution": "说明生成弱电解质这条路",
+   "prop-complex-effect-solubility": "说明生成配离子这条路",
+   "prop-redox-effect-solubility": "说明氧化还原这条路"
+  }
+ },
+ "thm-precipitate-conversion": {
+  "ask": "已经沉底的固体，怎么还能换成另一种？",
+  "w": "两种沉淀共用溶液里同一份金属离子，转化反应是两个溶解反应相减，常数为两个 $K_{\\mathrm{sp}}$ 之比；换下来的与加进去的阴离子浓度之比低于它，转化就能进行。",
+  "by": {
+   "def-ksp": "提供两个溶解反应的常数",
+   "thm-multi-eq": "两式相减，常数相除",
+   "thm-q-criterion": "由浓度比判断转化方向"
+  }
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "def-extraction": {
+  "ask": "金属离子为什么不肯直接进有机溶剂？",
+  "w": "离子周围围着水分子，进入有机溶剂要先拆掉这层水，拆开所费的能量得不到补偿。先把它变成不带电荷、外面是有机基团的物质，才搬得动。",
+  "by": {
+   "def-phase": "分清水相和有机相",
+   "mod-intermolecular-forces": "比较溶质与两种溶剂的引力",
+   "prop-hydrogen-bond-effects": "说明含羟基等的物质为何亲水"
+  }
+ },
+ "thm-distribution-law": {
+  "ask": "浓度变来变去，凭什么比值不变？",
+  "w": "溶质从水相进入有机相是一个可逆过程，平衡时两相浓度之比就是它的平衡常数。只要溶液够稀、两相中是同一种型体，它就只随温度变。",
+  "by": {
+   "def-extraction": "给出溶质在两相间的转移过程",
+   "def-k-standard": "把平衡浓度之比写成 $K$",
+   "cor-k-temperature-only": "保证比值与总量、体积无关"
+  },
+  "yr": 1891,
+  "who": "能斯特"
+ },
+ "def-distribution-ratio": {
+  "ask": "已经有了分配系数，何必再造一个 D？",
+  "w": "溶质在水里常有好几种型体，分析时关心的是它一共有多少进了有机相，所以把各型体全加起来再比，这个比值才能直接用来算萃取率。",
+  "by": {
+   "thm-distribution-law": "管住其中同一种型体的比值",
+   "def-analytical-conc": "把各型体浓度加成总浓度"
+  }
+ },
+ "form-distribution-ratio-acid": {
+  "ask": "改一改 pH，弱酸怎么就萃不动了？",
+  "w": "只有不带电荷的 HA 能进有机相。pH 升高，水里的 HA 解离成 $\\ch{A^-}$，能过去的只剩 $\\delta_{\\mathrm{HA}}$ 这一份，分配比就按这个比例打折。",
+  "by": {
+   "def-distribution-ratio": "规定水相要算 HA 与 A⁻ 之和",
+   "form-distribution-fraction": "给出 HA 在水相中占的份额"
+  }
+ },
+ "form-extraction-percent": {
+  "ask": "D 都有了，为什么还要管体积？",
+  "w": "$D$ 比的是浓度，萃走多少看的是量，量等于浓度乘体积。两相的量之比是 $DV_{\\mathrm o}/V_{\\mathrm w}$，有机相的那份除以总量，就得到 $E$。",
+  "by": {
+   "def-distribution-ratio": "给出两相浓度之比",
+   "def-recovery": "规定萃出的量要除以总量"
+  }
+ },
+ "form-multiple-extraction": {
+  "ask": "同样多的溶剂，分几次用怎么就更划算？",
+  "w": "每换一份新溶剂，水相剩余量就再乘一次同样的比例，$n$ 次便是 $n$ 次方。每份溶剂进场时都不含溶质，比一次倒完用得更充分。",
+  "by": {
+   "def-distribution-ratio": "算出一次萃取后剩多少",
+   "form-extraction-percent": "一次剩下的比例就是 $1-E$"
+  }
+ },
+ "def-extraction-separation-factor": {
+  "ask": "比较两种溶质，为什么用 D 的比值？",
+  "w": "两相中 A 与 B 的浓度比，恰好相差 $D_{\\mathrm A}/D_{\\mathrm B}$ 倍。比值为 1 时两者在两相里的比例完全一样，离 1 越远，两相里的比例差得越多，才有可能分开。",
+  "by": {
+   "def-distribution-ratio": "给出两种溶质各自的 $D$",
+   "form-extraction-percent": "检查两者各萃出百分之几"
+  }
+ },
+ "prop-chelate-extraction": {
+  "ask": "pH 只升 1，分配比怎么能涨到上百倍？",
+  "w": "金属离子每结合一个螯合剂就放出一个 $\\ch{H^+}$，$n$ 价离子放出 $n$ 个，所以 $D$ 与 $[\\ch{H^+}]^n$ 成反比，pH 升高 1，$D$ 就增大到 $10^n$ 倍。",
+  "by": {
+   "thm-distribution-law": "管 HL 和螯合物的分配",
+   "def-distribution-ratio": "把 $D$ 写成两种型体之比",
+   "form-extraction-percent": "由 $D$ 换算成萃取率",
+   "def-chelate": "说明产物成环且包着有机基团",
+   "def-stability-constant": "给出生成螯合物这一步",
+   "def-ka": "给出螯合剂放出质子这一步",
+   "thm-multi-eq": "把四步的常数乘成 $K_{\\mathrm{ex}}$"
+  }
+ },
+ "prop-ion-association-extraction": {
+  "ask": "带电的配阴离子怎么也能进有机相？",
+  "w": "给它配一个体积大的反号离子，合起来不带电荷，外层又是有机基团，水合很弱，就成了疏水的一对。配对离子越浓，成对的越多，萃取越完全。",
+  "by": {
+   "def-distribution-ratio": "算出 $D$ 与配对离子成正比",
+   "def-extraction": "不带电荷又疏水的才能萃取"
+  }
+ },
+ "meth-separatory-funnel": {
+  "ask": "分液漏斗为什么要倒过来摇，还得不停放气？",
+  "w": "摇是为了把一种液体打成小液滴，界面大了，平衡就来得快。塞紧以后溶剂蒸气越积越多，压力高过外面，倒过来从旋塞放掉，塞子才不会被顶开。",
+  "by": {
+   "def-extraction": "分清两相，也用来挑溶剂",
+   "thm-distribution-law": "说明平衡以后再摇也不会多萃",
+   "form-multiple-extraction": "说明水相为什么要换新溶剂再萃",
+   "def-vapor-pressure": "定出溶剂蒸气最多有多大压力",
+   "law-dalton": "把空气和蒸气的压力加起来",
+   "def-surfactant-emulsion": "说明乳化时液滴为什么不合并"
+  }
+ },
+ "meth-soxhlet-extraction": {
+  "ask": "只有一瓶溶剂，怎么能一直用新的去泡样品？",
+  "w": "溶质难挥发，留在烧瓶里，蒸上去再冷凝下来的是纯溶剂。每浸满一次就虹吸回去一次，样品里剩下的溶质每次都乘同一个小于 1 的比例。",
+  "by": {
+   "form-multiple-extraction": "每换一次溶剂，剩余量连乘一次",
+   "def-vapor-pressure": "溶质蒸气压极小，蒸出来的几乎全是溶剂",
+   "def-extraction": "按相似相溶选溶剂"
+  }
+ }
+}

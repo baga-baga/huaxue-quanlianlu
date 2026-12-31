@@ -1,0 +1,110 @@
+/* 提问：一本上缘穿线圈的实验记录本。空白页中间是取景框，答完的页最上面是答案栏 */
+#s-ask { display: flex; flex-direction: column; --kb: 0px; }
+#s-ask .coil { width: 100%; height: 26px; }
+#s-ask .desk, #s-ask .page, #s-ask .list { flex: 1; padding-bottom: 14px; }
+#s-ask .open { padding: 8px var(--pad) 0; }
+#s-ask .cap { font: 400 15px/1.5 var(--kai); color: var(--ink-2); }
+#s-ask .lb { font: 700 15px/1.4 var(--kai); margin-right: 8px; }
+#s-ask input[type="file"] { pointer-events: none; }
+#s-ask label { cursor: pointer; }
+
+/* 取景框 */
+#s-ask .slot { position: relative; display: block; height: clamp(270px, 46vh, 400px); max-width: 520px; margin: 0 auto; }
+#s-ask .slot canvas { position: absolute; left: 0; top: 0; }
+#s-ask .slot .stamp { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); min-width: 184px; min-height: 54px; font-size: 20px; }
+#s-ask .slot:active .stamp { transform: translate(-50%, 2px); }
+#s-ask .slot:focus-within .stamp, #s-ask .more:focus-within, #s-ask .ln label:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+#s-ask.drag .slot { outline: 2px dashed var(--ink); }
+#s-ask .off .slot { display: none; }
+#s-ask .forbk { display: flex; align-items: center; gap: 8px; max-width: 520px; margin: 0 auto 8px; border-bottom: 1px solid var(--rule); } #s-ask .forbk[hidden] { display: none; } #s-ask .forbk p { flex: 1; font: 400 17px/1.4 var(--kai); } #s-ask .forbk .dim { display: block; font-size: 15px; }
+#s-ask .tip { margin-top: 6px; text-align: center; }
+#s-ask .now .box { margin: 10px 0 14px; } #s-ask .now p + p { margin-top: 8px; }
+
+/* 贴上去的照片：四个角用纸角压住 */
+#s-ask figure { position: relative; }
+#s-ask .shot { display: block; width: 100%; padding: 6px; background: linear-gradient(135deg, var(--ink) 11px, transparent 11.5px) 0 0, linear-gradient(225deg, var(--ink) 11px, transparent 11.5px) 100% 0, linear-gradient(45deg, var(--ink) 11px, transparent 11.5px) 0 100%, linear-gradient(315deg, var(--ink) 11px, transparent 11.5px) 100% 100%; background-size: 50% 50%; background-repeat: no-repeat; }
+#s-ask .shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; background: var(--wash); }
+#s-ask .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#s-ask .shots .shot { height: clamp(150px, 25vh, 230px); }
+#s-ask .shots.one .shot { height: clamp(190px, 32vh, 330px); }
+#s-ask .shots .ib { position: absolute; right: 6px; top: 6px; background: var(--paper); }
+#s-ask .more { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 120px; font: 400 16px/1.3 var(--kai); border: 1px solid transparent; border-image: var(--sl-thin) 30 / 10px / 0 var(--br, stretch); }
+#s-ask .how { margin-top: 14px; } #s-ask .how .stamp { width: 100%; min-height: 54px; margin-top: 12px; font-size: 19px; }
+#s-ask .lost { display: grid; place-items: center; min-height: 88px; padding: 8px; font-size: 14px; color: var(--ink-2); text-align: center; border: 1px solid var(--rule); }
+
+/* 空白页下面 */
+#s-ask .tries { margin-top: 16px; } #s-ask .try { display: block; width: 100%; min-height: 46px; padding: 9px 0; text-align: left; font: 400 17px/1.5 var(--kai); border-bottom: 1px solid var(--rule); }
+#s-ask .rec { margin-top: 18px; }
+#s-ask .rows li { display: flex; align-items: center; border-bottom: 1px solid var(--rule); }
+#s-ask .rows a { flex: 1; display: block; padding: 10px 0 11px; }
+#s-ask .rows .d { display: block; font-size: 13px; line-height: 1.5; color: var(--ink-2); } #s-ask .rows .un .d { color: var(--red); }
+#s-ask .rows b, #s-ask .rows .br { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#s-ask .rows b { font-weight: 600; line-height: 1.5; white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; } #s-ask .rows .br { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+#s-ask .list { padding-left: var(--pad); padding-right: var(--pad); } #s-ask .list .coil { margin: 0 calc(var(--pad) * -1); width: calc(100% + var(--pad) * 2); }
+#s-ask .list .find { margin: 10px 0 4px; } #s-ask .none { padding: 22px 0; } #s-ask .none:empty { display: none; }
+
+/* 一页的抬头 */
+#s-ask .hd { display: flex; flex-wrap: wrap; gap: 0 14px; }
+#s-ask .turn.nx { margin-top: 26px; padding-top: 14px; border-top: 2px solid var(--ink); scroll-margin-top: 8px; }
+#s-ask .ask { margin-top: 6px; font-weight: 600; line-height: 1.6; } #s-ask .ask.dim { font-weight: 400; }
+#s-ask .qt { margin: 8px 0; padding: 8px 0; border: solid var(--rule); border-width: 1px 0; font-size: 15px; line-height: 1.65; color: var(--ink-2); max-height: 9.4em; overflow: auto; }
+#s-ask .prints { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-top: 6px; } #s-ask .prints figure { flex: none; width: 104px; } #s-ask .prints .shot { height: 104px; } #s-ask .prints .lost { width: 104px; }
+
+/* 答案栏 */
+#s-ask .doc { margin-top: 16px; }
+#s-ask .keys { padding: 10px 12px 12px; }
+#s-ask .kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 2px 6px; }
+#s-ask .kg button { display: flex; align-items: baseline; gap: 7px; min-height: 48px; padding: 2px; text-align: left; }
+#s-ask button .katex { pointer-events: none; }
+#s-ask .kg.big { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } #s-ask .keys + .free { margin-top: 20px; }
+#s-ask .kg i { white-space: nowrap; font: 400 16px/1 var(--kai); color: var(--ink-2); } #s-ask .kg b { font: 700 27px/1.25 var(--kai); }
+#s-ask .kg .w2 { grid-column: span 2; } #s-ask .kg .w3 { grid-column: 1 / -1; } #s-ask .kg .w2 b, #s-ask .kg .w3 b { font-size: 19px; line-height: 1.5; }
+#s-ask .mis, #s-ask .cutn { margin-top: 8px; font-size: 14.5px; color: var(--red); }
+
+/* 一道题 */
+#s-ask .qa { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--ink); scroll-margin-top: 8px; content-visibility: auto; contain-intrinsic-size: auto 520px; }
+#s-ask .qa > header { display: flex; align-items: center; gap: 16px; min-height: 46px; }
+#s-ask .qa h3 { font: 700 30px/1 var(--kai); }
+#s-ask .an { font: 700 20px/1.5 var(--kai); } #s-ask .an.sh { font-size: 27px; line-height: 1; }
+#s-ask .av { position: relative; display: inline-block; } #s-ask .sh .av { padding: 9px 15px; min-width: 46px; text-align: center; }
+#s-ask .ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; } #s-ask .ring path { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#s-ask .b { margin-top: 8px; } #s-ask .free > .b:first-child { margin-top: 0; }
+#s-ask .b.h { margin-top: 16px; font: 700 var(--fs-h3)/1.4 var(--kai); }
+#s-ask .stem { font-size: 15px; line-height: 1.65; color: var(--ink-2); }
+#s-ask .opt { display: grid; grid-template-columns: 26px 18px 1fr; gap: 0 4px; margin-top: 11px; } #s-ask .opt .k { font: 700 18px/1.55 var(--kai); }
+#s-ask .mk svg { width: 22px; height: 22px; margin-top: 3px; } #s-ask .mk path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; } #s-ask .mk.y { color: var(--green); } #s-ask .mk.n { color: var(--red); }
+#s-ask .ot { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+#s-ask .steph { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; border-bottom: 1px solid var(--rule); } #s-ask .steph b { font: 700 17px/1.4 var(--kai); }
+#s-ask .step { margin-top: 7px; padding-left: 14px; text-indent: -14px; } #s-ask .step .katex { text-indent: 0; }
+#s-ask .li { display: flex; gap: 8px; } #s-ask .li i { flex: none; min-width: 14px; color: var(--ink-2); }
+#s-ask .hold { display: none; } #s-ask .small .katex, #s-ask .wide .katex { font-size: calc(var(--kx) * 1em * var(--k, 1)); } #s-ask .wide:not(.dm) { overflow-x: auto; padding-bottom: 4px; }
+#s-ask .doc a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#s-ask .b.ref { font-size: 15px; } #s-ask .b.ref a { display: inline-flex; align-items: center; min-height: 40px; margin-right: 14px; font: 400 15.5px/1.35 var(--kai); }
+#s-ask .qa > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: 12px; } #s-ask .qa > footer a { text-decoration-color: currentColor; text-decoration-thickness: 1.5px; display: inline-flex; align-items: center; }
+#s-ask .end { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--ink); } #s-ask .end .row, #s-ask .fail .row { gap: 10px 14px; margin: 6px 0 8px; }
+#s-ask .fail { margin-top: 18px; }
+#s-ask .log { margin-top: 12px; font-size: 14.5px; color: var(--ink-2); } #s-ask .log summary { min-height: 44px; display: flex; align-items: center; font-family: var(--kai); font-size: 15.5px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+#s-ask .busy { display: grid; grid-template-columns: 30px 1fr; gap: 0 8px; align-items: center; margin-top: 20px; min-height: 48px; font-family: var(--kai); font-size: 17px; } #s-ask .busy .dim { grid-column: 2; }
+#s-ask .busy canvas { animation: ask-write 1.1s ease-in-out infinite alternate; } @keyframes ask-write { from { transform: translate(-3px, 1px) rotate(-5deg); } to { transform: translate(4px, 0) rotate(5deg); } }
+
+html[data-scr="ask"] .toast button { flex: none; white-space: nowrap; } html[data-scr="ask"] .toast { width: max-content; bottom: calc(var(--tabs) + 78px + env(safe-area-inset-bottom)); }   /* 提示条让开输入框 */
+
+/* 写字的地方：贴着标签栏，键盘起来就跟着上去 */
+#s-ask .pen { position: sticky; bottom: max(calc(var(--tabs) + env(safe-area-inset-bottom)), var(--kb)); z-index: 5; padding: 8px 8px 8px; background: var(--paper); border-top: 1px solid var(--ink); }
+.dark #s-ask .pen { background-image: var(--board); background-size: 420px 640px; }
+#s-ask .ln { display: flex; align-items: flex-end; gap: 4px; } #s-ask .ln textarea { flex: 1; min-height: 46px; line-height: 1.5; resize: none; } #s-ask .ln .ib { height: 46px; } #s-ask .pen.none .send { opacity: .35; }
+#s-ask .cons { padding: 5px 8px 0; font-size: 13.5px; line-height: 1.5; } #s-ask .cons:empty { display: none; }
+#s-ask .abt { display: grid; grid-template-columns: 1fr 44px; padding: 0 0 6px 8px; } #s-ask .abt .qt { margin: 2px 0; padding: 0; border: 0; max-height: 4.9em; } #s-ask .abt .qk { grid-column: 1 / -1; display: flex; overflow-x: auto; scrollbar-width: none; } #s-ask .abt .chip { flex: none; min-height: 44px; }
+#s-ask .mini { display: flex; gap: 10px; padding: 2px 8px 8px; overflow-x: auto; } #s-ask .mini figure { flex: none; display: flex; align-items: flex-start; } #s-ask .mini .shot { width: 66px; height: 66px; padding: 3px; }
+.ask-set h3 { margin-top: 20px !important; } .ask-set .ms button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; width: 100%; min-height: 48px; padding: 9px 12px; text-align: left; border: 1px solid transparent; } .ask-set .ms b { font: 700 17px/1.5 var(--kai); } .ask-set .ms [aria-checked="true"] { border-image: var(--sl-box) 30 / 10px / 1px var(--br, stretch); }
+
+@media (min-width: 700px) { #s-ask .open, #s-ask .list, #s-ask .pen { width: 100%; max-width: 760px; margin: 0 auto; } #s-ask .prints figure { width: 190px; } #s-ask .prints .shot { height: 190px; } }
+/* 摊开成两页：左边照片和问题，右边答案 */
+@media (min-width: 1100px) {
+  #s-ask .open { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); max-width: 1240px; padding-top: 18px; }
+  #s-ask .open > .lf { padding-right: 40px; } #s-ask .rt { padding-left: 40px; border-left: 1px solid var(--ink); min-height: calc(100vh - 290px); }
+  #s-ask .page .lf > .turn { position: sticky; top: 20px; } #s-ask .prints { flex-wrap: wrap; overflow: visible; } #s-ask .prints figure { width: 47%; } #s-ask .prints figure:only-child { width: 100%; } #s-ask .prints .shot { height: 240px; } #s-ask .prints figure:only-child .shot { height: 420px; } #s-ask .prints .shot img { object-fit: contain; }
+  #s-ask .slot { height: min(56vh, 520px); } #s-ask .rt > .doc:first-child, #s-ask .tries, #s-ask .rec { margin-top: 0; } #s-ask .tries + .rec { margin-top: 26px; } #s-ask .tries:empty + .rec { margin-top: 0; }
+  #s-ask .pen { max-width: 1160px; } #s-ask .doc p, #s-ask .doc .b { max-width: 40em; }
+}
+@media (max-height: 480px) { #s-ask .cons, #s-ask .abt .qt { display: none; } }

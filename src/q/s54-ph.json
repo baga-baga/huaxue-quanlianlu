@@ -1,0 +1,583 @@
+[
+ {
+  "id": "s54-q01",
+  "type": "choice",
+  "lv": 1,
+  "n": [
+   "bor-electroneutrality"
+  ],
+  "q": "$\\ch{Na_2CO_3}$ 溶液的电荷平衡式是",
+  "o": [
+   "$[\\ch{Na^+}]+[\\ch{H^+}]=[\\ch{HCO_3^-}]+[\\ch{CO_3^{2-}}]+[\\ch{OH^-}]$",
+   "$2[\\ch{Na^+}]+[\\ch{H^+}]=[\\ch{HCO_3^-}]+2[\\ch{CO_3^{2-}}]+[\\ch{OH^-}]$",
+   "$[\\ch{Na^+}]+[\\ch{H^+}]=[\\ch{HCO_3^-}]+2[\\ch{CO_3^{2-}}]+[\\ch{OH^-}]$",
+   "$[\\ch{Na^+}]=[\\ch{HCO_3^-}]+2[\\ch{CO_3^{2-}}]$"
+  ],
+  "a": 2,
+  "why": "正电荷来自 $\\ch{Na^+}$ 和 $\\ch{H^+}$，各带一个。负电荷来自 $\\ch{HCO_3^-}$、$\\ch{OH^-}$ 和 $\\ch{CO_3^{2-}}$，其中 $\\ch{CO_3^{2-}}$ 带两个，浓度前要乘 2。中性分子 $\\ch{H_2CO_3}$ 不带电，不写进去。",
+  "trap": [
+   "$\\ch{CO_3^{2-}}$ 背着两个负电荷来的，你只给它登记了一个。",
+   "你把化学式里的下标 2 当成了钠离子的电荷。一个 $\\ch{Na^+}$ 只带一个正电荷。",
+   null,
+   "水解离出的 $\\ch{H^+}$ 和 $\\ch{OH^-}$ 也带电，你把它们关在门外了。"
+  ]
+ },
+ {
+  "id": "s54-q02",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "bor-electroneutrality"
+  ],
+  "q": "某溶液呈中性，除 $\\ch{H^+}$、$\\ch{OH^-}$ 外只含 $\\ch{Na^+}$、$\\ch{Ca^{2+}}$、$\\ch{Cl^-}$ 三种离子。若 $[\\ch{Na^+}]=0.10\\unit{mol\\cdot L^{-1}}$，$[\\ch{Ca^{2+}}]=0.050\\unit{mol\\cdot L^{-1}}$，则 $[\\ch{Cl^-}]=0.15\\unit{mol\\cdot L^{-1}}$。",
+  "a": false,
+  "why": "中性溶液里 $[\\ch{H^+}]=[\\ch{OH^-}]$，两项抵消，电荷平衡为 $[\\ch{Na^+}]+2[\\ch{Ca^{2+}}]=[\\ch{Cl^-}]$，所以 $[\\ch{Cl^-}]=0.10+2\\times0.050=0.20\\unit{mol\\cdot L^{-1}}$。",
+  "trap": "你数的是离子的个数，电荷平衡数的是电荷。一个 $\\ch{Ca^{2+}}$ 要配两个 $\\ch{Cl^-}$。"
+ },
+ {
+  "id": "s54-q03",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "meth-proton-balance"
+  ],
+  "q": "$\\ch{(NH_4)_2CO_3}$ 溶液的质子条件式是",
+  "o": [
+   "$[\\ch{H^+}]+[\\ch{HCO_3^-}]+2[\\ch{H_2CO_3}]=[\\ch{NH_3}]+[\\ch{OH^-}]$",
+   "$[\\ch{H^+}]+[\\ch{HCO_3^-}]+2[\\ch{H_2CO_3}]=2[\\ch{NH_3}]+[\\ch{OH^-}]$",
+   "$[\\ch{H^+}]+[\\ch{HCO_3^-}]+[\\ch{H_2CO_3}]=[\\ch{NH_3}]+[\\ch{OH^-}]$",
+   "$[\\ch{H^+}]+[\\ch{NH_4^+}]=[\\ch{HCO_3^-}]+2[\\ch{CO_3^{2-}}]+[\\ch{OH^-}]$"
+  ],
+  "a": 0,
+  "why": "零水准取 $\\ch{NH_4^+}$、$\\ch{CO_3^{2-}}$ 和 $\\ch{H_2O}$。得质子的产物有 $\\ch{H^+}$、$\\ch{HCO_3^-}$（得 1 个）、$\\ch{H_2CO_3}$（得 2 个，乘 2）；失质子的产物有 $\\ch{NH_3}$ 和 $\\ch{OH^-}$（各失 1 个）。系数只看一个粒子得失几个质子，与化学式的下标无关。",
+  "trap": [
+   null,
+   "你把化学式的下标抄成了系数。每个 $\\ch{NH_4^+}$ 只丢一个质子，有两份这件事已经算在 $[\\ch{NH_3}]$ 的数值里。",
+   "$\\ch{H_2CO_3}$ 比 $\\ch{CO_3^{2-}}$ 多两个质子，你只给它记了一个。",
+   "这是电荷平衡式，题目问的是质子条件式。零水准 $\\ch{NH_4^+}$ 和 $\\ch{CO_3^{2-}}$ 都跑进式子里了。"
+  ]
+ },
+ {
+  "id": "s54-q04",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "meth-proton-balance"
+  ],
+  "q": "某溶液的质子条件式为 $[\\ch{H^+}]+[\\ch{H_2C_2O_4}]=[\\ch{C_2O_4^{2-}}]+[\\ch{NH_3}]+[\\ch{OH^-}]$，它是下列哪种溶液",
+  "o": [
+   "$\\ch{NaHC_2O_4}$",
+   "$\\ch{(NH_4)_2C_2O_4}$",
+   "$\\ch{H_2C_2O_4}$",
+   "$\\ch{NH_4HC_2O_4}$"
+  ],
+  "a": 3,
+  "why": "$\\ch{H_2C_2O_4}$ 在得质子一边、$\\ch{C_2O_4^{2-}}$ 在失质子一边，系数都是 1，说明零水准是夹在中间的 $\\ch{HC_2O_4^-}$。右边还有 $\\ch{NH_3}$，说明另一个零水准是 $\\ch{NH_4^+}$。所以是 $\\ch{NH_4HC_2O_4}$ 溶液。",
+  "trap": [
+   "$\\ch{NaHC_2O_4}$ 里没有铵根，右边那个 $\\ch{NH_3}$ 你打算从哪变出来。",
+   "$\\ch{C_2O_4^{2-}}$ 若是零水准，就不会出现在式子里。你只看见了铵和草酸根，没看谁缺席。",
+   "草酸溶液的零水准是 $\\ch{H_2C_2O_4}$，它自己不进式子，$\\ch{C_2O_4^{2-}}$ 前还得有个 2。",
+   null
+  ]
+ },
+ {
+  "id": "s54-q05",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "meth-proton-balance"
+  ],
+  "q": "写 $\\ch{HAc}$ 与 $\\ch{NaAc}$ 混合溶液的质子条件式时，$\\ch{HAc}$ 和 $\\ch{Ac^-}$ 都大量存在，所以应当把两者同时选作零水准。",
+  "a": false,
+  "why": "$\\ch{HAc}$ 和 $\\ch{Ac^-}$ 是一对共轭酸碱，互相只差一个质子，只能选其中一个。选 $\\ch{HAc}$ 和 $\\ch{H_2O}$ 时，要从 $[\\ch{Ac^-}]$ 里扣掉配进去的 $c_{\\mathrm b}$：$[\\ch{H^+}]=[\\ch{Ac^-}]-c_{\\mathrm b}+[\\ch{OH^-}]$。",
+  "trap": "你给一把尺子标了两个零点。$\\ch{HAc}$ 丢了质子就是 $\\ch{Ac^-}$，两个都当零，这次得失就没人记账了。"
+ },
+ {
+  "id": "s54-q06",
+  "type": "judge",
+  "lv": 1,
+  "n": [
+   "meth-proton-balance",
+   "form-ph-strong-acid"
+  ],
+  "q": "浓度为 $c$ 的盐酸溶液，质子条件式为 $[\\ch{H^+}]=c+[\\ch{OH^-}]$。",
+  "a": true,
+  "why": "$\\ch{H^+}$ 有两个来源：$\\ch{HCl}$ 完全解离给出浓度 $c$，水解离给出的 $\\ch{H^+}$ 与 $\\ch{OH^-}$ 一样多，浓度等于 $[\\ch{OH^-}]$。两部分相加就是这条式子。",
+  "trap": "你把水漏了。水解离一次给出一个 $\\ch{H^+}$ 和一个 $\\ch{OH^-}$，$[\\ch{OH^-}]$ 正好是水那份 $\\ch{H^+}$ 的账单。"
+ },
+ {
+  "id": "s54-q07",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-strong-acid"
+  ],
+  "q": "$25\\unit{^\\circ C}$ 时，$1.0\\times10^{-7}\\unit{mol\\cdot L^{-1}}$ 的盐酸，考虑水的解离后 pH 等于（$K_{\\mathrm w}=1.0\\times10^{-14}$）",
+  "o": [
+   "$6.49$",
+   "$6.70$",
+   "$6.79$",
+   "$7.00$"
+  ],
+  "a": 2,
+  "why": "质子条件式 $[\\ch{H^+}]=c+\\dfrac{K_{\\mathrm w}}{[\\ch{H^+}]}$，解得 $[\\ch{H^+}]=\\dfrac{c+\\sqrt{c^2+4K_{\\mathrm w}}}{2}=\\dfrac{1.0+\\sqrt5}{2}\\times10^{-7}=1.62\\times10^{-7}\\unit{mol\\cdot L^{-1}}$，pH 为 6.79。",
+  "trap": [
+   "解二次方程时忘了除以 2，$[\\ch{H^+}]$ 白白翻了一倍。",
+   "你把酸的 $10^{-7}$ 和纯水的 $10^{-7}$ 直接相加，忘了酸一来，水的解离就被压下去了。",
+   null,
+   "直接取了 $-\\lg c$。照你这个算法，加了盐酸的水和纯水一样中性。"
+  ]
+ },
+ {
+  "id": "s54-q08",
+  "type": "judge",
+  "lv": 1,
+  "n": [
+   "form-ph-strong-acid"
+  ],
+  "q": "$25\\unit{^\\circ C}$ 时，把 pH 为 5.00 的盐酸用纯水稀释 1000 倍，所得溶液的 pH 为 8.00。",
+  "a": false,
+  "why": "稀释后盐酸的浓度是 $1.0\\times10^{-8}\\unit{mol\\cdot L^{-1}}$，水解离出的 $\\ch{H^+}$ 已经是主要来源。$[\\ch{H^+}]=\\tfrac12\\bigl(c+\\sqrt{c^2+4K_{\\mathrm w}}\\bigr)=1.05\\times10^{-7}\\unit{mol\\cdot L^{-1}}$，pH 为 6.98。酸稀释后 pH 趋近 7，不会越过 7。",
+  "trap": "你让 pH 一格一格往上加，加过了 7 也没刹车。往酸里兑水，兑不出碱来。"
+ },
+ {
+  "id": "s54-q09",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "thm-weak-acid-exact"
+  ],
+  "q": "一元弱酸溶液满足 $[\\ch{H^+}]=\\sqrt{K_{\\mathrm a}[\\ch{HA}]+K_{\\mathrm w}}$。关于这个式子，正确的说法是",
+  "o": [
+   "$[\\ch{HA}]$ 是配制溶液时的浓度 $c$，可以直接代入",
+   "$[\\ch{HA}]$ 取平衡浓度时，式子没有丢掉任何一项",
+   "只有 $c/K_{\\mathrm a}\\ge500$ 时这个式子才成立",
+   "溶液是酸性的，水不给出 $\\ch{H^+}$，$K_{\\mathrm w}$ 项总可以删去"
+  ],
+  "a": 1,
+  "why": "把 $[\\ch{A^-}]=K_{\\mathrm a}[\\ch{HA}]/[\\ch{H^+}]$ 和 $[\\ch{OH^-}]=K_{\\mathrm w}/[\\ch{H^+}]$ 代入质子条件式 $[\\ch{H^+}]=[\\ch{A^-}]+[\\ch{OH^-}]$，两边乘 $[\\ch{H^+}]$ 再开方就得到它。整个过程没有近似，前提是 $[\\ch{HA}]$ 取平衡浓度。",
+  "trap": [
+   "$[\\ch{HA}]$ 是平衡时剩下的分子浓度，已经解离走的那部分你还算在里面。",
+   null,
+   "500 那条判据管的是能不能把 $[\\ch{HA}]$ 换成 $c$，这里还没换，你先给它上了限制。",
+   "酸只能压低水的解离，关不掉它。酸极弱或极稀时，$K_{\\mathrm w}$ 这一项占的份额很可观。"
+  ]
+ },
+ {
+  "id": "s54-q10",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "thm-weak-acid-exact"
+  ],
+  "q": "$25\\unit{^\\circ C}$ 时，把醋酸溶液不断加水稀释，溶液的 pH 逐渐升高并趋近 7.00，但不会超过 7.00。",
+  "a": true,
+  "why": "平衡时 $[\\ch{H^+}]=\\sqrt{K_{\\mathrm a}[\\ch{HAc}]+K_{\\mathrm w}}$。稀释使 $K_{\\mathrm a}[\\ch{HAc}]$ 趋近零，但它始终是正数，所以 $[\\ch{H^+}]$ 始终大于 $\\sqrt{K_{\\mathrm w}}=1.0\\times10^{-7}\\unit{mol\\cdot L^{-1}}$，pH 始终低于 7.00。",
+  "trap": "你大概用 $\\sqrt{cK_{\\mathrm a}}$ 一路算了下去，$c$ 趋近零，pH 就冲上天了。根号里还有一个 $K_{\\mathrm w}$ 在下面托着。"
+ },
+ {
+  "id": "s54-q11",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid-approx"
+  ],
+  "q": "已知 $K_{\\mathrm a}(\\ch{HF})=3.53\\times10^{-4}$，$1.0\\times10^{-3}\\unit{mol\\cdot L^{-1}}$ $\\ch{HF}$ 溶液的 pH 约为",
+  "o": [
+   "$3.00$",
+   "$3.10$",
+   "$3.23$",
+   "$3.35$"
+  ],
+  "a": 3,
+  "why": "$cK_{\\mathrm a}=3.5\\times10^{-7}\\ge20K_{\\mathrm w}$，水可忽略；$c/K_{\\mathrm a}=2.8$，远小于 500，酸的解离不能忽略。用近似式：$[\\ch{H^+}]=\\dfrac{-K_{\\mathrm a}+\\sqrt{K_{\\mathrm a}^2+4cK_{\\mathrm a}}}{2}=4.4\\times10^{-4}\\unit{mol\\cdot L^{-1}}$，pH 为 3.35。",
+  "trap": [
+   "你让 $\\ch{HF}$ 全部解离了，那是盐酸的待遇。",
+   "求根公式里 $-K_{\\mathrm a}$ 的负号被你写成了正号，$[\\ch{H^+}]$ 算大了。",
+   "直接套了 $\\sqrt{cK_{\\mathrm a}}$，没看 $c/K_{\\mathrm a}$ 还不到 3。四成多的酸都解离了，你还当它没动。",
+   null
+  ]
+ },
+ {
+  "id": "s54-q12",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid-approx"
+  ],
+  "q": "计算 $1.0\\times10^{-4}\\unit{mol\\cdot L^{-1}}$ 硼酸溶液的 $[\\ch{H^+}]$，应选用哪个公式（$K_{\\mathrm a}=5.8\\times10^{-10}$；以 $cK_{\\mathrm a}\\ge20K_{\\mathrm w}$、$c/K_{\\mathrm a}\\ge500$ 为可以作相应近似的判据）",
+  "o": [
+   "$[\\ch{H^+}]=\\sqrt{cK_{\\mathrm a}+K_{\\mathrm w}}$",
+   "$[\\ch{H^+}]=\\sqrt{cK_{\\mathrm a}}$",
+   "$[\\ch{H^+}]=\\tfrac12\\bigl(-K_{\\mathrm a}+\\sqrt{K_{\\mathrm a}^2+4cK_{\\mathrm a}}\\bigr)$",
+   "$[\\ch{H^+}]=\\tfrac12\\bigl(c+\\sqrt{c^2+4K_{\\mathrm w}}\\bigr)$"
+  ],
+  "a": 0,
+  "why": "$c/K_{\\mathrm a}=1.7\\times10^5\\ge500$，酸的解离很少，可取 $[\\ch{HA}]\\approx c$。$cK_{\\mathrm a}=5.8\\times10^{-14}$，小于 $20K_{\\mathrm w}=2.0\\times10^{-13}$，水的解离要保留。所以用 $[\\ch{H^+}]=\\sqrt{cK_{\\mathrm a}+K_{\\mathrm w}}=2.6\\times10^{-7}\\unit{mol\\cdot L^{-1}}$，pH 约 6.58。",
+  "trap": [
+   null,
+   "$cK_{\\mathrm a}$ 只有 $K_{\\mathrm w}$ 的 5.8 倍，还没到 20 倍，你就把水扔了。",
+   "两条判据认反了。这个式子保留的是酸的解离，丢的是水，该留的恰好被你丢掉。",
+   "这是强酸的公式。硼酸的 $K_{\\mathrm a}$ 才 $10^{-10}$ 的量级，你给它发了强酸的工作证。"
+  ]
+ },
+ {
+  "id": "s54-q13",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid-approx"
+  ],
+  "q": "某一元弱酸溶液的 $c/K_{\\mathrm a}=10$，水的解离可以忽略。若仍用 $[\\ch{H^+}]=\\sqrt{cK_{\\mathrm a}}$ 计算，得到的 pH 比真实值偏低。",
+  "a": true,
+  "why": "真实的 $[\\ch{H^+}]=\\sqrt{K_{\\mathrm a}[\\ch{HA}]}$，$[\\ch{HA}]$ 是平衡浓度，小于 $c$。用 $c$ 代替它，根号里的数偏大，$[\\ch{H^+}]$ 偏高，pH 就偏低。$c/K_{\\mathrm a}=10$ 时 $[\\ch{H^+}]$ 偏高约 17%。",
+  "trap": "$[\\ch{H^+}]$ 偏高这一步你多半想对了，到 pH 忘了翻个方向。pH 前面有个负号。"
+ },
+ {
+  "id": "s54-q14",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid",
+   "thm-conjugate-pair"
+  ],
+  "q": "已知 $K_{\\mathrm a}(\\ch{HCN})=4.93\\times10^{-10}$，$0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{NaCN}$ 溶液的 pH 约为",
+  "o": [
+   "$2.85$",
+   "$11.15$",
+   "$5.15$",
+   "$8.85$"
+  ],
+  "a": 1,
+  "why": "$\\ch{CN^-}$ 是一元弱碱，$K_{\\mathrm b}=\\dfrac{K_{\\mathrm w}}{K_{\\mathrm a}}=\\dfrac{1.0\\times10^{-14}}{4.93\\times10^{-10}}=2.03\\times10^{-5}$。两条判据都满足，$[\\ch{OH^-}]=\\sqrt{0.10\\times2.03\\times10^{-5}}=1.42\\times10^{-3}\\unit{mol\\cdot L^{-1}}$，pOH 为 2.85，pH 为 11.15。",
+  "trap": [
+   "算到 pOH 就停笔了。氰化钠是碱，你交上来一个跟醋差不多酸的答案。",
+   null,
+   "直接拿 $\\ch{HCN}$ 的 $K_{\\mathrm a}$ 开方，算的是氢氰酸溶液。瓶子里装的是它的共轭碱。",
+   "把 $K_{\\mathrm a}$ 当成 $K_{\\mathrm b}$ 用了，少做了 $K_{\\mathrm w}/K_{\\mathrm a}$ 这一步换算。"
+  ]
+ },
+ {
+  "id": "s54-q15",
+  "type": "choice",
+  "lv": 3,
+  "n": [
+   "form-ph-weak-acid",
+   "thm-conjugate-pair"
+  ],
+  "q": "$0.20\\unit{mol\\cdot L^{-1}}$ 氨水与 $0.20\\unit{mol\\cdot L^{-1}}$ 盐酸等体积混合，所得溶液的 pH 约为（$K_{\\mathrm b}(\\ch{NH_3})=1.77\\times10^{-5}$）",
+  "o": [
+   "$4.97$",
+   "$5.12$",
+   "$7.00$",
+   "$8.88$"
+  ],
+  "a": 1,
+  "why": "恰好生成 $\\ch{NH_4Cl}$，体积加倍，$c(\\ch{NH_4^+})=0.10\\unit{mol\\cdot L^{-1}}$。$K_{\\mathrm a}(\\ch{NH_4^+})=\\dfrac{K_{\\mathrm w}}{K_{\\mathrm b}}=5.65\\times10^{-10}$，两条判据都满足。$[\\ch{H^+}]=\\sqrt{0.10\\times5.65\\times10^{-10}}=7.5\\times10^{-6}\\unit{mol\\cdot L^{-1}}$，pH 为 5.12。",
+  "trap": [
+   "等体积混合，浓度要减半，你还拿 $0.20$ 往里代。",
+   null,
+   "把“恰好反应完”当成了“呈中性”。反应完剩下的 $\\ch{NH_4^+}$ 自己就是个弱酸。",
+   "算出的 5.12 本来就是 pH，你又拿 14 减了一遍，酸被你减成了碱。"
+  ]
+ },
+ {
+  "id": "s54-q16",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid"
+  ],
+  "q": "$0.10\\unit{mol\\cdot L^{-1}}$ 某一元弱酸（$K_{\\mathrm a}=1.0\\times10^{-7}$）溶液的 pH 为 4.00。加水稀释到原体积的 100 倍，pH 约为",
+  "o": [
+   "$4.00$",
+   "$4.50$",
+   "$5.00$",
+   "$6.00$"
+  ],
+  "a": 2,
+  "why": "$\\mathrm{pH}=\\tfrac12(\\mathrm pK_{\\mathrm a}-\\lg c)$，$c$ 变为 $1.0\\times10^{-3}\\unit{mol\\cdot L^{-1}}$，判据仍满足。$[\\ch{H^+}]=\\sqrt{1.0\\times10^{-3}\\times1.0\\times10^{-7}}=1.0\\times10^{-5}\\unit{mol\\cdot L^{-1}}$，pH 为 5.00。浓度降为原来的 $1/100$，弱酸的 pH 只升高 1。",
+  "trap": [
+   "把两性物质“pH 与浓度无关”的结论搬错了地方。弱酸的公式里明明白白有个 $c$。",
+   "开方开了两回。根号只让 $\\lg c$ 减半一次，你又减了一次。",
+   null,
+   "按强酸算了，稀释 100 倍就加 2。弱酸有平衡在补 $\\ch{H^+}$，只加一半。"
+  ]
+ },
+ {
+  "id": "s54-q17",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid"
+  ],
+  "q": "测得 $0.10\\unit{mol\\cdot L^{-1}}$ 某一元弱酸溶液的 pH 为 3.00，该酸的 $K_{\\mathrm a}$ 约为",
+  "o": [
+   "$1.0\\times10^{-2}$",
+   "$1.0\\times10^{-3}$",
+   "$1.0\\times10^{-6}$",
+   "$1.0\\times10^{-5}$"
+  ],
+  "a": 3,
+  "why": "$[\\ch{H^+}]=1.0\\times10^{-3}\\unit{mol\\cdot L^{-1}}$，解离度只有 1%，可取 $[\\ch{HA}]\\approx c$。由 $[\\ch{H^+}]=\\sqrt{cK_{\\mathrm a}}$ 得 $K_{\\mathrm a}=\\dfrac{[\\ch{H^+}]^2}{c}=\\dfrac{1.0\\times10^{-6}}{0.10}=1.0\\times10^{-5}$。",
+  "trap": [
+   "忘了平方。分子上是 $[\\ch{H^+}][\\ch{A^-}]$ 两个浓度相乘，你只写了一个。",
+   "把 pH 当成了 p$K_{\\mathrm a}$。两者相等要等到 $[\\ch{HA}]=[\\ch{A^-}]$，这瓶酸才解离 1%。",
+   "平方做了，忘了除以浓度 $0.10$。",
+   null
+  ]
+ },
+ {
+  "id": "s54-q18",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "form-ph-weak-acid",
+   "thm-conjugate-pair"
+  ],
+  "q": "已知 $K_{\\mathrm a}(\\ch{HF})=3.53\\times10^{-4}$，$K_{\\mathrm a}(\\ch{HCN})=4.93\\times10^{-10}$。浓度都是 $0.10\\unit{mol\\cdot L^{-1}}$ 的 $\\ch{NaF}$ 溶液和 $\\ch{NaCN}$ 溶液相比，$\\ch{NaCN}$ 溶液的 pH 较高。",
+  "a": true,
+  "why": "$\\ch{F^-}$ 和 $\\ch{CN^-}$ 都是弱碱，$K_{\\mathrm b}=K_{\\mathrm w}/K_{\\mathrm a}$。$\\ch{HCN}$ 的 $K_{\\mathrm a}$ 小，$\\ch{CN^-}$ 的 $K_{\\mathrm b}$ 就大，碱性更强。算出来 $\\ch{NaF}$ 溶液 pH 约 8.23，$\\ch{NaCN}$ 溶液约 11.15。",
+  "trap": "你拿两个酸的强弱直接去排两个盐了。酸越弱，它的共轭碱越强，这里要倒过来看。"
+ },
+ {
+  "id": "s54-q19",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-polyprotic",
+   "prop-stepwise-ka"
+  ],
+  "q": "氢硫酸的 $K_{\\mathrm a1}=9.1\\times10^{-8}$，$K_{\\mathrm a2}=1.1\\times10^{-12}$。$0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{H_2S}$ 溶液中，$[\\ch{S^{2-}}]$ 约为",
+  "o": [
+   "$1.1\\times10^{-12}\\unit{mol\\cdot L^{-1}}$",
+   "$4.8\\times10^{-5}\\unit{mol\\cdot L^{-1}}$",
+   "$3.3\\times10^{-7}\\unit{mol\\cdot L^{-1}}$",
+   "$9.5\\times10^{-5}\\unit{mol\\cdot L^{-1}}$"
+  ],
+  "a": 0,
+  "why": "第二步可以忽略，$[\\ch{H^+}]\\approx[\\ch{HS^-}]$。代入 $K_{\\mathrm a2}=\\dfrac{[\\ch{H^+}][\\ch{S^{2-}}]}{[\\ch{HS^-}]}$，两个相等的浓度约掉，$[\\ch{S^{2-}}]\\approx K_{\\mathrm a2}=1.1\\times10^{-12}\\unit{mol\\cdot L^{-1}}$，与酸的浓度无关。",
+  "trap": [
+   null,
+   "你从化学式 $\\ch{H_2S}$ 看出 $\\ch{H^+}$ 是 $\\ch{S^{2-}}$ 的两倍，就除以了 2。第二步几乎没走，哪来那么多 $\\ch{S^{2-}}$。",
+   "把 $\\sqrt{cK}$ 套到了 $K_{\\mathrm a2}$ 上。第二步的起始物是 $\\ch{HS^-}$，它的浓度可不是 $0.10$。",
+   "这是 $[\\ch{H^+}]$，也约等于 $[\\ch{HS^-}]$。你算完第一步就把答案交了。"
+  ]
+ },
+ {
+  "id": "s54-q20",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-polyprotic",
+   "thm-conjugate-pair"
+  ],
+  "q": "碳酸的 $K_{\\mathrm a1}=4.30\\times10^{-7}$，$K_{\\mathrm a2}=5.61\\times10^{-11}$。$0.20\\unit{mol\\cdot L^{-1}}$ $\\ch{Na_2CO_3}$ 溶液的 pH 约为",
+  "o": [
+   "$2.22$",
+   "$8.31$",
+   "$9.83$",
+   "$11.78$"
+  ],
+  "a": 3,
+  "why": "$\\ch{CO_3^{2-}}$ 是二元碱，按第一步计算。它接受一个质子变成 $\\ch{HCO_3^-}$，所以 $K_{\\mathrm b1}=\\dfrac{K_{\\mathrm w}}{K_{\\mathrm a2}}=1.78\\times10^{-4}$，$c/K_{\\mathrm b1}=1.1\\times10^3\\ge500$。$[\\ch{OH^-}]=\\sqrt{0.20\\times1.78\\times10^{-4}}=6.0\\times10^{-3}\\unit{mol\\cdot L^{-1}}$，pOH 为 2.22，pH 为 11.78。",
+  "trap": [
+   "这是 pOH。碱面水要是 pH 2，馒头就不用发了，直接腌。",
+   "用了 $\\tfrac12(\\mathrm pK_{\\mathrm a1}+\\mathrm pK_{\\mathrm a2})$，那是 $\\ch{NaHCO_3}$ 的公式。少看了一个钠。",
+   "下标配错了。$K_{\\mathrm b1}$ 要拿 $K_{\\mathrm a2}$ 去换，你拿了 $K_{\\mathrm a1}$。",
+   null
+  ]
+ },
+ {
+  "id": "s54-q21",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "form-ph-polyprotic"
+  ],
+  "q": "$0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{H_3PO_4}$ 溶液中，$[\\ch{HPO_4^{2-}}]$ 在数值上约等于磷酸的 $K_{\\mathrm a2}$。",
+  "a": true,
+  "why": "磷酸的 $\\ch{H^+}$ 主要来自第一步，所以 $[\\ch{H^+}]\\approx[\\ch{H_2PO_4^-}]$。代入 $K_{\\mathrm a2}=\\dfrac{[\\ch{H^+}][\\ch{HPO_4^{2-}}]}{[\\ch{H_2PO_4^-}]}$，约掉后 $[\\ch{HPO_4^{2-}}]\\approx K_{\\mathrm a2}=6.23\\times10^{-8}\\unit{mol\\cdot L^{-1}}$。",
+  "trap": "你以为这个结论只归二元酸管。它只需要第一步独大，磷酸也满足，管的是第二步的产物。"
+ },
+ {
+  "id": "s54-q22",
+  "type": "judge",
+  "lv": 3,
+  "n": [
+   "form-ph-polyprotic",
+   "prop-common-ion-acid"
+  ],
+  "q": "$0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{H_2S}$ 溶液中 $[\\ch{S^{2-}}]\\approx K_{\\mathrm a2}$。若再加入盐酸，使 $[\\ch{H^+}]=0.30\\unit{mol\\cdot L^{-1}}$，$[\\ch{S^{2-}}]$ 仍约等于 $K_{\\mathrm a2}$。",
+  "a": false,
+  "why": "$[\\ch{S^{2-}}]\\approx K_{\\mathrm a2}$ 要求 $[\\ch{H^+}]\\approx[\\ch{HS^-}]$，只在单纯的 $\\ch{H_2S}$ 溶液里成立。外加强酸后 $[\\ch{S^{2-}}]=\\dfrac{K_{\\mathrm a1}K_{\\mathrm a2}[\\ch{H_2S}]}{[\\ch{H^+}]^2}\\approx1.1\\times10^{-19}\\unit{mol\\cdot L^{-1}}$，比 $K_{\\mathrm a2}=1.1\\times10^{-12}$ 小了七个数量级。",
+  "trap": "你背了结论，丢了前提。盐酸一加，$[\\ch{H^+}]$ 和 $[\\ch{HS^-}]$ 早就不相等了，还怎么约。"
+ },
+ {
+  "id": "s54-q23",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-amphoteric"
+  ],
+  "q": "碳酸的 $K_{\\mathrm a1}=4.30\\times10^{-7}$，$K_{\\mathrm a2}=5.61\\times10^{-11}$。$0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{NaHCO_3}$ 溶液的 pH 约为",
+  "o": [
+   "$5.63$",
+   "$8.31$",
+   "$9.68$",
+   "$11.63$"
+  ],
+  "a": 1,
+  "why": "$\\ch{HCO_3^-}$ 是两性物质。$cK_{\\mathrm a2}=5.6\\times10^{-12}\\ge20K_{\\mathrm w}$，$c\\ge20K_{\\mathrm a1}$，可用最简式：$[\\ch{H^+}]=\\sqrt{K_{\\mathrm a1}K_{\\mathrm a2}}=4.9\\times10^{-9}\\unit{mol\\cdot L^{-1}}$，$\\mathrm{pH}=\\tfrac12(6.37+10.25)=8.31$。",
+  "trap": [
+   "只让 $\\ch{HCO_3^-}$ 当酸，用 $\\sqrt{cK_{\\mathrm a2}}$ 算了。它接受质子的那一头被你掐掉了。",
+   null,
+   "只让 $\\ch{HCO_3^-}$ 当碱，用 $K_{\\mathrm w}/K_{\\mathrm a1}$ 算了。它给出质子的那一头被你掐掉了。",
+   "这是 $\\ch{Na_2CO_3}$ 的 pH。小苏打和纯碱，你抓错了罐子。"
+  ]
+ },
+ {
+  "id": "s54-q24",
+  "type": "choice",
+  "lv": 3,
+  "n": [
+   "form-ph-amphoteric"
+  ],
+  "q": "磷酸的 $\\mathrm pK_{\\mathrm a}$ 依次为 2.12、7.21、12.66（$K_{\\mathrm a3}=2.2\\times10^{-13}$）。计算 $0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{Na_2HPO_4}$ 溶液的 pH，$cK_{\\mathrm a3}$ 小于 $20K_{\\mathrm w}$，$K_{\\mathrm w}$ 不可略去。结果约为",
+  "o": [
+   "$9.85$",
+   "$9.94$",
+   "$4.67$",
+   "$10.10$"
+  ],
+  "a": 0,
+  "why": "$\\ch{HPO_4^{2-}}$ 夹在 $\\ch{H_2PO_4^-}$ 和 $\\ch{PO_4^{3-}}$ 之间，用 $K_{\\mathrm a2}$、$K_{\\mathrm a3}$。$c$ 远大于 $K_{\\mathrm a2}$，$[\\ch{H^+}]=\\sqrt{\\dfrac{K_{\\mathrm a2}(cK_{\\mathrm a3}+K_{\\mathrm w})}{c}}=\\sqrt{\\dfrac{6.2\\times10^{-8}\\times3.2\\times10^{-14}}{0.10}}=1.4\\times10^{-10}\\unit{mol\\cdot L^{-1}}$，pH 为 9.85。",
+  "trap": [
+   null,
+   "题目刚提醒完 $K_{\\mathrm w}$ 不能丢，你转头就用了 $\\tfrac12(\\mathrm pK_{\\mathrm a2}+\\mathrm pK_{\\mathrm a3})$。",
+   "用了 $\\tfrac12(\\mathrm pK_{\\mathrm a1}+\\mathrm pK_{\\mathrm a2})$，那是 $\\ch{NaH_2PO_4}$ 的。$\\ch{HPO_4^{2-}}$ 夹在第二级和第三级之间。",
+   "只把 $\\ch{HPO_4^{2-}}$ 当一元弱碱算，它给质子的那一点本事被你抹掉了。"
+  ]
+ },
+ {
+  "id": "s54-q25",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-amphoteric",
+   "form-ph-weak-acid"
+  ],
+  "q": "下列溶液的浓度都是 $0.10\\unit{mol\\cdot L^{-1}}$。各加入等体积的水后，pH 基本不变的是",
+  "o": [
+   "$\\ch{HAc}$",
+   "$\\ch{NH_4Cl}$",
+   "$\\ch{NaHCO_3}$",
+   "$\\ch{Na_2CO_3}$"
+  ],
+  "a": 2,
+  "why": "$\\ch{HCO_3^-}$ 是两性物质，$[\\ch{H^+}]=\\sqrt{K_{\\mathrm a1}K_{\\mathrm a2}}$，式中没有浓度，稀释一倍后判据仍满足，pH 保持在 8.31 左右。其余三种是弱酸或弱碱溶液，$[\\ch{H^+}]$ 或 $[\\ch{OH^-}]$ 与 $\\sqrt c$ 成正比，pH 约变化 0.15。",
+  "trap": [
+   "弱酸的 $[\\ch{H^+}]=\\sqrt{cK_{\\mathrm a}}$，$c$ 减半，pH 升高 0.15，躲不掉。",
+   "你可能把它当中性盐了。$\\ch{NH_4^+}$ 是一元弱酸，pH 跟着浓度走。",
+   null,
+   "认错了碳酸盐。$\\ch{CO_3^{2-}}$ 只能得质子，是碱，$[\\ch{OH^-}]$ 随浓度变。"
+  ]
+ },
+ {
+  "id": "s54-q26",
+  "type": "choice",
+  "lv": 3,
+  "n": [
+   "form-ph-amphoteric",
+   "form-ph-weak-acid",
+   "form-ph-polyprotic"
+  ],
+  "q": "已知 $K_{\\mathrm a}(\\ch{HAc})=1.76\\times10^{-5}$，$K_{\\mathrm b}(\\ch{NH_3})=1.77\\times10^{-5}$，碳酸的 $\\mathrm pK_{\\mathrm a1}=6.37$、$\\mathrm pK_{\\mathrm a2}=10.25$。浓度都是 $0.10\\unit{mol\\cdot L^{-1}}$ 的四种溶液，pH 由高到低的顺序是",
+  "o": [
+   "$\\ch{Na_2CO_3}$、$\\ch{NaHCO_3}$、$\\ch{NaAc}$、$\\ch{NH_4Cl}$",
+   "$\\ch{NaHCO_3}$、$\\ch{Na_2CO_3}$、$\\ch{NaAc}$、$\\ch{NH_4Cl}$",
+   "$\\ch{NH_4Cl}$、$\\ch{NaHCO_3}$、$\\ch{NaAc}$、$\\ch{Na_2CO_3}$",
+   "$\\ch{Na_2CO_3}$、$\\ch{NaAc}$、$\\ch{NaHCO_3}$、$\\ch{NH_4Cl}$"
+  ],
+  "a": 3,
+  "why": "$\\ch{Na_2CO_3}$：$K_{\\mathrm b1}=1.78\\times10^{-4}$，pH 约 11.63。$\\ch{NaAc}$：$K_{\\mathrm b}=5.68\\times10^{-10}$，pH 约 8.88。$\\ch{NaHCO_3}$：$\\tfrac12(6.37+10.25)=8.31$。$\\ch{NH_4Cl}$：$K_{\\mathrm a}=5.65\\times10^{-10}$，pH 约 5.12。",
+  "trap": [
+   "你只比了 $\\ch{HCO_3^-}$ 和 $\\ch{Ac^-}$ 谁更会抢质子。$\\ch{HCO_3^-}$ 还会往外给质子，把 pH 拉低到了 8.31。",
+   "两级常数用反了，小苏打被你算得比纯碱还碱。",
+   "数都算对了，排的是从低到高。题目那几个字你跳过去了。",
+   null
+  ]
+ },
+ {
+  "id": "s54-q27",
+  "type": "judge",
+  "lv": 1,
+  "n": [
+   "form-ph-amphoteric"
+  ],
+  "q": "$0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{NH_4Ac}$ 溶液的 pH 约为 7，说明 $\\ch{NH_4^+}$ 和 $\\ch{Ac^-}$ 都不参与质子传递。",
+  "a": false,
+  "why": "$\\ch{NH_4^+}$ 给质子，$\\ch{Ac^-}$ 得质子，两边都在进行。$[\\ch{H^+}]=\\sqrt{K_{\\mathrm a}(\\ch{HAc})K_{\\mathrm a}(\\ch{NH_4^+})}=1.0\\times10^{-7}\\unit{mol\\cdot L^{-1}}$，pH 约为 7，是因为 $\\ch{HAc}$ 的 $K_{\\mathrm a}$ 与 $\\ch{NH_3}$ 的 $K_{\\mathrm b}$ 几乎相等，两种作用正好抵消。",
+  "trap": "你把“打成平手”看成了“没人出手”。换成 $\\ch{NH_4CN}$，pH 就跑到 9 以上去了。"
+ },
+ {
+  "id": "s54-q28",
+  "type": "judge",
+  "lv": 2,
+  "n": [
+   "form-ph-amphoteric"
+  ],
+  "q": "已知磷酸的 $\\mathrm pK_{\\mathrm a}$ 依次为 2.12、7.21、12.66。浓度都是 $0.10\\unit{mol\\cdot L^{-1}}$ 时，$\\ch{NaH_2PO_4}$ 溶液显酸性，$\\ch{Na_2HPO_4}$ 溶液显碱性。",
+  "a": true,
+  "why": "$\\ch{H_2PO_4^-}$ 用前两级：$\\tfrac12(2.12+7.21)=4.67$，显酸性。$\\ch{HPO_4^{2-}}$ 用后两级：$\\tfrac12(7.21+12.66)=9.94$，显碱性。计入最简式丢掉的项后分别是 4.68 和 9.85，酸碱性的结论不变。",
+  "trap": "你多半认定名字里带“氢”的盐都是酸的。酸式盐显什么性，要看它夹在哪两级 $\\mathrm pK_{\\mathrm a}$ 之间。"
+ },
+ {
+  "id": "s54-q29",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-mixed-acid",
+   "prop-common-ion-acid"
+  ],
+  "q": "某溶液中 $\\ch{HCl}$ 和 $\\ch{HAc}$ 的浓度都是 $0.10\\unit{mol\\cdot L^{-1}}$，$K_{\\mathrm a}(\\ch{HAc})=1.76\\times10^{-5}$。溶液中 $[\\ch{Ac^-}]$ 约为",
+  "o": [
+   "$1.3\\times10^{-3}\\unit{mol\\cdot L^{-1}}$",
+   "$1.8\\times10^{-6}\\unit{mol\\cdot L^{-1}}$",
+   "$1.8\\times10^{-5}\\unit{mol\\cdot L^{-1}}$",
+   "$0.10\\unit{mol\\cdot L^{-1}}$"
+  ],
+  "a": 2,
+  "why": "盐酸完全解离，$[\\ch{H^+}]\\approx0.10\\unit{mol\\cdot L^{-1}}$，醋酸的解离被同离子效应抑制。$[\\ch{Ac^-}]\\approx\\dfrac{c(\\ch{HAc})K_{\\mathrm a}}{[\\ch{H^+}]}=\\dfrac{0.10\\times1.76\\times10^{-5}}{0.10}=1.8\\times10^{-5}\\unit{mol\\cdot L^{-1}}$，远小于 $0.10$，前面的近似成立。",
+  "trap": [
+   "用了 $\\sqrt{cK_{\\mathrm a}}$，那是醋酸独处时的数。旁边站着 $0.10$ 的盐酸，你当没看见。",
+   "算完 $cK_{\\mathrm a}$ 就交卷了，还差一步除以 $[\\ch{H^+}]$。",
+   null,
+   "你让醋酸跟着盐酸一起完全解离了。强酸在场只会把弱酸的解离压得更低。"
+  ]
+ },
+ {
+  "id": "s54-q30",
+  "type": "choice",
+  "lv": 2,
+  "n": [
+   "form-ph-mixed-acid",
+   "form-ph-weak-acid"
+  ],
+  "q": "某溶液中 $\\ch{HAc}$（$K_{\\mathrm a}=1.76\\times10^{-5}$）和 $\\ch{HCN}$（$K_{\\mathrm a}=4.93\\times10^{-10}$）的浓度都是 $0.10\\unit{mol\\cdot L^{-1}}$。溶液的 pH 约为",
+  "o": [
+   "$2.88$",
+   "$4.02$",
+   "$5.15$",
+   "$7.03$"
+  ],
+  "a": 0,
+  "why": "$[\\ch{H^+}]\\approx\\sqrt{c_1K_{\\mathrm a}+c_2K_{\\mathrm a}'}=\\sqrt{1.76\\times10^{-6}+4.93\\times10^{-11}}=1.33\\times10^{-3}\\unit{mol\\cdot L^{-1}}$，pH 为 2.88。$\\ch{HCN}$ 那一项只有醋酸的几万分之一，结果与单独的 $0.10\\unit{mol\\cdot L^{-1}}$ $\\ch{HAc}$ 相同。",
+  "trap": [
+   null,
+   "把两种酸各自的 pH 加起来除以 2。pH 是对数，不能这样和稀泥。",
+   "只算了 $\\ch{HCN}$ 那一份，真正出力的醋酸被你漏了。",
+   "套了 $\\sqrt{K_{\\mathrm a}K_{\\mathrm a}'}$，那是两性物质用的。两瓶都是酸，被你混出个中性来。"
+  ]
+ }
+]

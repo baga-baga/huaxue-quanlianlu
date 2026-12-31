@@ -1,0 +1,488 @@
+@section s22-thermochem | line 2 | num 2.2 | title 热化学：反应吸多少热、放多少热 | short 2.2 热化学
+
+@intro
+### 这一节在全图里的位置
+
+第一个大问题：一个反应会吸收或者放出多少热。用热力学的办法研究反应的热效应，这门学问叫**热化学**。
+
+上一节末尾留了一个难题。[[prop-heat-work-path]] 说热随途径变化，这意味着“某反应的反应热”不是一个确定的数，换个做法就换个值。这一节的全部工作是把这个难题解掉。办法只有一招：给反应加上“等容”或者“等压”的条件，这时热就被 [[law-first]] 逼成了某个状态函数的改变量。一旦热变成状态函数的改变量，它就可以查表，可以加减，没做过实验的反应也能算。
+
+@chain law-first thm-qv def-enthalpy thm-qp thm-hess def-formation-enthalpy form-rxn-enthalpy-from-formation
+
+**本节你会拿到**
+
+<ul>
+<li>两个等式：等容反应热 $Q_V=\Delta U$，等压反应热 $Q_p=\Delta H$。</li>
+<li>一个新的状态函数：焓 $H=U+pV$。</li>
+<li>盖斯定律，以及它为什么成立。</li>
+<li>用标准摩尔生成焓计算任意反应焓变的公式 $\rHs=\sum\nuB\fHs(\mathrm B)$。</li>
+</ul>
+@/intro
+
+## 2.2.1 把热变成状态函数的改变量 {#s22-heat}
+
+@node def-reaction-heat | def | main | 反应热 | deps: def-heat-work def-process
+@note 只做体积功、产物温度回到反应物温度时，反应吸收或放出的热叫反应热。
+@motive
+同一个反应放出的热有很多种量法。让产物带着高温离开和等产物凉下来再量，结果不同；让反应顺便带动一个电池对外做电功，结果也不同。想谈“这个反应的热”，先得把这些随意性去掉。
+@stmt
+系统发生化学反应时，在**只做体积功**、并且**生成物的温度回到反应物的温度**的条件下，系统吸收或放出的热，叫这个反应的**反应热**，课本称作化学反应热效应。等容和等压下的反应热，课本分别叫恒容反应热 $Q_V$ 和恒压反应热 $Q_p$。
+
+按 [[def-heat-work]] 的约定，吸热反应的反应热为正，放热反应的反应热为负。
+@remark
+“温度回到原来的温度”就是 [[def-process]] 里说的等温过程。这个条件的用处是把“化学变化本身带来的能量变化”和“把物质加热或冷却所需的能量”分开，只留下前者。
+
+限定了等温和只做体积功以后，反应热仍然跟途径有关：在密闭钢瓶里做和在敞口烧杯里做，热不一样。接下来两张定理卡分别处理这两种情形。
+@role
+[[thm-qv]] 和 [[thm-qp]] 说的 $Q_V$、$Q_p$ 就是这里定义的反应热在两种条件下的值。
+@end
+
+@node thm-qv | thm | core | 等容反应热 Q_V = ΔU | deps: law-first form-volume-work def-reaction-heat
+@note 体积不变、只做体积功时，反应热等于热力学能的改变量。
+@motive
+把反应关进一个体积固定的钢制容器里做，是量[[def-reaction-heat|反应热]]最干净的办法，测燃烧热的弹式量热计就是这种装置。体积不变意味着体积功没有机会发生，第一定律右边会少掉一项。
+@stmt
+封闭系统在**等容**、不做非体积功的条件下发生变化，吸收的热 $Q_V$ 等于系统热力学能的改变量：
+$$Q_V=\Delta U .$$
+@proof
+:: 由 [[law-first]]，$\Delta U=Q+W$。
+
+:: 系统不做非体积功，所以 $W$ 只可能是体积功。按 [[form-volume-work]]，体积功是 $-p_{\text{外}}\Delta V$。等容过程 $\Delta V=0$，于是 $W=0$。
+
+:: 代回第一定律，$\Delta U=Q_V$。 ∎
+@remark
+等式左边的 $Q_V$ 本来是随途径变的过程量，右边的 $\Delta U$ 只看始末态。加上“等容、只做体积功”这两个条件以后，热就没有别的选择了，只能等于 $\Delta U$。只要这两个条件满足，不管反应在容器里具体怎么进行，放出的热都是同一个数。
+
+反过来用也很要紧。$U$ 的绝对值不知道，但只要在等容、不做非体积功时把热测出来，就得到了 $\Delta U$。
+@role
+它和 [[thm-qp]] 一起，是 [[thm-hess]] 的两条腿。
+@end
+
+@node def-enthalpy | def | core | 焓 H = U + pV | deps: def-internal-energy def-state-function
+@note 定义 H = U + pV。它是状态函数，单位和能量相同，绝对值不知道。
+@motive
+实验室里更常见的情形是敞口容器，系统的压力始终等于大气压。这时体积可以变，体积功不为零，上一张卡的结论用不上。
+
+先试着直接算。等压时 $W=-p\Delta V$，第一定律给出 $Q_p=\Delta U+p\Delta V$。把右边按始末态摊开：
+$$Q_p=(U_2-U_1)+p(V_2-V_1)=(U_2+pV_2)-(U_1+pV_1).$$
+右边变成了“同一个组合 $U+pV$ 在终态的值减去在始态的值”。这个组合反复出现，值得给它一个名字。
+@stmt
+定义系统的**焓**
+$$H=U+pV ,$$
+单位与能量相同，$\unit{J}$ 或 $\unit{kJ}$。
+
+$H$ 是状态函数。
+@remark
+$H$ 是状态函数的理由很短：$U$、$p$、$V$ 都是状态函数，状态一定时三者的值都定了，$U+pV$ 的值自然也定了，这正符合 [[def-state-function]] 的要求。
+
+因为[[def-internal-energy|热力学能]] $U$ 的绝对值不知道，$H$ 的绝对值也不知道，能求的只有 $\Delta H$。
+
+别急着问“焓的物理意义是什么”。它是为了记账方便而拼出来的一个量。它的用处全在下一张卡：等压条件下，它的改变量正好等于热。
+@role
+[[thm-qp]] 马上用它。往后的 [[def-gibbs]] 又在它上面再拼一层，$G=H-TS$。
+@end
+
+@node thm-qp | thm | core | 等压反应热 Q_p = ΔH | deps: law-first form-volume-work def-enthalpy def-reaction-heat
+@note 压力不变、只做体积功时，反应热等于焓的改变量。化学里说的反应热通常指它。
+@motive
+绝大多数化学反应是在敞口容器里、大气压下做的。上一张卡的铺垫已经把结论差不多写出来了，这里把条件说全，把每一步落到依据上。
+@stmt
+封闭系统在**等压**、不做非体积功的条件下发生变化，吸收的热 $Q_p$ 等于系统焓的改变量：
+$$Q_p=\Delta H .$$
+@proof
+:: 等压过程指系统的始态压力、终态压力和外压都相等，记为 $p_1=p_2=p_{\text{外}}=p$。
+
+:: 系统不做非体积功，由 [[form-volume-work]]，$W=-p\Delta V=-p(V_2-V_1)$。
+
+:: 代入 [[law-first]]：$U_2-U_1=Q_p-p(V_2-V_1)$，移项得 $Q_p=(U_2+pV_2)-(U_1+pV_1)$。
+
+:: 因为 $p=p_2=p_1$，上式可以写成 $Q_p=(U_2+p_2V_2)-(U_1+p_1V_1)$。按 [[def-enthalpy]]，两个括号分别是 $H_2$ 和 $H_1$，所以 $Q_p=H_2-H_1=\Delta H$。 ∎
+@remark
+$\Delta H<0$ 是放热反应，$\Delta H>0$ 是吸热反应。
+
+$\Delta H=Q_p$ 只在等压、只做体积功时能用。课本第 28 页写的是“恒温恒压”，多出来的“恒温”是反应热定义里的要求，产物温度要回到反应物的温度；上面的证明没有用到它，等压下把水加热，吸的热照样等于 $\Delta H$。换成别的过程，$\Delta H$ 仍有确定的数值，但不能拿热去求它。焓也不等于系统含有的热，热只在传递的时候才有。
+
+这条定理把一个测量问题变成了一个查表问题。$\Delta H$ 只由始末态决定，所以只要知道反应物和生成物各自处在什么状态，等压[[def-reaction-heat|反应热]]就定了，和反应器长什么样、反应分几步都无关。化学手册里成千上万的热数据，记录的都是焓变。
+@role
+全章此后提到“反应放热多少”，说的都是 $\Delta H$。[[thm-hess]] 靠它成立，[[def-molar-rxn-enthalpy]] 把它折算到每摩尔反应，到 [[thm-gibbs-criterion]] 时它还会代表“系统还给环境多少热”。
+@end
+
+@box tease 小毒舌
+焓这个字念 hán。你要是在答辩的时候把它念成“火含”，我是不会承认认识你的。它也不神秘，就是 $U$ 后面挂了个 $pV$，专门用来对付敞口烧杯。
+@/box
+
+@node form-dh-du | form | main | ΔH 与 ΔU 的关系 | deps: def-enthalpy law-ideal-gas def-extent thm-qp thm-qv
+@note 等温等压下 ΔH = ΔU + Δn(g)RT，Δn(g) 是反应前后气体物质的量的改变量。没有气体参与时两者近似相等，气体的量不变时两者相等。
+@motive
+量热计测的是等容反应热 $\Delta U$，日常用的却是等压反应热 $\Delta H$。同一个反应的这两个数差多少，需要一个换算公式。
+@stmt
+在等温、等压、只做体积功的条件下，
+$$\Delta H=\Delta U+p\Delta V .$$
+如果把反应中的气体都看作理想气体，并且忽略固体和液体的体积变化，则
+$$\Delta H=\Delta U+\Delta n(\mathrm g)\,RT ,\qquad \Delta n(\mathrm g)=\xi\sum_{\mathrm B}\nuB(\mathrm g),$$
+其中 $\Delta n(\mathrm g)$ 是反应前后**气体**物质的量的改变量，求和只对气态物质进行。
+@proof
+:: 按 [[def-enthalpy]]，$H=U+pV$，所以 $\Delta H=\Delta U+\Delta(pV)$。等压时 $p$ 不变，$\Delta(pV)=p\Delta V$。
+
+:: 估计 $\Delta V$ 来自哪里。$1\unit{mol}$ 液态水的体积约 $18\unit{mL}$，而 $1\unit{mol}$ 气体在常温常压下约 $24.5\unit{L}$，相差一千多倍。所以反应前后的体积变化几乎全部来自气体，固体和液体的贡献可以忽略。
+
+:: 对气体用 [[law-ideal-gas]]。反应前气体共 $n_1(\mathrm g)$，反应后共 $n_2(\mathrm g)$，温度和压力都不变，所以 $pV_1=n_1(\mathrm g)RT$，$pV_2=n_2(\mathrm g)RT$，两式相减得 $p\Delta V=\Delta n(\mathrm g)RT$。
+
+:: 代回第一步，$\Delta H=\Delta U+\Delta n(\mathrm g)RT$。再由 [[def-extent]]，每种气体的改变量是 $\nuB\xi$，全部加起来就是 $\Delta n(\mathrm g)=\xi\sum\nuB(\mathrm g)$。 ∎
+@remark
+结合 [[thm-qp]] 和 [[thm-qv]]，这个式子常写成 $Q_p=Q_V+\Delta n(\mathrm g)RT$。
+
+$RT$ 在常温下只有约 $2.5\unit{kJ\cdot mol^{-1}}$，而反应热常常是几百千焦，所以两者的差别通常只占百分之一左右。反应里没有气体时 $\Delta H\approx\Delta U$；气体的物质的量前后不变时，按上式 $\Delta H=\Delta U$。因为差别小，课本第 29 页允许在缺少 $\Delta U$ 的数据时，用 $\Delta H$ 的数值近似代替。
+
+两边除以 $\xi$，就得到每摩尔反应的形式 $\Delta_{\mathrm r}H_{\mathrm m}=\Delta_{\mathrm r}U_{\mathrm m}+\sum\nuB(\mathrm g)\,RT$。课本第 62 页习题 2 由燃烧放热求 $\Delta_{\mathrm r}U_{\mathrm m}$，用的就是它。
+
+这里有一处细节。等容和等压两条路的终态压力并不相同，严格说它们的 $\Delta U$ 未必相等。对理想气体，热力学能只跟温度有关（见后面的 [[law-joule]]），这点差别不存在；对固体和液体，压力的影响小到可以不计。
+@role
+它是量热实验和手册数据之间的桥。下面的例 2-3 用一次你就熟了。
+@end
+
+@example 例 2-3
+在 $298.15\unit{K}$、$100\unit{kPa}$ 下，$2\unit{mol}$ 氢气与 $1\unit{mol}$ 氧气完全反应生成 $2\unit{mol}$ 水蒸气，放热 $483.64\unit{kJ}$。求这个过程的 $\Delta H$ 和 $\Delta U$。
+@solve
+**怎么想到的**　条件是等压，所以放出的热直接就是 $\Delta H$（[[thm-qp]]）。$\Delta U$ 要用 [[form-dh-du]] 换算，关键是数清楚气体的物质的量变了多少。
+
+**解**　反应 $\ch{2H_2(g) + O_2(g) = 2H_2O(g)}$ 在等压下放热，
+$$\Delta H=Q_p=-483.64\unit{kJ}.$$
+反应前气体共 $3\unit{mol}$，反应后 $2\unit{mol}$，$\Delta n(\mathrm g)=2\unit{mol}-3\unit{mol}=-1\unit{mol}$。
+$$\Delta U=\Delta H-\Delta n(\mathrm g)RT=-483.64\unit{kJ}-(-1\unit{mol})\times8.314\times10^{-3}\unit{kJ\cdot mol^{-1}\cdot K^{-1}}\times298.15\unit{K}=-481.16\unit{kJ}.$$
+
+**回头看**　气体从 3 摩尔变成 2 摩尔，体积缩小，大气压着系统做了 $2.48\unit{kJ}$ 的功。这份功进了系统又以热的形式放出去，所以等压下放的热比热力学能的减少多了 $2.48\unit{kJ}$。差别只有千分之五，但方向要想对。
+@/example
+
+## 2.2.2 盖斯定律 {#s22-hess}
+
+@node thm-hess | thm | core | 盖斯定律 | deps: thm-qv thm-qp prop-state-function-path
+@note 等压或等容、只做体积功时，反应不论一步完成还是分几步完成，总的反应热相同。方程式可以像代数式一样加减，焓变跟着加减。
+@motive
+有些反应的热没法直接量。碳不完全燃烧生成一氧化碳，实验时总会混进一些二氧化碳，量出来的热不干净。可是碳烧成二氧化碳、一氧化碳烧成二氧化碳，这两个反应都能做得很干净。能不能用这两个好量的数把那个不好量的数算出来？
+
+这要求反应热可以加减。[[thm-qp]] 已经把等压反应热变成了状态函数的改变量，状态函数的改变量正好具备这个性质。
+@stmt
+在等压或等容、不做非体积功的条件下，一个化学反应不论是一步完成还是分几步完成，总的反应热相同，等于各步反应热之和。
+
+等价的说法：如果一个反应的方程式可以由另外几个反应的方程式相加减得到，那么它的焓变也由那几个反应的焓变按同样的方式相加减得到。
+@idea
+把“一步完成”和“分步完成”看成连接同一对始末态的两条途径。只要反应热等于某个状态函数的改变量，[[prop-state-function-path]] 就保证两条途径给出同一个数。
+@proof
+:: 等压、只做体积功时，由 [[thm-qp]]，每一步的反应热都等于这一步的焓变，总反应的反应热等于总的焓变。
+
+:: 设分步途径依次经过状态 $1\to a\to b\to\cdots\to2$。各步焓变之和是 $(H_a-H_1)+(H_b-H_a)+\cdots+(H_2-H_{\cdots})$，中间状态的焓一正一负全部消掉，剩下 $H_2-H_1$。
+
+:: 一步完成的途径，焓变也是 $H_2-H_1$。两者相等，这就是 [[prop-state-function-path]] 的内容。
+
+:: 等容时把 $H$ 换成 $U$，把 [[thm-qp]] 换成 [[thm-qv]]，论证完全相同。 ∎
+@remark
+用碳的燃烧验算。已知 $298.15\unit{K}$ 时
+$$\ch{C(石墨) + O_2(g) = CO_2(g)}\qquad \Delta H_1=-393.5\unit{kJ\cdot mol^{-1}},$$
+$$\ch{CO(g)} + \tfrac12\ch{O_2(g) = CO_2(g)}\qquad \Delta H_2=-283.0\unit{kJ\cdot mol^{-1}}.$$
+第一式减第二式，移项整理后正好是 $\ch{C(石墨)}+\tfrac12\ch{O_2(g) = CO(g)}$，所以
+$$\Delta H_3=\Delta H_1-\Delta H_2=-393.5-(-283.0)=-110.5\unit{kJ\cdot mol^{-1}}.$$
+
+由证明还能直接读出两条常用的规则。反应逆过来写，始末态对调，焓变变号。方程式的系数整体乘以 $k$，相当于同一个反应做了 $k$ 遍，焓变也乘以 $k$。
+@role
+它让焓变可以像代数式那样运算，是本节其余全部计算的发动机。[[form-rxn-enthalpy-from-formation]] 和 [[form-rxn-enthalpy-from-combustion]] 都是它的直接应用。
+@end
+
+<div class="widget" data-w="hess-levels" data-title="两条路，落差一样" data-caption="纵轴是焓，三条横线是三个状态。从“石墨 + 氧气”到“二氧化碳”，直接下去和经过一氧化碳绕一下，下降的总高度相同。"></div>
+
+@example 补充例题
+已知 $298.15\unit{K}$、$100\unit{kPa}$ 下，
+
+① $\ch{CH_4(g) + 2O_2(g)}=\ch{CO_2(g) + 2H_2O(g)}$，$\Delta H_1=-802.34\unit{kJ\cdot mol^{-1}}$；
+
+② $\ch{C(石墨) + 2H_2O(g)}=\ch{CO_2(g) + 2H_2(g)}$，$\Delta H_2=+90.13\unit{kJ\cdot mol^{-1}}$；
+
+③ $\ch{2H_2O(g) = 2H_2(g) + O_2(g)}$，$\Delta H_3=+483.64\unit{kJ\cdot mol^{-1}}$。
+
+求 $\ch{C(石墨) + 2H_2(g) = CH_4(g)}$ 的 $\Delta H$。
+@solve
+**怎么想到的**　按目标方程式定倍数。石墨只在②里出现，在左边，系数 1，所以②取 $+1$。甲烷只在①里出现，目标要它在右边，所以①取 $-1$。最后用③消掉氧气。
+
+**解**　②$-$①得 $\ch{C(石墨) + 4H_2O(g)}=\ch{CH_4(g) + 2O_2(g) + 2H_2(g)}$。右边多出 $\ch{2O_2}$，减去两倍的③，水和氧气一起消掉，得到目标方程式。
+$$\Delta H=\Delta H_2-\Delta H_1-2\Delta H_3$$
+$$\begin{aligned}&=\bigl[90.13-(-802.34)\\&\qquad-2\times483.64\bigr]\unit{kJ\cdot mol^{-1}}\\&=-74.81\unit{kJ\cdot mol^{-1}}.\end{aligned}$$
+
+**回头看**　①生成的是水蒸气，它的 $-802.34$ 比甲烷烧成液态水时少放了两份汽化热，别和后面的燃烧焓混用。课本第 62 页习题 5 求乙炔的生成焓，给的也是水蒸气，做法相同。
+@/example
+
+@box history 来历
+俄国化学家盖斯（G. H. Hess）在 1840 年从大量量热实验里总结出这条规律，比能量守恒被普遍接受还早几年，所以它最初是一条独立的实验定律。有了第一定律以后，它成了可以证明的结论。这一站按今天的逻辑把它放在定理的位置上。
+@/box
+
+## 2.2.3 怎样算出任意反应的焓变 {#s22-calc}
+
+@node def-standard-state | def | core | 标准状态 | deps: law-dalton def-conc
+@note 标准压力 p° = 100 kPa。气体看分压等于 p°，纯液体和纯固体看处在 p° 下，溶质看浓度等于 c° = 1 mol·L⁻¹。标准态不规定温度。
+@motive
+焓变是状态函数的改变量，状态一变它就跟着变。同一个反应在 $1$ 个大气压下做和在 $100$ 个大气压下做，焓变不完全一样。要让不同实验室测的数据能放进同一张表里互相加减，大家得约定一套共同的状态作为基准。
+@stmt
+规定**标准压力** $\ps=100\unit{kPa}$。各类物质的**标准状态**（简称标准态）规定如下：
+
+<div class="tbl"><table>
+<tr><th>物质</th><th>标准态</th></tr>
+<tr><td>气体</td><td>纯气体的压力为 $\ps$；混合气体中，该组分的分压为 $\ps$，并且表现为理想气体</td></tr>
+<tr><td>纯液体、纯固体</td><td>处于 $\ps$ 下的纯液体、纯固体</td></tr>
+<tr><td>溶液中的溶质</td><td>在 $\ps$ 下，溶质的浓度为 $\cs=1\unit{mol\cdot L^{-1}}$</td></tr>
+</table></div>
+
+处在标准态的量在右上角加符号 $\ominus$，例如 $\rHs$。
+@remark
+标准态**没有规定温度**。每一个温度下都有各自的标准态，所以带 $\ominus$ 的量还要注明温度，写成 $\rHs(T)$。手册里的数据大多是 $298.15\unit{K}$ 的，不注明温度时默认指这个温度。
+
+别把它和中学的“标准状况”混在一起。标准状况是 $273.15\unit{K}$、$101.325\unit{kPa}$，专指气体的一组温度和压力；标准态是给热力学数据定基准用的，不含温度。
+
+混合气体里看的是分压，用的是 [[law-dalton]] 的定义；溶质看的浓度是 [[def-conc]]。
+@role
+本章所有带 $\ominus$ 的量都以它为基准。到 [[def-k-standard]]，表达式里除以 $\ps$ 和 $\cs$ 的做法也源于这里。
+@end
+
+@node def-molar-rxn-enthalpy | def | core | 摩尔反应焓变 | deps: thm-qp def-extent def-standard-state
+@note ΔrHm = ΔrH/ξ，单位 kJ·mol⁻¹，意思是按所写方程式进行 1 mol 反应进度的焓变。各物质都处在标准态时记作 ΔrHm°。
+@motive
+等压下的反应热等于焓变（[[thm-qp]]），它的大小跟反应了多少有关，烧两份煤放的热是烧一份的两倍。要得到一个只属于反应本身、与做了多少无关的量，得把焓变折算到“每进行一个单位的反应”。上一节的 [[def-extent]] 正是量“进行了多少”的尺子。
+@stmt
+反应进度为 $\xi$ 时反应的焓变为 $\Delta_{\mathrm r}H$，定义**摩尔反应焓变**
+$$\rH=\frac{\Delta_{\mathrm r}H}{\xi},$$
+单位 $\unit{J\cdot mol^{-1}}$ 或 $\unit{kJ\cdot mol^{-1}}$。下标 r 表示反应，m 表示折算到反应进度为 $1\unit{mol}$。
+
+如果参加反应的各物质都处在温度 $T$ 的[[def-standard-state|标准态]]，就叫**标准摩尔反应焓变**，记作 $\rHs(T)$。
+@remark
+单位里的“每摩尔”指的是每摩尔反应进度，不是每摩尔某种物质。由 [[prop-extent-indep]]，$\xi$ 的数值跟方程式的写法有关，所以 $\rH$ 也跟方程式的写法有关。单独报一个 $\rH$ 而不写方程式，这个数是没有意义的。
+
+回看例 2-3。反应 $\ch{2H_2(g) + O_2(g) = 2H_2O(g)}$ 消耗 $2\unit{mol}$ 氢气时 $\xi=1\unit{mol}$，所以 $\rH=-483.64\unit{kJ\cdot mol^{-1}}$。如果方程式写成 $\ch{H_2(g)}+\tfrac12\ch{O_2(g) = H_2O(g)}$，同样的变化对应 $\xi=2\unit{mol}$，$\rH=-241.82\unit{kJ\cdot mol^{-1}}$。
+@role
+往后“摩尔反应熵变”“摩尔反应吉布斯函数变”都照这个样子定义。[[meth-thermochem-eq]] 规定它在纸面上怎么写。
+@end
+
+@node meth-thermochem-eq | meth | local | 热化学方程式的写法 | deps: def-molar-rxn-enthalpy prop-extent-indep def-enthalpy
+@note 写明计量方程式、每种物质的聚集状态、温度和压力，再在后面写出 ΔrHm。四样缺一样，这个数就不确定。
+@motive
+[[def-molar-rxn-enthalpy]] 是一个依赖很多条件的数。要把它写在纸上传给别人，得连同它依赖的条件一起写。把方程式和焓变写在一起的式子叫热化学方程式，这张卡说明它必须包含哪些信息，以及每一项为什么不能省。
+@stmt
+课本叫它热化学反应方程式。书写的规则：
+
+<ul>
+<li>写出配平的计量方程式，$\rH$ 写在它的后面。</li>
+<li>注明每种物质的聚集状态，气、液、固分别用 g、l、s，水溶液用 aq，其中的溶质还要注明浓度（写 $\rHs$ 时溶质都处在标准态，浓度可以不另写）；固体有不同晶型时要注明，如 C(石墨)。</li>
+<li>注明温度和压力。$298.15\unit{K}$ 和标准压力可以省略不写。</li>
+<li>$\rH$ 的数值对应于按方程式完全反应、反应进度为 $1\unit{mol}$ 的焓变。</li>
+</ul>
+
+例如
+$$\ch{H_2(g)}+\tfrac12\ch{O_2(g) = H_2O(l)}\qquad \rHs=-285.83\unit{kJ\cdot mol^{-1}}.$$
+@proof
+:: **方程式不能省。** $\rH=\Delta_{\mathrm r}H/\xi$，而由 [[prop-extent-indep]]，系数整体乘 $k$ 时 $\xi$ 变为 $1/k$，所以 $\rH$ 变为 $k$ 倍。上例的系数加倍，$\ch{2H_2(g) + O_2(g) = 2H_2O(l)}$ 的 $\rHs$ 就是 $-571.66\unit{kJ\cdot mol^{-1}}$。
+
+:: **聚集状态不能省。** 焓是状态函数（[[def-enthalpy]]），同一种物质处在不同的聚集状态，焓不同。生成气态水的 $\rHs=-241.82\unit{kJ\cdot mol^{-1}}$，比生成液态水少放 $44.01\unit{kJ\cdot mol^{-1}}$，差的正是 $1\unit{mol}$ 水汽化所需要的热。
+
+:: **温度和压力不能省。** 同理，温度、压力不同，各物质的焓不同，焓变也随之改变。
+
+:: **“完全反应”的含义。** 定义式里除以了 $\xi$，所以 $\rH$ 说的是进度达到 $1\unit{mol}$ 时的焓变，与实际反应能不能进行到底无关。合成氨在实际条件下转化不完全，它的 $\rHs$ 仍然指按方程式完整进行 $1\unit{mol}$ 的值。 ∎
+@remark
+逆反应的焓变数值相同、符号相反，这是 [[thm-hess]] 证明的副产品。$\ch{H_2O(l) = H_2(g)}+\tfrac12\ch{O_2(g)}$ 的 $\rHs=+285.83\unit{kJ\cdot mol^{-1}}$。
+
+写 $\Delta_{\mathrm r}U_{\mathrm m}$、$\Delta_{\mathrm r}S_{\mathrm m}$、$\Delta_{\mathrm r}G_{\mathrm m}$ 时，这几条规则同样适用。后两个是熵变和吉布斯函数变，到 [[s23-direction]] 才讲。
+
+课本第 31 页有两个数要留意。合成氨 $\ch{N_2(g) + 3H_2(g) = 2NH_3(g)}$ 的 $\rHs$，课本取 $-92.4\unit{kJ\cdot mol^{-1}}$；用下一张卡的生成焓算出来是 $-92.22$。两个数只差 $0.2$，题目给哪个就用哪个。$\ch{H_2(g) + I_2(g) = 2HI(g)}$ 课本取 $-25.9\unit{kJ\cdot mol^{-1}}$；用常见手册值 $\fHs(\ch{HI,g})=26.48$、$\fHs(\ch{I_2,g})=62.44$ 算，约为 $-9.5$。公开的热化学数据表都支持 $-9.5$ 这一边，课本这个数没有查到出处。题目直接给了数就用题目给的，考试怎么取问一下老师。
+@role
+后面所有带数据的反应都按这四条写。看到一个 $\rHs$，先找它前面的方程式。
+@end
+
+@node def-formation-enthalpy | def | core | 标准摩尔生成焓 | deps: def-molar-rxn-enthalpy def-standard-state
+@note 由参考状态的单质生成 1 mol 物质 B 的标准摩尔反应焓变，记作 ΔfHm°(B)。参考状态单质的生成焓规定为零。
+@motive
+盖斯定律让[[def-molar-rxn-enthalpy|焓变]]可以加减，可是要算一个新反应，还得先找到几个已知焓变的反应把它拼出来，每次现拼很费事。
+
+更省事的办法是给每一种物质配一个数，查到反应物和生成物各自的数，一加一减就得到任何反应的焓变。焓的绝对值不知道，所以这个数只能是相对于某个共同基准的差值。化学反应不改变元素的种类，最自然的基准就是组成这种物质的单质。
+@stmt
+在温度 $T$ 的[[def-standard-state|标准态]]下，由**参考状态的单质**生成 $1\unit{mol}$ 物质 B 的反应，它的标准摩尔反应焓变叫 B 的**标准摩尔生成焓**，记作 $\fHs(\mathrm B,\,\beta,\,T)$，下标 f 表示生成，$\beta$ 填相态（g、l、s 等），单位 $\unit{kJ\cdot mol^{-1}}$。
+
+参考状态的单质，一般取该温度和标准压力下最稳定的那种单质，例如 $\ch{H_2(g)}$、$\ch{O_2(g)}$、$\ch{Br_2(l)}$、C(石墨)。磷是例外，习惯上取白磷，尽管红磷比它稳定（课本只说取最稳定的单质，这一条是书外补充）。按定义，**参考状态单质的标准摩尔生成焓为零**。
+
+例如 $\fHs(\ch{H_2O,\,l})=-285.83\unit{kJ\cdot mol^{-1}}$，指的是反应 $\ch{H_2(g)}+\tfrac12\ch{O_2(g) = H_2O(l)}$ 的 $\rHs$。
+@remark
+写生成反应时，B 的计量数必须是 $+1$，为此单质前面允许出现分数。
+
+不是参考状态的单质，生成焓不为零。金刚石的 $\fHs=1.895\unit{kJ\cdot mol^{-1}}$，它是 $\ch{C(石墨) = C(金刚石)}$ 的焓变。
+
+水溶液中的离子没法单独制备，正离子总是和负离子一起出现，所以对离子另作一条规定：水合氢离子的标准摩尔生成焓为零，$\fHs(\ch{H^+,\,aq})=0$，其他离子的值都相对于它给出。
+
+课本把水合离子的符号写成 $\fHs(\mathrm B,\,\infty,\,\mathrm{aq},\,T)$。$\infty$ 表示离子溶在大量的水里，溶液无限稀，常常省略不写。它和 [[def-standard-state]] 里的 $1\unit{mol\cdot L^{-1}}$ 不冲突：溶质的标准态是一种设想的溶液，浓度算 $1\unit{mol\cdot L^{-1}}$，离子之间却像在无限稀的溶液里那样互不影响（这一句是书外补充）。氢离子的零点对应的反应是
+$$\tfrac12\ch{H_2(g)}+\mathrm{aq}=\ch{H^+(aq)}+\mathrm e^-,$$
+$$\rHs=0 .$$
+
+每种元素各自取一个零点，互相不会冲突。原因是化学反应不会把一种元素变成另一种（[[law-mass-conservation]]），反应两边的元素清单永远相同，各元素的零点在相减时被各自消掉。
+
+下面是本章例题要用到的一些数据，温度都是 $298.15\unit{K}$。
+
+<div class="tbl"><table>
+<tr><th>物质</th><th>$\fHs/(\mathrm{kJ\cdot mol^{-1}})$</th><th>物质</th><th>$\fHs/(\mathrm{kJ\cdot mol^{-1}})$</th></tr>
+<tr><td>$\ch{CO_2(g)}$</td><td>$-393.51$</td><td>$\ch{CH_4(g)}$</td><td>$-74.81$</td></tr>
+<tr><td>$\ch{CO(g)}$</td><td>$-110.53$</td><td>$\ch{NH_3(g)}$</td><td>$-46.11$</td></tr>
+<tr><td>$\ch{H_2O(l)}$</td><td>$-285.83$</td><td>$\ch{CaCO_3(s)}$</td><td>$-1206.92$</td></tr>
+<tr><td>$\ch{H_2O(g)}$</td><td>$-241.82$</td><td>$\ch{CaO(s)}$</td><td>$-635.09$</td></tr>
+</table></div>
+@role
+有了它，下一张卡 [[form-rxn-enthalpy-from-formation]] 给出全节最常用的计算公式。[[def-formation-gibbs]] 以后会用同样的套路定义生成吉布斯函数。
+@end
+
+@node form-rxn-enthalpy-from-formation | form | core | 由生成焓计算反应焓变 | deps: thm-hess def-formation-enthalpy law-mass-conservation def-stoich-number
+@note ΔrHm° = Σ ν_B·ΔfHm°(B)：生成物的生成焓之和减去反应物的生成焓之和，各乘以系数。
+@motive
+每种物质都有了一个相对于单质的焓值，现在把它们组装起来，得到任意反应的焓变。
+@stmt
+对任意反应 $0=\sum\nuB\,\mathrm B$，在温度 $T$ 下
+$$\rHs(T)=\sum_{\mathrm B}\nuB\,\fHs(\mathrm B,\,T).$$
+因为反应物的 $\nuB$ 为负，这个式子展开后就是“生成物的[[def-formation-enthalpy|生成焓]]之和减去反应物的生成焓之和，各自乘上方程式中的系数”。
+@idea
+设计一条绕道单质的途径。先把反应物全部拆成参考状态的单质，再用这些单质拼出生成物。两步的焓变都能用生成焓写出来，然后请 [[thm-hess]] 把它们加在一起。
+@proof
+:: 由 [[law-mass-conservation]]，反应物和生成物含有完全相同的原子。所以把反应物全部分解所得到的单质，种类和数量都正好够用来合成全部生成物。绕道单质的途径走得通。
+
+:: **第一步，反应物 → 单质。** 这是各反应物生成反应的逆过程。每 $1\unit{mol}$ 反应物 B 分解，焓变是 $-\fHs(\mathrm B)$；反应进度为 $1\unit{mol}$ 时分解的 B 有 $|\nuB|\unit{mol}$。所以这一步的焓变是 $-\sum_{反应物}|\nuB|\,\fHs(\mathrm B)$。
+
+:: **第二步，单质 → 生成物。** 这是各生成物的生成反应，焓变是 $\sum_{生成物}\nuB\,\fHs(\mathrm B)$。
+
+:: 由 [[thm-hess]]，总反应的焓变等于两步之和：
+$$\rHs=\sum_{生成物}\nuB\,\fHs(\mathrm B)-\sum_{反应物}|\nuB|\,\fHs(\mathrm B).$$
+
+:: 按 [[def-stoich-number]]，反应物的 $\nuB$ 是负数，$-|\nuB|=\nuB$。两个求和于是可以并成对所有物质的一个求和，$\rHs=\sum\nuB\fHs(\mathrm B)$。 ∎
+@remark
+这个公式的威力在于数据量。假如手册收了一千种物质，它们之间可能发生的反应不计其数；有了这个公式，只需要一千个生成焓，任何一个反应的焓变都能算。
+
+用的时候有两处最容易丢分：系数别忘了乘，物质的聚集状态别查错。液态水和气态水的生成焓差了 $44\unit{kJ\cdot mol^{-1}}$。
+
+看课本第 33 页的推导时留心符号。中间那步写的是“生成物的求和减去反应物的求和”，反应物的 $\nuB$ 在那里要代正数；并成式 (2-17) 的一个求和以后，反应物的 $\nuB$ 才代负数。
+@role
+[[form-rxn-gibbs]] 算 $\rGs$ 时要先用它算出 $\rHs$；[[thm-vant-hoff]] 讨论温度对平衡常数的影响时，决定方向的也是它算出来的这个数。
+@end
+
+@example 例 2-4
+利用标准摩尔生成焓，计算 $298.15\unit{K}$ 时甲烷燃烧反应 $\ch{CH_4(g) + 2O_2(g)}=\ch{CO_2(g) + 2H_2O(l)}$ 的 $\rHs$。
+@solve
+**怎么想到的**　直接套 [[form-rxn-enthalpy-from-formation]]。动手之前先看清三件事：水是液态；水的系数是 2；氧气是参考状态的单质，生成焓为零。
+
+**解**　查上面的数据表，
+$$\rHs=\fHs(\ch{CO_2,g})+2\fHs(\ch{H_2O,l})-\fHs(\ch{CH_4,g})-2\fHs(\ch{O_2,g})$$
+$$=\bigl[-393.51+2\times(-285.83)-(-74.81)-0\bigr]\unit{kJ\cdot mol^{-1}}=-890.36\unit{kJ\cdot mol^{-1}}.$$
+
+**回头看**　结果是负的，甲烷燃烧放热，方向没错。每燃烧 $1\unit{mol}$ 甲烷放出约 $890\unit{kJ}$，这也是下面要说的甲烷的标准摩尔燃烧焓。
+@/example
+
+@example 补充例题
+计算 $298.15\unit{K}$ 时 $\ch{Zn(s) + Cu^{2+}(aq)}=\ch{Zn^{2+}(aq) + Cu(s)}$ 的 $\rHs$。已知 $\fHs(\ch{Zn^{2+},aq})=-153.89\unit{kJ\cdot mol^{-1}}$，$\fHs(\ch{Cu^{2+},aq})=+64.77\unit{kJ\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　离子的生成焓以氢离子为零点，用法和普通物质一样，仍然代 [[form-rxn-enthalpy-from-formation]]。
+
+**解**　锌和铜都是参考状态的单质，生成焓为零，
+$$\begin{aligned}\rHs&=\fHs(\ch{Zn^{2+},aq})\\&\qquad-\fHs(\ch{Cu^{2+},aq})\\&=(-153.89-64.77)\unit{kJ\cdot mol^{-1}}\\&=-218.66\unit{kJ\cdot mol^{-1}}.\end{aligned}$$
+
+**回头看**　铜离子的生成焓是正数，又在反应物一边，减去它等于再往下降 $64.77$。课本第 62 页习题 6 的四个反应都这样做，数据查附录Ⅲ。
+@/example
+
+@example 补充例题
+葡萄糖在体内的代谢反应是 $\ch{C_6H_{12}O_6(s) + 6O_2(g)}=\ch{6CO_2(g) + 6H_2O(l)}$，反应热有 $30\%$ 能转化为有用功。体重 $60\unit{kg}$ 的人登上 $1000\unit{m}$ 高的山，能量全由葡萄糖供给，要消耗多少克？已知 $\fHs(\ch{C_6H_{12}O_6,s})=-1273.3\unit{kJ\cdot mol^{-1}}$，$M=180.2\unit{g\cdot mol^{-1}}$，$g=9.81\unit{m\cdot s^{-2}}$。
+@solve
+**怎么想到的**　分三步：登山要多少功，折成多少反应热，再折成多少摩尔糖。
+
+**解**　登山的功为 $mgh=60\times9.81\times1000\unit{J}=588.6\unit{kJ}$，需要的反应热为 $588.6\unit{kJ}/0.30=1962\unit{kJ}$。
+
+二氧化碳和水的生成焓查前面的表，
+$$\begin{aligned}\rHs&=\bigl[6\times(-393.51)\\&\qquad+6\times(-285.83)\\&\qquad-(-1273.3)\bigr]\unit{kJ\cdot mol^{-1}}\\&=-2802.7\unit{kJ\cdot mol^{-1}}.\end{aligned}$$
+葡萄糖的系数是 1，所以 $n=1962/2802.7\unit{mol}=0.700\unit{mol}$，质量为 $0.700\times180.2\unit{g}\approx126\unit{g}$。
+
+**回头看**　$30\%$ 要除，需要的热一定比功大。课本第 62 页习题 3 换成蔗糖，给的 $-2222\unit{kJ\cdot mol^{-1}}$ 是生成焓，也要先算反应焓变，别直接当成代谢放的热。
+@/example
+
+### 选学：标准摩尔燃烧焓 {#s22-combustion}
+
+课本给这一小段打了星号。有机物的生成反应大多做不出来，没人能让石墨和氢气直接化合成乙烷，可是有机物几乎都能烧。所以对有机物，实验上先测得的是燃烧放的热，再反过来推算生成焓。
+
+@node def-combustion-enthalpy | def | extra | 标准摩尔燃烧焓 | deps: def-molar-rxn-enthalpy def-standard-state
+@note 1 mol 物质 B 完全燃烧生成指定产物的标准摩尔反应焓变，记作 ΔcHm°(B)。
+@motive
+[[def-formation-enthalpy]] 用单质做共同的起点。对能燃烧的物质，还可以反过来，用燃烧的最终产物做共同的终点。
+@stmt
+在温度 $T$ 的[[def-standard-state|标准态]]下，$1\unit{mol}$ 物质 B 与氧气**完全燃烧**生成指定产物的反应，它的标准[[def-molar-rxn-enthalpy|摩尔反应焓变]]叫 B 的**标准摩尔燃烧焓**，记作 $\cHs(\mathrm B,\,T)$。
+
+完全燃烧的指定产物是：碳变成 $\ch{CO_2(g)}$，氢变成 $\ch{H_2O(l)}$，硫变成 $\ch{SO_2(g)}$，氮变成 $\ch{N_2(g)}$，氯变成 $\ch{HCl(aq)}$。
+
+按定义，这些指定产物以及氧气本身的燃烧焓为零。
+@remark
+写燃烧反应时 B 的系数取 1，按 [[def-stoich-number]] 的约定，计量数是 $-1$。课本第 32 页写成 $\nuB=1$，说的是系数。例 2-4 算出的 $-890.36\unit{kJ\cdot mol^{-1}}$ 就是 $\cHs(\ch{CH_4,g})$。
+
+氢的指定产物是液态水，不是水蒸气，这是最常错的地方。
+
+课本第 33 页把燃烧热也叫热值，判断石油、天然气、煤的好坏，比较脂肪、蛋白质、糖的营养价值，都用热值。实际报热值时一般按单位质量算（气体燃料常按单位体积算），这里的标准摩尔燃烧焓按每摩尔算。纯物质可以用摩尔质量在两者之间换算；石油、煤是混合物，没有固定的摩尔质量，只报热值。
+@role
+下一张卡 [[form-rxn-enthalpy-from-combustion]] 用它算反应焓变。
+@end
+
+@node form-rxn-enthalpy-from-combustion | form | extra | 由燃烧焓计算反应焓变 | deps: thm-hess def-combustion-enthalpy
+@note ΔrHm° = −Σ ν_B·ΔcHm°(B)：反应物的燃烧焓之和减去生成物的燃烧焓之和，方向与生成焓公式相反。
+@motive
+和生成焓的情形一样，把各物质的燃烧焓组装成反应焓变。这一次共同的参照是“全部烧完以后的产物”，它位于终点那一头，所以符号会反过来。
+@stmt
+对反应 $0=\sum\nuB\,\mathrm B$，
+$$\rHs=-\sum_{\mathrm B}\nuB\,\cHs(\mathrm B)=\sum_{反应物}|\nuB|\,\cHs(\mathrm B)-\sum_{生成物}\nuB\,\cHs(\mathrm B).$$
+@proof
+:: 设想把反应物全部烧掉，和把生成物全部烧掉。两边的原子相同，所以烧出来的指定产物完全一样；把反应物、生成物里本来就有的氧气也算进去，两边用掉的氧气一样多。
+
+:: 于是从反应物出发有两条途径到达同一堆燃烧产物。途径一：直接烧反应物，焓变是 $\sum_{反应物}|\nuB|\,\cHs(\mathrm B)$。途径二：先反应成生成物，焓变 $\rHs$；再烧生成物，焓变 $\sum_{生成物}\nuB\,\cHs(\mathrm B)$。
+
+:: 由 [[thm-hess]]，两条途径的总焓变相等：$\sum_{反应物}|\nuB|\,\cHs=\rHs+\sum_{生成物}\nuB\,\cHs$。移项即得结论。按 [[def-combustion-enthalpy]] 查出各物质的值代入即可。 ∎
+@remark
+生成焓公式是“生成物减反应物”，燃烧焓公式是“反应物减生成物”。背口诀容易背反，不如记住图像：生成焓的参照物在上游，燃烧焓的参照物在下游。
+@role
+它主要用于有机反应。下面的例 2-5 把它和生成焓公式连起来用。
+@end
+
+@example 例 2-5
+已知 $298.15\unit{K}$ 时乙烷的标准摩尔燃烧焓 $\cHs(\ch{C_2H_6,g})=-1560\unit{kJ\cdot mol^{-1}}$，$\fHs(\ch{CO_2,g})=-393.5\unit{kJ\cdot mol^{-1}}$，$\fHs(\ch{H_2O,l})=-285.8\unit{kJ\cdot mol^{-1}}$。求乙烷的标准摩尔生成焓。
+@solve
+**怎么想到的**　乙烷的燃烧焓就是它的燃烧反应的 $\rHs$。同一个 $\rHs$ 又可以用生成焓表示，其中只有乙烷的生成焓不知道，解一个一元一次方程。
+
+**解**　乙烷的燃烧反应为
+$$\ch{C_2H_6(g)}+\tfrac72\ch{O_2(g) = 2CO_2(g) + 3H_2O(l)},\qquad \rHs=\cHs(\ch{C_2H_6,g})=-1560\unit{kJ\cdot mol^{-1}}.$$
+由 [[form-rxn-enthalpy-from-formation]]，
+$$\rHs=2\fHs(\ch{CO_2,g})+3\fHs(\ch{H_2O,l})-\fHs(\ch{C_2H_6,g}).$$
+所以
+$$\fHs(\ch{C_2H_6,g})=\bigl[2\times(-393.5)+3\times(-285.8)-(-1560)\bigr]\unit{kJ\cdot mol^{-1}}=-84.4\unit{kJ\cdot mol^{-1}}.$$
+
+**回头看**　这正是有机物生成焓的实际来源：烧掉，量热，倒推。结果是两个大数相减得到的一个小数，$-1560$ 只要有千分之一的误差，生成焓就会差出 $1.6\unit{kJ\cdot mol^{-1}}$，所以燃烧热的测量要求非常精确。
+@/example
+
+@box bridge 串联
+回头数一数这一节的逻辑。唯一的外来输入是 [[law-first]]。给它加上等容条件得到 [[thm-qv]]，加上等压条件、再起一个名字得到 [[thm-qp]]。热于是成了状态函数的改变量，[[prop-state-function-path]] 一用，就是 [[thm-hess]]。再选定单质作基准，就是 [[form-rxn-enthalpy-from-formation]]。从头到尾没有引入新的定律，后面的都是定义和推论。
+@/box
+
+@summary
+## 本节小结
+
+<div class="tbl"><table>
+<tr><th>拿到了什么</th><th>式子</th><th>条件</th></tr>
+<tr><td>[[thm-qv]]</td><td>$Q_V=\Delta U$</td><td>等容，只做体积功</td></tr>
+<tr><td>[[thm-qp]]</td><td>$Q_p=\Delta H$，$H=U+pV$</td><td>等压，只做体积功</td></tr>
+<tr><td>[[form-dh-du]]</td><td>$\Delta H=\Delta U+\Delta n(\mathrm g)RT$</td><td>等温等压，气体按理想气体处理</td></tr>
+<tr><td>[[thm-hess]]</td><td>方程式相加减，焓变跟着加减</td><td>等压或等容</td></tr>
+<tr><td>[[form-rxn-enthalpy-from-formation]]</td><td>$\rHs=\sum\nuB\fHs(\mathrm B)$</td><td>各物质处于标准态</td></tr>
+</table></div>
+
+带 $\Delta H$ 的符号有好几个，课本第 61 页思考题 4 问它们各代表什么、相互有什么联系。讲盖斯定律时还没有引入 $\rH$，那里单位带 $\unit{kJ\cdot mol^{-1}}$ 的 $\Delta H$ 指的都是 $\rH$。
+
+<div class="tbl"><table>
+<tr><th>符号</th><th>含义</th><th>单位</th></tr>
+<tr><td>$\Delta H$</td><td>任一过程的焓变</td><td>$\unit{kJ}$</td></tr>
+<tr><td>$\Delta_{\mathrm r}H$</td><td>反应进度为 $\xi$ 时反应的焓变</td><td>$\unit{kJ}$</td></tr>
+<tr><td>$\rH$</td><td>折算到 $\xi=1\unit{mol}$，等于 $\Delta_{\mathrm r}H/\xi$</td><td>$\unit{kJ\cdot mol^{-1}}$</td></tr>
+<tr><td>$\rHs$</td><td>各物质都处于标准态时的 $\rH$</td><td>$\unit{kJ\cdot mol^{-1}}$</td></tr>
+<tr><td>$\fHs(\mathrm B)$</td><td>由参考状态的单质生成 $1\unit{mol}$ B 的 $\rHs$</td><td>$\unit{kJ\cdot mol^{-1}}$</td></tr>
+</table></div>
+
+第一个大问题到这里有了答案：查生成焓，代公式。下一节 [[s23-direction]] 问第二个问题：知道了反应放热还是吸热，能不能判断它会不会自己发生？很多人以为放热就能发生，这个想法只对了一半。
+@/summary

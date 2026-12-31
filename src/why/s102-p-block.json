@@ -1,0 +1,171 @@
+{
+ "emp-pauling-oxoacid": {
+  "ask": "多几个不连氢的氧，酸怎么就强了？",
+  "w": "非羟基氧把电子从中心原子拉走，O–H 键更容易断；质子走后负电荷又能分散到这些氧上。每多一个这样的氧，$K_{\\mathrm a}$ 约增大 $10^5$ 倍，是大量数据归纳出的估计。",
+  "by": {
+   "def-ka": "酸的强弱用 Ka 的大小表示",
+   "emp-ionic-potential": "离子势衡量中心原子拉电子的强弱"
+  }
+ },
+ "emp-inert-pair": {
+  "ask": "铅为什么停在 +2 价，不肯像锡那样升到 +4？",
+  "w": "$6s$ 电子钻穿深，$4f$、$5d$ 电子又屏蔽得差，拿走这两个电子要花的能量反常地大，而重原子成键弱，多成两个键补不回这笔代价。",
+  "by": {
+   "prop-penetration": "6s 电子钻到内层，受核吸引强",
+   "def-ionization-energy": "用 I₃+I₄ 量出拿走 s 电子的代价"
+  }
+ },
+ "prop-boron-electron-deficiency": {
+  "ask": "写着三个氢的硼酸怎么只算一元酸？",
+  "w": "硼成三个键后还空着一个 $2p$ 轨道，水分子用孤对电子填进来并放出一个质子；空轨道只有一个，所以只放一次。",
+  "by": {
+   "mod-hybridization": "sp² 杂化后剩下一个空的 2p 轨道",
+   "def-coordinate-bond": "水的孤对电子填入空轨道成键",
+   "def-lewis": "接受电子对的就是酸",
+   "def-ka": "给出硼酸解离程度的数值"
+  }
+ },
+ "prop-amphoteric-hydroxide": {
+  "ask": "沉淀加碱加过头，怎么又化掉了？",
+  "w": "$\\ch{OH^-}$ 有两份差事：少量时把金属离子压成沉淀，过量时又与金属离子配位成可溶的 $\\ch{[M(OH)_4]}$ 配离子，$K_{\\mathrm{sp}}\\beta_4$ 够大，后一份就占上风。",
+  "by": {
+   "def-ksp": "给出游离金属离子的浓度",
+   "def-stability-constant": "给出羟基配离子的生成常数 β₄",
+   "thm-multi-eq": "两个平衡相加，K 等于 Ksp·β₄",
+   "form-hydroxide-ph": "把离子浓度和 pH 联系起来",
+   "thm-acid-dissolution": "算出沉淀溶于酸的平衡常数",
+   "emp-ionic-potential": "说明哪些离子落在两性区"
+  }
+ },
+ "prop-carbon-allotropes": {
+  "ask": "都是碳，金刚石和石墨怎么差这么远？",
+  "w": "每个碳连四个近邻，就成三维骨架，又硬又绝缘；只连三个，余下的 $p$ 电子在整层里跑，又软又导电；六十个碳围成笼，笼与笼之间只剩分子间力，几百摄氏度就升华。",
+  "by": {
+   "prop-sp-types": "sp³ 成四面体，sp² 成平面三角形",
+   "prop-molecular-atomic-crystal": "金刚石为什么硬、熔点高",
+   "prop-mixed-crystal": "石墨为什么软，又能导电",
+   "mod-intermolecular-forces": "C₆₀ 分子之间只靠色散力"
+  }
+ },
+ "prop-carbon-silicon": {
+  "ask": "碳和硅同族，CO₂ 是气体，SiO₂ 怎么是石头？",
+  "w": "碳的 $2p$ 轨道小，能与氧形成牢固的 π 键，得到独立的小分子；硅的 $3p$ 轨道大，π 键弱，只好与四个氧各成一个 σ 键，连成无限的网络。",
+  "by": {
+   "def-sigma-pi": "区分 σ 键和 π 键，比较谁更牢",
+   "def-coordinate-bond": "CO 的第三个键由氧单独出电子",
+   "thm-conjugate-pair": "由 Ka₂ 换算碳酸根的 Kb",
+   "form-ph-amphoteric": "算碳酸氢钠溶液的 pH"
+  }
+ },
+ "law-silicate-garden": {
+  "ask": "一粒盐丢进水玻璃，怎么会往上长枝条？",
+  "w": "盐粒表面先结一层硅酸盐薄膜，水进得来，离子难出去。膜里溶液浓，水不断渗进来把膜撑破，盐溶液涌出去又结新膜，一轮一轮往上长。",
+  "by": {
+   "prop-carbon-silicon": "除钠盐、钾盐外，硅酸盐都难溶",
+   "def-osmotic-pressure": "水从稀的一侧渗向浓的一侧",
+   "law-vant-hoff-osmotic": "估出膜两侧的压力差有多大"
+  }
+ },
+ "prop-tin-lead-redox": {
+  "ask": "同是 +2 和 +4 价，锡和铅的脾气为什么正相反？",
+  "w": "铅的 $6s$ 电子难失去，$+4$ 价急着变回 $+2$：这一步的电势锡只有 $0.154\\unit{V}$，铅高达 $1.455\\unit{V}$，所以 $\\ch{Sn^{2+}}$ 容易丢电子作还原剂，$\\ch{PbO_2}$ 容易收电子作氧化剂。",
+  "by": {
+   "emp-inert-pair": "解释铅的 +4 价为什么不稳",
+   "thm-redox-direction": "比较电势，判断谁氧化谁",
+   "form-redox-k": "由电动势算反应进行到什么程度",
+   "cor-le-chatelier": "说明加盐酸怎样压住水解"
+  }
+ },
+ "law-nitrogen-compounds": {
+  "ask": "同样是加热铵盐，产物怎么差这么多？",
+  "w": "加热实验表明产物由酸根定：$\\ch{NH_4^+}$ 先把质子交给酸根，生成的酸能挥发就与氨同走，难挥发就留下，有氧化性就把氨氧化成 $\\ch{N_2}$ 或 $\\ch{N_2O}$。",
+  "by": {}
+ },
+ "prop-nitrate-oxidation": {
+  "ask": "同一个硝酸根，为什么没有酸就不氧化碘离子？",
+  "w": "硝酸根变成 NO 要用 4 个 $\\ch{H^+}$ 带走氧，$\\ch{H^+}$ 越少电势越低，每升一个 pH 单位降 $0.079\\unit{V}$，到中性已低于 $\\ch{I_2/I^-}$。",
+  "by": {
+   "prop-potential-acidity": "算出电势随 pH 下降的斜率",
+   "thm-redox-direction": "与还原剂电对比高低，定方向"
+  }
+ },
+ "law-phosphorus-group": {
+  "ask": "白磷和红磷是同一种元素，性格怎么差这么远？",
+  "w": "实验测得白磷是 $\\ch{P_4}$ 四面体，键角被压到 60°，键有张力，容易断开，在空气中就自燃；红磷连成长链，键角放开了，所以稳定。",
+  "by": {}
+ },
+ "prop-ozone-peroxide": {
+  "ask": "双氧水凭什么既当氧化剂又当还原剂？",
+  "w": "过氧键上的氧是 $-1$ 价，夹在 0 和 $-2$ 之间：遇还原剂能降成水（$1.763\\unit{V}$），遇更强的氧化剂能升成氧气（$0.695\\unit{V}$）。",
+  "by": {
+   "meth-vsepr": "推出臭氧分子是 V 形",
+   "thm-disproportionation": "右边电势大于左边，判定会歧化",
+   "thm-redox-direction": "判断它遇到谁作哪种剂",
+   "form-redox-k": "算出歧化的 lgK 为 36.1"
+  }
+ },
+ "prop-sulfur-oxidation-states": {
+  "ask": "硫代硫酸钠为什么一见酸就变浑？",
+  "w": "电势图上 $\\ch{S_2O_3^{2-}}$ 右边的 0.50 大于左边的 0.400，自己就会分成硫和 $\\ch{SO_2}$；这个反应要吃 $\\ch{H^+}$，酸少了就进行不下去。",
+  "by": {
+   "meth-latimer": "由相邻电势求出跨段的电势",
+   "thm-disproportionation": "比较左右电势，判断歧化或归中",
+   "form-redox-k": "把电势差换成平衡常数"
+  }
+ },
+ "prop-sulfur-reagents": {
+  "ask": "硫代硫酸根遇碘和遇氯，产物凭什么不一样？",
+  "w": "碘的电势只有 $0.5355\\unit{V}$，从每个硫代硫酸根只拿走一个电子，两个连成 $\\ch{S_4O_6^{2-}}$；氯高到 $1.358\\unit{V}$，把硫一路氧化到 $\\ch{SO_4^{2-}}$。",
+  "by": {
+   "prop-sulfur-oxidation-states": "给出硫各氧化态的电势",
+   "thm-redox-direction": "判断硫化氢和亚硫酸盐易被氧化",
+   "form-redox-k": "说明与碘的反应足够完全",
+   "def-stability-constant": "说明溴化银为什么能被它溶解"
+  }
+ },
+ "prop-sulfide-colors": {
+  "ask": "都是硫化物，为什么有的见酸就溶，有的非王水不可？",
+  "w": "酸靠 $\\ch{H^+}$ 抢走 $\\ch{S^{2-}}$ 来溶解沉淀，$K_{\\mathrm{sp}}$ 越小需要的酸越浓，浓到配不出来时，只能改用氧化除硫、配位除金属离子。",
+  "by": {
+   "form-sulfide-acidity": "把硫离子浓度和酸度联系起来",
+   "thm-acid-dissolution": "写出沉淀溶于酸的平衡常数",
+   "prop-polarization-effects": "解释颜色越深溶度积越小"
+  }
+ },
+ "prop-halogen-oxidizing": {
+  "ask": "氯更爱得电子，最强的氧化剂怎么是氟？",
+  "w": "在水里算的是三步总账：氟得电子少放 $21\\unit{kJ}$，但 F–F 键弱，拆键少花 $42\\unit{kJ}$，$\\ch{F^-}$ 又小，水合多放 $142\\unit{kJ}$，合计放热最多。",
+  "by": {
+   "thm-hess": "允许把总过程拆成三步相加",
+   "def-electron-affinity": "第二步，气态原子得电子的能量",
+   "def-bond-parameters": "第一步，拆开 X–X 键的能量",
+   "cor-oxidant-strength": "电势越高，氧化型越强"
+  }
+ },
+ "prop-halogen-water": {
+  "ask": "同是卤素，遇到水怎么走了两条路？",
+  "w": "$\\ch{F_2}$ 的 $2.87\\unit{V}$ 远高于水的 $1.229\\unit{V}$，直接把水氧化成氧气。氯、溴、碘自己歧化，$\\ph\\st(\\ch{X_2/X^-})$ 降得快，歧化得越来越少；加碱往右移，加酸往左移。",
+  "by": {
+   "prop-halogen-oxidizing": "给出四种卤素的电势和次序",
+   "thm-redox-direction": "氟的电势高于水，能氧化水",
+   "form-redox-k": "由电势差算出平衡常数",
+   "thm-disproportionation": "比较单质左右两边的电势",
+   "thm-q-criterion": "加碱、加酸改变反应商，定方向"
+  }
+ },
+ "law-hydrogen-halides": {
+  "ask": "氟最活泼，氢氟酸怎么反倒是弱酸？",
+  "w": "解离常数测出 HF 是弱酸，HCl、HBr、HI 是强酸。H–F 键最短最牢，$\\ch{F^-}$ 又紧紧抓住 $\\ch{H_3O^+}$，质子难以脱身；往下键变弱，酸性增强。",
+  "by": {}
+ },
+ "prop-chlorine-oxoacids": {
+  "ask": "漂白液为什么绝不能和洁厕剂混用？",
+  "w": "酸中 $\\ch{HClO/Cl_2}$ 的 $1.63\\unit{V}$ 高于 $\\ch{Cl_2/Cl^-}$ 的 $1.358\\unit{V}$，HClO 会与 $\\ch{Cl^-}$ 归中成氯气；碱中高低倒过来，氯气反而歧化被吸收。",
+  "by": {
+   "emp-pauling-oxoacid": "数非羟基氧，排出四种酸的强弱",
+   "meth-latimer": "算出跨段电对的电势",
+   "thm-disproportionation": "判断酸中归中、碱中歧化",
+   "form-redox-k": "算出各反应的平衡常数"
+  }
+ }
+}

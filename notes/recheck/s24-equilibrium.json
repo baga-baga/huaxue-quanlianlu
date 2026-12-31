@@ -1,0 +1,16 @@
+[
+ {
+  "where": "2.4.3 开头的引言",
+  "old": "下面五张卡片把它补上，其中前三张是准备工作。",
+  "new": "下面六张卡片把它补上，其中前三张是准备工作。",
+  "why": "数错了。从这句话到推出 K° 的那张卡，依次是 law-joule、mod-ideal-solution、thm-gm-pressure、def-reaction-quotient、thm-isotherm、thm-k-gibbs，共六张。",
+  "sure": 0.85
+ },
+ {
+  "where": "mod-ideal-solution",
+  "old": "渗透压属于课本第 1 章「稀溶液的通性」，那一章铺开时会有它的站点。",
+  "new": "渗透压属于课本第 1 章「稀溶液的通性」，见 [[law-vant-hoff-osmotic]]。",
+  "why": "过时的说明。第 1 章已经写好，s14-colligative.sec 里有 law-vant-hoff-osmotic 这一站，读者照原文会以为还没有。",
+  "sure": 0.9
+ }
+]

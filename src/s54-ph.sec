@@ -1,0 +1,447 @@
+@section s54-ph | line 5 | num 5.4 | title 酸碱溶液 pH 的计算：先写全，再敢丢 | short 5.4 pH 的计算 | toc
+
+@intro
+### 这一节在全图里的位置
+
+上一节 pH 是给定的，这一节 pH 是要求的。各种酸碱溶液的 pH 公式看起来五花八门，其实都出自同一套做法：
+
+<ul>
+<li>写出一条严格成立的等式，叫质子条件式。它来自两条守恒：物料平衡和电荷平衡。</li>
+<li>用解离常数把式中各项都换成 $[\ch{H^+}]$ 的函数，得到精确方程。</li>
+<li>比较各项的大小，丢掉小的，得到能用计算器算的公式，同时记下丢掉的条件和代价。</li>
+</ul>
+
+所以每个公式都带着一句“什么时候能用”。那句话不是附加的规定，它就是推导里丢项的那一步。
+
+课本第 136 页放了一个选学二维码，名字是“几种典型酸碱水溶液质子条件式的写法”。想先跳过质子条件式也可以：[[form-ph-weak-acid]] 和 [[form-ph-amphoteric]] 的说明里各有一段不经过它的走法，从解离平衡直接得到最简式；多元酸按第一步解离当作一元酸算，条件见 [[form-ph-polyprotic]]。要看精确方程和近似的误差，再回来从 [[s54-pbe|5.4.1]] 往下读。
+
+@chain prop-material-balance bor-electroneutrality meth-proton-balance thm-weak-acid-exact form-ph-weak-acid-approx form-ph-weak-acid form-ph-polyprotic form-ph-amphoteric
+
+**本节你会拿到**
+
+<ul>
+<li>电荷平衡和质子条件式的写法。</li>
+<li>强酸、一元弱酸（弱碱）、多元酸、两性物质、混合酸的 pH 公式。</li>
+<li>两条判据 $cK_{\mathrm a}\ge20K_{\mathrm w}$ 和 $c/K_{\mathrm a}\ge500$ 的来历。</li>
+</ul>
+@/intro
+
+## 5.4.1 两条守恒合成一条：质子条件式 {#s54-pbe}
+
+@node bor-electroneutrality | bor | main | 电荷平衡（溶液的电中性） | deps: def-analytical-conc
+@note 溶液整体不带电：阳离子所带正电荷的总浓度等于阴离子所带负电荷的总浓度。带 z 个电荷的离子，浓度前要乘 z。
+@motive
+[[prop-material-balance]] 管的是“东西不会少”。还有一样东西也不会少：电荷。烧杯里的溶液摸上去不带电，这件平常的事可以写成一个等式，而且是一个把所有离子都拴在一起的等式。
+@stmt
+电解质溶液整体呈电中性。平衡时，各种阳离子所带正电荷的总浓度等于各种阴离子所带负电荷的总浓度：
+$$\sum_{\text{阳离子}} z_i\,[\mathrm M_i]=\sum_{\text{阴离子}}|z_j|\,[\mathrm X_j],$$
+其中 $z$ 是离子的电荷数，方括号是[[def-analytical-conc|平衡浓度]]。这个等式叫<b>电荷平衡</b>。
+
+<ul>
+<li>$\ch{HAc}$ 溶液：$[\ch{H^+}]=[\ch{Ac^-}]+[\ch{OH^-}]$。</li>
+<li>$\ch{NaAc}$ 溶液：$[\ch{Na^+}]+[\ch{H^+}]=[\ch{Ac^-}]+[\ch{OH^-}]$。</li>
+<li>$\ch{Na_2CO_3}$ 溶液：$[\ch{Na^+}]+[\ch{H^+}]=[\ch{HCO_3^-}]+2[\ch{CO_3^{2-}}]+[\ch{OH^-}]$。</li>
+</ul>
+@basis
+电荷守恒是电学的基本实验事实：电荷不会凭空产生或消失。配溶液用的物质都是电中性的，所以溶液里的正负电荷总量始终相等。
+
+宏观的溶液也不可能明显偏离电中性。哪怕只多出 $10^{-10}\unit{mol}$ 的正离子，就是约 $10^{-5}$ 库仑的净电荷，放在烧杯大小的物体上，对应的电势在百万伏的量级，实际中见不到这样的事。
+@remark
+$\ch{CO_3^{2-}}$ 前面的 2 最容易漏。每个 $\ch{CO_3^{2-}}$ 带两个负电荷，要抵消两个 $\ch{Na^+}$，所以算电荷的浓度时它要乘 2。
+
+中性分子（$\ch{HAc}$、$\ch{H_2CO_3}$）不进这个式子。水解离出的 $\ch{H^+}$ 和 $\ch{OH^-}$ 一定要写进去。
+@role
+它和物料平衡联立，给出 [[meth-proton-balance]]。第 6 章、第 8 章处理多种平衡并存的溶液时也用它。
+@end
+
+@node meth-proton-balance | meth | core | 质子条件式的写法 | deps: prop-material-balance bor-electroneutrality def-bronsted
+@note 选溶液中大量存在并参与质子传递的物质（含水）作零水准；得质子产物的浓度之和等于失质子产物的浓度之和，得失几个质子就乘几。
+@motive
+物料平衡和电荷平衡里常带着 $[\ch{Na^+}]$ 这类与酸碱无关的项。把它们消掉以后剩下的那条式子，只包含因为质子传递而生成的粒子，正是算 pH 要用的。每次都联立消元太慢，需要一个能直接写出结果的办法。
+@stmt
+酸碱反应达到平衡时，酸失去的质子总数等于碱得到的质子总数。把这句话写成浓度之间的等式，叫<b>质子条件式</b>。写法分三步：
+
+<ul>
+<li><b>选零水准。</b>取溶液中大量存在、并且参与质子传递的物质，通常是原始的酸碱组分和 $\ch{H_2O}$。</li>
+<li><b>分两边。</b>与零水准相比，多了质子的型体写在左边，少了质子的型体写在右边。</li>
+<li><b>配系数。</b>多（少）了几个质子，浓度前就乘几。零水准本身不出现在式中。</li>
+</ul>
+
+<div class="tbl"><table>
+<tr><th>溶液</th><th>零水准</th><th>质子条件式</th></tr>
+<tr><td>$\ch{HA}$</td><td>$\ch{HA}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{NaA}$</td><td>$\ch{A^-}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{HA}]=[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{H_2A}$</td><td>$\ch{H_2A}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]=[\ch{HA^-}]+2[\ch{A^{2-}}]+[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{NaHCO_3}$</td><td>$\ch{HCO_3^-}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{H_2CO_3}]=[\ch{CO_3^{2-}}]+[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{Na_2HPO_4}$</td><td>$\ch{HPO_4^{2-}}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{H_2PO_4^-}]+2[\ch{H_3PO_4}]=[\ch{PO_4^{3-}}]+[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{Na_2CO_3}$</td><td>$\ch{CO_3^{2-}}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{HCO_3^-}]+2[\ch{H_2CO_3}]=[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{NaH_2PO_4}$</td><td>$\ch{H_2PO_4^-}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{H_3PO_4}]=[\ch{HPO_4^{2-}}]+2[\ch{PO_4^{3-}}]+[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{NH_4HCO_3}$</td><td>$\ch{NH_4^+}$，$\ch{HCO_3^-}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{H_2CO_3}]=[\ch{NH_3}]+[\ch{CO_3^{2-}}]+[\ch{OH^-}]$</td></tr>
+<tr><td>$\ch{(NH_4)_2HPO_4}$</td><td>$\ch{NH_4^+}$，$\ch{HPO_4^{2-}}$，$\ch{H_2O}$</td><td>$[\ch{H^+}]+[\ch{H_2PO_4^-}]+2[\ch{H_3PO_4}]=[\ch{NH_3}]+[\ch{PO_4^{3-}}]+[\ch{OH^-}]$</td></tr>
+</table></div>
+
+式中的 $[\ch{H^+}]$ 是 $\ch{H_3O^+}$ 的简写，它是水得到一个质子的产物；$[\ch{OH^-}]$ 是水失去一个质子的产物。
+@proof
+:: 按 [[def-bronsted]]，溶液里发生的每一次酸碱反应，都是一个质子从一个粒子转移到另一个粒子，质子本身既不产生也不消失。
+
+:: 设想溶液刚配好、还没有发生任何质子传递的时刻，其中只有零水准物质。此后每发生一次传递，就有一个粒子比零水准多一个质子，同时有另一个粒子比零水准少一个质子。无论传递多少次、逆向进行多少次，“多出的质子总数”和“少掉的质子总数”始终相等。
+
+:: 多了 $n$ 个质子的型体，每个粒子要算 $n$ 次。把两边的总数除以溶液体积，就得到用浓度表示的质子条件式。
+
+:: **与两条守恒的关系。** 以浓度为 $c$ 的 $\ch{NaA}$ 溶液为例。[[bor-electroneutrality]]：$[\ch{Na^+}]+[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$。[[prop-material-balance]]：$[\ch{Na^+}]=c=[\ch{HA}]+[\ch{A^-}]$。把第二式代入第一式，消去 $[\ch{Na^+}]$ 和 $[\ch{A^-}]$，得 $[\ch{H^+}]+[\ch{HA}]=[\ch{OH^-}]$，与表中直接写出的相同。质子条件式不是一条新的独立规律，它是两条守恒的组合。 ∎
+@remark
+读法举例。$\ch{NaA}$ 溶液的式子 $[\ch{OH^-}]=[\ch{H^+}]+[\ch{HA}]$ 是说：溶液里的 $\ch{OH^-}$ 有两个来源，一部分是水自己解离时与 $\ch{H^+}$ 成对产生的，另一部分是 $\ch{A^-}$ 从水那里夺走质子变成 $\ch{HA}$ 时留下的。
+
+强酸强碱也能写。浓度为 $c$ 的 $\ch{HCl}$ 完全解离，等于放进了浓度为 $c$ 的 $\ch{H^+}$，质子条件式是 $[\ch{H^+}]=c+[\ch{OH^-}]$。
+
+@added
+两处常见的错。第一，系数只看一个粒子得失了几个质子，与化学式的下标无关。$\ch{(NH_4)_2HPO_4}$ 里铵根有两份，但每个 $\ch{NH_4^+}$ 只失去一个质子，所以 $[\ch{NH_3}]$ 前面是 1；那个 2 已经体现在 $[\ch{NH_3}]$ 的数值里。把表中最后一行用电荷平衡 $[\ch{NH_4^+}]+[\ch{H^+}]=[\ch{H_2PO_4^-}]+2[\ch{HPO_4^{2-}}]+3[\ch{PO_4^{3-}}]+[\ch{OH^-}]$ 和两条物料平衡（含氮型体共 $2c$，含磷型体共 $c$）联立消元，得到的是同一条式子。
+
+第二，一对共轭酸碱不能同时作零水准。$\ch{HA}$（浓度 $c_{\mathrm a}$）与 $\ch{NaA}$（浓度 $c_{\mathrm b}$）的混合溶液，取 $\ch{HA}$ 和 $\ch{H_2O}$ 作零水准时，溶液里的 $\ch{A^-}$ 有 $c_{\mathrm b}$ 是配进去的，要扣掉，剩下的才是 $\ch{HA}$ 失质子生成的：$[\ch{H^+}]=([\ch{A^-}]-c_{\mathrm b})+[\ch{OH^-}]$。下一节的缓冲溶液公式用的就是这条式子。
+@/added
+@role
+本节其余每一个公式都从它出发。[[form-endpoint-error-acid]] 算滴定误差时用的也是同一条思路。
+@end
+
+## 5.4.2 强酸和一元弱酸 {#s54-monoprotic}
+
+@node form-ph-strong-acid | form | main | 强酸（强碱）溶液的 pH | deps: meth-proton-balance def-kw def-ph
+@note 浓度为 c 的一元强酸：[H⁺] = (c + √(c²+4Kw))/2。c ≥ 10⁻⁶ mol·L⁻¹ 时 [H⁺] = c，误差不到 1%。
+@motive
+$0.010\unit{mol\cdot L^{-1}}$ 的盐酸 pH 是 2，这不用想。那么 $1.0\times10^{-8}\unit{mol\cdot L^{-1}}$ 的盐酸 pH 是 8 吗？酸再稀也不会变成碱。问题出在哪里，质子条件式一写就看得见。
+@stmt
+浓度为 $c$ 的一元强酸溶液：
+$$[\ch{H^+}]=\frac{c+\sqrt{c^2+4K_{\mathrm w}}}{2}.$$
+当 $c\ge10^{-6}\unit{mol\cdot L^{-1}}$ 时，$[\ch{H^+}]\approx c$，$\mathrm{pH}=-\lg c$。
+
+一元强碱同理：把 $[\ch{H^+}]$ 换成 $[\ch{OH^-}]$，$c$ 换成碱的浓度。
+@proof
+:: [[meth-proton-balance]]：$[\ch{H^+}]=c+[\ch{OH^-}]$。由 [[def-kw]]，$[\ch{OH^-}]=K_{\mathrm w}/[\ch{H^+}]$，所以 $[\ch{H^+}]=c+\dfrac{K_{\mathrm w}}{[\ch{H^+}]}$。
+
+:: 两边乘 $[\ch{H^+}]$：$[\ch{H^+}]^2-c[\ch{H^+}]-K_{\mathrm w}=0$。取正根即得第一式。
+
+:: $c=10^{-6}$ 时，$4K_{\mathrm w}/c^2=0.04$，$[\ch{H^+}]=\tfrac12(1+\sqrt{1.04})\,c=1.010\,c$，比 $c$ 多 $1\%$。$c$ 更大时 $K_{\mathrm w}$ 一项更不重要。所以 $c\ge10^{-6}$ 时可以取 $[\ch{H^+}]=c$，再按 [[def-ph]] 取负对数。 ∎
+@remark
+<div class="tbl"><table>
+<tr><th>$c(\ch{HCl})$ / $\unit{mol\cdot L^{-1}}$</th><th>$[\ch{H^+}]$</th><th>pH</th><th>若直接取 $-\lg c$</th></tr>
+<tr><td>$1.0\times10^{-6}$</td><td>$1.01\times10^{-6}$</td><td>6.00</td><td>6.00</td></tr>
+<tr><td>$1.0\times10^{-7}$</td><td>$1.62\times10^{-7}$</td><td>6.79</td><td>7.00</td></tr>
+<tr><td>$1.0\times10^{-8}$</td><td>$1.05\times10^{-7}$</td><td>6.98</td><td>8.00</td></tr>
+</table></div>
+
+酸稀到 $10^{-8}$ 时，溶液里的 $\ch{H^+}$ 几乎全是水自己解离出来的，酸只在上面添了一点点，pH 略低于 7。
+@role
+[[form-titration-strong-acid]] 计算滴定曲线时，化学计量点前后都按它来算。
+@end
+
+@box tease 小毒舌
+“$10^{-8}\unit{mol\cdot L^{-1}}$ 的盐酸 pH 等于 8”是每届都有人交上来的答案。往水里加酸，加出了碱性，这位同学大概还相信往汤里加盐能把汤加淡。
+@/box
+
+@node thm-weak-acid-exact | thm | main | 一元弱酸溶液 [H⁺] 的精确方程 | deps: meth-proton-balance def-ka def-kw form-distribution-fraction
+@note 浓度为 c 的一元弱酸 HA：[H⁺] = √(Ka[HA] + Kw)；消去 [HA] 后是三次方程 [H⁺]³ + Ka[H⁺]² − (cKa + Kw)[H⁺] − KaKw = 0。
+@motive
+[[form-dilution-law]] 已经给过 $[\ch{H^+}]\approx\sqrt{K_{\mathrm a}c}$，但那是忽略了水的解离、又把 $1-\alpha$ 当成 1 的结果。这两处近似各在什么时候会出问题？要回答，得先有一个什么都没丢的式子作参照。
+@stmt
+浓度为 $c$ 的一元弱酸 $\ch{HA}$ 溶液，平衡时
+$$[\ch{H^+}]=\sqrt{K_{\mathrm a}[\ch{HA}]+K_{\mathrm w}}\qquad\text{(a)}$$
+其中 $[\ch{HA}]$ 是平衡浓度。把 $[\ch{HA}]$ 也用 $[\ch{H^+}]$ 表示后，得到只含 $[\ch{H^+}]$ 的方程
+$$[\ch{H^+}]^3+K_{\mathrm a}[\ch{H^+}]^2-(cK_{\mathrm a}+K_{\mathrm w})[\ch{H^+}]-K_{\mathrm a}K_{\mathrm w}=0.\qquad\text{(b)}$$
+@proof
+:: [[meth-proton-balance]]：$[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$。
+
+:: 由 [[def-ka]]，$[\ch{A^-}]=K_{\mathrm a}[\ch{HA}]/[\ch{H^+}]$；由 [[def-kw]]，$[\ch{OH^-}]=K_{\mathrm w}/[\ch{H^+}]$。代入：
+$$[\ch{H^+}]=\frac{K_{\mathrm a}[\ch{HA}]+K_{\mathrm w}}{[\ch{H^+}]}.$$
+两边乘 $[\ch{H^+}]$ 再开方，得 (a)。
+
+:: 由 [[form-distribution-fraction]]，$[\ch{HA}]=c\,\delta(\ch{HA})=\dfrac{c[\ch{H^+}]}{[\ch{H^+}]+K_{\mathrm a}}$。代入 (a) 的平方：
+$$[\ch{H^+}]^2=\frac{cK_{\mathrm a}[\ch{H^+}]}{[\ch{H^+}]+K_{\mathrm a}}+K_{\mathrm w}.$$
+
+:: 两边乘 $[\ch{H^+}]+K_{\mathrm a}$ 并把各项移到左边，整理即得 (b)。 ∎
+@remark
+(a) 式把 $\ch{H^+}$ 的两个来源并排放在根号里：$K_{\mathrm a}[\ch{HA}]$ 来自酸，$K_{\mathrm w}$ 来自水。后面的近似就是比较这两项，以及比较 $[\ch{HA}]$ 与 $c$。
+
+(b) 是三次方程，手算不现实，实际工作中交给计算机。它的价值在于当裁判：任何近似公式准不准，拿它的解一比就知道。本节的图就是这样画出来的。
+
+真要解它也不难。浓度必须是正数，而 (b) 的三个根里只有一个是正的。理由可以从推导的第三步看出来，把那个式子两边除以 $[\ch{H^+}]$：
+$$[\ch{H^+}]=\frac{cK_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}+\frac{K_{\mathrm w}}{[\ch{H^+}]} .$$
+让 $[\ch{H^+}]$ 从接近 0 的地方往上增大，左边一直变大，右边一直变小，两边只能相等一次。所以解出三个根以后取正的那个，不会挑错。
+
+在 MATLAB 里先给 c、Ka、Kw 赋值，再输入 roots([1, Ka, -(c*Ka+Kw), -Ka*Kw])，就得到三个根。MATLAB 默认只显示小数点后四位，$0.10\unit{mol\cdot L^{-1}}$ 醋酸的正根 $1.32\times10^{-3}$ 会显示成 0.0013，更小的根可能显示成 0.0000，所以先输入 format shortG 再算，它会给出五位数字。课本第 140 页放了“用 MATLAB 简化计算 [H⁺]”的视频和 PDF 二维码，想看软件操作可以扫它。
+
+手边只有计算器时，用 (a) 式反复代入。把 $[\ch{HA}]$ 写成 $\dfrac{c[\ch{H^+}]}{[\ch{H^+}]+K_{\mathrm a}}$，先拿 $\sqrt{cK_{\mathrm a}}$ 作为 $[\ch{H^+}]$ 代进根号里，算出的新值再代回去，直到数不再变。$0.010\unit{mol\cdot L^{-1}}$ 的一氯乙酸（$K_{\mathrm a}=1.4\times10^{-3}$）从 $3.74\times10^{-3}$ 出发，依次得到 $3.19\times10^{-3}$、$3.12\times10^{-3}$、$3.11\times10^{-3}$，第四次算出来还是 $3.11\times10^{-3}$，可以停了，pH 是 $2.51$。
+@role
+下一张卡 [[form-ph-weak-acid-approx]] 从 (a) 出发做近似。
+@end
+
+@node form-ph-weak-acid-approx | form | main | 两步近似和它们的判据 | deps: thm-weak-acid-exact
+@note cKa ≥ 20Kw 时可忽略水的解离，[H⁺] = (−Ka + √(Ka² + 4cKa))/2；c/Ka ≥ 500 时可取 [HA] ≈ c，[H⁺] = √(cKa + Kw)。每步近似使 [H⁺] 的误差不超过约 2.5%。
+@motive
+[[thm-weak-acid-exact]] 的 (a) 式根号里有两处麻烦：多了一个 $K_{\mathrm w}$，以及 $[\ch{HA}]$ 不等于 $c$。两处可以分别处理。要定的是一个标准：被丢掉的量小到什么程度才算可以丢。
+@stmt
+约定：被忽略的项不超过保留项的 $5\%$。在这个约定下，
+
+<b>(1) 忽略水的解离。</b>当 $K_{\mathrm a}[\ch{HA}]\ge20K_{\mathrm w}$ 时，(a) 式中的 $K_{\mathrm w}$ 可以略去。$[\ch{HA}]$ 事先不知道，酸解离得不多时它接近 $c$，所以通常把条件写成 $cK_{\mathrm a}\ge20K_{\mathrm w}$。略去后 $[\ch{H^+}]=\sqrt{K_{\mathrm a}(c-[\ch{H^+}])}$，解得
+$$[\ch{H^+}]=\frac{-K_{\mathrm a}+\sqrt{K_{\mathrm a}^2+4cK_{\mathrm a}}}{2}\qquad\text{（近似式）}$$
+
+<b>(2) 忽略酸的解离对 $[\ch{HA}]$ 的影响。</b>当 $c/K_{\mathrm a}\ge500$ 时，$[\ch{HA}]\approx c$，
+$$[\ch{H^+}]=\sqrt{cK_{\mathrm a}+K_{\mathrm w}}.$$
+
+每一步近似给 $[\ch{H^+}]$ 带来的相对误差不超过约 $2.5\%$，相当于 pH 差 $0.01$。
+@proof
+:: **(1)** (a) 式根号里两项之比是 $K_{\mathrm w}/(K_{\mathrm a}[\ch{HA}])$。$K_{\mathrm a}[\ch{HA}]\ge20K_{\mathrm w}$ 时，$K_{\mathrm w}$ 不超过另一项的 $1/20=5\%$。略去它，(a) 式成为 $[\ch{H^+}]^2=K_{\mathrm a}[\ch{HA}]$。酸解离得不多时 $[\ch{HA}]$ 与 $c$ 相差无几，条件就是 $cK_{\mathrm a}\ge20K_{\mathrm w}$。
+
+:: 水的解离既已忽略，$\ch{H^+}$ 全部来自酸，$[\ch{A^-}]=[\ch{H^+}]$，由物料平衡 $[\ch{HA}]=c-[\ch{H^+}]$。代入得 $[\ch{H^+}]^2+K_{\mathrm a}[\ch{H^+}]-cK_{\mathrm a}=0$，取正根即近似式。
+
+:: **(2)** 酸的解离度 $\alpha=[\ch{H^+}]/c\approx\sqrt{K_{\mathrm a}/c}$。$c/K_{\mathrm a}\ge500$ 时 $\alpha\le\sqrt{1/500}=4.5\%$，于是 $[\ch{HA}]=c(1-\alpha)$ 与 $c$ 相差不到 $5\%$。在 (a) 式中把 $[\ch{HA}]$ 换成 $c$ 即得。
+
+:: **误差。** 两步都是把根号里的量改动了不超过 $5\%$。根号里的量变化 $x$（$x$ 很小）时，开方后变化约 $x/2$，因为 $\sqrt{1+x}\approx1+x/2$。所以 $[\ch{H^+}]$ 的误差不超过约 $2.5\%$。pH 的误差是 $\lg1.025=0.011$。 ∎
+@remark
+用 [[thm-weak-acid-exact]] 的三次方程直接验算：$c/K_{\mathrm a}=500$ 时，忽略解离算出的 $[\ch{H^+}]$ 偏高 $2.3\%$；$cK_{\mathrm a}=20K_{\mathrm w}$ 时，忽略水算出的 $[\ch{H^+}]$ 偏低 $2.4\%$。与上面的估计一致。
+
+“20”和“500”不是自然常数，它们是“丢掉的项不超过 5%”这个约定换算出来的。有的书把标准定为“$[\ch{H^+}]$ 的误差不超过 5%”，判据就放宽成 $c/K_{\mathrm a}\ge105$ 和 $cK_{\mathrm a}\ge10K_{\mathrm w}$。做题时看清所用的是哪一套，两套算出的 pH 最多差零点零几。
+
+两步近似各管一头。酸较强或溶液较稀时，$c/K_{\mathrm a}$ 小，解离不能忽略；酸极弱或极稀时，$cK_{\mathrm a}$ 小，水不能忽略。
+
+@added
+用 $cK_{\mathrm a}$ 代替 $K_{\mathrm a}[\ch{HA}]$ 来判断，有一个漏洞：酸不太弱而溶液极稀时，酸几乎全部解离，$[\ch{HA}]$ 比 $c$ 小得多，$cK_{\mathrm a}$ 很大而 $K_{\mathrm a}[\ch{HA}]$ 并不大。例如 $1.0\times10^{-7}\unit{mol\cdot L^{-1}}$ 的一氯乙酸（$K_{\mathrm a}=1.4\times10^{-3}$），$cK_{\mathrm a}=1.4\times10^{-10}$，是 $20K_{\mathrm w}$ 的 700 倍，近似式却给出 $[\ch{H^+}]=1.0\times10^{-7}$、pH 7.00，而三次方程的解是 $1.62\times10^{-7}$、pH 6.79。
+
+补救的办法是算完回头看一眼。略去水以后 $[\ch{H^+}]^2=K_{\mathrm a}[\ch{HA}]$，所以条件 $K_{\mathrm a}[\ch{HA}]\ge20K_{\mathrm w}$ 等价于算出的 $[\ch{H^+}]\ge\sqrt{20K_{\mathrm w}}=4.5\times10^{-7}$。实际操作时把线划在 $10^{-6}$：近似式算出的 pH 高于 6，就说明水不能忽略，这与 [[form-ph-strong-acid]] 里 $c\ge10^{-6}$ 的界限是同一件事。
+@/added
+@role
+两个条件同时满足时，两步一起做，就是下一张卡的最简式。
+@end
+
+@node form-ph-weak-acid | form | core | 一元弱酸（弱碱）pH 的最简式 | deps: form-ph-weak-acid-approx def-ph thm-conjugate-pair | adeps: form-dilution-law def-ka
+@note cKa ≥ 20Kw 且 c/Ka ≥ 500 时，[H⁺] = √(cKa)，pH = ½(pKa − lg c)。一元弱碱把 Ka 换成 Kb、[H⁺] 换成 [OH⁻]。
+@motive
+实验室常见的弱酸溶液，浓度在 $0.01$ 到 $1\unit{mol\cdot L^{-1}}$ 之间，$K_{\mathrm a}$ 在 $10^{-4}$ 到 $10^{-10}$ 之间。这个范围里 [[form-ph-weak-acid-approx]] 的两个条件通常都满足，公式可以简化到最短。
+@stmt
+浓度为 $c$ 的一元弱酸溶液，若 $cK_{\mathrm a}\ge20K_{\mathrm w}$ 且 $c/K_{\mathrm a}\ge500$，则
+$$[\ch{H^+}]=\sqrt{cK_{\mathrm a}},\qquad \mathrm{pH}=\tfrac12\,(\mathrm pK_{\mathrm a}-\lg c).$$
+
+浓度为 $c$ 的一元弱碱溶液，若 $cK_{\mathrm b}\ge20K_{\mathrm w}$ 且 $c/K_{\mathrm b}\ge500$，则
+$$[\ch{OH^-}]=\sqrt{cK_{\mathrm b}},\qquad \mathrm{pH}=14.00-\mathrm{pOH}.$$
+
+选公式的顺序：
+
+<div class="tbl"><table>
+<tr><th>$cK_{\mathrm a}\ge20K_{\mathrm w}$</th><th>$c/K_{\mathrm a}\ge500$</th><th>用哪个式子</th></tr>
+<tr><td>是</td><td>是</td><td>最简式 $[\ch{H^+}]=\sqrt{cK_{\mathrm a}}$</td></tr>
+<tr><td>是</td><td>否</td><td>近似式 $[\ch{H^+}]=\tfrac12\bigl(-K_{\mathrm a}+\sqrt{K_{\mathrm a}^2+4cK_{\mathrm a}}\bigr)$；算出的 pH 应低于 6</td></tr>
+<tr><td>否</td><td>是</td><td>$[\ch{H^+}]=\sqrt{cK_{\mathrm a}+K_{\mathrm w}}$</td></tr>
+<tr><td>否</td><td>否</td><td>解三次方程</td></tr>
+</table></div>
+@proof
+:: 在 [[form-ph-weak-acid-approx]] 的 (2) 式 $[\ch{H^+}]=\sqrt{cK_{\mathrm a}+K_{\mathrm w}}$ 中，再用条件 $cK_{\mathrm a}\ge20K_{\mathrm w}$ 略去 $K_{\mathrm w}$，得 $[\ch{H^+}]=\sqrt{cK_{\mathrm a}}$。按 [[def-ph]] 取负对数：$\mathrm{pH}=-\tfrac12\lg(cK_{\mathrm a})=\tfrac12(\mathrm pK_{\mathrm a}-\lg c)$。
+
+:: 弱碱 $\ch{B}$ 的质子条件式是 $[\ch{OH^-}]=[\ch{BH^+}]+[\ch{H^+}]$，与弱酸的 $[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$ 相比，只是 $\ch{H^+}$ 与 $\ch{OH^-}$ 互换、$K_{\mathrm a}$ 换成 $K_{\mathrm b}$。此前的每一步推导照样成立，结果也作同样的替换。 ∎
+@remark
+**不经过质子条件式的走法。** 只要最简式的话，可以从 $\ch{HA}\rightleftharpoons\ch{H^+ + A^-}$ 直接写。每解离一个 $\ch{HA}$，同时生成一个 $\ch{H^+}$ 和一个 $\ch{A^-}$。先不算水自己解离出的那一点 $\ch{H^+}$，就有 $[\ch{H^+}]=[\ch{A^-}]$，剩下的酸是 $[\ch{HA}]=c-[\ch{H^+}]$。代入[[def-ka|解离常数]]的表达式：
+$$K_{\mathrm a}=\frac{[\ch{H^+}][\ch{A^-}]}{[\ch{HA}]}=\frac{[\ch{H^+}]^2}{c-[\ch{H^+}]} .$$
+解这个一元二次方程，正根是表中第二行的近似式。酸解离得很少时分母约等于 $c$，得 $[\ch{H^+}]=\sqrt{cK_{\mathrm a}}$。
+
+两条判据在这里也看得见。$c/K_{\mathrm a}\ge500$ 时解离度不到 $4.5\%$，分母才可以换成 $c$。水每解离出一个 $\ch{OH^-}$ 就同时给出一个 $\ch{H^+}$，所以水给的 $\ch{H^+}$ 等于 $[\ch{OH^-}]=K_{\mathrm w}/[\ch{H^+}]$；要它不超过 $[\ch{H^+}]$ 的 $5\%$，得有 $[\ch{H^+}]^2\ge20K_{\mathrm w}$。酸解离得很少时 $[\ch{H^+}]^2\approx cK_{\mathrm a}$，代进去就是 $cK_{\mathrm a}\ge20K_{\mathrm w}$。[[form-dilution-law]] 用解离度列的三行表，和这里是同一个做法。
+
+弱碱从 $\ch{B + H_2O}\rightleftharpoons\ch{BH^+ + OH^-}$ 写起，每生成一个 $\ch{BH^+}$ 就生成一个 $\ch{OH^-}$，后面照抄，$K_{\mathrm a}$ 换成 $K_{\mathrm b}$，得 $[\ch{OH^-}]=\sqrt{cK_{\mathrm b}}$。
+
+两步近似的误差方向相反：忽略解离使结果偏高，忽略水使结果偏低。同时做时不会叠加变大，最简式的误差仍在 $2.5\%$ 左右以内。
+
+弱碱可以是分子（$\ch{NH_3}$），也可以是离子（$\ch{Ac^-}$、$\ch{CN^-}$）。按 [[def-bronsted]]，醋酸钠溶液就是弱碱 $\ch{Ac^-}$ 的溶液，$K_{\mathrm b}$ 用 [[thm-conjugate-pair]] 算出。同样，氯化铵溶液是弱酸 $\ch{NH_4^+}$ 的溶液。旧的说法管这叫“盐的水解”，用质子理论看，它和弱酸弱碱的解离是同一回事，不需要另外一套公式。
+
+最后一行“两个条件都不满足”的情形，一般只能解三次方程。
+
+酸不太弱而浓度极稀（$c$ 在 $10^{-6}\unit{mol\cdot L^{-1}}$ 以下）时，$K_{\mathrm a}$ 比 $[\ch{H^+}]$ 大得多，酸几乎完全解离。这种溶液多数落在表的第二行，近似式会给出 $[\ch{H^+}]\approx c$，把水漏掉，算出的 pH 高于 6 就是信号。这时按 [[form-ph-strong-acid]] 的精确式处理。
+@role
+[[form-titration-weak-acid]] 用它算滴定起点和化学计量点的 pH，[[meth-standard-acid-base]] 用它判断化学计量点落在什么 pH。第 6 章算弱酸溶液中的沉淀条件时也要先用它求 $[\ch{H^+}]$。
+@end
+
+@example 例 4
+计算下列溶液的 pH：(1) $0.10\unit{mol\cdot L^{-1}}$ $\ch{HAc}$；(2) $0.010\unit{mol\cdot L^{-1}}$ 一氯乙酸（$K_{\mathrm a}=1.4\times10^{-3}$）；(3) $1.0\times10^{-4}\unit{mol\cdot L^{-1}}$ $\ch{HCN}$。
+@solve
+**怎么想到的**　三问都是一元弱酸，区别只在该用表中的哪一行。每一问先算 $cK_{\mathrm a}$ 和 $c/K_{\mathrm a}$，与 $20K_{\mathrm w}=2.0\times10^{-13}$ 和 500 比较。
+
+**解**　(1) $cK_{\mathrm a}=1.76\times10^{-6}\ge20K_{\mathrm w}$，$c/K_{\mathrm a}=5.7\times10^{3}\ge500$。用最简式：
+$$[\ch{H^+}]=\sqrt{0.10\times1.76\times10^{-5}}=1.33\times10^{-3},\qquad \mathrm{pH}=2.88.$$
+
+(2) $cK_{\mathrm a}=1.4\times10^{-5}\ge20K_{\mathrm w}$，但 $c/K_{\mathrm a}=7.1<500$。用近似式：
+$$[\ch{H^+}]=\frac{-1.4\times10^{-3}+\sqrt{(1.4\times10^{-3})^2+4\times0.010\times1.4\times10^{-3}}}{2}=3.1\times10^{-3},\qquad \mathrm{pH}=2.51.$$
+
+(3) $c/K_{\mathrm a}=2.0\times10^{5}\ge500$，但 $cK_{\mathrm a}=4.93\times10^{-14}<20K_{\mathrm w}$。水不能忽略：
+$$[\ch{H^+}]=\sqrt{4.93\times10^{-14}+1.0\times10^{-14}}=2.4\times10^{-7},\qquad \mathrm{pH}=6.61.$$
+
+**回头看**　(2) 若硬用最简式，得 $[\ch{H^+}]=3.7\times10^{-3}$、pH 2.43，$[\ch{H^+}]$ 偏高 20%。原因是这种酸有 31% 解离了，$[\ch{HA}]$ 只剩 $c$ 的 69%。(3) 若用最简式得 pH 6.65，差别不大，但意义上差得多：这杯溶液里 $\ch{H^+}$ 有相当一部分来自水。
+@/example
+
+@example 例 5
+计算 $0.10\unit{mol\cdot L^{-1}}$ $\ch{NaAc}$ 溶液的 pH。
+@solve
+**怎么想到的**　$\ch{Na^+}$ 不参与质子传递，起作用的是 $\ch{Ac^-}$。它是 $\ch{HAc}$ 的共轭碱，所以这是一元弱碱溶液。先由 [[thm-conjugate-pair]] 求 $K_{\mathrm b}$，再检查两个条件。
+
+**解**　$K_{\mathrm b}=K_{\mathrm w}/K_{\mathrm a}=1.0\times10^{-14}/1.76\times10^{-5}=5.68\times10^{-10}$。
+
+$cK_{\mathrm b}=5.68\times10^{-11}\ge20K_{\mathrm w}$，$c/K_{\mathrm b}=1.8\times10^{8}\ge500$，用最简式：
+$$[\ch{OH^-}]=\sqrt{0.10\times5.68\times10^{-10}}=7.5\times10^{-6},\qquad \mathrm{pOH}=5.12,\qquad \mathrm{pH}=14.00-5.12=8.88.$$
+
+**回头看**　结果是碱性，符合预期。同样的做法用于 $0.10\unit{mol\cdot L^{-1}}$ $\ch{NH_4Cl}$：它是弱酸 $\ch{NH_4^+}$（$K_{\mathrm a}=5.65\times10^{-10}$）的溶液，$[\ch{H^+}]=\sqrt{0.10\times5.65\times10^{-10}}=7.5\times10^{-6}$，pH 5.12。两个结果关于 7 几乎对称，因为醋酸的 $K_{\mathrm a}$ 和氨的 $K_{\mathrm b}$ 恰好几乎相等。
+@/example
+
+<div class="widget" data-w="c5-ph-approx" data-title="精确解和三个近似公式的比较" data-caption="横轴是弱酸浓度的对数，纵轴是 pH。黑色粗线是三次方程的精确解；红色虚线是最简式，橙色线只忽略水的解离，蓝色线只忽略酸的解离。浅绿色区域里两条判据都满足。拖动 pKa 和浓度，看哪条线先离开黑线。把 pKa 调到 3 以下、浓度拉到最稀，橙色线会停在 pH = −lg c 上离开黑线，这是只看 c·Ka 的判据管不到的角落。"></div>
+
+## 5.4.3 多元酸、两性物质和混合酸 {#s54-polyprotic}
+
+@node form-ph-polyprotic | form | main | 多元酸（多元碱）溶液的 pH | deps: meth-proton-balance prop-stepwise-ka form-ph-weak-acid
+@note 多元酸的 Ka1 ≫ Ka2 时，按 Ka1 当作一元弱酸处理；这时第二步解离出的酸根浓度约等于 Ka2，与酸的浓度无关。多元碱同理，用 Kb1。
+@motive
+碳酸能给出两个质子。算它的 pH 是不是要同时解两个平衡？[[prop-stepwise-ka]] 的表显示两级常数差了几千倍，第二步很可能可以不管。但“可能”需要一个定量的检验。
+@stmt
+浓度为 $c$ 的二元酸 $\ch{H_2A}$ 溶液，若 $\dfrac{2K_{\mathrm a2}}{[\ch{H^+}]}\le0.05$，则第二步解离对 $[\ch{H^+}]$ 的贡献可以忽略：
+
+(1) $[\ch{H^+}]$ 按 $K_{\mathrm a1}$ 用 [[form-ph-weak-acid]] 的各式计算，判据也用 $K_{\mathrm a1}$。
+
+(2) $[\ch{A^{2-}}]\approx K_{\mathrm a2}$，与 $c$ 无关。
+
+三元酸同样处理。多元碱（如 $\ch{Na_2CO_3}$）按 $K_{\mathrm b1}$ 当作一元弱碱处理，检验条件相应地是 $2K_{\mathrm b2}/[\ch{OH^-}]\le0.05$。
+@proof
+:: [[meth-proton-balance]]：$[\ch{H^+}]=[\ch{HA^-}]+2[\ch{A^{2-}}]+[\ch{OH^-}]$。
+
+:: 由 [[prop-stepwise-ka]]，$[\ch{A^{2-}}]=K_{\mathrm a2}[\ch{HA^-}]/[\ch{H^+}]$，所以 $2[\ch{A^{2-}}]=[\ch{HA^-}]\cdot\dfrac{2K_{\mathrm a2}}{[\ch{H^+}]}$。当 $2K_{\mathrm a2}/[\ch{H^+}]\le0.05$ 时，这一项不超过 $[\ch{HA^-}]$ 的 $5\%$，可以略去。
+
+:: 略去后质子条件式成为 $[\ch{H^+}]=[\ch{HA^-}]+[\ch{OH^-}]$，形式上与一元弱酸 $\ch{HA}$ 的完全相同，只是酸换成 $\ch{H_2A}$、常数换成 $K_{\mathrm a1}$。于是 [[form-ph-weak-acid]] 的结果全部适用，(1) 得证。
+
+:: 酸性溶液中 $[\ch{OH^-}]$ 很小，上式给出 $[\ch{H^+}]\approx[\ch{HA^-}]$。代入 $K_{\mathrm a2}=[\ch{H^+}][\ch{A^{2-}}]/[\ch{HA^-}]$，两个相等的量约掉，$[\ch{A^{2-}}]\approx K_{\mathrm a2}$，(2) 得证。 ∎
+@remark
+条件里的 $[\ch{H^+}]$ 要算完才知道，所以做法是先按一元酸算，再回头检验。碳酸、氢硫酸、磷酸在常用浓度下，$K_{\mathrm a2}$ 比 $[\ch{H^+}]$ 小好几个数量级，检验都能通过。两级常数靠得近的酸在很稀时通不过：草酸的 $K_{\mathrm a2}/K_{\mathrm a1}\approx10^{-3}$，$c=1.0\times10^{-3}\unit{mol\cdot L^{-1}}$ 时 $2K_{\mathrm a2}/[\ch{H^+}]=0.13$，只算第一步得 pH 3.01，两步一起算是 2.98。
+
+第一步解离出的 $\ch{H^+}$ 对第二步是[[prop-common-ion-acid|同离子]]，把第二步压得更低。这是第二步可以忽略的另一层原因。
+
+结论 (2) 只对单纯的 $\ch{H_2A}$ 溶液成立。溶液里另外加了酸或碱时，$[\ch{H^+}]$ 不再等于 $[\ch{HA^-}]$，要改用 $[\ch{A^{2-}}]=c\,\delta_0$（[[form-distribution-polyprotic]]）。
+@role
+[[thm-stepwise-acid-titration]] 讨论多元酸滴定时，各个阶段溶液的 pH 都按这里的思路估算。第 6 章用硫化氢沉淀金属离子时，$[\ch{S^{2-}}]$ 的计算从这里接过去。
+@end
+
+@example 例 6
+(1) 室温下二氧化碳的饱和水溶液中 $c(\ch{H_2CO_3})=0.040\unit{mol\cdot L^{-1}}$，求 pH 和 $[\ch{CO_3^{2-}}]$。(2) 求 $0.10\unit{mol\cdot L^{-1}}$ $\ch{Na_2CO_3}$ 溶液的 pH。
+@solve
+**怎么想到的**　(1) 是二元酸，先按 $K_{\mathrm a1}$ 当一元酸算，再检验第二步能否忽略。(2) 里的 $\ch{CO_3^{2-}}$ 是二元碱，$K_{\mathrm b1}$ 要用 $K_{\mathrm a2}$ 来换，下标别配错。
+
+**解**　(1) $cK_{\mathrm a1}=1.7\times10^{-8}\ge20K_{\mathrm w}$，$c/K_{\mathrm a1}=9.3\times10^{4}\ge500$，用最简式：
+$$[\ch{H^+}]=\sqrt{0.040\times4.30\times10^{-7}}=1.3\times10^{-4},\qquad \mathrm{pH}=3.88.$$
+检验：$2K_{\mathrm a2}/[\ch{H^+}]=2\times5.61\times10^{-11}/1.3\times10^{-4}=8.6\times10^{-7}$，远小于 $0.05$。所以 $[\ch{CO_3^{2-}}]\approx K_{\mathrm a2}=5.6\times10^{-11}\unit{mol\cdot L^{-1}}$。
+
+(2) $K_{\mathrm b1}=K_{\mathrm w}/K_{\mathrm a2}=1.0\times10^{-14}/5.61\times10^{-11}=1.78\times10^{-4}$。$cK_{\mathrm b1}\ge20K_{\mathrm w}$，$c/K_{\mathrm b1}=561\ge500$：
+$$[\ch{OH^-}]=\sqrt{0.10\times1.78\times10^{-4}}=4.2\times10^{-3},\qquad \mathrm{pOH}=2.37,\qquad \mathrm{pH}=11.63.$$
+
+**回头看**　(1) 是与常压下的纯二氧化碳平衡的水。雨水的酸性弱得多：空气里二氧化碳只占约 $0.04\%$，溶进雨水的 $c(\ch{H_2CO_3})$ 只有约 $1.6\times10^{-5}\unit{mol\cdot L^{-1}}$，pH 约为 5.6。碳酸钠溶液的 pH 接近 12，碱性相当强，所以它俗称纯碱。(2) 的 $c/K_{\mathrm b1}=561$ 刚过 500，最简式用得很勉强：改用近似式或直接数值求解，$[\ch{OH^-}]=4.1\times10^{-3}$，pH 11.62，与最简式差 0.01，正是判据允许的那点误差。第二步的检验 $2K_{\mathrm b2}/[\ch{OH^-}]=2\times2.3\times10^{-8}/4.2\times10^{-3}=1.1\times10^{-5}$，可以不管。
+@/example
+
+@node form-ph-amphoteric | form | core | 两性物质溶液的 pH | deps: meth-proton-balance prop-stepwise-ka def-kw form-distribution-polyprotic
+@note 酸式盐 NaHA：[H⁺] = √(Ka1(Ka2·c + Kw)/(Ka1 + c))；当 c·Ka2 ≥ 20Kw 且 c ≥ 20Ka1 时，[H⁺] = √(Ka1·Ka2)，pH = ½(pKa1 + pKa2)，与浓度无关。
+@motive
+$\ch{NaHCO_3}$ 溶液里的 $\ch{HCO_3^-}$ 既能给出质子变成 $\ch{CO_3^{2-}}$，又能接受质子变成 $\ch{H_2CO_3}$。两头都在进行，溶液到底显酸性还是碱性？前面的公式都只有一个方向，这里要两个方向一起算。
+@stmt
+浓度为 $c$ 的酸式盐 $\ch{NaHA}$ 溶液（$\ch{H_2A}$ 的两级常数为 $K_{\mathrm a1}$、$K_{\mathrm a2}$，且 $K_{\mathrm a1}\gg K_{\mathrm a2}$）：
+$$[\ch{H^+}]=\sqrt{\frac{K_{\mathrm a1}(K_{\mathrm a2}\,c+K_{\mathrm w})}{K_{\mathrm a1}+c}}.$$
+若 $cK_{\mathrm a2}\ge20K_{\mathrm w}$ 且 $c\ge20K_{\mathrm a1}$，则
+$$[\ch{H^+}]=\sqrt{K_{\mathrm a1}K_{\mathrm a2}},\qquad \mathrm{pH}=\tfrac12\,(\mathrm pK_{\mathrm a1}+\mathrm pK_{\mathrm a2}).$$
+两个条件只满足一个时，只略去相应的那一项。
+@proof
+:: [[meth-proton-balance]]，零水准取 $\ch{HA^-}$ 和 $\ch{H_2O}$：$[\ch{H^+}]+[\ch{H_2A}]=[\ch{A^{2-}}]+[\ch{OH^-}]$。
+
+:: 用 [[prop-stepwise-ka]] 和 [[def-kw]] 把各项换成 $[\ch{HA^-}]$ 和 $[\ch{H^+}]$：
+$$[\ch{H^+}]+\frac{[\ch{H^+}][\ch{HA^-}]}{K_{\mathrm a1}}=\frac{K_{\mathrm a2}[\ch{HA^-}]}{[\ch{H^+}]}+\frac{K_{\mathrm w}}{[\ch{H^+}]}.$$
+
+:: 两边乘 $K_{\mathrm a1}[\ch{H^+}]$：$[\ch{H^+}]^2\,(K_{\mathrm a1}+[\ch{HA^-}])=K_{\mathrm a1}(K_{\mathrm a2}[\ch{HA^-}]+K_{\mathrm w})$，即
+$$[\ch{H^+}]=\sqrt{\frac{K_{\mathrm a1}(K_{\mathrm a2}[\ch{HA^-}]+K_{\mathrm w})}{K_{\mathrm a1}+[\ch{HA^-}]}}.$$
+到这里没有做任何近似。
+
+:: $\ch{HA^-}$ 减少的主要途径是两个 $\ch{HA^-}$ 之间传递质子：$\ch{2HA^-}\rightleftharpoons\ch{H_2A + A^{2-}}$，它的平衡常数是 $K_{\mathrm a2}/K_{\mathrm a1}$。$K_{\mathrm a1}\gg K_{\mathrm a2}$ 时这个常数很小，绝大部分仍以 $\ch{HA^-}$ 存在（[[form-distribution-polyprotic]]）。以 $\ch{NaHCO_3}$ 为例，$K_{\mathrm a2}/K_{\mathrm a1}=1.3\times10^{-4}$，生成的 $\ch{H_2CO_3}$ 和 $\ch{CO_3^{2-}}$ 各约占 $\sqrt{1.3\times10^{-4}}=1.1\%$。于是取 $[\ch{HA^-}]\approx c$，得第一式。
+
+:: $cK_{\mathrm a2}\ge20K_{\mathrm w}$ 时分子中的 $K_{\mathrm w}$ 可略；$c\ge20K_{\mathrm a1}$ 时分母中的 $K_{\mathrm a1}$ 可略。两项都略去后 $c$ 上下约掉，得 $[\ch{H^+}]=\sqrt{K_{\mathrm a1}K_{\mathrm a2}}$。取负对数得 pH 的式子。两处都是把根号内的量改动不超过 $5\%$，误差的估计与 [[form-ph-weak-acid-approx]] 相同。 ∎
+@remark
+这个 pH 正是 [[prop-distribution-curve]] 里中间型体的峰所在的位置。这不奇怪：酸式盐溶液本来就是把物质全部放在中间型体上，溶液自己停留的 pH，就是中间型体最稳当的 pH。
+
+**不经过质子条件式的走法。** $\ch{HA^-}$ 之间互相传递质子，$\ch{2HA^-}\rightleftharpoons\ch{H_2A + A^{2-}}$，生成的 $\ch{H_2A}$ 和 $\ch{A^{2-}}$ 一样多。把两级解离常数乘起来：
+$$K_{\mathrm a1}K_{\mathrm a2}=\frac{[\ch{H^+}][\ch{HA^-}]}{[\ch{H_2A}]}\cdot\frac{[\ch{H^+}][\ch{A^{2-}}]}{[\ch{HA^-}]} .$$
+$[\ch{HA^-}]$ 上下约掉，得
+$$K_{\mathrm a1}K_{\mathrm a2}=\frac{[\ch{H^+}]^2[\ch{A^{2-}}]}{[\ch{H_2A}]} .$$
+再用 $[\ch{H_2A}]=[\ch{A^{2-}}]$，右边只剩 $[\ch{H^+}]^2$，开方就是最简式。
+
+“一样多”是近似的。$\ch{HA^-}$ 还会把质子交给水，生成 $\ch{A^{2-}}$ 和游离的 $\ch{H^+}$；也会从水那里拿质子，生成 $\ch{H_2A}$ 和 $\ch{OH^-}$。只有游离的 $\ch{H^+}$ 比 $\ch{H_2A}$ 少得多、$\ch{OH^-}$ 比 $\ch{A^{2-}}$ 少得多，两边才几乎相等。大部分溶质仍是 $\ch{HA^-}$，取 $[\ch{HA^-}]\approx c$，由 $K_{\mathrm a1}$、$K_{\mathrm a2}$ 和 $K_{\mathrm w}$ 的表达式得
+$$\frac{[\ch{H^+}]}{[\ch{H_2A}]}=\frac{K_{\mathrm a1}}{[\ch{HA^-}]}\approx\frac{K_{\mathrm a1}}{c},$$
+$$\frac{[\ch{OH^-}]}{[\ch{A^{2-}}]}=\frac{K_{\mathrm w}}{K_{\mathrm a2}[\ch{HA^-}]}\approx\frac{K_{\mathrm w}}{cK_{\mathrm a2}} .$$
+$c\ge20K_{\mathrm a1}$ 使第一个比值不超过 $5\%$，$cK_{\mathrm a2}\ge20K_{\mathrm w}$ 使第二个不超过 $5\%$，两个条件就是这样来的。
+
+最简式里没有浓度。只要两个条件满足，$0.10$ 和 $0.010\unit{mol\cdot L^{-1}}$ 的 $\ch{NaHCO_3}$ 溶液 pH 相同，都是 $\tfrac12(6.37+10.25)=8.31$。
+
+用哪两级常数，看两性物质夹在哪两种型体之间。$\ch{H_2PO_4^-}$ 夹在 $\ch{H_3PO_4}$ 和 $\ch{HPO_4^{2-}}$ 之间，用 $K_{\mathrm a1}$、$K_{\mathrm a2}$；$\ch{HPO_4^{2-}}$ 夹在 $\ch{H_2PO_4^-}$ 和 $\ch{PO_4^{3-}}$ 之间，用 $K_{\mathrm a2}$、$K_{\mathrm a3}$。
+
+弱酸弱碱形成的盐也是这一类。$\ch{NH_4Ac}$ 溶液的质子条件式是 $[\ch{H^+}]+[\ch{HAc}]=[\ch{NH_3}]+[\ch{OH^-}]$，同样的推导给出 $[\ch{H^+}]=\sqrt{K_{\mathrm a}(\ch{HAc})\,K_{\mathrm a}(\ch{NH_4^+})}=\sqrt{1.76\times10^{-5}\times5.65\times10^{-10}}=1.0\times10^{-7}$，pH 7.00。对应关系是：较强的那个酸（这里是 $\ch{HAc}$）的常数充当 $K_{\mathrm a1}$，阳离子酸 $\ch{NH_4^+}$ 的常数充当 $K_{\mathrm a2}$，两个条件照旧检查。
+
+@added
+$\ch{NH_4CN}$ 这样酸和碱都很弱的盐，$\ch{NH_4^+ + CN^-}\rightleftharpoons\ch{NH_3 + HCN}$ 的平衡常数是 $K_{\mathrm a}(\ch{NH_4^+})/K_{\mathrm a}(\ch{HCN})=1.1$，约一半的盐发生了反应，$[\ch{NH_4^+}]\approx c$ 已经不成立。最简式却仍然准：质子条件式 $[\ch{H^+}]+[\ch{HCN}]=[\ch{NH_3}]+[\ch{OH^-}]$ 中 $[\ch{H^+}]$、$[\ch{OH^-}]$ 相对很小，所以 $[\ch{HCN}]\approx[\ch{NH_3}]$，再由两条物料平衡得 $[\ch{CN^-}]\approx[\ch{NH_4^+}]$，两个解离常数相乘时这些浓度成对约掉，$[\ch{H^+}]^2=K_{\mathrm a}(\ch{HCN})\,K_{\mathrm a}(\ch{NH_4^+})$。$0.10\unit{mol\cdot L^{-1}}$ $\ch{NH_4CN}$ 按此得 pH 9.28，数值解精确方程也是 9.28。
+@/added
+@role
+[[thm-stepwise-acid-titration]] 用它算多元酸滴定时各化学计量点的 pH，[[meth-mixed-alkali]] 用它确定第一终点在 pH 8.3 附近。
+@end
+
+@example 例 7
+计算下列溶液的 pH：(1) $0.10\unit{mol\cdot L^{-1}}$ $\ch{NaH_2PO_4}$；(2) $0.10\unit{mol\cdot L^{-1}}$ $\ch{Na_2HPO_4}$。
+@solve
+**怎么想到的**　两种都是两性物质，但夹在不同的型体之间，用的常数不同。分别检查两个条件，不满足的那一项留在公式里。
+
+**解**　(1) 用 $K_{\mathrm a1}=7.52\times10^{-3}$、$K_{\mathrm a2}=6.23\times10^{-8}$。$cK_{\mathrm a2}=6.2\times10^{-9}\ge20K_{\mathrm w}$，可略 $K_{\mathrm w}$；$c/K_{\mathrm a1}=13<20$，分母的 $K_{\mathrm a1}$ 不能略。
+$$[\ch{H^+}]=\sqrt{\frac{K_{\mathrm a1}K_{\mathrm a2}\,c}{K_{\mathrm a1}+c}}=\sqrt{\frac{7.52\times10^{-3}\times6.23\times10^{-8}\times0.10}{7.52\times10^{-3}+0.10}}=2.1\times10^{-5},\qquad \mathrm{pH}=4.68.$$
+
+(2) 用 $K_{\mathrm a2}=6.23\times10^{-8}$、$K_{\mathrm a3}=2.2\times10^{-13}$。$c/K_{\mathrm a2}$ 极大，分母只留 $c$；$cK_{\mathrm a3}=2.2\times10^{-14}<20K_{\mathrm w}$，$K_{\mathrm w}$ 不能略。
+$$[\ch{H^+}]=\sqrt{\frac{K_{\mathrm a2}(K_{\mathrm a3}\,c+K_{\mathrm w})}{c}}=\sqrt{\frac{6.23\times10^{-8}\times(2.2\times10^{-14}+1.0\times10^{-14})}{0.10}}=1.4\times10^{-10},\qquad \mathrm{pH}=9.85.$$
+
+**回头看**　若都用最简式，(1) 得 4.66，(2) 得 9.93。(1) 差 0.02，(2) 差 0.08。(2) 差得多，是因为 $\ch{HPO_4^{2-}}$ 给质子的能力（$K_{\mathrm a3}$）弱到和水差不多，水的贡献占了三分之一。
+@/example
+
+@node form-ph-mixed-acid | form | local | 混合酸溶液的 pH | deps: meth-proton-balance form-ph-weak-acid prop-common-ion-acid form-distribution-fraction def-ka def-kw
+@note 强酸与弱酸混合：[H⁺] ≈ 强酸的浓度，弱酸的解离被抑制。两种弱酸混合：[H⁺] ≈ √(c₁Ka + c₂Ka′)。
+@motive
+实际的溶液常常不止一种酸。滴定弱酸过了头，溶液里是强碱加弱碱；工业废酸里是几种酸混在一起。还是从质子条件式出发，看哪一项当家。
+@stmt
+(1) <b>强酸 + 弱酸。</b>浓度为 $c_1$ 的强酸与浓度为 $c_2$ 的弱酸 $\ch{HA}$ 混合：
+$$[\ch{H^+}]=c_1+[\ch{A^-}]=c_1+\frac{c_2K_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}.$$
+当 $c_1$ 远大于第二项时，$[\ch{H^+}]\approx c_1$。
+
+(2) <b>两种弱酸。</b>浓度为 $c_1$ 的 $\ch{HA}$（$K_{\mathrm a}$）与浓度为 $c_2$ 的 $\ch{HB}$（$K_{\mathrm a}'$）混合，两者都很弱时
+$$[\ch{H^+}]\approx\sqrt{c_1K_{\mathrm a}+c_2K_{\mathrm a}'}.$$
+
+强碱与弱碱、两种弱碱的混合溶液，把 $\ch{H^+}$ 换成 $\ch{OH^-}$、$K_{\mathrm a}$ 换成 $K_{\mathrm b}$。
+@proof
+:: **(1)** [[meth-proton-balance]]：$[\ch{H^+}]=c_1+[\ch{A^-}]+[\ch{OH^-}]$。酸性溶液中 $[\ch{OH^-}]$ 可略。由 [[form-distribution-fraction]]，$[\ch{A^-}]=c_2K_{\mathrm a}/([\ch{H^+}]+K_{\mathrm a})$，代入即得。强酸提供的 $\ch{H^+}$ 对弱酸是同离子，按 [[prop-common-ion-acid]]，弱酸的解离受到抑制，$[\ch{A^-}]$ 比它单独存在时小得多，所以常常可以只留 $c_1$。
+
+:: **(2)** 质子条件式：$[\ch{H^+}]=[\ch{A^-}]+[\ch{B^-}]+[\ch{OH^-}]$。把三项各用 [[def-ka]] 和 [[def-kw]] 表示：
+$$[\ch{H^+}]=\frac{K_{\mathrm a}[\ch{HA}]+K_{\mathrm a}'[\ch{HB}]+K_{\mathrm w}}{[\ch{H^+}]}.$$
+两种酸都很弱时 $[\ch{HA}]\approx c_1$、$[\ch{HB}]\approx c_2$，水的一项可略，于是 $[\ch{H^+}]^2\approx c_1K_{\mathrm a}+c_2K_{\mathrm a}'$。它是 [[form-ph-weak-acid]] 的直接推广。 ∎
+@remark
+数值例子。$0.10\unit{mol\cdot L^{-1}}$ $\ch{HAc}$ 中含有 $0.010\unit{mol\cdot L^{-1}}$ $\ch{HCl}$：先取 $[\ch{H^+}]\approx0.010$，算出 $[\ch{Ac^-}]=0.10\times1.76\times10^{-5}/0.010=1.8\times10^{-4}$，只有 $c_1$ 的 $1.8\%$。所以 $[\ch{H^+}]=0.0102$，pH 1.99。醋酸的解离度被压到 $0.18\%$。
+
+$0.10\unit{mol\cdot L^{-1}}$ $\ch{HAc}$ 与 $0.10\unit{mol\cdot L^{-1}}$ 甲酸的混合溶液：
+$$[\ch{H^+}]^2\approx0.10\times1.76\times10^{-5}+0.10\times1.77\times10^{-4}=1.95\times10^{-5},$$
+开平方得 $[\ch{H^+}]=4.4\times10^{-3}$，pH 2.36。两项里甲酸的是醋酸的十倍，较强的酸说了算。
+@role
+[[form-titration-weak-acid]] 里，化学计量点之后溶液是过量强碱与弱碱 $\ch{A^-}$ 的混合物，按 (1) 的道理只算强碱。
+@end
+
+## 随机练手 {#s54-drill}
+
+<div class="widget" data-w="c5-drill-ph" data-title="练手：弱酸、弱碱和两性物质溶液的 pH" data-caption="每题先算 c·Ka 和 c/Ka，决定用最简式、近似式还是带 Kw 的式子，再动手算。pH 保留两位小数。"></div>
+
+@summary
+## 本节小结
+
+<ul>
+<li>[[bor-electroneutrality]] 和 [[prop-material-balance]] 合成 [[meth-proton-balance]]：得质子的产物等于失质子的产物。</li>
+<li>[[thm-weak-acid-exact]]：$[\ch{H^+}]=\sqrt{K_{\mathrm a}[\ch{HA}]+K_{\mathrm w}}$，没有丢任何东西。</li>
+<li>[[form-ph-weak-acid-approx]]：$cK_{\mathrm a}\ge20K_{\mathrm w}$ 可丢水，$c/K_{\mathrm a}\ge500$ 可丢解离；都满足就是 [[form-ph-weak-acid]] 的 $[\ch{H^+}]=\sqrt{cK_{\mathrm a}}$。</li>
+<li>[[form-ph-polyprotic]]：多元酸按第一步算。</li>
+<li>[[form-ph-amphoteric]]：两性物质 $\mathrm{pH}=\tfrac12(\mathrm pK_{\mathrm a1}+\mathrm pK_{\mathrm a2})$。</li>
+</ul>
+
+还有一类溶液没有算：弱酸和它的共轭碱同时大量存在。它的 pH 公式很短，性质却很特别，下一节单独讲。
+@/summary

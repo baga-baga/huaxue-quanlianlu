@@ -1,0 +1,82 @@
+{
+ "prop-ds-vs-s": {
+  "ask": "最外层电子数一样，铜怎么就不像钾那样见水着火？",
+  "w": "铜比钾多 10 个核电荷，新增的 10 个 $3d$ 电子每个只挡掉约 0.85，$4s$ 电子被核拉得更紧，电离能大得多，铜就不肯轻易交出电子。",
+  "by": {
+   "emp-slater": "算出 $4s$ 电子的有效核电荷",
+   "prop-ionization-trend": "有效核电荷大，电离能就大",
+   "def-electrode-potential": "用电势的正负量出活泼性",
+   "mod-ion-polarization": "解释 18 电子离子的共价性和颜色"
+  }
+ },
+ "prop-copper-oxidation-states": {
+  "ask": "Cu⁺ 一进水就散伙，CuCl、CuI 怎么又很稳？",
+  "w": "电势图上 $\\ch{Cu^+}$ 右边电势高于左边，所以歧化。Cu(I) 成了沉淀后，左边电对少了还原型，电势升高，右边电对少了氧化型，电势降低，大小就倒过来了。",
+  "by": {
+   "meth-latimer": "把 Cu(I) 两侧的电势排在一起",
+   "thm-disproportionation": "右边大于左边才歧化",
+   "prop-potential-precipitate": "算出沉淀把两个电势各推多远",
+   "form-redox-k": "把电势差换成歧化常数"
+  }
+ },
+ "prop-copper-compounds": {
+  "ask": "同样是 $\\ch{Cu_2O}$，换一种酸，产物怎么就不一样？",
+  "w": "产物由 Cu(I) 的去向决定。稀硫酸里它成了游离的 $\\ch{Cu^+}$，只能歧化；盐酸里被 $\\ch{Cl^-}$ 沉淀成 CuCl，氨水里被 $\\ch{NH_3}$ 配位，都保住了 $+1$ 价。",
+  "by": {
+   "prop-copper-oxidation-states": "判断 Cu(I) 何时歧化、何时稳定",
+   "prop-complex-precipitation": "算出 $\\ch{Cu(OH)_2}$ 溶于氨水的常数",
+   "mod-ion-polarization": "解释氢氧化物受热易脱水变黑"
+  }
+ },
+ "prop-copper-sulfate": {
+  "ask": "硫酸铜晶体加热变白，滴水又变蓝，水在里面起什么作用？",
+  "w": "蓝色来自配位在铜离子周围的水。水走了，换上场更弱的硫酸根，吸收退出可见光，粉末就是白的。每一步脱水都是固体和水汽的平衡，水汽压低就失水，高就吸水。",
+  "by": {
+   "prop-complex-color": "配位水使吸收伸进红橙光，所以显蓝",
+   "emp-spectrochemical-series": "配体的场弱，分裂能就小，吸收移到红外",
+   "form-rxn-gibbs": "由生成吉布斯函数算出每步的 $\\rGs$",
+   "thm-k-gibbs": "由 $\\rGs$ 得到平衡水汽压",
+   "thm-q-criterion": "实际水汽压比平衡值高就吸水",
+   "meth-temp-approx": "用 $\\rHs/\\rSs$ 估计脱水温度"
+  }
+ },
+ "prop-silver-compounds": {
+  "ask": "AgCl 用氨水就能溶，AgI 凭什么非要 KCN？",
+  "w": "溶解常数是 $K_{\\mathrm{sp}}\\beta_2$。AgCl 配氨有 $2\\times10^{-3}$，够溶；AgI 的 $K_{\\mathrm{sp}}$ 小了约两百万倍，配氨只剩 $10^{-9}$，换成抓银极牢的 $\\ch{CN^-}$ 才升到 $10^5$。",
+  "by": {
+   "mod-ion-polarization": "解释卤化银依次更难溶、颜色加深",
+   "prop-complex-precipitation": "给出判据 $K_{\\mathrm{sp}}\\beta_2$",
+   "prop-complex-redox": "算出银氨配离子还剩多少氧化性"
+  }
+ },
+ "prop-ammine-complexes": {
+  "ask": "都是加过量氨水，铜溶了，铁怎么还沉着？",
+  "w": "氨把铜离子配位到只剩 $10^{-16}\\unit{mol\\cdot L^{-1}}$ 量级，$Q$ 够不着 $K_{\\mathrm{sp}}$。$\\ch{Fe^{3+}}$ 偏爱氧，不与氨配位，浓度一点没降，溶度积又极小，只能沉淀。",
+  "by": {
+   "form-ph-buffer": "算出氨水和铵盐中的 $[\\ch{OH^-}]$",
+   "meth-complex-equilibrium-calc": "算出配位后剩下的游离金属离子",
+   "thm-ksp-rule": "比较 $Q$ 与 $K_{\\mathrm{sp}}$，判断沉不沉淀"
+  }
+ },
+ "prop-mercury-oxidation-states": {
+  "ask": "汞(I) 自己好好的，加点氨水怎么就发黑？",
+  "w": "$\\ch{Hg^{2+}}$ 与 Hg 归中的常数只有 120，优势很薄。氨水把 $\\ch{Hg^{2+}}$ 变成沉淀拿走，平衡就倒向歧化，析出极细的汞，看上去是黑的。",
+  "by": {
+   "meth-latimer": "读出汞(I) 两侧的电势",
+   "thm-disproportionation": "判断 $\\ch{Hg_2^{2+}}$ 本身不歧化",
+   "form-redox-k": "算出归中常数 120",
+   "thm-multi-eq": "把歧化和沉淀两个平衡相加"
+  }
+ },
+ "prop-zinc-group-compounds": {
+  "ask": "锌、镉、汞是同一族，碰到碱和氨水怎么各走各的？",
+  "w": "锌离子半径小，能与四个 $\\ch{OH^-}$ 配位，所以显两性；镉离子较大，只与氨配得稳；汞离子极化最强，加碱直接脱水成 HgO，遇氨连 N–H 上的质子也挤掉。",
+  "by": {
+   "prop-amphoteric-hydroxide": "说明锌溶于过量碱的条件",
+   "prop-ammine-complexes": "算出锌、镉都溶于过量氨水",
+   "prop-mercury-oxidation-states": "解释 $\\ch{Hg_2Cl_2}$ 那一栏的灰黑色",
+   "mod-ion-polarization": "解释 HgO 的生成和 $\\ch{HgCl_2}$ 的共价性",
+   "prop-sulfide-colors": "给出三种硫化物的颜色和溶解条件"
+  }
+ }
+}

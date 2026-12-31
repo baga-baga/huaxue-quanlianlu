@@ -1,0 +1,524 @@
+@section s73-potential | line 7 | num 7.3 | title 电极电势：给每个电对的氧化还原能力标一个数 | short 7.3 电极电势 | toc
+
+@intro
+### 这一节在全图里的位置
+
+第 2 章判断反应方向靠 $\rG$。氧化还原反应有一条别的反应没有的路：把两个半反应分开放，让电子走导线，反应的推动力就能用电压表直接读出来。这一节先证明电压和 $\rG$ 是同一个量的两种读法，再把等温方程翻译成伏特，得到能斯特方程。
+
+整章的计算都从这里出发。后面判断方向、求平衡常数、画滴定曲线，用的全是本节的两个式子。
+
+@chain def-galvanic-cell thm-max-nonvolume-work thm-nernst-cell def-she def-electrode-potential thm-nernst form-nernst-298 def-conditional-potential
+
+**本节你会拿到**
+
+<ul>
+<li>原电池的构造、电极反应和电池符号。</li>
+<li>$\rG=-nFE$：电动势就是换了单位的吉布斯函数变。</li>
+<li>标准氢电极这个零点，和一张标准电极电势表。</li>
+<li>能斯特方程，以及浓度、酸度、沉淀、配合物怎样改变电极电势。</li>
+<li>条件电极电势：把实际溶液里的种种修正收进一个常数。</li>
+</ul>
+@/intro
+
+## 7.3.1 原电池 {#s73-cell}
+
+@node def-galvanic-cell | def | core | 原电池 | deps: def-redox-couple
+@note 让氧化半反应和还原半反应分别在两个电极上进行，电子经外电路从负极流向正极，化学能转变为电能的装置。
+@motive
+把锌片插进硫酸铜溶液，锌溶解，铜析出，溶液发热。电子从锌原子直接跳到碰上它的铜离子身上，走的路程只有一个原子那么远，反应放出的能量全部变成了热。
+
+[[def-redox-couple]] 说过，这个反应可以拆成两个半反应。如果让它们在两个不同的地方进行，电子想从锌到铜离子就只能走导线。导线里有了定向移动的电子，就是电流。
+@stmt
+借助氧化还原反应把化学能转变为电能的装置叫**原电池**。以铜锌原电池为例：锌片插在 $\ch{ZnSO_4}$ 溶液里，铜片插在 $\ch{CuSO_4}$ 溶液里，两种溶液用盐桥连接，两块金属用导线连接。
+
+<div class="tbl"><table>
+<tr><th>电极</th><th>发生的反应</th><th>电子</th></tr>
+<tr><td><b>负极</b>（锌）</td><td>氧化：$\ch{Zn}\to\ch{Zn^{2+}}+2\e^-$</td><td>从这里流出</td></tr>
+<tr><td><b>正极</b>（铜）</td><td>还原：$\ch{Cu^{2+}}+2\e^-\to\ch{Cu}$</td><td>流到这里</td></tr>
+</table></div>
+
+两个电极反应相加得到**电池反应** $\ch{Zn + Cu^{2+}}=\ch{Zn^{2+} + Cu}$。
+
+电化学里还有一套名字：发生氧化的电极叫**阳极**，发生还原的电极叫**阴极**。原电池的负极发生氧化，所以负极是阳极，正极是阴极。正、负按电势的高低分，阴、阳按电极上发生的反应分。到了电解池，接电源正极的电极发生氧化，正极成了阳极，两套名字的对应关系与原电池相反。
+
+**盐桥**是装有饱和氯化钾溶液和琼脂的 U 形管。锌一侧不断多出 $\ch{Zn^{2+}}$，铜一侧不断少掉 $\ch{Cu^{2+}}$，溶液会带上净电荷，把后来的电子挡住。盐桥里的 $\ch{Cl^-}$ 移向锌一侧，$\ch{K^+}$ 移向铜一侧，两边溶液保持电中性，电流才能持续。盐桥还有一个用处。两种溶液如果直接接触，离子扩散的快慢不同，界面上会多出一个小的电势差，叫液接电势；钾离子和氯离子迁移的快慢相近，用它们搭桥能把液接电势减到可以忽略。溶液里有 $\ch{Ag^+}$ 这类遇 $\ch{Cl^-}$ 生成沉淀的离子时，盐桥改用硝酸钾或硝酸铵。
+
+原电池用**电池符号**记录：
+$$(-)\ \ch{Zn}\mid\ch{Zn^{2+}}(c_1)\ \|\ \ch{Cu^{2+}}(c_2)\mid\ch{Cu}\ (+)$$
+负极写在左边，正极写在右边；单竖线表示两相的界面，双竖线表示盐桥；导电的固体写在最外侧，溶液紧靠盐桥；同一溶液里的几种离子用逗号隔开；溶液注明浓度，气体注明分压。如果电对本身没有能导电的固体，例如 $\ch{Fe^{3+}/Fe^{2+}}$，就插一根不参加反应的铂丝或石墨棒，写成 $\ch{Pt}\mid\ch{Fe^{3+}},\ch{Fe^{2+}}$。气体电极也要这样的惰性导体，例如氢电极作负极、铜电极作正极的电池写成
+$$(-)\ \ch{Pt}\mid\ch{H_2}(p)\mid\ch{H^+}(c_1)\ \|\ \ch{Cu^{2+}}(c_2)\mid\ch{Cu}\ (+)$$
+@remark
+常见的电极有四类：金属和它的离子，如 $\ch{Zn}\mid\ch{Zn^{2+}}$；气体和它的离子，如 $\ch{Pt}\mid\ch{H_2}\mid\ch{H^+}$；金属、它的难溶盐和相应的阴离子，如 $\ch{Ag}\mid\ch{AgCl}\mid\ch{Cl^-}$；同一元素两种价态的离子，如 $\ch{Pt}\mid\ch{Fe^{3+}},\ch{Fe^{2+}}$。每一类都对应一个[[def-redox-couple|电对]]。
+@role
+它把看不见的电子转移变成了导线里可以测量的电流。下面几张卡回答：这股电流能做多少功。
+@end
+
+@node def-emf | def | core | 电动势 | deps: def-galvanic-cell
+@note 通过电池的电流趋于零时，正极与负极之间的电势差叫电动势 E，规定为正极减负极。
+@motive
+拿电压表接在[[def-galvanic-cell|原电池]]两极上，能读到一个电压。可是电流一大，读数就往下掉：一部分电压消耗在电池内部的电阻上，电极附近的离子浓度也来不及补充。要得到一个只由电池本身决定的数，得把电流的影响去掉。
+@stmt
+通过电池的电流趋于零时，正极与负极之间的电势差叫电池的**电动势**，记作 $E$，单位是伏特。各物质都处于标准态时的电动势叫**标准电动势**，记作 $E\st$。
+
+铜锌原电池在两种离子的浓度都是 $1\unit{mol\cdot L^{-1}}$、$298\unit{K}$ 时，$E\st=1.10\unit{V}$。
+@remark
+测量时在外电路接一个方向相反、大小可调的电压，调到电流计指零，这时外加电压就等于电动势。这种做法叫对消法。电流为零意味着反应被外加电压刚好顶住，外加电压稍小一点反应正向进行，稍大一点反应逆向进行。电池在这个状态下处处平衡，下面的推导要用到这一点。
+@role
+它是 [[thm-nernst-cell]] 里的 $E$。
+@end
+
+## 7.3.2 电动势与吉布斯函数变 {#s73-work}
+
+@node bor-electric-work | bor | main | 电功等于电荷量乘电势差 | deps: def-heat-work | added
+@note 电荷量 q 通过电势差 U，电场对它做功 qU。1 库仑乘 1 伏特等于 1 焦耳。
+@motive
+[[def-heat-work]] 把功分成体积功和非体积功，电功是非体积功里最重要的一种。要把它算出来，需要物理学里的一个公式。
+@stmt
+电荷量 $q$ 从电势高处移到电势低处，两处的电势差为 $U$，电场对电荷做的功为
+$$W_{电}=qU .$$
+电荷量的单位是库仑，电势差的单位是伏特，$1\unit{C}\times1\unit{V}=1\unit{J}$。
+@basis
+这是电势差的定义：两点之间的电势差，就是单位电荷在这两点之间移动时电场做的功。它来自电学，这里直接借用。
+@role
+[[thm-nernst-cell]] 用它计算电池对外做的电功。
+@end
+
+@node def-faraday | def | main | 法拉第常数 | deps: def-amount
+@note 1 mol 电子所带电荷量的绝对值，F = 96485 C·mol⁻¹。
+@motive
+化学里数电子用[[def-amount|物质的量]]，电学里数电荷用库仑。两套单位之间需要一个换算系数。
+@stmt
+$1\unit{mol}$ 电子所带电荷量的绝对值叫**法拉第常数**：
+$$F=N_{\mathrm A}e=6.02214\times10^{23}\unit{mol^{-1}}\times1.602177\times10^{-19}\unit{C}=96485\unit{C\cdot mol^{-1}}.$$
+于是 $n\unit{mol}$ 电子的电荷量是 $q=nF$。
+@role
+有了它，“转移了多少摩尔电子”就能换成“通过了多少库仑电荷”。
+@end
+
+@node thm-max-nonvolume-work | thm | core | 等温等压下系统能做的最大非体积功等于 −ΔG | deps: law-first form-volume-work def-enthalpy law-second bor-clausius form-dg | added
+@note 封闭系统在等温等压下，环境对系统做的非体积功 W_f ≥ ΔG；系统对外做的非体积功最多为 −ΔG，可逆时取等号。
+@motive
+[[thm-gibbs-criterion]] 有一个前提：不做非体积功。原电池恰恰是专门做非体积功的装置，那条判据不能直接搬过来。我们回到它的出发点，把非体积功留在式子里，重新推一遍。
+@stmt
+封闭系统在等温等压下发生一个过程，环境对系统做的非体积功为 $W_{\mathrm f}$，则
+$$W_{\mathrm f}\ge\Delta G .$$
+系统对环境做的非体积功是 $-W_{\mathrm f}$，所以
+$$-W_{\mathrm f}\le-\Delta G .$$
+等号在可逆过程中成立，也就是系统与环境的总熵不变的过程。
+@proof
+:: **写出热。** 功有两部分，[[law-first]] 写成 $\Delta U=Q+W_{体}+W_{\mathrm f}$。等压下 $W_{体}=-p\Delta V$（[[form-volume-work]]），又由 [[def-enthalpy]]，等压下 $\Delta H=\Delta U+p\Delta V$。所以
+$$Q=\Delta U+p\Delta V-W_{\mathrm f}=\Delta H-W_{\mathrm f}.$$
+
+:: **算环境的熵变。** 环境是温度为 $T$ 的大热源，它得到的热是 $-Q$，由 [[bor-clausius]]，熵变为 $-Q/T$。非体积功被环境里的某个装置接收，例如被提起的重物或被充电的理想电池，这类装置只是有序地储存能量，熵不变。
+
+:: **用熵增原理。** 系统和环境合在一起是隔离系统，由 [[law-second]]：
+$$\Delta S-\frac{Q}{T}\ge0 .$$
+代入第一步的 $Q$ 并乘以 $T$：
+$$T\Delta S-\Delta H+W_{\mathrm f}\ge0 .$$
+
+:: **认出 $\Delta G$。** 等温下 $\Delta G=\Delta H-T\Delta S$（[[form-dg]]），上式就是 $W_{\mathrm f}\ge\Delta G$。等号对应总熵不变。 ∎
+@remark
+令 $W_{\mathrm f}=0$，得到 $\Delta G\le0$，正是第 2 章的吉布斯判据。所以原来的判据是这条定理的特例。
+
+这条定理给 $\Delta G$ 一个新的读法。$\Delta G=-212\unit{kJ}$ 的意思是：这个变化最多能对外做 $212\unit{kJ}$ 的非体积功。实际能拿到多少，要看过程怎么进行。锌片直接插进硫酸铜溶液，一点电功也没有，能量全部成了热；做成电池并且放电放得足够慢，才能接近这个上限。
+@role
+它是化学热力学通向电化学的唯一入口，下一张卡马上用它。
+@end
+
+@node thm-nernst-cell | thm | core | 电动势与吉布斯函数变的关系 ΔrGm = −nFE | deps: thm-max-nonvolume-work bor-electric-work def-faraday def-extent def-emf
+@note 电池反应按所写方程式进行单位反应进度时转移 n mol 电子，则 ΔrGm = −nFE；标准态下 ΔrGm° = −nFE°。
+@motive
+[[thm-max-nonvolume-work]] 说最大非体积功等于 $-\Delta G$，[[def-emf]] 的测量条件恰好是可逆的。把电功用电动势写出来，两头一接就行。
+@stmt
+设电池反应的方程式中转移的电子数为 $n$。在等温等压下，
+$$\rG=-nFE ,\qquad \rGs=-nFE\st .$$
+@proof
+:: **数电荷。** 让电池反应前进一小步 $\d\xi$。按 [[def-extent]]，方程式里每种物质的改变量是计量数乘以 $\d\xi$，电子也一样：有 $n\,\d\xi$ 的电子经过外电路。由 [[def-faraday]]，通过的电荷量是 $\d q=nF\,\d\xi$。
+
+:: **算电功。** 在测量[[def-emf|电动势]]的条件下，两极间的电势差就是 $E$。由 [[bor-electric-work]]，电池对外做的电功是 $E\,\d q=nFE\,\d\xi$。站在系统的立场上，环境对系统做的非体积功是它的相反数：$\delta W_{\mathrm f}=-nFE\,\d\xi$。
+
+:: **用最大功定理。** 电流趋于零时电池处处平衡，过程可逆，[[thm-max-nonvolume-work]] 取等号：$\delta W_{\mathrm f}=\d G$。
+
+:: **换成摩尔反应量。** 第 2 章说过，$\rG$ 是 $G$ 对反应进度的变化率，$\d G=\rG\,\d\xi$。所以
+$$\rG\,\d\xi=-nFE\,\d\xi ,\qquad \rG=-nFE .$$
+步子取得很小，是为了让溶液的组成在这一步里来不及改变，$E$ 才有确定的值。
+
+:: 各物质都处于标准态时，两边同时加上标准态的记号，得到 $\rGs=-nFE\st$。 ∎
+@remark
+$E>0$ 对应 $\rG<0$。电动势为正的电池，它的电池反应正向自发。式中的 $E$ 是按所写电池反应的方向计的：假定反应式里被还原的一方在正极、被氧化的一方在负极。按这个假定得到负值时，$\rG>0$，反应实际逆向进行，真实的正负极与假定的相反。
+
+以铜锌原电池为例，$n=2$，$E\st=1.100\unit{V}$：
+$$\rGs=-2\times96485\unit{C\cdot mol^{-1}}\times1.100\unit{V}=-2.123\times10^{5}\unit{J\cdot mol^{-1}}=-212.3\unit{kJ\cdot mol^{-1}}.$$
+把方程式的系数全部乘以 $2$，$n$ 变成 $4$，$\rGs$ 也变成原来的 $2$ 倍，两者之比 $E\st$ 不变。电动势与方程式的写法无关，$\rGs$ 与写法有关。
+@role
+它是本章的中心。[[thm-nernst]] 靠它把等温方程翻译成伏特，[[form-redox-k]] 靠它把平衡常数翻译成伏特，[[meth-latimer]] 靠它把电势换回能量再相加。
+@end
+
+@box tease 小毒舌
+算 $\rGs$ 时把 $F$ 写成 $96485$、把 $E$ 写成 $1.10$，乘出来二十多万，然后直接在后面写 $\unit{kJ\cdot mol^{-1}}$。库仑乘伏特是焦耳。差一千倍的答案，一个反应放出的能量够把烧杯送上天。
+@/box
+
+## 7.3.3 标准氢电极与标准电极电势 {#s73-standard}
+
+@node mod-double-layer | mod | local | 电极电势的来源：双电层 | deps: def-galvanic-cell
+@note 金属与它的盐溶液接触时，界面两侧带上相反的电荷，形成电势差；单个电极的这个电势差无法测量，只能测两个电极之差。
+@motive
+[[def-galvanic-cell|原电池]]有电动势，说明两个电极的电势不同。每个电极自己的电势是怎么来的？
+@stmt
+把金属插进它的盐溶液，有两个相反的倾向同时存在。金属表面的离子受水分子吸引进入溶液，把电子留在金属上；溶液里的金属离子从金属上得到电子沉积下来。两者达到平衡时，金属表面带一种电荷，紧贴表面的那层溶液带相反的电荷，这个结构叫**双电层**。双电层两侧存在电势差。
+
+金属越活泼，离子进入溶液的倾向越大，留在金属上的电子越多，金属的电势越低。
+@basis
+这是一个定性的模型，用来说明电极电势的来源和高低的趋势。单个电极的电势差没有办法测量：电压表有两根表笔，另一根表笔一接触溶液，就又造出一个新的电极。能测的永远是两个电极的电势之差。
+@role
+既然只能测差值，就需要选一个电极当公共的零点。这就是下一张卡。
+@end
+
+@node def-she | def | main | 标准氢电极 | deps: def-galvanic-cell def-standard-state
+@note 镀铂黑的铂片浸在氢离子活度为 1 的溶液里，通入 100 kPa 的氢气；规定它的电极电势在任何温度下都是 0 V。
+@motive
+[[def-galvanic-cell|原电池]]的电动势只说明两个电极相差多少。要给每个电极单独标一个数，得像海拔以海平面为零点那样，约定一个公共的零点。
+@stmt
+**标准氢电极**的构造是：镀有铂黑的铂片浸在 $\ch{H^+}$ 的活度为 $1$ 的溶液里（近似看作 $c(\ch{H^+})=1\unit{mol\cdot L^{-1}}$），不断通入压力为 $100\unit{kPa}$ 的纯氢气。各物质都处在[[def-standard-state|标准态]]。电极反应是
+$$\ch{2H^+}+2\e^-\rightleftharpoons\ch{H_2}.$$
+**规定**标准氢电极的电极电势在任何温度下都等于零：
+$$\ph\st(\ch{H^+/H_2})=0\unit{V}.$$
+@remark
+这是约定，没有对错，只有方便与否。换一个零点，所有电极电势一起平移，任何两个电极之差不变，而能测量、能用来计算的只有差值。
+
+标准氢电极用起来麻烦，实际工作中常用饱和甘汞电极等作为参比，它们相对于标准氢电极的电势已经精确测定。
+@role
+它是 [[def-electrode-potential]] 的参照物。
+@end
+
+@node def-electrode-potential | def | core | 电极电势与标准电极电势 | deps: def-she def-emf def-redox-couple
+@note 以标准氢电极为负极、待测电极为正极组成电池，这个电池的电动势（带符号）就是待测电极的电极电势；各物质处于标准态时叫标准电极电势 φ°。
+@motive
+有了零点，就可以给每个[[def-redox-couple|电对]]标一个数。
+@stmt
+把[[def-she|标准氢电极]]写在左边，待测电极写在右边，组成电池
+$$\text{标准氢电极}\ \|\ \text{待测电极}.$$
+这个电池的[[def-emf|电动势]]规定为待测电极的**电极电势**，记作 $\ph(\text{氧化型/还原型})$。待测电极实际是正极时取正值，实际是负极时取负值。待测电极中各物质都处于标准态时，这个值叫**标准电极电势**，记作 $\ph\st(\text{氧化型/还原型})$。
+
+铜电极与标准氢电极相连，铜是正极，电动势为 $0.337\unit{V}$，所以 $\ph\st(\ch{Cu^{2+}/Cu})=+0.337\unit{V}$。锌电极与标准氢电极相连，锌是负极，电动势为 $0.763\unit{V}$，所以 $\ph\st(\ch{Zn^{2+}/Zn})=-0.763\unit{V}$。
+
+任意两个电极组成的电池，电动势等于正极的电极电势减去负极的电极电势：
+$$E=\ph_{+}-\ph_{-}.$$
+理由是电势差可以相减。两个电极各自比标准氢电极高出 $\ph_+$ 和 $\ph_-$，它们之间就相差 $\ph_+-\ph_-$。铜锌原电池的 $E\st=0.337-(-0.763)=1.100\unit{V}$。
+
+本章使用的数据列在下表中，温度为 $298\unit{K}$，除注明外均为酸性溶液。电极反应一律写成还原方向。
+
+<div class="tbl"><table>
+<tr><th>电极反应（氧化型 + $n\e^-\rightleftharpoons$ 还原型）</th><th>$\ph\st/\mathrm V$</th></tr>
+<tr><td>$\ch{Na^+}+\e^-\rightleftharpoons\ch{Na}$</td><td>$-2.71$</td></tr>
+<tr><td>$\ch{Mg^{2+}}+2\e^-\rightleftharpoons\ch{Mg}$</td><td>$-2.37$</td></tr>
+<tr><td>$\ch{Al^{3+}}+3\e^-\rightleftharpoons\ch{Al}$</td><td>$-1.66$</td></tr>
+<tr><td>$\ch{Zn^{2+}}+2\e^-\rightleftharpoons\ch{Zn}$</td><td>$-0.763$</td></tr>
+<tr><td>$\ch{2CO_2 + 2H^+}+2\e^-\rightleftharpoons\ch{H_2C_2O_4}$</td><td>$-0.49$</td></tr>
+<tr><td>$\ch{Fe^{2+}}+2\e^-\rightleftharpoons\ch{Fe}$</td><td>$-0.440$</td></tr>
+<tr><td>$\ch{Sn^{2+}}+2\e^-\rightleftharpoons\ch{Sn}$</td><td>$-0.136$</td></tr>
+<tr><td>$\ch{Pb^{2+}}+2\e^-\rightleftharpoons\ch{Pb}$</td><td>$-0.126$</td></tr>
+<tr><td>$\ch{2H^+}+2\e^-\rightleftharpoons\ch{H_2}$</td><td>$0$</td></tr>
+<tr><td>$\ch{S_4O_6^{2-}}+2\e^-\rightleftharpoons\ch{2S_2O_3^{2-}}$</td><td>$0.08$</td></tr>
+<tr><td>$\ch{Cu^{2+}}+\e^-\rightleftharpoons\ch{Cu^+}$</td><td>$0.153$</td></tr>
+<tr><td>$\ch{Sn^{4+}}+2\e^-\rightleftharpoons\ch{Sn^{2+}}$</td><td>$0.154$</td></tr>
+<tr><td>$\ch{AgCl}+\e^-\rightleftharpoons\ch{Ag + Cl^-}$</td><td>$0.2223$</td></tr>
+<tr><td>$\ch{Cu^{2+}}+2\e^-\rightleftharpoons\ch{Cu}$</td><td>$0.337$</td></tr>
+<tr><td>$\ch{O_2 + 2H_2O}+4\e^-\rightleftharpoons\ch{4OH^-}$（碱性）</td><td>$0.401$</td></tr>
+<tr><td>$\ch{Cu^+}+\e^-\rightleftharpoons\ch{Cu}$</td><td>$0.521$</td></tr>
+<tr><td>$\ch{I_2}+2\e^-\rightleftharpoons\ch{2I^-}$</td><td>$0.5355$</td></tr>
+<tr><td>$\ch{O_2 + 2H^+}+2\e^-\rightleftharpoons\ch{H_2O_2}$</td><td>$0.695$</td></tr>
+<tr><td>$\ch{Fe^{3+}}+\e^-\rightleftharpoons\ch{Fe^{2+}}$</td><td>$0.771$</td></tr>
+<tr><td>$\ch{Ag^+}+\e^-\rightleftharpoons\ch{Ag}$</td><td>$0.7996$</td></tr>
+<tr><td>$\ch{Br_2}+2\e^-\rightleftharpoons\ch{2Br^-}$</td><td>$1.066$</td></tr>
+<tr><td>$\ch{O_2 + 4H^+}+4\e^-\rightleftharpoons\ch{2H_2O}$</td><td>$1.229$</td></tr>
+<tr><td>$\ch{MnO_2 + 4H^+}+2\e^-\rightleftharpoons\ch{Mn^{2+} + 2H_2O}$</td><td>$1.23$</td></tr>
+<tr><td>$\ch{Cr_2O_7^{2-} + 14H^+}+6\e^-\rightleftharpoons\ch{2Cr^{3+} + 7H_2O}$</td><td>$1.33$</td></tr>
+<tr><td>$\ch{Cl_2}+2\e^-\rightleftharpoons\ch{2Cl^-}$</td><td>$1.358$</td></tr>
+<tr><td>$\ch{MnO_4^- + 8H^+}+5\e^-\rightleftharpoons\ch{Mn^{2+} + 4H_2O}$</td><td>$1.51$</td></tr>
+<tr><td>$\ch{Ce^{4+}}+\e^-\rightleftharpoons\ch{Ce^{3+}}$</td><td>$1.61$</td></tr>
+<tr><td>$\ch{MnO_4^- + 4H^+}+3\e^-\rightleftharpoons\ch{MnO_2 + 2H_2O}$</td><td>$1.695$</td></tr>
+<tr><td>$\ch{H_2O_2 + 2H^+}+2\e^-\rightleftharpoons\ch{2H_2O}$</td><td>$1.763$</td></tr>
+<tr><td>$\ch{F_2}+2\e^-\rightleftharpoons\ch{2F^-}$</td><td>$2.87$</td></tr>
+</table></div>
+@remark
+不同手册、不同年代的数据在第二、第三位小数上常有出入，例如 $\ph\st(\ch{Cu^{2+}/Cu})$ 有的写 $0.337$，有的写 $0.342$。本章从头到尾用上面这一套。做别处的题时，以题目给的数据为准。
+
+按这里的定义，电极电势对应的总是还原方向的半反应，所以也叫还原电势，这是国际上统一采用的约定。$\ph\st$ 越正，氧化型越容易被还原；$\ph\st$ 越负，还原型越容易被氧化。
+
+**两个记号。** $\varphi$ 是电极电势，属于一个电对，也就是单个电极，量的是它比标准氢电极高多少，后面常带括号注明电对，标准值写 $\varphi\st$。$E$ 是电动势，属于整个电池，等于正极的 $\varphi$ 减去负极的 $\varphi$，标准值写 $E\st$。$\rG=-nFE$ 里的是电动势。答题时单个电极写 $\varphi$，整个电池写 $E$，两个混着写会扣分。
+
+有的书和手册把两样都写成 $E$。对照的办法是看它跟着谁：后面括号里是一个电对，如 $E\st(\ch{Zn^{2+}/Zn})$，或者带下标 $+$、$-$，就是这里的 $\varphi$；说的是一个电池、一个反应，或者写成两项相减，才是电动势。页面设置里也能把电极电势改成写 $E$，改了以后书里的电极电势都显示成 $E$，照这个办法区分。
+@role
+这张表是本章所有计算的数据来源。表里的数越大，氧化型越容易得电子，这个读法在 [[cor-oxidant-strength]] 证明。
+@end
+
+@node prop-electrode-potential-rules | prop | main | 电极电势与半反应的写法无关 | deps: def-electrode-potential thm-nernst-cell
+@note 半反应的系数乘以任何倍数、或者倒过来写成氧化方向，电对的电极电势数值和符号都不变。
+@motive
+$\rH$、$\rG$ 这些量，方程式乘以 $2$ 它们就乘以 $2$，方程式倒过来写它们就变号。初学者很自然地以为电极电势也这样。它不这样。
+@stmt
+对同一个电对，在相同的条件下：
+
+<ul>
+<li>把半反应的系数同乘一个数，电极电势不变。$\ch{Cl_2}+2\e^-\rightleftharpoons\ch{2Cl^-}$ 和 $\tfrac12\ch{Cl_2}+\e^-\rightleftharpoons\ch{Cl^-}$ 的 $\ph\st$ 都是 $1.358\unit{V}$。</li>
+<li>把半反应写成氧化方向，电极电势的数值和符号都不变。$\ch{Zn}\to\ch{Zn^{2+}}+2\e^-$ 对应的仍是 $\ph\st(\ch{Zn^{2+}/Zn})=-0.763\unit{V}$。</li>
+</ul>
+@proof
+:: 按 [[def-electrode-potential]]，电极电势是一个实际装置上量出来的电压：标准氢电极在左，待测电极在右。装置没有变，电压表的读数不会因为我们在纸上换了一种写法而改变。两条结论都由此得出。
+
+:: 第一条还可以用 [[thm-nernst-cell]] 核对。系数乘以 $2$，转移的电子数 $n$ 和 $\rG$ 同时变成 $2$ 倍，$E=-\rG/(nF)$ 不变。 ∎
+@remark
+这说明电极电势是强度性质，像温度、密度那样与物质的多少无关；$\rG$ 是按方程式计的量，与写法有关。两个半反应合并成一个新的半反应时，能直接相加的是 $\rG$，电极电势不能直接相加。[[meth-latimer]] 专门处理这件事。
+@role
+它保证后面查表、代能斯特方程时不必管系数和方向。
+@end
+
+## 7.3.4 能斯特方程 {#s73-nernst}
+
+@node thm-nernst | thm | core | 能斯特方程 | deps: thm-isotherm thm-nernst-cell def-electrode-potential def-reaction-quotient
+@note 电池：E = E° − (RT/nF) lnQ。电极：φ = φ° + (RT/nF) ln(氧化型一侧的活度乘幂 / 还原型一侧的活度乘幂)。
+@motive
+表里的 $\ph\st$ 只管标准态。实际溶液的浓度很少恰好是 $1\unit{mol\cdot L^{-1}}$，这时电极电势是多少？第 2 章遇到过一模一样的问题：$\rGs$ 只管标准态，任意组成下的 $\rG$ 由 [[thm-isotherm]] 给出。把那个式子换成伏特就行了。
+@stmt
+**电池的能斯特方程。** 电池反应转移 $n$ 个电子，[[def-reaction-quotient|反应商]]为 $Q$，则
+$$E=E\st-\frac{RT}{nF}\ln Q .$$
+
+**电极的能斯特方程。** 电对的半反应写成 $a\,\mathrm{Ox}+n\e^-\rightleftharpoons b\,\mathrm{Red}$，则
+$$\ph(\mathrm{Ox/Red})=\ph\st(\mathrm{Ox/Red})+\frac{RT}{nF}\ln\frac{a_{\mathrm{Ox}}^{\,a}}{a_{\mathrm{Red}}^{\,b}} .$$
+活度的取法与反应商相同：溶质取 $c/\cs$，气体取 $p/\ps$，纯固体、纯液体和水取 $1$。半反应里如果还有 $\ch{H^+}$、$\ch{OH^-}$ 等不变价的物质，它们在氧化型一侧就乘进分子，在还原型一侧就乘进分母，各自以计量数为指数。
+@proof
+:: **电池。** 由 [[thm-isotherm]]，$\rG=\rGs+RT\ln Q$。由 [[thm-nernst-cell]]，$\rG=-nFE$，$\rGs=-nFE\st$。代入：
+$$-nFE=-nFE\st+RT\ln Q .$$
+两边除以 $-nF$，得到电池的能斯特方程。
+
+:: **电极。** 按 [[def-electrode-potential]]，电对的电极电势是“标准氢电极在左、待测电极在右”这个电池的电动势。右边发生还原 $a\,\mathrm{Ox}+n\e^-\to b\,\mathrm{Red}$，左边发生氧化 $\tfrac n2\ch{H_2}\to n\ch{H^+}+n\e^-$，电池反应是
+$$a\,\mathrm{Ox}+\tfrac n2\ch{H_2}=b\,\mathrm{Red}+n\ch{H^+}.$$
+
+:: 写出它的[[def-reaction-quotient|反应商]]。标准氢电极里 $\ch{H^+}$ 的活度是 $1$，氢气的分压是 $\ps$，这两项都等于 $1$，只剩下
+$$Q=\frac{a_{\mathrm{Red}}^{\,b}}{a_{\mathrm{Ox}}^{\,a}} .$$
+
+:: 半反应里另有 $\ch{H^+}$、$\ch{OH^-}$ 等物质时，它们原样出现在电池反应里，按反应商的写法进入 $Q$：在还原型一侧的进分子，在氧化型一侧的进分母，指数是各自的计量数。下一步把对数倒过来，它们就落到定理所说的位置上。
+
+:: 这个电池的 $E$ 就是 $\ph(\mathrm{Ox/Red})$，$E\st$ 就是 $\ph\st(\mathrm{Ox/Red})$。代入电池的能斯特方程，再用 $-\ln(x/y)=\ln(y/x)$ 把负号收进对数，得到电极的能斯特方程。 ∎
+@remark
+几个写法的例子：
+
+<div class="tbl"><table>
+<tr><th>半反应</th><th>对数里的式子</th></tr>
+<tr><td>$\ch{Zn^{2+}}+2\e^-\rightleftharpoons\ch{Zn}$</td><td>$c(\ch{Zn^{2+}})$，锌是纯固体</td></tr>
+<tr><td>$\ch{Cl_2}+2\e^-\rightleftharpoons\ch{2Cl^-}$</td><td>$\dfrac{p(\ch{Cl_2})/\ps}{c(\ch{Cl^-})^2}$</td></tr>
+<tr><td>$\ch{AgCl}+\e^-\rightleftharpoons\ch{Ag + Cl^-}$</td><td>$\dfrac{1}{c(\ch{Cl^-})}$，银和氯化银都是纯固体</td></tr>
+<tr><td>$\ch{MnO_4^- + 8H^+}+5\e^-\rightleftharpoons\ch{Mn^{2+} + 4H_2O}$</td><td>$\dfrac{c(\ch{MnO_4^-})\,c(\ch{H^+})^8}{c(\ch{Mn^{2+}})}$，水取 $1$</td></tr>
+<tr><td>$\ch{O_2 + 2H_2O}+4\e^-\rightleftharpoons\ch{4OH^-}$</td><td>$\dfrac{p(\ch{O_2})/\ps}{c(\ch{OH^-})^4}$</td></tr>
+</table></div>
+
+表中的浓度都理解为除以 $\cs$ 以后的数值。第四行里待测电极的 $\ch{H^+}$ 和标准氢电极的 $\ch{H^+}$ 分处两个烧杯，证明中等于 $1$ 的是后者。
+
+两个电极各用一次电极的能斯特方程再相减，结果与直接用电池的能斯特方程相同，因为 $E=\ph_+-\ph_-$ 对标准值和实际值都成立。
+@role
+本章此后所有“条件变了，电势是多少”的问题都由它回答。
+@end
+
+@node form-nernst-298 | form | main | 298 K 时的能斯特方程：系数 0.0592 V | deps: thm-nernst
+@note 298 K 时，φ = φ° + (0.0592 V / n) lg(氧化型一侧 / 还原型一侧)。
+@motive
+实验大多在室温下做，常用对数又比自然对数好算。把 [[thm-nernst]] 里的常数先乘出来。
+@stmt
+$T=298.15\unit{K}$ 时，
+$$\ph(\mathrm{Ox/Red})=\ph\st(\mathrm{Ox/Red})+\frac{0.0592\unit{V}}{n}\lg\frac{c_{\mathrm{Ox}}^{\,a}}{c_{\mathrm{Red}}^{\,b}} ,$$
+电池的形式是 $E=E\st-\dfrac{0.0592\unit{V}}{n}\lg Q$。
+@proof
+:: $\ln x=2.303\lg x$，所以 [[thm-nernst]] 中对数前的系数变成 $2.303RT/(nF)$。代入数值：
+$$\frac{2.303RT}{F}=\frac{2.303\times8.314\unit{J\cdot mol^{-1}\cdot K^{-1}}\times298.15\unit{K}}{96485\unit{C\cdot mol^{-1}}}=0.0592\unit{V}.$$ ∎
+@remark
+$0.0592$ 是 $298.15\unit{K}$ 也就是 $25\,{}^\circ\mathrm{C}$ 下的值，算出来是 $0.05917$。温度取 $298\unit{K}$ 时得 $0.0591$，有的书因此写 $0.0591$，两者只差千分之一。这个系数与热力学温度成正比，温度离室温较远时要按 $2.303RT/F$ 重算。
+
+这里用浓度代替了活度，稀溶液里这样做误差不大。溶液较浓或者有副反应时怎么办，见 [[def-conditional-potential]]。
+@role
+本章的数值计算都用这个形式。
+@end
+
+@node prop-potential-conc | prop | main | 浓度对电极电势的影响 | deps: form-nernst-298
+@note 氧化型浓度增大或还原型浓度减小，电极电势升高；浓度比每变 10 倍，电势只移动 0.0592/n 伏。
+@motive
+先看最简单的情形：只改变电对自身两种形态的浓度。
+@stmt
+对电对 $\mathrm{Ox/Red}$：增大氧化型的浓度或减小还原型的浓度，$\ph$ 升高；反过来 $\ph$ 降低。对数里的比值每改变 $10$ 倍，$\ph$ 改变 $0.0592/n$ 伏。
+@proof
+:: 在 [[form-nernst-298]] 中，氧化型在分子，还原型在分母，$\lg$ 是增函数，所以比值增大时 $\ph$ 升高。比值乘以 $10$，$\lg$ 增加 $1$，$\ph$ 增加 $0.0592/n$ 伏。 ∎
+@remark
+$0.0592\unit{V}$ 是个小数目，表中各电对的 $\ph\st$ 往往相差零点几伏到一两伏。所以单靠把浓度调大调小几倍，很难改变两个电对谁高谁低。要让电势大幅移动，得让某种形态的浓度改变许多个数量级。办得到的途径有三条：$\ch{H^+}$ 以高次幂出现在式子里、某种形态生成沉淀、某种形态生成配合物。下面三张卡各讲一条。
+@role
+它是后面三张卡的共同基础。
+@end
+
+@example 例 4
+$298\unit{K}$ 时，求下列电极的电极电势。(1) $c(\ch{Fe^{3+}})=1.0\unit{mol\cdot L^{-1}}$，$c(\ch{Fe^{2+}})=1.0\times10^{-3}\unit{mol\cdot L^{-1}}$ 的 $\ch{Fe^{3+}/Fe^{2+}}$ 电极；(2) $c(\ch{Zn^{2+}})=0.010\unit{mol\cdot L^{-1}}$ 的 $\ch{Zn^{2+}/Zn}$ 电极。
+@solve
+**怎么想到的**　写出半反应，数出 $n$，认清谁在分子谁在分母，然后代入。
+
+**解**　(1) $\ch{Fe^{3+}}+\e^-\rightleftharpoons\ch{Fe^{2+}}$，$n=1$：
+$$\ph=0.771+0.0592\lg\frac{1.0}{1.0\times10^{-3}}=0.771+0.0592\times3=0.949\unit{V}.$$
+(2) $\ch{Zn^{2+}}+2\e^-\rightleftharpoons\ch{Zn}$，$n=2$，锌是纯固体：
+$$\ph=-0.763+\frac{0.0592}{2}\lg0.010=-0.763-0.0592=-0.822\unit{V}.$$
+
+**回头看**　还原型减少到千分之一，电势升了 $0.18\unit{V}$；氧化型减少到百分之一，电势降了 $0.06\unit{V}$。方向和 [[prop-potential-conc]] 说的一致，幅度都不大。
+@/example
+
+## 7.3.5 酸度、沉淀和配合物怎样改变电极电势 {#s73-factors}
+
+@node prop-potential-acidity | prop | core | 酸度对电极电势的影响 | deps: form-nernst-298 def-ph
+@note 半反应的氧化型一侧有 m 个 H⁺、转移 n 个电子时，其余物质取标准浓度，φ = φ° − 0.0592 (m/n) pH。含氧酸根的氧化能力随酸度降低而明显减弱。
+@motive
+含氧酸根被还原时要脱掉氧原子，[[meth-balance-half-reaction]] 的规则说这需要大量 $\ch{H^+}$。高锰酸根的半反应里有 $8$ 个，重铬酸根有 $14$ 个。它们在能斯特方程里以 $8$ 次方、$14$ 次方出现，酸度稍有变化，电势就动得厉害。
+@stmt
+设半反应为 $\mathrm{Ox}+m\ch{H^+}+n\e^-\rightleftharpoons\mathrm{Red}+\cdots$。除 $\ch{H^+}$ 以外各物质都取标准浓度时，
+$$\ph=\ph\st-0.0592\unit{V}\times\frac mn\,\mathrm{pH}.$$
+pH 每升高 $1$，电势降低 $0.0592\,m/n$ 伏。半反应里没有 $\ch{H^+}$ 的电对，例如 $\ch{Cl_2/Cl^-}$，电势不随 pH 变化。
+@proof
+:: 由 [[form-nernst-298]]，其余物质的浓度都是 $1$ 时，对数里只剩 $c(\ch{H^+})^m$：
+$$\ph=\ph\st+\frac{0.0592}{n}\lg c(\ch{H^+})^m=\ph\st+0.0592\times\frac mn\lg c(\ch{H^+}).$$
+
+:: 由 [[def-ph]]，$\lg c(\ch{H^+})=-\mathrm{pH}$，代入即得。 ∎
+@remark
+<div class="tbl"><table>
+<tr><th>电对</th><th>$m$</th><th>$n$</th><th>$\ph/\mathrm V$</th></tr>
+<tr><td>$\ch{MnO_4^-/Mn^{2+}}$</td><td>$8$</td><td>$5$</td><td>$1.51-0.0947\,\mathrm{pH}$</td></tr>
+<tr><td>$\ch{Cr_2O_7^{2-}/Cr^{3+}}$</td><td>$14$</td><td>$6$</td><td>$1.33-0.138\,\mathrm{pH}$</td></tr>
+<tr><td>$\ch{MnO_2/Mn^{2+}}$</td><td>$4$</td><td>$2$</td><td>$1.23-0.118\,\mathrm{pH}$</td></tr>
+<tr><td>$\ch{O_2/H_2O}$（氧气 $100\unit{kPa}$）</td><td>$4$</td><td>$4$</td><td>$1.229-0.0592\,\mathrm{pH}$</td></tr>
+<tr><td>$\ch{H^+/H_2}$（氢气 $100\unit{kPa}$）</td><td>$2$</td><td>$2$</td><td>$-0.0592\,\mathrm{pH}$</td></tr>
+</table></div>
+
+最后一行里 $\ch{H^+}$ 自己就是氧化型，公式照样适用。中性的水里氢电对的电势是 $-0.0592\times7=-0.414\unit{V}$，比标准态低得多。倒数第二行取 $\mathrm{pH}=14$，得 $1.229-0.0592\times14=0.400\unit{V}$，这时 $c(\ch{OH^-})=1\unit{mol\cdot L^{-1}}$，正是标准电极电势表里碱性溶液中 $\ch{O_2 + 2H_2O}+4\e^-\rightleftharpoons\ch{4OH^-}$ 的 $0.401\unit{V}$。酸性和碱性两种写法说的是同一个电对，两个数是同一条直线上的两个点。
+
+两个电对的电势一旦因为酸度而换了高低，反应的方向就跟着换。[[thm-nernst-cell]] 说电动势为正的电池反应正向自发，而 $E=\ph_+-\ph_-$，所以电势较高的电对充当正极，它的氧化型去氧化电势较低的电对的还原型。下一节把这句话写成定理。
+@role
+它解释了为什么高锰酸钾、重铬酸钾要在酸性溶液里使用。第 7.7 节的高锰酸钾法和重铬酸钾法都以它为依据。
+@end
+
+@example 例 5
+重铬酸钾溶液的 $\mathrm{pH}=3.00$，$c(\ch{Cr_2O_7^{2-}})=c(\ch{Cr^{3+}})=1.0\unit{mol\cdot L^{-1}}$。求 $\ph(\ch{Cr_2O_7^{2-}/Cr^{3+}})$，并与它在标准态下的值、与 $\ph\st(\ch{Br_2/Br^-})$ 比较。
+@solve
+**解**　半反应中 $m=14$，$n=6$：
+$$\ph=1.33-0.0592\times\frac{14}{6}\times3.00=1.33-0.414=0.916\unit{V}.$$
+标准态（$\mathrm{pH}=0$）下是 $1.33\unit{V}$，高于 $\ph\st(\ch{Br_2/Br^-})=1.066\unit{V}$。$\mathrm{pH}=3$ 时降到 $0.916\unit{V}$，低于 $1.066\unit{V}$。
+
+**回头看**　氢离子浓度只降到千分之一，重铬酸根就从“能氧化溴离子”变成了“不能氧化溴离子”。两条线相交在 $\mathrm{pH}=(1.33-1.066)/0.138=1.91$。下面的图把几条线画在一起。
+@/example
+
+<div class="widget" data-w="c7-e-ph" data-title="电极电势随 pH 的变化" data-caption="斜线是三种含氧氧化剂的电极电势，水平线是三种卤素电对的电极电势，除氢离子外各物质都取标准浓度。拖动 pH，看选中的氧化剂落在哪几条水平线之上；圆点是两条线相交的位置。高锰酸根在接近中性时实际的还原产物是二氧化锰，那条斜线在 pH 较高的一段只代表电对本身的电势。pH 高于 4 左右时，1 mol/L 的三价铬离子已经水解沉淀，重铬酸根那条斜线的这一段同样只是公式的外推。"></div>
+
+@node prop-potential-precipitate | prop | main | 生成沉淀对电极电势的影响 | deps: form-nernst-298 def-ksp
+@note 氧化型生成沉淀，电极电势降低；还原型生成沉淀，电极电势升高。例如 φ°(AgX/Ag) = φ°(Ag⁺/Ag) + 0.0592 lg Ksp(AgX)。
+@motive
+往银电极的溶液里加氯化钠，$\ch{Ag^+}$ 几乎全部变成氯化银沉淀，剩下的浓度由 [[def-ksp]] 控制，只有 $10^{-10}$ 的量级。浓度降了十个数量级，电势不可能不动。
+@stmt
+电对中的**氧化型**生成沉淀时，它的浓度降低，电极电势**降低**；**还原型**生成沉淀时，电极电势**升高**。沉淀的溶度积越小，移动越多。
+
+对银和它的难溶盐 $\ch{AgX}$，当 $c(\ch{X^-})=1\unit{mol\cdot L^{-1}}$ 时，
+$$\ph\st(\ch{AgX/Ag})=\ph\st(\ch{Ag^+/Ag})+0.0592\unit{V}\times\lg K_{\mathrm{sp}}\st(\ch{AgX}).$$
+@proof
+:: 溶液里有 $\ch{AgX}$ 固体时，由 [[def-ksp]]，$c(\ch{Ag^+})\,c(\ch{X^-})=K_{\mathrm{sp}}\st$。取 $c(\ch{X^-})=1$，则 $c(\ch{Ag^+})=K_{\mathrm{sp}}\st$。
+
+:: 银电极的电势由溶液中实际的 $c(\ch{Ag^+})$ 决定。由 [[form-nernst-298]]：
+$$\ph(\ch{Ag^+/Ag})=\ph\st(\ch{Ag^+/Ag})+0.0592\lg K_{\mathrm{sp}}\st .$$
+
+:: 此时电极上的物质是银、$\ch{AgX}$ 固体和浓度为 $1$ 的 $\ch{X^-}$，都处在标准态，对应的半反应是 $\ch{AgX}+\e^-\rightleftharpoons\ch{Ag + X^-}$。所以这个电势就是 $\ph\st(\ch{AgX/Ag})$。 ∎
+@remark
+<div class="tbl"><table>
+<tr><th>电对</th><th>$K_{\mathrm{sp}}\st$</th><th>$\ph\st/\mathrm V$</th></tr>
+<tr><td>$\ch{Ag^+/Ag}$</td><td></td><td>$0.7996$</td></tr>
+<tr><td>$\ch{AgCl/Ag}$</td><td>$1.77\times10^{-10}$</td><td>$0.2223$</td></tr>
+<tr><td>$\ch{AgBr/Ag}$</td><td>$5.35\times10^{-13}$</td><td>$0.073$</td></tr>
+<tr><td>$\ch{AgI/Ag}$</td><td>$8.52\times10^{-17}$</td><td>$-0.152$</td></tr>
+</table></div>
+
+溶度积越小，银离子被拿走得越干净，银就越容易失去电子。在碘离子存在时，银电对的电势已经低于氢电对。
+@role
+它把沉淀平衡和氧化还原平衡接在了一起。反过来用，量出电势就能求溶度积，见 [[meth-ksp-from-cell]]。
+@end
+
+@example 例 6
+$\ph\st(\ch{Cu^{2+}/Cu^+})=0.153\unit{V}$，比 $\ph\st(\ch{I_2/I^-})=0.5355\unit{V}$ 低得多，看上去 $\ch{Cu^{2+}}$ 氧化不了 $\ch{I^-}$。可是实验中 $\ch{Cu^{2+}}$ 遇到 $\ch{I^-}$ 立刻生成白色的碘化亚铜沉淀和碘。已知 $K_{\mathrm{sp}}\st(\ch{CuI})=1.27\times10^{-12}$，求 $\ph\st(\ch{Cu^{2+}/CuI})$ 并解释。
+@solve
+**怎么想到的**　这回生成沉淀的是还原型 $\ch{Cu^+}$，它的浓度被压得极低，电势应该升高。
+
+**解**　半反应是 $\ch{Cu^{2+} + I^-}+\e^-\rightleftharpoons\ch{CuI}$。标准态要求 $c(\ch{Cu^{2+}})=c(\ch{I^-})=1$，这时 $c(\ch{Cu^+})=K_{\mathrm{sp}}\st$：
+$$\ph\st(\ch{Cu^{2+}/CuI})=0.153+0.0592\lg\frac{1}{1.27\times10^{-12}}=0.153+0.0592\times11.90=0.857\unit{V}.$$
+$0.857\unit{V}$ 高于 $0.5355\unit{V}$，反应 $\ch{2Cu^{2+} + 4I^-}=\ch{2CuI + I_2}$ 可以进行。
+
+**回头看**　判断时要用实际参加反应的电对。溶液里有碘离子时，铜的电对是 $\ch{Cu^{2+}/CuI}$。第 7.7 节用碘量法测铜，依据就是这个反应。
+@/example
+
+@node prop-potential-complex | prop | main | 生成配合物对电极电势的影响 | deps: form-nernst-298 def-k-standard
+@note 氧化型生成稳定的配离子，电极电势降低；还原型生成稳定的配离子，电极电势升高；两者都生成时看谁更稳定。
+@motive
+让离子浓度大幅下降的另一条途径是生成配离子。配合物在第 8 章才细讲，这里只需要一个事实：金属离子与配体结合成配离子的反应也有[[def-k-standard|标准平衡常数]]，叫稳定常数，记作 $K_{稳}\st$。它越大，游离的金属离子越少。
+@stmt
+电对中的氧化型生成配离子时，电极电势降低；还原型生成配离子时，电极电势升高。
+
+以银氨配离子为例，$\ch{Ag^+ + 2NH_3}\rightleftharpoons\ch{[Ag(NH_3)_2]^+}$，当配离子和氨的浓度都是 $1\unit{mol\cdot L^{-1}}$ 时，
+$$\ph\st(\ch{[Ag(NH_3)_2]^+/Ag})=\ph\st(\ch{Ag^+/Ag})-0.0592\unit{V}\times\lg K_{稳}\st .$$
+@proof
+:: 按[[def-k-standard|平衡常数]]的表达式，$K_{稳}\st=\dfrac{c(\ch{[Ag(NH_3)_2]^+})}{c(\ch{Ag^+})\,c(\ch{NH_3})^2}$。配离子和氨的浓度都取 $1$，得 $c(\ch{Ag^+})=1/K_{稳}\st$。
+
+:: 代入 [[form-nernst-298]]：$\ph=\ph\st(\ch{Ag^+/Ag})+0.0592\lg(1/K_{稳}\st)$，即上式。 ∎
+@remark
+取 $K_{稳}\st=1.12\times10^{7}$，$\ph\st(\ch{[Ag(NH_3)_2]^+/Ag})=0.7996-0.0592\times7.05=0.382\unit{V}$。
+
+氧化型和还原型都生成配离子时，同样的推导给出
+$$\ph\st(\text{配离子电对})=\ph\st(\text{简单离子电对})+\frac{0.0592\unit{V}}{n}\lg\frac{K_{稳}\st(\text{还原型})}{K_{稳}\st(\text{氧化型})}.$$
+例如 $\ch{[Fe(CN)_6]^{3-}}$ 和 $\ch{[Fe(CN)_6]^{4-}}$ 的稳定常数分别取 $1.0\times10^{42}$ 和 $1.0\times10^{35}$，氧化型的配离子更稳定，$\ph\st=0.771+0.0592\lg10^{-7}=0.357\unit{V}$，比简单离子的 $0.771\unit{V}$ 低。
+@role
+第 7.7 节在滴定铁时加磷酸，就是让 $\ch{Fe^{3+}}$ 生成配合物、把铁电对的电势压低。
+@end
+
+@node def-conditional-potential | def | main | 条件电极电势 | deps: form-nernst-298
+@note 在指定介质中，氧化型和还原型的总浓度都是 1 mol·L⁻¹（或两者相等）时的实际电极电势，记作 φ°′；介质一定时它是常数。
+@motive
+前面的计算有两处理想化：用浓度代替活度，并且假定氧化型和还原型都以简单离子存在。实际的分析溶液里常有 $1\unit{mol\cdot L^{-1}}$ 的酸，离子之间的相互作用不能忽略；$\ch{Fe^{3+}}$ 还会与 $\ch{Cl^-}$、$\ch{SO_4^{2-}}$ 结合，游离的只占一部分。每做一道题都去逐项修正太麻烦，分析化学的办法是把修正整个收进常数里。
+@stmt
+设某种形态的活度与它的总浓度成正比：$a_{\mathrm{Ox}}=f_{\mathrm{Ox}}\,c_{\mathrm{Ox}}$，$a_{\mathrm{Red}}=f_{\mathrm{Red}}\,c_{\mathrm{Red}}$。这里 $c$ 是该形态各种存在形式的总浓度，比例系数 $f$ 由介质的种类和浓度决定。$f$ 里装着两样修正。一样是活度系数 $\gamma$，管离子之间的相互作用。另一样是副反应系数 $\alpha$，它等于总浓度除以游离形态的浓度，管这种形态被酸根、配体结合掉了多少。游离形态的浓度是 $c/\alpha$，活度是 $\gamma c/\alpha$，所以 $f=\gamma/\alpha$。代入 [[form-nernst-298]]（以系数都是 $1$ 的半反应为例）：
+$$\ph=\underbrace{\ph\st+\frac{0.0592}{n}\lg\frac{f_{\mathrm{Ox}}}{f_{\mathrm{Red}}}}_{\ph^{\ominus\prime}}+\frac{0.0592}{n}\lg\frac{c_{\mathrm{Ox}}}{c_{\mathrm{Red}}} .$$
+前两项之和叫**条件电极电势**，记作 $\ph^{\ominus\prime}$。于是
+$$\ph=\ph^{\ominus\prime}+\frac{0.0592\unit{V}}{n}\lg\frac{c_{\mathrm{Ox}}}{c_{\mathrm{Red}}} .$$
+$\ph^{\ominus\prime}$ 是在指定介质中，氧化型和还原型的总浓度都是 $1\unit{mol\cdot L^{-1}}$ 时的实际电极电势。半反应里两者系数相同的电对，只要两个总浓度相等就行；系数不同的电对，例如 $\ch{Cr_2O_7^{2-}/Cr^{3+}}$，必须都取 $1\unit{mol\cdot L^{-1}}$。半反应里有 $\ch{H^+}$ 时，$\ch{H^+}$ 的浓度也算介质的一部分，一并收在 $\ph^{\ominus\prime}$ 里。介质确定，它就是常数；换一种介质，它是另一个数。
+@remark
+条件电极电势由实验测定。几个常用的数值：
+
+<div class="tbl"><table>
+<tr><th>电对</th><th>介质</th><th>$\ph^{\ominus\prime}/\mathrm V$</th></tr>
+<tr><td rowspan="4">$\ch{Fe^{3+}/Fe^{2+}}$（$\ph\st=0.771$）</td><td>$1\unit{mol\cdot L^{-1}}\ \ch{HClO_4}$</td><td>$0.75$</td></tr>
+<tr><td>$1\unit{mol\cdot L^{-1}}\ \ch{HCl}$</td><td>$0.70$</td></tr>
+<tr><td>$1\unit{mol\cdot L^{-1}}\ \ch{H_2SO_4}$</td><td>$0.68$</td></tr>
+<tr><td>$1\unit{mol\cdot L^{-1}}\ \ch{HCl}$ + $0.25\unit{mol\cdot L^{-1}}\ \ch{H_3PO_4}$</td><td>$0.51$</td></tr>
+<tr><td rowspan="2">$\ch{Ce^{4+}/Ce^{3+}}$（$\ph\st=1.61$）</td><td>$1\unit{mol\cdot L^{-1}}\ \ch{H_2SO_4}$</td><td>$1.44$</td></tr>
+<tr><td>$1\unit{mol\cdot L^{-1}}\ \ch{HCl}$</td><td>$1.28$</td></tr>
+<tr><td>$\ch{Cr_2O_7^{2-}/Cr^{3+}}$（$\ph\st=1.33$）</td><td>$1\unit{mol\cdot L^{-1}}\ \ch{HCl}$</td><td>$1.00$</td></tr>
+<tr><td>$\ch{Sn^{4+}/Sn^{2+}}$（$\ph\st=0.154$）</td><td>$1\unit{mol\cdot L^{-1}}\ \ch{HCl}$</td><td>$0.14$</td></tr>
+</table></div>
+
+铁电对在高氯酸里几乎不受干扰，在盐酸、硫酸里 $\ch{Fe^{3+}}$ 被阴离子结合掉一部分，电势逐级下降，加了磷酸降得最多。这正是 [[prop-potential-complex]] 的结论。
+
+有条件电极电势可查时就用它，结果更接近实验；查不到时用 $\ph\st$ 近似。
+@role
+第 7.7 节的滴定曲线全部用条件电极电势计算。
+@end
+
+<div class="widget" data-w="c7-drill-nernst" data-title="练手：用能斯特方程算电极电势" data-caption="每次随机出一道题，数据取自本节的标准电极电势表。算完填数，再对照解答。"></div>
+
+@box tease 小毒舌
+高锰酸根的能斯特方程里，把 $\ch{H^+}$ 的浓度写成一次方，或者干脆忘了写。然后得出“酸度对高锰酸钾的氧化能力影响不大”，再去中性溶液里做滴定，得到一锅棕色的二氧化锰。半反应里有几个 $\ch{H^+}$，对数里就是几次方。
+@/box
+
+@summary
+## 本节小结
+
+这一节把第 2 章的热力学换了一套单位。[[thm-max-nonvolume-work]] 说明 $-\Delta G$ 是能拿到的最大非体积功，[[thm-nernst-cell]] 把这份功写成电功，得到 $\rG=-nFE$。[[def-she]] 定下零点，[[def-electrode-potential]] 给每个电对标出 $\ph\st$。等温方程经过同一次翻译变成 [[thm-nernst]]，在 $298\unit{K}$ 下就是带 $0.0592$ 的 [[form-nernst-298]]。
+
+电势随条件怎么变，看对数里谁的浓度变了多少个数量级：[[prop-potential-acidity]]、[[prop-potential-precipitate]]、[[prop-potential-complex]] 是同一个式子的三种用法。实际溶液里的种种修正收进 [[def-conditional-potential]]。
+
+数有了，下一节用它们回答三个问题：反应往哪边走，走多远，以及怎样靠量电压去测一个极小的平衡常数。
+@/summary

@@ -1,0 +1,218 @@
+{
+"5.1": [
+ ["酸碱质子理论", ["def-bronsted", "prop-proton-transfer"]],
+ ["酸碱电子理论", ["def-lewis"]]
+],
+"5.2": [
+ ["解离常数", ["def-kw", "def-ka", "thm-conjugate-pair", "form-dilution-law", "prop-stepwise-ka"]]
+],
+"5.3": [
+ ["分布分数及计算公式", ["def-analytical-conc", "prop-material-balance", "form-distribution-fraction", "form-distribution-polyprotic"]],
+ ["分布曲线", ["prop-distribution-curve"]]
+],
+"5.4": [
+ ["酸碱水溶液pH的计算", ["meth-proton-balance", "form-ph-strong-acid", "form-ph-weak-acid", "form-ph-polyprotic", "form-ph-amphoteric"]]
+],
+"5.5": [
+ ["缓冲原理", ["def-buffer"]],
+ ["缓冲溶液pH的计算", ["form-ph-buffer", "meth-buffer-prep"]],
+ ["缓冲容量和缓冲区间", ["def-buffer-capacity", "form-buffer-capacity", "prop-buffer-range"]]
+],
+"5.6": [
+ ["酸碱指示剂", ["def-acid-base-indicator", "emp-eye-ratio", "prop-indicator-ph-range", "def-mixed-indicator"]]
+],
+"5.7": [
+ ["酸碱滴定曲线", ["def-titration-jump", "form-titration-strong-acid", "meth-indicator-choice", "form-titration-weak-acid"]],
+ ["准确滴定和分步滴定的判据", ["form-endpoint-error-acid", "emp-endpoint-uncertainty", "prop-titration-criterion", "thm-stepwise-acid-titration"]]
+],
+"5.8": [
+ ["酸碱滴定的应用", ["meth-standard-acid-base", "meth-mixed-alkali", "meth-ammonium-nitrogen", "meth-boric-acid-titration"]]
+],
+"6.1": [
+ ["溶度积常数", ["def-solubility-equilibrium", "def-ksp"]],
+ ["溶度积与溶解度的相互换算", ["form-ksp-solubility", "prop-ksp-compare"]],
+ ["溶度积的化学热力学计算", ["form-ksp-gibbs"]],
+ ["溶度积规则", ["thm-ksp-rule"]]
+],
+"6.2": [
+ ["影响难溶电解质溶解度的因素", ["prop-common-ion", "emp-salt-effect-solubility", "form-acid-effect-solubility", "prop-complex-effect-solubility", "prop-redox-effect-solubility"]],
+ ["沉淀的溶解", ["thm-acid-dissolution", "cor-dissolution-ways"]]
+],
+"6.3": [
+ ["沉淀的生成", ["def-complete-precipitation", "meth-precipitation-calc", "form-hydroxide-ph", "form-sulfide-acidity"]],
+ ["分步沉淀", ["meth-fractional-precipitation"]],
+ ["沉淀的转化", ["thm-precipitate-conversion"]]
+],
+"6.4": [
+ ["滴定曲线", ["def-argentometry", "form-precip-titration-curve"]],
+ ["银量法", ["meth-mohr", "meth-volhard", "emp-precipitate-adsorption", "meth-fajans"]],
+ ["重量分析法", ["def-gravimetry", "form-gravimetric-factor", "emp-von-weimarn", "emp-coprecipitation", "meth-precipitation-conditions"]]
+],
+"7.1": [
+ ["氧化和还原", ["law-charge-conservation", "def-redox", "prop-electron-balance", "def-disproportionation", "def-redox-couple"]],
+ ["氧化数", ["def-oxidation-number"]]
+],
+"7.2": [
+ ["氧化数法", ["meth-balance-oxidation-number"]],
+ ["离子电子法", ["meth-balance-half-reaction"]]
+],
+"7.3": [
+ ["原电池", ["def-galvanic-cell", "def-emf"]],
+ ["电极电势", ["mod-double-layer", "def-she", "def-electrode-potential", "prop-electrode-potential-rules", "def-conditional-potential"]],
+ ["能斯特方程", ["thm-nernst", "form-nernst-298", "prop-potential-conc", "prop-potential-acidity", "prop-potential-precipitate"]],
+ ["原电池的电动势与 ΔᵣG 的关系", ["bor-electric-work", "def-faraday", "thm-max-nonvolume-work", "thm-nernst-cell"]]
+],
+"7.4": [
+ ["计算原电池的电动势", ["meth-cell-emf"]],
+ ["判断氧化还原反应进行的方向", ["thm-redox-direction", "cor-oxidant-strength", "prop-acidity-direction"]],
+ ["选择合适的氧化剂和还原剂", ["meth-select-oxidant"]],
+ ["判断氧化还原反应进行的次序", ["prop-redox-order"]],
+ ["判断氧化还原反应进行的程度", ["form-redox-k"]],
+ ["求溶度积常数", ["prop-potential-precipitate", "meth-ksp-from-cell"]]
+],
+"7.5": [
+ ["元素电势图及其应用", ["meth-latimer", "thm-disproportionation"]]
+],
+"7.6": [
+ ["氧化还原反应速率", ["prop-redox-slow"]],
+ ["影响氧化还原反应速率的因素", ["prop-redox-rate-factors", "emp-autocatalysis", "emp-induced-reaction"]]
+],
+"7.7": [
+ ["氧化还原滴定法概述", ["def-conditional-potential", "prop-redox-feasibility"]],
+ ["氧化还原滴定法基本原理", ["meth-redox-titration-curve", "form-equivalence-potential", "prop-redox-jump", "def-redox-indicator", "prop-redox-indicator-range"]],
+ ["氧化还原预处理", ["meth-redox-pretreatment"]],
+ ["氧化还原滴定法的分类及应用示例", ["meth-permanganate", "meth-dichromate", "meth-iodometry", "meth-redox-titration-calc"]]
+],
+"8.1": [
+ ["配位化合物的组成", ["def-coordination-compound", "def-ligand", "def-coordination-number"]],
+ ["配位化合物的定义", ["law-werner-cobalt", "def-coordination-compound"]]
+],
+"8.2": [
+ ["配位化合物的类型", ["def-chelate", "prop-chelate-effect"]],
+ ["配位化合物的命名", ["def-complex-naming"]]
+],
+"8.3": [
+ ["价键理论", ["mod-vb-complex", "def-inner-outer", "bor-magnetic-moment", "meth-magnetic-judge"]],
+ ["晶体场理论", ["mod-crystal-field", "prop-octahedral-splitting", "form-cfse", "thm-high-low-spin", "prop-complex-color"]]
+],
+"8.4": [
+ ["配位平衡常数", ["def-stability-constant"]],
+ ["逐级稳定常数", ["def-stability-constant", "form-complex-distribution"]],
+ ["配合物稳定常数的应用", ["meth-complex-equilibrium-calc", "prop-complex-acid-effect", "prop-complex-precipitation", "prop-complex-redox"]]
+],
+"8.5": [
+ ["配位滴定法概述", ["def-edta", "prop-edta-complex"]],
+ ["配合物的条件稳定常数", ["def-side-reaction", "form-alpha-y-h", "form-alpha-m", "def-conditional-stability"]],
+ ["配位滴定曲线", ["form-edta-titration-curve", "thm-edta-criterion"]],
+ ["配位滴定中酸度的控制", ["form-alpha-y-h", "meth-min-ph"]],
+ ["配位滴定的指示剂", ["def-metal-indicator", "prop-metal-indicator"]],
+ ["配位滴定的方式和应用示例", ["def-titration-modes", "meth-edta-modes", "meth-water-hardness"]],
+ ["提高配位滴定选择性的方法", ["meth-selective-titration"]]
+],
+"9.1": [
+ ["概述", ["def-light-regions", "prop-selective-absorption"]],
+ ["光的吸收定律——朗伯比尔定律", ["def-absorbance", "mod-thin-layer", "thm-lambert-beer", "def-molar-absorptivity", "prop-beer-deviation"]],
+ ["紫外可见分光光度计及测定方法", ["def-spectrophotometer", "meth-calibration-curve", "meth-differential", "meth-multicomponent"]],
+ ["显色反应及其影响因素", ["meth-color-reaction"]],
+ ["紫外可见分光光度法的误差和测量条件的选择", ["prop-beer-deviation", "meth-measurement-conditions", "form-photometric-error"]],
+ ["紫外可见分光光度法应用实例", ["meth-phenanthroline-iron"]]
+],
+"9.2": [
+ ["概述", ["def-potentiometry", "prop-reference-electrode"]],
+ ["离子选择性电极", ["mod-glass-membrane", "form-glass-electrode", "emp-nikolsky"]],
+ ["直接电位法", ["meth-ph-measurement", "meth-direct-potentiometry", "form-standard-addition"]],
+ ["电位滴定法", ["meth-potentiometric-titration"]]
+],
+"9.3": [
+ ["概述", ["prop-aas-principle"]],
+ ["基本原理", ["bor-boltzmann-levels", "prop-aas-principle"]],
+ ["原子吸收分光光度计", ["prop-aas-principle"]],
+ ["定量分析方法", ["meth-aas-quant", "emp-aas-interference", "def-aas-sensitivity"]],
+ ["原子吸收法的特点和应用", ["prop-aas-principle"]]
+],
+"9.4": [
+ ["概述", ["def-partition-coefficient-chrom"]],
+ ["色谱分析法的原理", ["def-partition-coefficient-chrom", "def-retention", "prop-retention-k", "mod-plate-theory", "form-resolution"]],
+ ["色谱定性和定量分析", ["prop-retention-k", "emp-peak-area-response", "meth-chrom-quantitation"]],
+ ["气相色谱仪及气相色谱法的特点", ["def-gas-chromatograph"]],
+ ["高效液相色谱仪及高效液相色谱法的特点", ["def-gas-chromatograph"]]
+],
+"10.1": [
+ ["s区元素通性", ["prop-s-trends", "prop-s-metal-reducing", "prop-lithium-potential", "law-liquid-ammonia", "law-flame-color"]],
+ ["s区元素的重要化合物", ["law-s-oxides", "emp-ionic-potential", "emp-s-solubility", "prop-halide-melting", "prop-carbonate-stability"]],
+ ["碱金属的应用", ["prop-alkali-uses"]]
+],
+"10.2": [
+ ["硼族元素", ["prop-boron-electron-deficiency", "prop-amphoteric-hydroxide", "emp-inert-pair"]],
+ ["碳族元素", ["prop-carbon-allotropes", "prop-carbon-silicon", "law-silicate-garden", "emp-inert-pair", "prop-tin-lead-redox"]],
+ ["氮族元素", ["law-nitrogen-compounds", "prop-nitrate-oxidation", "emp-inert-pair", "law-phosphorus-group"]],
+ ["氧族元素", ["prop-ozone-peroxide", "prop-sulfur-oxidation-states", "prop-sulfur-reagents", "prop-sulfide-colors"]],
+ ["卤素", ["prop-halogen-oxidizing", "prop-halogen-water", "law-hydrogen-halides", "emp-pauling-oxoacid", "prop-chlorine-oxoacids"]]
+],
+"10.3": [
+ ["通性", ["prop-d-block-general", "prop-oxidation-state-acidity"]],
+ ["铬的重要化合物", ["prop-amphoteric-hydroxide", "prop-chromium-redox", "prop-chromium-oxide"]],
+ ["锰的重要化合物", ["meth-latimer", "prop-manganese-oxidation-states", "meth-permanganate"]],
+ ["铁、钴、镍的重要化合物", ["prop-iron-ions", "prop-iron-cobalt-nickel", "prop-ammine-complexes"]]
+],
+"10.4": [
+ ["通性", ["prop-ds-vs-s"]],
+ ["铜族元素", ["prop-copper-oxidation-states", "prop-copper-compounds", "prop-copper-sulfate", "prop-silver-compounds", "prop-ammine-complexes"]],
+ ["锌族元素", ["prop-ammine-complexes", "prop-mercury-oxidation-states", "prop-zinc-group-compounds"]]
+],
+"10.5": [
+ ["f区元素", ["prop-lanthanide-contraction", "prop-lanthanide-oxidation-states", "law-lanthanide-ions"]]
+],
+"10.6": [
+ ["化学元素与人体健康", ["emp-dose-response", "prop-fluorapatite", "prop-heavy-metal-chelation"]]
+],
+"11.1": [
+ ["定性分析进行的条件", ["def-identification-reaction", "prop-identification-conditions"]],
+ ["鉴定反应的灵敏度和选择性", ["def-sensitivity", "meth-improve-selectivity"]],
+ ["空白试验和对照试验", ["meth-blank-control"]],
+ ["分别分析和系统分析", ["def-systematic-analysis"]]
+],
+"11.2": [
+ ["常见阳离子与常用试剂的反应", ["prop-amphoteric-hydroxide", "prop-sulfide-colors", "prop-ammine-complexes", "prop-cation-reagents"]],
+ ["常见阳离子的系统分组", ["def-h2s-system", "meth-two-acid-two-base"]],
+ ["常见阳离子的硫化氢系统分析法", ["prop-hcl-group", "prop-h2s-group", "prop-ammonia-buffer-groups", "meth-group-separation", "prop-cation-tests"]]
+],
+"11.3": [
+ ["阴离子的分析特性", ["prop-anion-features"]],
+ ["分析试液的制备", ["thm-precipitate-conversion", "meth-anion-test-solution"]],
+ ["阴离子的初步试验", ["meth-anion-acid-test", "meth-anion-precipitation-test", "meth-anion-redox-test"]],
+ ["阴离子第Ⅰ组（SO₄²⁻、SO₃²⁻、S₂O₃²⁻、PO₄³⁻、CO₃²⁻）", ["meth-anion-precipitation-test", "prop-anion-tests-precip"]],
+ ["阴离子第Ⅱ组（Cl⁻、Br⁻、I⁻、S²⁻）", ["meth-anion-precipitation-test", "prop-anion-tests-precip", "prop-anion-tests-redox", "meth-halide-mixture"]],
+ ["阴离子第Ⅲ组（NO₃⁻、NO₂⁻、Ac⁻）", ["prop-anion-tests-precip", "prop-anion-tests-redox"]]
+],
+"12.1": [
+ ["无机沉淀剂沉淀分离法", ["form-hydroxide-ph", "form-sulfide-acidity", "meth-hydroxide-separation", "meth-sulfide-separation"]],
+ ["有机沉淀剂沉淀分离法", ["def-chelate", "emp-organic-precipitant"]],
+ ["痕量组分的共沉淀分离和富集", ["emp-coprecipitation", "meth-coprecipitation"]]
+],
+"12.2": [
+ ["萃取分离的基本原理", ["def-extraction", "thm-distribution-law", "def-distribution-ratio", "form-extraction-percent", "form-multiple-extraction"]],
+ ["重要的萃取体系", ["prop-chelate-extraction", "prop-ion-association-extraction"]],
+ ["萃取条件的选择", ["form-distribution-ratio-acid", "def-extraction-separation-factor", "prop-chelate-extraction", "prop-ion-association-extraction"]]
+],
+"12.3": [
+ ["挥发和蒸馏分离法", ["prop-volatility-separation", "meth-volatilization-apps"]]
+],
+"12.4": [
+ ["离子交换树脂的种类和性质", ["def-ion-exchange-resin"]],
+ ["离子交换亲和力", ["prop-ion-exchange-equilibrium", "emp-affinity-order"]],
+ ["离子交换分离操作过程", ["meth-ion-exchange-apps"]],
+ ["离子交换法应用示例", ["meth-ion-exchange-apps", "meth-water-softening"]]
+],
+"12.5": [
+ ["柱层析分离法", ["def-partition-coefficient-chrom", "prop-retention-k", "meth-column-chromatography"]],
+ ["纸层析分离法", ["def-planar-chromatography", "form-rf-k"]],
+ ["薄层色谱分离法", ["def-planar-chromatography", "form-rf-k"]]
+],
+"12.6": [
+ ["超临界流体萃取分离法", ["def-supercritical-fluid-extraction"]],
+ ["毛细管电泳分离法", ["law-electrokinetic", "def-zeta-potential", "prop-capillary-electrophoresis"]],
+ ["固相萃取分离法", ["def-solid-phase-extraction"]],
+ ["膜分离法", ["prop-membrane-separation"]]
+]
+}

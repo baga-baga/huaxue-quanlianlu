@@ -1,0 +1,115 @@
+{
+ "mod-vb-complex": {
+  "ask": "配位数同样是 4，为什么有的是四面体，有的是正方形？",
+  "w": "配体沿杂化轨道伸出的方向靠过来。sp³ 的四个轨道指向四面体顶点；若能空出一个内层 d 轨道，混成的 dsp² 就指向正方形的四角。",
+  "by": {
+   "def-coordination-compound": "指明中心离子和配体",
+   "def-coordination-number": "定下需要几个杂化轨道",
+   "def-coordinate-bond": "一方出孤对，一方出空轨道",
+   "mod-hybridization": "把空轨道混成等同的一组",
+   "prop-sp-types": "sp、sp²、sp³ 各指什么方向"
+  }
+ },
+ "def-inner-outer": {
+  "ask": "为什么要按用了哪层 d 轨道给配合物分类？",
+  "w": "用内层 $(n-1)d$ 轨道成键就得先把那里的电子腾开，常会减少未成对电子，用外层 $nd$ 则不必动，两类的磁性和稳定性因此不同。",
+  "by": {
+   "mod-vb-complex": "给出 sp³d² 和 d²sp³ 两种杂化",
+   "meth-electron-configuration": "写出中心离子有几个 d 电子"
+  }
+ },
+ "bor-magnetic-moment": {
+  "ask": "测一个磁矩，怎么就能数出单电子？",
+  "w": "每个未成对电子的自旋都像一个同样大小的小磁体，成对的互相抵消，所以总磁矩只由未成对电子数 $n$ 决定，量子力学算出为 $\\sqrt{n(n+2)}\\,\\mu_{\\mathrm B}$。",
+  "by": {
+   "bor-quantum-numbers": "每个电子的自旋量子数是 1/2"
+  }
+ },
+ "meth-magnetic-judge": {
+  "ask": "凭磁矩判断内轨外轨，这样做靠得住吗？",
+  "w": "六配位的 $d^4\\sim d^7$ 离子要空出两个内层 d 轨道就必须配对，未成对电子变少是内轨，没变是外轨；四配位的 $d^8$ 同理。其余情形磁矩分不出来。",
+  "by": {
+   "bor-magnetic-moment": "把磁矩换算成未成对电子数",
+   "def-inner-outer": "说明两类的 d 电子怎样安排",
+   "meth-electron-configuration": "数出中心离子的 d 电子",
+   "emp-hund": "数出自由离子的未成对电子"
+  }
+ },
+ "mod-crystal-field": {
+  "ask": "配体又没进 d 轨道，凭什么能把它拉开？",
+  "w": "配体的负电荷排斥 d 电子，五个 d 轨道伸展方向不同，离配体有近有远，受的排斥有大有小，原本相同的能量就分出了高低。",
+  "by": {
+   "def-coordination-compound": "配体围着中心离子排布",
+   "bor-coulomb": "离负电荷越近，排斥能越大",
+   "def-electron-cloud": "五个 d 轨道的伸展方向不同"
+  }
+ },
+ "prop-octahedral-splitting": {
+  "ask": "0.6 和 0.4 这两个数是哪来的？",
+  "w": "两个 $e_g$ 轨道正对配体而升高，三个 $t_{2g}$ 避开配体而降低，平均能量不许变，升降总量相等，$\\Delta_{\\mathrm o}$ 就按 3∶2 分成 0.6 和 0.4。",
+  "by": {
+   "mod-crystal-field": "提供静电图像和重心不变",
+   "def-electron-cloud": "哪些瓣沿轴，哪些夹在轴间",
+   "bor-coulomb": "正对配体的轨道能量更高"
+  }
+ },
+ "def-pairing-energy": {
+  "ask": "两个电子住同一个轨道，为什么要多付能量？",
+  "w": "同一轨道里的两个电子离得近，静电排斥更大，又失去了自旋平行的好处，把这份代价单独记作 $P$，才好和分裂能比大小。",
+  "by": {
+   "emp-hund": "自旋平行分占轨道更稳定",
+   "bor-coulomb": "两个电子靠近，排斥增大"
+  }
+ },
+ "form-cfse": {
+  "ask": "稳定化能的式子里，为什么还要加一项成对能？",
+  "w": "电子落进 $t_{2g}$ 每个省 $0.4\\Delta_{\\mathrm o}$，进 $e_g$ 每个赔 $0.6\\Delta_{\\mathrm o}$，而挤在低处会比球形场多出几对电子，每多一对要付 $P$，三笔合起来才是净账。",
+  "by": {
+   "prop-octahedral-splitting": "给出两组轨道各自的能量",
+   "def-pairing-energy": "给出每多一对电子的代价"
+  }
+ },
+ "thm-high-low-spin": {
+  "ask": "电子怎么知道该往上爬还是挤着配对？",
+  "w": "电子总取总能量最低的排布，上一级台阶付 $\\Delta_{\\mathrm o}$，配一对付 $P$，哪样便宜就选哪样，$d^4\\sim d^7$ 算下来都只需比较这两个数。",
+  "by": {
+   "form-cfse": "算出两种排布的能量差",
+   "def-ground-state": "体系取能量最低的排布"
+  }
+ },
+ "emp-spectrochemical-series": {
+  "ask": "这个配体顺序是谁排的，凭什么信？",
+  "w": "固定中心离子、逐个更换配体测吸收光谱，吸收峰的波数给出分裂能，再按大小排队；它是经验顺序，相邻配体的先后可能因中心离子而略有变动。",
+  "by": {
+   "prop-octahedral-splitting": "定义了被测量的分裂能"
+  }
+ },
+ "prop-tetrahedral-splitting": {
+  "ask": "换成四面体，高低次序怎么就翻过来了？",
+  "w": "四个配体不在坐标轴上，离夹在轴间的 $t_2$ 更近、离沿轴的 $e$ 更远，所以 $t_2$ 升高；配体少又都不正对轨道，分裂只有八面体的约 $4/9$。",
+  "by": {
+   "mod-crystal-field": "提供静电图像和重心不变",
+   "prop-octahedral-splitting": "作对照，解能量的办法相同",
+   "def-electron-cloud": "给出两组轨道瓣的朝向",
+   "bor-coulomb": "离配体近的一组能量高",
+   "def-pairing-energy": "和小的分裂能比，得高自旋",
+   "thm-high-low-spin": "提供分裂能与成对能的比法"
+  }
+ },
+ "emp-complementary-color": {
+  "ask": "明明吸收的是黄光，溶液怎么是蓝的？",
+  "w": "被吸收的光不再透出来，进眼睛的是白光剩下的部分，颜色视觉实验测出去掉黄光后看到蓝色，这样的一对颜色互为补色。",
+  "by": {
+   "bor-photon": "波长与光子能量一一对应"
+  }
+ },
+ "prop-complex-color": {
+  "ask": "同是金属离子，为什么铜的有色、锌的无色？",
+  "w": "$\\ch{Cu^{2+}}$ 的 d 轨道有空位，电子能吸收能量等于分裂能的可见光跳上去，$\\ch{Zn^{2+}}$ 的 d 轨道全满，无处可跳，可见光全部通过。",
+  "by": {
+   "prop-octahedral-splitting": "提供电子要跨过的能量间隙",
+   "bor-photon": "把间隙换算成光的波长",
+   "emp-complementary-color": "把吸收波长翻译成颜色"
+  }
+ }
+}

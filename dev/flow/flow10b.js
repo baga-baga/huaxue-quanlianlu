@@ -1,0 +1,16 @@
+// 整趟走一遍：选中对调过的表里一行、拆成几行的公式 → 点“问一句” → 提问页上的原文 → 问 → 点回到原处 → 闪在那一行
+const { open, BASE, W, goSec, toEnd, sleep } = require('./util.js'), stub = require('../claude-stub.js').src({ text: '最低 pH 是能准确滴定的下限。' });
+(async () => {
+  for (const [id, node, what, dark] of [['s85-titration', 'meth-min-ph', 'row', false], ['s61-ksp', 'def-ksp', 'disp', true]]) {
+    const a = await open(BASE + '#' + id, { w: 360, h: 760, touch: true, dark, dpr: 1.5, stub }); await goSec(a.p, id); await toEnd(a.p);
+    const pick = () => a.p.evaluate(([node, what]) => { const n = document.getElementById(node); return what === 'row' ? [...n.querySelectorAll('.tbl tr')].find(r => /Fe/.test(r.textContent) && /1\.2/.test(r.textContent)) : [...n.querySelectorAll('.katex-display')].find(e => e._one); }, [node, what]);
+    await a.p.evaluate(([node, what]) => { const n = document.getElementById(node); const e = window.__e = what === 'row' ? [...n.querySelectorAll('.tbl tr')].find(r => /Fe/.test(r.textContent) && /1\.2/.test(r.textContent)) : [...n.querySelectorAll('.katex-display')].find(e => e._one); e.scrollIntoView({ block: 'center' }); }, [node, what]); await sleep(1500);
+    await a.p.evaluate(() => { const r = document.createRange(); r.selectNodeContents(window.__e); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }); await sleep(700); await a.p.screenshot({ path: `${W}/flow10${process.env.TAG || ''}-${node}-1.png` });
+    await a.p.evaluate(() => document.querySelector('#s-book .pill').click()); await sleep(2500); await a.p.screenshot({ path: `${W}/flow10${process.env.TAG || ''}-${node}-2.png` });
+    const st = await a.p.evaluate(() => ({ h: location.hash, scr: document.documentElement.dataset.scr, ta: [...document.querySelectorAll('#s-ask textarea')].map(t => t.value.slice(0, 80)), btn: [...document.querySelectorAll('#s-ask button, #s-ask a')].filter(b => b.offsetParent).map(b => (b.dataset.a || '') + ':' + b.textContent.trim().slice(0, 14)).slice(0, 24) })); console.log(node, JSON.stringify(st));
+    await a.p.evaluate(() => { const t = document.querySelector('#s-ask textarea'); if (t) { t.value = '这个数怎么来的'; t.dispatchEvent(new Event('input', { bubbles: true })); } }); await sleep(300);
+    const sent = await a.p.evaluate(() => { const b = document.querySelector('#s-ask .send'); b.click(); return b.getAttribute('aria-label'); }); await sleep(2500); console.log('按了', sent); await a.p.screenshot({ path: `${W}/flow10${process.env.TAG || ''}-${node}-3.png` });
+    const src = await a.p.evaluate(() => { const b = [...document.querySelectorAll('#s-ask [data-a="src"]')].filter(b => b.offsetParent).pop(); if (!b) return null; b.click(); return b.textContent.trim().slice(0, 40); }); await sleep(700); await a.p.screenshot({ path: `${W}/flow10${process.env.TAG || ''}-${node}-4.png` }); await sleep(1500);
+    console.log('点了', src, JSON.stringify(await a.p.evaluate(() => ({ h: location.hash, hit: [...document.querySelectorAll('#s-book .hit')].map(e => e.tagName + ' ' + e.textContent.slice(0, 30)), y: Math.round(window.__e.getBoundingClientRect().top), on: window.__e.isConnected })))); if (a.errs.length) console.log('报错', a.errs.slice(0, 3)); await a.b.close();
+  }
+})();

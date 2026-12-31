@@ -1,0 +1,7 @@
+{
+ "def-significant-figures": {"ask": "末尾多写一个 0，有什么要紧？", "w": "约定只有最后一位不确定，所以写到哪一位就等于声明量到了哪一位；多写一个 0，就是把误差谎报成原来的十分之一。", "by": {"def-error": "把位数对应到绝对和相对误差"}},
+ "meth-rounding": {"ask": "四舍五入用得好好的，为什么要改成五成双？", "w": "1 到 4 舍去的误差恰好与 9 到 6 进位的误差抵消，5 没有配对，逢 5 必进就总是偏高；看前一位奇偶，进和舍各占一半，偏差才消掉。", "by": {"def-significant-figures": "规定要保留到哪一位"}},
+ "prop-sigfig-addition": {"ask": "加减法为什么不数有效数字，只看小数点后几位？", "w": "相加减时各数的绝对误差直接相加，小数位数最少的那个误差最大，和在它的末位就已经不准，再往后写没有意义。", "by": {"prop-propagation-systematic": "和差的绝对误差逐项相加", "def-significant-figures": "末位有正负 1 的不确定性"}},
+ "prop-sigfig-multiplication": {"ask": "到了乘除法，怎么又改成数有效数字了？", "w": "相乘除时传递的是相对误差，而有效数字的位数正好标出相对误差的数量级，位数最少的那个因子误差最大，结果不可能比它更准。", "by": {"prop-propagation-systematic": "积商的相对误差逐项相加", "def-significant-figures": "由位数读出相对误差的大小"}},
+ "prop-sigfig-log": {"ask": "pH 小数点前面的数字凭什么不算？", "w": "$x=a\\times10^n$ 取对数得 $n+\\lg a$，整数部分只记下准确的方次 $n$，测量得到的数字 $a$ 全在小数部分里，所以只数小数位。", "by": {"prop-propagation-systematic": "把真数的相对误差变成对数的绝对误差", "def-significant-figures": "规定哪些数字算有效"}}
+}

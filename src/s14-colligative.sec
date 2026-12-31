@@ -1,0 +1,423 @@
+@section s14-colligative | line 1 | num 1.4 | title 稀溶液的通性：只数粒子，不问是谁 | short 1.4 稀溶液的通性
+
+@intro
+### 这一节在全图里的位置
+
+这是第 1 章的重头。往水里溶进一点难挥发的溶质，水的四样性质会跟着变：蒸气压下降，沸点升高，凝固点降低，隔着半透膜出现渗透压。奇怪的地方在于，这四样变化的大小只看溶进去多少个粒子，不看溶进去的是蔗糖、尿素还是甘油。
+
+四样变化有同一个源头：蒸气压下降。这一节从 [[law-raoult]] 这条实验定律出发，后面三样尽量一步步推出来。课本对沸点升高和凝固点降低的公式只给了结论，这里用蒸气压曲线补上了推导，补的部分有“书外补充”标记。渗透压的公式在这个层次推不出来，老实标成实验定律。
+
+@chain def-vapor-pressure law-raoult cor-vapor-lowering prop-bp-fp-shift form-bp-fp-shift def-osmotic-pressure law-vant-hoff-osmotic
+
+**本节你会拿到**
+
+<ul>
+<li>拉乌尔定律和蒸气压下降 $\Delta p=p^{*}x_{\mathrm B}$。</li>
+<li>沸点为什么升高、凝固点为什么降低，以及 $\Delta T_{\mathrm b}=K_{\mathrm b}b_{\mathrm B}$、$\Delta T_{\mathrm f}=K_{\mathrm f}b_{\mathrm B}$ 的来历。</li>
+<li>用凝固点降低和渗透压测摩尔质量的办法。</li>
+<li>渗透压 $\Pi=cRT$，等渗溶液的判断，以及这些公式碰到电解质（范特霍夫因子 $i$）和浓溶液时还剩多少可用。</li>
+</ul>
+@/intro
+
+@node def-colligative | def | main | 稀溶液的依数性
+@note 只取决于溶质粒子的数目、与溶质本性无关的性质叫依数性，共四个：蒸气压下降、沸点升高、凝固点降低、渗透压。
+@motive
+溶液的颜色、导电性、相对密度、酸碱性都跟溶质是什么有关。可是有一类性质很特别：同样多的水里溶进同样摩尔数的蔗糖、尿素或者甘油，凝固点降低得一样多。这类性质需要一个名字，也需要划清它管的范围。
+@stmt
+稀溶液的某些性质只取决于一定量溶剂中溶质粒子的数目，与溶质的本性无关，这类性质叫**依数性**，也叫稀溶液的通性。它包括蒸气压下降、沸点升高、凝固点降低和渗透压。
+
+这一节的定量关系针对的是**难挥发非电解质的稀溶液**，通常指 $b_{\mathrm B}<0.2\unit{mol\cdot kg^{-1}}$。
+@remark
+三个限定词各管一件事。“难挥发”保证蒸气全部来自溶剂；“非电解质”保证一个溶质分子就是一个粒子；“稀”保证溶质粒子之间离得远，彼此没有影响。少了哪一条会怎样，见本节最后的 [[emp-colligative-electrolyte]]。
+@role
+下面按课本的顺序讲四种依数性，[[law-raoult]] 是起点。
+@end
+
+## 1.4.1 溶液的蒸气压下降 {#s14-vapor}
+
+@node law-raoult | law | core | 拉乌尔定律 | deps: def-vapor-pressure def-mole-fraction
+@note 一定温度下，难挥发非电解质稀溶液的蒸气压等于纯溶剂的蒸气压乘以溶剂的摩尔分数：p = p*·x(A)。
+@motive
+把一杯纯水和一杯糖水一起罩在密闭的玻璃罩里，放上几天，纯水那杯变少了，糖水那杯变多了。水自己从纯水那边蒸发，跑到糖水那边凝结。这说明糖水上方水蒸气的压力比纯水上方的低。低多少，需要一条定量的规律。
+@stmt
+在一定温度下，难挥发非电解质稀溶液的蒸气压 $p$，等于纯溶剂的[[def-vapor-pressure|饱和蒸气压]] $p^{*}$ 乘以溶液中溶剂 A 的[[def-mole-fraction|摩尔分数]]：
+$$p=p^{*}x_{\mathrm A}.$$
+课本写的是蒸气压下降值 $\Delta p=p^{*}x_{\mathrm B}$（式 1-12），也叫拉乌尔定律。两种写法等价，换算见下一张卡 [[cor-vapor-lowering]]。
+@basis
+拉乌尔在 1887 年前后由大量测量总结出这条规律。溶液越稀，它越准。
+
+可以这样理解它。纯溶剂的液面全是溶剂分子。溶进难挥发的溶质以后，液面上有一部分位置被溶质粒子占着，单位时间里逸出的溶剂分子变少，比例大致就是溶剂分子占全部粒子的份额 $x_{\mathrm A}$。蒸气里只有溶剂分子，凝结的快慢仍然只跟蒸气的压力成正比。蒸发慢了，蒸气压要低一些，凝结才会和它重新相等。
+
+这个图像只帮助记忆，算不上推导。更到位的说法要等第 2 章：溶剂和溶质混在一起以后排法变多，熵变大，溶剂离开溶液的倾向因此变小，[[thm-gm-pressure]] 给出了说这件事的语言。在这里它是实验定律。
+@remark
+溶质如果自己也容易挥发，比如乙醇，蒸气里就有两种分子，溶液的总蒸气压可能比纯水还高，上面的式子只能用来算水的那一份分压。
+@role
+[[cor-vapor-lowering]] 把它改写成蒸气压下降的形式。本节其余的结论都从那里长出来。
+@end
+
+@node cor-vapor-lowering | cor | main | 蒸气压下降与溶质的浓度成正比 | deps: law-raoult def-mole-fraction def-molality form-conc-convert
+@note Δp = p*·x(B)；稀溶液里 Δp ≈ p*·M(A)·b(B)。式子里没有任何一个量属于溶质，所以它只数粒子。
+@motive
+拉乌尔定律里出现的是溶剂的摩尔分数。实际关心的是“蒸气压降了多少”，以及它和溶质的浓度是什么关系。
+@stmt
+难挥发非电解质稀溶液的蒸气压下降
+$$\Delta p=p^{*}-p=p^{*}x_{\mathrm B},$$
+其中 $x_{\mathrm B}$ 是溶质的摩尔分数。溶液很稀时，
+$$\Delta p\approx p^{*}M_{\mathrm A}\,b_{\mathrm B}=K\,b_{\mathrm B},$$
+$K=p^{*}M_{\mathrm A}$ 在一定温度下只由溶剂决定。$b_{\mathrm B}$ 用 $\unit{mol\cdot kg^{-1}}$，$M_{\mathrm A}$ 就要用 $\unit{kg\cdot mol^{-1}}$；$M_{\mathrm A}$ 若按 $\unit{g\cdot mol^{-1}}$ 代数值，要写成 $K=p^{*}M_{\mathrm A}/1000$。$p^{*}$ 用 $\unit{kPa}$ 时 $K$ 的单位是 $\unit{kPa\cdot kg\cdot mol^{-1}}$。
+@proof
+:: 溶液里只有溶剂 A 和溶质 B，由 [[def-mole-fraction]]，$x_{\mathrm A}=1-x_{\mathrm B}$。代入 [[law-raoult]]：$p=p^{*}(1-x_{\mathrm B})$，所以 $\Delta p=p^{*}-p=p^{*}x_{\mathrm B}$。
+
+:: 由 [[form-conc-convert]] 的第三式，稀溶液中 $x_{\mathrm B}\approx b_{\mathrm B}M_{\mathrm A}$，$b_{\mathrm B}$ 是[[def-molality|质量摩尔浓度]]。代入上式，$\Delta p\approx p^{*}M_{\mathrm A}b_{\mathrm B}$。∎
+@remark
+两个式子的右边只有纯溶剂的蒸气压、溶剂的摩尔质量和溶质粒子的相对数目，没有溶质的任何“个性”。依数性这个名字的根据就在这里。
+
+这个下降量很小。$25\,{}^\circ\mathrm{C}$ 时水的 $p^{*}=3.17\unit{kPa}$，$K=3.17\times0.018\,02=0.057\unit{kPa\cdot kg\cdot mol^{-1}}$。$1\unit{mol\cdot kg^{-1}}$ 的溶液只让蒸气压降低 $57\unit{Pa}$，不到 $2\%$（不作近似是 $56\unit{Pa}$）。直接测它不容易，但它会带动沸点和凝固点移动，那两样好测得多。
+@role
+[[prop-bp-fp-shift]] 用它说明沸点和凝固点为什么移动，[[def-osmotic-pressure]] 用它判断渗透的方向。
+@end
+
+## 1.4.2 溶液的沸点升高与凝固点降低 {#s14-bp-fp}
+
+@node def-boiling-freezing | def | main | 沸点和凝固点 | deps: def-vapor-pressure
+@note 沸点是液体的蒸气压等于外界压力时的温度；凝固点是液体和它的固体蒸气压相等、可以共存的温度。
+@motive
+要把沸点、凝固点和蒸气压下降连起来，得先用蒸气压的语言把这两个温度重新说一遍。
+@stmt
+液体的[[def-vapor-pressure|蒸气压]]等于外界压力时的温度叫**沸点**。外压为 $101.325\unit{kPa}$（课本取 $101.3\unit{kPa}$）时的沸点叫正常沸点，水的正常沸点是 $100\,{}^\circ\mathrm{C}$。
+
+液体和它的固体能够平衡共存的温度叫**凝固点**。在这个温度，液体的蒸气压和固体的蒸气压相等。水在 $0\,{}^\circ\mathrm{C}$ 凝固，这时水和冰的蒸气压都是 $611\unit{Pa}$。
+@intuition
+**沸点。**沸腾是液体内部冒出蒸气泡。泡里的压力就是这个温度下的饱和蒸气压。它顶不住外面的压力，泡就被压瘪；它等于外压，泡才能长大浮上来。
+
+**凝固点。**把冰和水放进同一个密闭容器，它们共用上方的水蒸气。如果水的蒸气压比冰高，水蒸气对冰来说是过饱和的，会不断在冰面上凝结，水则不断蒸发去补，结果是水变成冰。反过来冰的蒸气压更高，冰就变成水。只有两者的蒸气压相等，冰和水才能相安无事。
+
+实测数据印证了这一点。$0\,{}^\circ\mathrm{C}$ 以下，冰的蒸气压总是低于同温度的过冷水，所以过冷水迟早要结冰。
+
+<div class="tbl"><table>
+<tr><th>$t/{}^\circ\mathrm{C}$</th><th>$0$</th><th>$-1$</th><th>$-5$</th><th>$-10$</th><th>$-15$</th></tr>
+<tr><td>冰的蒸气压 / Pa</td><td>611</td><td>562</td><td>402</td><td>260</td><td>165</td></tr>
+<tr><td>过冷水的蒸气压 / Pa</td><td>611</td><td>568</td><td>422</td><td>287</td><td>191</td></tr>
+</table></div>
+
+从表里还能看出，温度下降时冰的蒸气压掉得比水快，也就是说冰的蒸气压曲线比水的更陡。原因是冰变成蒸气比水变成蒸气多吸一份熔化热，蒸气压对温度更敏感。下一张卡要用到这一点。
+@remark
+@added
+这两条曲线是水的相图上的两条线：水的蒸气压曲线是液、气两相的分界，冰的蒸气压曲线是固、气两相的分界。两线的交点叫三相点，冰、水、水蒸气在这里三相共存，精确位置是 $0.01\,{}^\circ\mathrm{C}$、$611.7\unit{Pa}$。平常说的 $0\,{}^\circ\mathrm{C}$ 是 $101.325\unit{kPa}$ 的空气里、溶有空气的水结冰的温度，比三相点低 $0.01\unit{K}$。本节的计算不区分这两个温度。
+@/added
+@role
+[[prop-bp-fp-shift]] 把这两个定义和蒸气压下降接起来。
+@end
+
+@node prop-bp-fp-shift | prop | core | 溶液的沸点升高、凝固点降低 | deps: cor-vapor-lowering def-boiling-freezing def-vapor-pressure
+@note 难挥发溶质把溶液的蒸气压曲线整体压低。要更高的温度蒸气压才追得上外压，所以沸点升高；要更低的温度才能和冰的蒸气压相等，所以凝固点降低。
+@motive
+海水比淡水难结冰，煮饺子的汤比清水烫。这两件事看上去一冷一热，其实是同一个原因造成的。
+@stmt
+难挥发非电解质的稀溶液，沸点高于纯溶剂的沸点，凝固点低于纯溶剂的凝固点。后一句的前提是凝固时析出的固体是纯溶剂。
+@idea
+把纯溶剂、溶液、固态溶剂三条蒸气压随温度变化的曲线画在一张图上，沸点和凝固点都是图上的交点，看交点往哪边挪。课本图 1-2 就是这张图：$AA'$ 是水，$BB'$ 是溶液，$AC$ 是冰。$A$ 点对应水的凝固点，$B$ 点对应溶液的凝固点。
+@proof
+:: **溶液的曲线在纯溶剂的下方。**由 [[cor-vapor-lowering]]，任何温度下溶液的蒸气压都比纯溶剂低 $p^{*}x_{\mathrm B}$。
+
+:: **沸点。**在纯溶剂的沸点 $T_{\mathrm b}^{*}$，纯溶剂的蒸气压刚好等于外压，溶液的蒸气压还差一截。蒸气压随温度升高而增大（[[def-vapor-pressure]]），所以要继续升温，溶液的蒸气压才能达到外压。按 [[def-boiling-freezing]]，溶液的沸点 $T_{\mathrm b}>T_{\mathrm b}^{*}$。
+
+:: **凝固点。**析出的固体是纯溶剂，溶质没有进到固体里去，所以固体的蒸气压曲线不受溶质影响。在纯溶剂的凝固点 $T_{\mathrm f}^{*}$，固体和纯溶剂的蒸气压相等，溶液的蒸气压比它们低。这时固体的蒸气压高于溶液，固体会不断转到溶液里去，两者不能共存。
+
+:: 往下降温，固体和溶液的蒸气压都减小，但固体的曲线更陡，减小得更快。降到某个温度 $T_{\mathrm f}$，固体的蒸气压追平溶液，两者才能共存。所以 $T_{\mathrm f}<T_{\mathrm f}^{*}$。∎
+@remark
+凝固点降低不要求溶质难挥发。乙醇水溶液的沸点比水低，凝固点照样比水低，因为析出的冰里没有乙醇，上面关于凝固点的两步原样成立。
+
+溶液的沸点、凝固点指的是刚开始沸腾、刚开始析出固态溶剂时的温度。溶剂一边蒸发或结冰，剩下的溶液一边变浓，沸点继续升高，凝固点继续降低，到溶液饱和、溶质跟着一起析出才停住。纯溶剂在沸腾和凝固的过程中温度不变。
+@role
+[[form-bp-fp-shift]] 把“升高”“降低”算成数。
+@end
+
+<div class="widget" data-w="c1-vapor-curves" data-title="三条蒸气压曲线：交点往哪边挪" data-caption="蓝线是纯水的蒸气压，红线是溶液的，绿线是冰的；0 ℃ 以下的蓝色虚线是过冷水。拖动浓度，红线整体下移。凝固点是红线和绿线的交点，沸点是红线碰到 101.325 kPa 那条水平虚线的地方。图按拉乌尔定律画，浓度大了以后交点读数和 K·b 开始分开，可以看到直线近似的适用范围。"></div>
+
+@node form-bp-fp-shift | form | core | ΔTb = Kb·b 与 ΔTf = Kf·b | deps: prop-bp-fp-shift cor-vapor-lowering law-raoult
+@note 稀溶液的沸点升高和凝固点降低都与溶质的质量摩尔浓度成正比，比例常数只由溶剂决定。水的 Kb = 0.512、Kf = 1.86 K·kg·mol⁻¹。
+@motive
+知道方向还不够。防冻液要加多少才能扛住零下二十度，测一个未知物的摩尔质量要读准到多少度，都需要定量的关系。
+@stmt
+难挥发非电解质稀溶液的沸点升高和凝固点降低分别为
+$$\begin{aligned}\Delta T_{\mathrm b}&=T_{\mathrm b}-T_{\mathrm b}^{*}=K_{\mathrm b}\,b_{\mathrm B},\\ \Delta T_{\mathrm f}&=T_{\mathrm f}^{*}-T_{\mathrm f}=K_{\mathrm f}\,b_{\mathrm B}.\end{aligned}$$
+$K_{\mathrm b}$ 叫沸点升高常数，$K_{\mathrm f}$ 叫凝固点降低常数，单位都是 $\unit{K\cdot kg\cdot mol^{-1}}$，数值只取决于溶剂。课本的叫法是质量摩尔沸点升高常数和凝固点下降常数。
+
+<div class="tbl"><table>
+<tr><th>溶剂</th><th>水</th><th>苯</th><th>醋酸</th><th>氯仿</th><th>乙醇</th><th>乙醚</th></tr>
+<tr><td>$K_{\mathrm b}$</td><td>0.512</td><td>2.53</td><td>3.07</td><td>3.63</td><td>1.22</td><td>2.02</td></tr>
+<tr><td>$K_{\mathrm f}$</td><td>1.86</td><td>5.12</td><td>3.9</td><td></td><td></td><td></td></tr>
+</table></div>
+
+课本表 1-4 把 $2.02$ 那一行的溶剂印成“乙酸”。乙酸就是醋酸，同一张表里已经有了，$K_{\mathrm b}=3.07$；$2.02$ 是乙醚的数。
+@idea
+稀溶液的沸点和凝固点只挪动零点几度到一两度。在这么窄的温度范围里，蒸气压曲线可以当成直线，交点的位置就能用斜率算出来。
+@proof
+@added
+:: **沸点。**设纯溶剂的蒸气压曲线在 $T_{\mathrm b}^{*}$ 处的斜率为 $s$，外压为 $p_{\text{外}}$。在 $T_{\mathrm b}^{*}$ 附近，纯溶剂的蒸气压近似为 $p_{\text{外}}+s\,(T-T_{\mathrm b}^{*})$。由 [[law-raoult]]，溶液的蒸气压是它的 $(1-x_{\mathrm B})$ 倍。溶液在 $T_{\mathrm b}^{*}+\Delta T_{\mathrm b}$ 沸腾，这时它的蒸气压等于外压：
+$$(p_{\text{外}}+s\,\Delta T_{\mathrm b})(1-x_{\mathrm B})=p_{\text{外}}.$$
+展开得 $s\,\Delta T_{\mathrm b}(1-x_{\mathrm B})=p_{\text{外}}x_{\mathrm B}$。稀溶液里 $1-x_{\mathrm B}\approx1$，于是
+$$\Delta T_{\mathrm b}=\frac{p_{\text{外}}\,x_{\mathrm B}}{s}.$$
+
+:: 用 [[cor-vapor-lowering]] 里的 $x_{\mathrm B}\approx M_{\mathrm A}b_{\mathrm B}$ 换掉 $x_{\mathrm B}$：
+$$\begin{aligned}\Delta T_{\mathrm b}&=\frac{p_{\text{外}}M_{\mathrm A}}{s}\,b_{\mathrm B},\\ K_{\mathrm b}&=\frac{p_{\text{外}}M_{\mathrm A}}{s}.\end{aligned}$$
+$K_{\mathrm b}$ 里只有外压、溶剂的摩尔质量和溶剂蒸气压曲线的斜率。
+
+:: **凝固点。**设在 $T_{\mathrm f}^{*}$ 处固体和液体的蒸气压都是 $p_0$，固体曲线的斜率为 $s_{\text{固}}$，液体曲线的斜率为 $s_{\text{液}}$，由 [[prop-bp-fp-shift]] 的讨论，$s_{\text{固}}>s_{\text{液}}$。温度降低 $\Delta T_{\mathrm f}$ 后，固体的蒸气压是 $p_0-s_{\text{固}}\Delta T_{\mathrm f}$，溶液的蒸气压是 $(p_0-s_{\text{液}}\Delta T_{\mathrm f})(1-x_{\mathrm B})$。展开后一项，丢掉 $\Delta T_{\mathrm f}$ 和 $x_{\mathrm B}$ 两个小量的乘积，得到 $p_0-s_{\text{液}}\Delta T_{\mathrm f}-p_0x_{\mathrm B}$。令两者相等：
+$$(s_{\text{固}}-s_{\text{液}})\,\Delta T_{\mathrm f}=p_0\,x_{\mathrm B}.$$
+同样代入 $x_{\mathrm B}\approx M_{\mathrm A}b_{\mathrm B}$：
+$$\begin{aligned}\Delta T_{\mathrm f}&=\frac{p_0M_{\mathrm A}}{s_{\text{固}}-s_{\text{液}}}\,b_{\mathrm B},\\ K_{\mathrm f}&=\frac{p_0M_{\mathrm A}}{s_{\text{固}}-s_{\text{液}}}.\end{aligned}$$
+
+:: **拿水验算。**由通行的水蒸气压数据，$100\,{}^\circ\mathrm{C}$ 处水的曲线斜率是 $3.62\unit{kPa\cdot K^{-1}}$；$0\,{}^\circ\mathrm{C}$ 处冰的斜率是 $50.33\unit{Pa\cdot K^{-1}}$，水的是 $44.41\unit{Pa\cdot K^{-1}}$。水的 $M_{\mathrm A}=0.018\,02\unit{kg\cdot mol^{-1}}$。
+$$\begin{aligned}K_{\mathrm b}&=\frac{101.325\times0.018\,02}{3.62}=0.504,\\ K_{\mathrm f}&=\frac{611\times0.018\,02}{50.33-44.41}=1.86.\end{aligned}$$
+单位都是 $\unit{K\cdot kg\cdot mol^{-1}}$。$K_{\mathrm f}$ 和实测值 $1.86$ 一致。$K_{\mathrm b}$ 比实测的 $0.512$ 小 $1.5\%$，差在 $100\,{}^\circ\mathrm{C}$ 的水蒸气并不完全是理想气体，拉乌尔定律写成压力之比时本身就带着百分之一二的偏差。∎
+@/added
+@remark
+**为什么水的 $K_{\mathrm f}$ 比 $K_{\mathrm b}$ 大。**$K_{\mathrm f}$ 的分母是两条曲线斜率之差。冰和水的曲线在 $0\,{}^\circ\mathrm{C}$ 交得很“平”，斜率只差一成多，溶液的曲线稍微往下一挪，交点就往左跑出去很远。
+
+表里的常数是实验测出来的，上面的推导说明了它们为什么只跟溶剂有关：式子里没有溶质的任何量，所以同一种溶剂不管溶什么，常数都相同。物理化学课程里把斜率换成相变热，得到 $K_{\mathrm b}=RT_{\mathrm b}^{*2}M_{\mathrm A}/\Delta_{\mathrm{vap}}H$、$K_{\mathrm f}=RT_{\mathrm f}^{*2}M_{\mathrm A}/\Delta_{\mathrm{fus}}H$。代入水的汽化热 $40.66\unit{kJ\cdot mol^{-1}}$ 和熔化热 $6.01\unit{kJ\cdot mol^{-1}}$，算出 $0.513$ 和 $1.86$（书外补充）。樟脑的 $K_{\mathrm f}$ 约为 $40$，是水的二十倍左右，样品很少时常拿它作溶剂。
+
+**用处。**汽车水箱里加乙二醇或甘油防冻，用的是凝固点降低。植物细胞里溶着氨基酸和糖，细胞液的蒸气压和凝固点都比纯水低，所以植物有一定的抗旱性和耐寒性。冬天往路面撒盐也是：盐溶进冰面的水膜成为盐水，盐水的凝固点低于气温，冰就不断化进盐水里。
+
+食盐和碎冰混在一起会自己变冷，是实验室常用的冷冻剂。$0\,{}^\circ\mathrm{C}$ 的冰蒸气压高于盐水，冰不断融化；融化要吸热，热只能从混合物自身取，温度就往下掉，一直掉到盐水的凝固点为止。盐水最浓只能到饱和，所以有个下限，食盐和冰的下限在 $-21\,{}^\circ\mathrm{C}$ 上下（课本写的是 $-22\,{}^\circ\mathrm{C}$）。
+@role
+[[meth-molar-mass-colligative]] 把这两个式子倒过来用，由温度的变化求摩尔质量。
+@end
+
+@example 例 1-3
+把 $2.60\unit{g}$ 尿素溶于 $50.0\unit{g}$ 水中，求溶液的沸点和凝固点。尿素的摩尔质量为 $60.0\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　两个公式要的都是质量摩尔浓度，先由质量算出 $b$，再分别乘 $K_{\mathrm b}$ 和 $K_{\mathrm f}$。
+
+**解**　由 [[def-molality]]，
+$$\begin{aligned}b&=\frac{2.60/60.0}{50.0\times10^{-3}}\unit{mol\cdot kg^{-1}}\\&=0.867\unit{mol\cdot kg^{-1}}.\end{aligned}$$
+由 [[form-bp-fp-shift]]，
+$$\begin{aligned}\Delta T_{\mathrm b}&=0.512\times0.867=0.44\unit{K},\\ T_{\mathrm b}&=373.15+0.44=373.59\unit{K};\end{aligned}$$
+$$\begin{aligned}\Delta T_{\mathrm f}&=1.86\times0.867=1.61\unit{K},\\ T_{\mathrm f}&=273.15-1.61=271.54\unit{K}.\end{aligned}$$
+
+**回头看**　沸点加上去，凝固点减下来，方向别弄反。同一杯溶液，凝固点挪了 $1.61\unit{K}$，沸点只挪了 $0.44\unit{K}$，前者好测得多。这杯溶液的 $b$ 已经超过了 $0.2\unit{mol\cdot kg^{-1}}$，算出来的数只能当近似值。
+@/example
+
+@node meth-molar-mass-colligative | meth | main | 由凝固点降低测摩尔质量 | deps: form-bp-fp-shift def-molality def-amount
+@note M(B) = Kf·m(B) ÷ (m(A)·ΔTf)。称出溶质和溶剂的质量，测出凝固点降了多少，就能求未知物的摩尔质量。
+@motive
+拿到一种新的化合物，首先想知道的是它的摩尔质量。依数性只数粒子，所以反过来，量出依数性的大小就等于数出了粒子的摩尔数，再用质量一除就是摩尔质量。
+@stmt
+把质量为 $m_{\mathrm B}$ 的溶质溶于质量为 $m_{\mathrm A}$ 的溶剂，测得凝固点降低 $\Delta T_{\mathrm f}$，则溶质的摩尔质量
+$$M_{\mathrm B}=\frac{K_{\mathrm f}\,m_{\mathrm B}}{m_{\mathrm A}\,\Delta T_{\mathrm f}},$$
+其中 $m_{\mathrm A}$ 以 $\unit{kg}$、$m_{\mathrm B}$ 以 $\unit{g}$ 为单位时，$M_{\mathrm B}$ 以 $\unit{g\cdot mol^{-1}}$ 为单位。用沸点升高时把 $K_{\mathrm f}$、$\Delta T_{\mathrm f}$ 换成 $K_{\mathrm b}$、$\Delta T_{\mathrm b}$。
+@proof
+:: 由 [[def-molality]] 和 [[def-amount]]，$b_{\mathrm B}=\dfrac{n_{\mathrm B}}{m_{\mathrm A}}=\dfrac{m_{\mathrm B}}{M_{\mathrm B}\,m_{\mathrm A}}$。
+
+:: 代入 [[form-bp-fp-shift]] 的 $\Delta T_{\mathrm f}=K_{\mathrm f}b_{\mathrm B}$，解出 $M_{\mathrm B}$ 即得。∎
+@remark
+两种办法里凝固点法用得多。同一种溶剂的 $K_{\mathrm f}$ 通常比 $K_{\mathrm b}$ 大，温度变化更明显，读数的相对误差小。凝固点法在低温下进行，溶剂不会蒸发跑掉，样品也不容易被热破坏，这对生物样品尤其要紧。沸点还随气压变，水的沸点在气压变化 $1\unit{kPa}$ 时就移动约 $0.28\unit{K}$，和要测的升高值差不多大；凝固点几乎不受气压影响。
+
+这样测出的是溶液里实际粒子的平均摩尔质量。溶质在溶剂里解离，结果偏小；溶质分子两两缔合，结果偏大，例如苯甲酸（$M=122$）在苯里测出的值接近 $244$。
+
+上面求 $M_{\mathrm B}$ 的式子也能反过来求溶剂的常数：溶质的 $M$ 已知，测出温度的变化，就得到 $K_{\mathrm b}$ 或 $K_{\mathrm f}$。习题 16 按题给数据算出氯仿的 $K_{\mathrm b}$ 约为 $3.86$，比表 1-4 的 $3.63$ 大，写算出来的数。习题 17 用萘作溶剂，表里没有它的 $K_{\mathrm f}$，通行值约为 $6.9$，算出 $M\approx270$，最接近 $\ch{S_8}$。
+@role
+同样的思路在 [[law-vant-hoff-osmotic]] 里还会用一次，那里测的是渗透压，适合摩尔质量很大的物质。
+@end
+
+@example 例 1-4
+把 $10.0\unit{g}$ 某物质溶于 $100.7\unit{g}$ 水中，测得溶液的凝固点为 $-0.69\,{}^\circ\mathrm{C}$。求该物质的摩尔质量。
+@solve
+**怎么想到的**　水的凝固点是 $0\,{}^\circ\mathrm{C}$，所以 $\Delta T_{\mathrm f}=0.69\unit{K}$。两个质量和 $\Delta T_{\mathrm f}$ 都有了，直接代 [[meth-molar-mass-colligative]]。
+
+**解**
+$$\begin{aligned}M&=\frac{K_{\mathrm f}\,m_{\mathrm B}}{m_{\mathrm A}\,\Delta T_{\mathrm f}}\\&=\frac{1.86\times10.0}{100.7\times10^{-3}\times0.69}\unit{g\cdot mol^{-1}}\\&=2.7\times10^{2}\unit{g\cdot mol^{-1}}.\end{aligned}$$
+
+**回头看**　计算器给出的是 $267.7$，课本的答案就写成这个数。$\Delta T_{\mathrm f}=0.69$ 只有两位有效数字，结果也只能保留两位。温度计读差 $0.01\unit{K}$，摩尔质量就差出 $4\unit{g\cdot mol^{-1}}$，所以这类实验用的是能读到千分之一度的精密温度计。
+@/example
+
+## 1.4.3 溶液的渗透压 {#s14-osmosis}
+
+@node def-osmotic-pressure | def | main | 渗透与渗透压 | deps: cor-vapor-lowering
+@note 溶剂分子透过半透膜从纯溶剂（或稀溶液）进入溶液（或浓溶液）的现象叫渗透；恰好能阻止渗透而必须加在溶液一侧的额外压力叫渗透压。
+@motive
+黄瓜撒上盐会出水，蔫了的菜泡进清水又挺起来，输液必须用特定浓度的盐水。这几件事背后是同一种现象：水会穿过细胞膜，往粒子多的那一边跑。
+@stmt
+只允许溶剂分子通过、不允许溶质粒子通过的薄膜叫**半透膜**。这是理想的情形，细胞膜和淡化海水用的膜大致做得到。课本举的例子还有毛细血管壁和人造羊皮纸，这两种的孔大一些，水、离子和葡萄糖一类的小分子都能过，只挡住蛋白质、胶粒这样的大粒子。1.5 节的渗析用的就是羊皮纸一类的膜。
+
+用半透膜把纯溶剂和溶液隔开，溶剂分子会透过膜进入溶液，使溶液一侧的液面升高。这种现象叫**渗透**。产生渗透要有两个条件：有半透膜，膜两侧单位体积里的溶剂分子数不相等（课本写成两侧溶液的浓度不相等）。膜两侧是浓度不同的两种溶液时，溶剂从稀溶液渗向浓溶液。
+
+在溶液一侧加上额外的压力，可以让渗透恰好停下来。这个刚好能阻止渗透的额外压力叫溶液的**渗透压**，课本也叫渗透压力，记作 $\Pi$，单位是 $\unit{Pa}$ 或 $\unit{kPa}$。定义里膜的另一侧是纯溶剂。两侧是两种溶液时，要加在浓溶液一侧的压力等于两者渗透压之差。
+@intuition
+溶剂分子其实两个方向都在穿膜。纯溶剂一侧挤在膜上的溶剂分子多，单位时间穿过去的也多；溶液一侧有一部分位置被溶质占了，穿回来的少。净的效果是溶剂流向溶液。
+
+这和玻璃罩里纯水蒸发到糖水里是一回事。[[cor-vapor-lowering]] 说溶液里溶剂的蒸气压较低，也就是溶剂离开溶液的倾向较小。罩子里的空气只让水蒸气通过，起的正是半透膜的作用。给溶液加压，会把溶剂分子往外挤，离开的倾向变大。压力加到 $\Pi$，两个方向穿膜的速率相等，渗透在宏观上停止，这是一个动态平衡。
+@remark
+加在溶液一侧的压力如果超过渗透压，溶剂会反过来从溶液流向纯溶剂，叫**反渗透**。海水淡化和污水处理用的就是它，难处在于找到耐得住高压的半透膜。海水里有好几种离子，每个离子都算一个粒子（见 [[emp-colligative-electrolyte]]）。把它们的浓度全部加起来，代入下一张卡 [[law-vant-hoff-osmotic]] 的公式，算出的渗透压就是外加压力的最低限。习题 20 的七种离子加起来是 $1.160\unit{mol\cdot kg^{-1}}$，$25\,{}^\circ\mathrm{C}$ 时约为 $2.9\times10^{3}\unit{kPa}$。海水不算稀溶液，这个数只是估计值。
+
+生物里到处是渗透。海鱼放进淡水，体液的渗透压比外面高，水不断渗进细胞，细胞胀坏，鱼就死了。盐碱地的土壤溶液比根细胞液浓，根里的水往外渗，植物难以存活。植物细胞汁液的渗透压可达 $2\times10^{3}\unit{kPa}$，课本用它解释水怎样升到几十米高的树顶；植物学里认为叶片蒸腾的拉力出力更多（书外补充）。
+@role
+[[law-vant-hoff-osmotic]] 给出渗透压和浓度、温度的定量关系。
+@end
+
+@node law-vant-hoff-osmotic | law | core | 范特霍夫渗透压公式 | deps: def-osmotic-pressure def-conc
+@note 难挥发非电解质稀溶液的渗透压 Π = cRT，形式上和理想气体状态方程一样。稀的水溶液里也可以写成 Π ≈ bRT。
+@motive
+渗透压有多大，和什么有关，需要一个能算的式子。
+@stmt
+难挥发非电解质稀溶液的[[def-osmotic-pressure|渗透压]]与溶质的[[def-conc|物质的量浓度]]和热力学温度成正比：
+$$\Pi V=n_{\mathrm B}RT,\qquad \Pi=c_{\mathrm B}RT .$$
+$c_{\mathrm B}$ 用 $\unit{mol\cdot L^{-1}}$、$R$ 取 $8.314\unit{kPa\cdot L\cdot mol^{-1}\cdot K^{-1}}$ 时，$\Pi$ 的单位是 $\unit{kPa}$。稀的水溶液中 $c_{\mathrm B}$ 与 $b_{\mathrm B}$ 数值相近，也可以用 $\Pi\approx b_{\mathrm B}RT$。
+@basis
+1877 年植物学家普费弗用蔗糖溶液做了系统的测量，发现温度一定时渗透压与浓度成正比，浓度一定时渗透压与热力学温度成正比。大约十年以后（课本记作 1887 年）范特霍夫注意到，把这两条规律合起来，比例常数在数值上正好等于气体常数 $R$，于是写出了上面的式子。
+
+式子和 $pV=nRT$ 同形，说明稀溶液里的溶质粒子散布在溶液体积中的方式，和气体分子散布在容器中很像。第 2 章的 [[mod-ideal-solution]] 正是拿这一点作依据。不过渗透压并不是溶质粒子撞膜撞出来的压力，膜两侧的压力差来自溶剂穿膜倾向的不同。
+@cited
+这里没有给推导。推导需要知道液体的吉布斯函数怎样随压力变化，这超出了本课程。学完 2.4 节可以理解它的骨架：溶质混进来使溶剂的摩尔吉布斯函数降低约 $RTx_{\mathrm B}$，这和 [[thm-gm-pressure]] 里气体被冲稀时降低是同一类效应；加压 $\Pi$ 使它升高 $\Pi V_{\mathrm m}$，$V_{\mathrm m}$ 是溶剂的摩尔体积。两者相抵时渗透停止，$\Pi V_{\mathrm m}=RTx_{\mathrm B}$，稀溶液里 $x_{\mathrm B}/V_{\mathrm m}\approx c_{\mathrm B}$，正是 $\Pi=c_{\mathrm B}RT$。
+@remark
+**渗透压和生命。**医学上把溶液里各种溶质粒子（分子和离子）的总浓度叫渗透浓度（书外补充），单位常用 $\unit{mmol\cdot L^{-1}}$。正常人血浆的渗透浓度是 $280\sim320\unit{mmol\cdot L^{-1}}$，按上式折算，$37\,{}^\circ\mathrm{C}$ 时渗透压为 $720\sim830\unit{kPa}$，课本取平均值 $780\unit{kPa}$，别的书也有写 $770\unit{kPa}$ 的。渗透压与血液相同的溶液叫**等渗溶液**，按渗透浓度说就是落在上面这个范围里；比血液低的叫低渗溶液，比血液高的叫高渗溶液。
+
+大量输液必须用等渗溶液，临床上用的是每升含 $9\unit{g}$ 氯化钠的生理盐水和每升含 $50\unit{g}$ 葡萄糖的溶液。课本写成质量分数 $0.9\%$ 和 $5\%$，溶液的密度都接近 $1\unit{g\cdot mL^{-1}}$，两种写法的浓度几乎一样。后者 $c=50/180=0.28\unit{mol\cdot L^{-1}}$，$\Pi=0.28\times8.314\times310=7.2\times10^{2}\unit{kPa}$，与血浆相当。生理盐水是电解质溶液，验算见后面的补充例题 2。输进低渗溶液，水渗进红细胞把它胀破，叫溶血；输进高渗溶液，红细胞失水皱缩，从悬浮状态沉下来，课本把它叫胞浆分离。
+@role
+它是依数性里最灵敏的一个，下面两道例题说明这一点。电解质溶液怎么算，见 [[emp-colligative-electrolyte]]。
+@end
+
+@example 例 1-5
+求 $25\,{}^\circ\mathrm{C}$ 时 $0.10\unit{mol\cdot L^{-1}}$ 葡萄糖溶液的渗透压。
+@solve
+**怎么想到的**　葡萄糖是难挥发的非电解质，直接代 [[law-vant-hoff-osmotic]]。
+
+**解**
+$$\begin{aligned}\Pi&=cRT=0.10\times8.314\times298\unit{kPa}\\&=2.48\times10^{2}\unit{kPa}.\end{aligned}$$
+
+**回头看**　这个压力相当于大气压的两倍半，能托起约 $25\unit{m}$ 高的水柱（$248\unit{kPa}\div9.8\unit{kPa\cdot m^{-1}}=25.3\unit{m}$，课本写的是 24 m 多）。同一杯溶液的凝固点只降低 $1.86\times0.10=0.19\unit{K}$。四种依数性里渗透压的“信号”最大，所以也最灵敏。
+@/example
+
+@example 例 1-6
+$1.0\unit{L}$ 溶液中含有 $5.0\unit{g}$ 马的血红蛋白，$298\unit{K}$ 时测得溶液的渗透压为 $1.80\times10^{2}\unit{Pa}$。求血红蛋白的摩尔质量。（课本写作“血红素”。血红素是血红蛋白里含铁的小分子，$M$ 只有 $616\unit{g\cdot mol^{-1}}$，这里测的是整个蛋白质。）
+@solve
+**怎么想到的**　和凝固点法同一个思路：渗透压数出了溶质的摩尔数，质量除以摩尔数就是摩尔质量。把 $n=m/M$ 代进 $\Pi V=nRT$。
+
+**解**　$\Pi=0.180\unit{kPa}$。
+$$\begin{aligned}M&=\frac{mRT}{\Pi V}\\&=\frac{5.0\times8.314\times298}{0.180\times1.0}\unit{g\cdot mol^{-1}}\\&=6.9\times10^{4}\unit{g\cdot mol^{-1}}.\end{aligned}$$
+
+**回头看**　换成凝固点法试试。这杯溶液的浓度是 $c=\Pi/(RT)=7.3\times10^{-5}\unit{mol\cdot L^{-1}}$，凝固点只降低 $1.86\times7.3\times10^{-5}=1.4\times10^{-4}\unit{K}$，没有温度计读得出来。而 $180\unit{Pa}$ 的渗透压相当于 $1.8\unit{cm}$ 高的水柱，用尺子就能量。测蛋白质这类大分子的摩尔质量，渗透压法是首选。
+@/example
+
+@node emp-colligative-electrolyte | emp | main | 电解质和浓溶液：公式还剩多少可用 | deps: def-colligative form-bp-fp-shift law-vant-hoff-osmotic
+@note 依数性数的是粒子。电解质在水里解离成几个离子，同浓度下效果比非电解质大，可以按粒子数粗略估计，定量时乘范特霍夫因子 i；浓溶液和电解质溶液不能直接套稀溶液的公式。
+@motive
+[[form-bp-fp-shift]] 和 [[law-vant-hoff-osmotic]] 都带着 [[def-colligative]] 里的限定：非电解质，稀。可是海水、生理盐水、冰盐浴都是电解质溶液，它们的依数性明明更显著。需要知道离开限定条件以后，哪些结论还能用。
+@stmt
+<ul>
+<li>电解质溶液和浓溶液同样有蒸气压下降、沸点升高、凝固点降低和渗透压，但稀溶液的定量公式不再准确。浓溶液里溶质粒子靠得近，溶质之间、溶质和溶剂之间的作用都变强。电解质解离后粒子数增多，离子之间的静电作用又很强。</li>
+<li>浓度相同时，电解质溶液的依数性比非电解质大。比较大小的办法是数粒子：一个化学式单元解离出几个离子，就大致按几倍算。</li>
+<li>课本正文只说粒子数增加、公式不适用，没有给算法，上一条的“按几倍算”也是书外补充，做习题 13 用得上。要算数，可以给公式乘一个校正系数 $i$，叫范特霍夫因子（书外补充，下面的实测表和离子氛也是）：$\Delta T_{\mathrm f}=iK_{\mathrm f}b_{\mathrm B}$，$\Delta T_{\mathrm b}=iK_{\mathrm b}b_{\mathrm B}$，$\Pi=ic_{\mathrm B}RT$。$i$ 等于实测的依数性与按非电解质算出的值之比，也就是平均每个化学式单元在溶液里表现为几个独立粒子。非电解质 $i=1$。</li>
+</ul>
+
+例如浓度同为 $0.01\unit{mol\cdot L^{-1}}$ 的四种水溶液，粒子的总浓度按 $\ch{CaCl_2}$、$\ch{NaCl}$、$\ch{CH_3COOH}$、$\ch{C_6H_{12}O_6}$ 的顺序减小，凝固点就按这个顺序升高，氯化钙溶液的凝固点最低，葡萄糖溶液的最高。醋酸是弱电解质，只解离一小部分，粒子数比葡萄糖略多一点。
+@basis
+范特霍夫当年就发现，盐类溶液测出的渗透压比 $cRT$ 大，要乘一个大于 $1$ 的系数才对得上。阿仑尼乌斯在 1887 年用“电解质在水中解离成离子”解释了这个系数：依数性数的是粒子，$1\unit{mol}$ 氯化钠给出 $2\unit{mol}$ 离子。
+
+实测的 $i$ 比完全解离的整数略小。下表是 $0.100\unit{mol\cdot kg^{-1}}$ 水溶液的数据，$i=\Delta T_{\mathrm f}/(1.86\times0.100)$。
+
+<div class="tbl"><table>
+<tr><th>溶质</th><th>$\ch{NaCl}$</th><th>$\ch{K_2SO_4}$</th><th>醋酸</th></tr>
+<tr><td>实测 $\Delta T_{\mathrm f}/\mathrm K$</td><td>0.348</td><td>0.458</td><td>0.188</td></tr>
+<tr><td>$i$</td><td>1.87</td><td>2.46</td><td>1.01</td></tr>
+<tr><td>完全解离时的粒子数</td><td>2</td><td>3</td><td>2</td></tr>
+</table></div>
+
+强电解质在水里是全部解离的，$i$ 不到整数另有原因。每个离子周围，异号离子总比同号离子多一些，像裹着一团带相反电荷的“离子氛”。离子被它牵制，行动不完全自由，表现出来的有效浓度比真实浓度小。这个有效浓度叫活度。离子越浓、电荷越高，牵制越强（用离子强度来衡量），$i$ 离整数越远，所以 $\ch{K_2SO_4}$ 差得比 $\ch{NaCl}$ 多。溶液越稀，$i$ 越接近整数。
+
+弱电解质相反，$i$ 接近 $1$，因为只有一小部分分子解离。设 $\ch{AB}$ 型弱电解质的解离度为 $\alpha$，每个分子平均变成 $(1-\alpha)+2\alpha=1+\alpha$ 个粒子，所以 $\alpha=i-1$。表里的醋酸 $i=1.01$，解离了约 $1\%$，和第 5 章由解离常数算出的 $1.3\%$ 相符（$i-1$ 只剩一位有效数字）。
+
+“按粒子数乘”是一条估算规则，用来排顺序可靠，用来算精确数值不行。
+@remark
+溶质易挥发时要分开看。水里加少许乙醇，溶液的蒸气压是水蒸气和乙醇蒸气两份之和，比纯水高，沸点因此下降。其中水的那一份仍然变小，所以凝固点照样降低，理由见 [[prop-bp-fp-shift]] 的说明。
+@role
+这张卡划出了本节公式的边界。弱电解质到底解离了多少，第 5 章用 [[def-dissociation-degree|解离度]]来定量地说。
+@end
+
+@box tease 小毒舌
+看到“$0.1\unit{mol\cdot L^{-1}}$ 的氯化钠和 $0.1\unit{mol\cdot L^{-1}}$ 的蔗糖，谁的凝固点低”就答“一样，浓度相同嘛”的同学，请把这一节的标题再念一遍。依数性数的是粒子，氯化钠进了水一个变两个，凝固点当然更低。
+@/box
+
+@example 补充例题 1（书外补充）
+$37\,{}^\circ\mathrm{C}$ 时四种水溶液：① $0.10\unit{mol\cdot L^{-1}}$ 葡萄糖，② $0.10\unit{mol\cdot L^{-1}}$ 醋酸，③ $0.10\unit{mol\cdot L^{-1}}$ $\ch{NaCl}$，④ $0.050\unit{mol\cdot L^{-1}}$ $\ch{CaCl_2}$。按渗透压从大到小排序，再按凝固点从高到低排序。
+@solve
+**怎么想到的**　按 [[emp-colligative-electrolyte]]，比的是粒子的总浓度 $ic$，要把解离出的离子数和浓度乘起来看，不能只看谁的离子多。
+
+**解**　按完全解离估算粒子总浓度（$\unit{mol\cdot L^{-1}}$）：① $0.10$；② 略大于 $0.10$，醋酸只解离百分之一左右；③ $2\times0.10=0.20$；④ $3\times0.050=0.15$。
+
+渗透压与粒子总浓度成正比：③ > ④ > ② > ①。沸点的高低是同一个顺序。凝固点降低得越多，凝固点越低，所以凝固点从高到低是 ① > ② > ④ > ③，蒸气压从高到低也是这个顺序。
+
+**回头看**　$\ch{CaCl_2}$ 一个变三个，可它的浓度只有一半，总粒子数反而不如 $\ch{NaCl}$。四种依数性同进同退：粒子多的溶液蒸气压低、沸点高、凝固点低、渗透压大，排序题只要排一次粒子总浓度。
+@/example
+
+@example 补充例题 2（书外补充）
+验算每升含 $9.0\unit{g}$ $\ch{NaCl}$ 的生理盐水和每升含 $50\unit{g}$ 葡萄糖的溶液是不是等渗溶液。$M(\ch{NaCl})=58.44\unit{g\cdot mol^{-1}}$，$M(\ch{C_6H_{12}O_6})=180.2\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　等渗的标准是渗透浓度落在 $280\sim320\unit{mmol\cdot L^{-1}}$（见 [[law-vant-hoff-osmotic]] 的说明）。渗透浓度数的是粒子，氯化钠要乘 $2$。
+
+**解**　$c(\ch{NaCl})=9.0/58.44=0.154\unit{mol\cdot L^{-1}}$，渗透浓度 $2\times154=308\unit{mmol\cdot L^{-1}}$。葡萄糖 $c=50/180.2=0.277\unit{mol\cdot L^{-1}}$，渗透浓度约 $278\unit{mmol\cdot L^{-1}}$。前者在范围之内，后者贴着下限，临床上都当等渗溶液用。
+
+换成 $37\,{}^\circ\mathrm{C}$ 的渗透压：生理盐水 $\Pi=0.308\times8.314\times310.15=7.9\times10^{2}\unit{kPa}$，葡萄糖溶液 $\Pi=0.277\times8.314\times310.15=7.1\times10^{2}\unit{kPa}$。
+
+**回头看**　$308$ 是按 $i=2$ 算的。若用上表的 $i=1.87$，生理盐水是 $1.87\times154=288\unit{mmol\cdot L^{-1}}$、$7.4\times10^{2}\unit{kPa}$，仍在等渗范围里。
+@/example
+
+@example 补充例题 3（书外补充，题型同习题 11）
+某化合物含碳 $40.0\%$、氢 $6.7\%$、氧 $53.3\%$（质量分数）。把 $2.25\unit{g}$ 该化合物溶于 $50.0\unit{g}$ 水中，溶液的凝固点是 $-0.465\,{}^\circ\mathrm{C}$。求最简式、摩尔质量和分子式。
+@solve
+**怎么想到的**　质量分数只能给出原子个数之比，也就是最简式。凝固点降低给出摩尔质量，两样合起来才能定分子式。
+
+**解**　取 $100\unit{g}$ 样品，
+$$\begin{aligned}&n(\ch{C}):n(\ch{H}):n(\ch{O})\\&\quad=\frac{40.0}{12.01}:\frac{6.7}{1.008}:\frac{53.3}{16.00}\\&\quad=3.33:6.65:3.33=1:2:1,\end{aligned}$$
+最简式是 $\ch{CH_2O}$，式量 $30.03$。由 [[meth-molar-mass-colligative]]，
+$$\begin{aligned}M&=\frac{1.86\times2.25}{50.0\times10^{-3}\times0.465}\unit{g\cdot mol^{-1}}\\&=180\unit{g\cdot mol^{-1}}.\end{aligned}$$
+$180/30.03=6$，分子式是 $\ch{C_6H_{12}O_6}$。
+
+**回头看**　依数性测出的 $M$ 有误差，用它定倍数就够了。倍数取整以后，准确的摩尔质量由分子式算。
+@/example
+
+@example 补充例题 4（书外补充，题型同习题 14、18）
+$25\,{}^\circ\mathrm{C}$ 时把 $12.0\unit{g}$ 某难挥发非电解质溶于 $200\unit{g}$ 水中，溶液的蒸气压比纯水低 $0.056\unit{kPa}$。纯水的蒸气压为 $3.17\unit{kPa}$，求溶质的摩尔质量。
+@solve
+**怎么想到的**　蒸气压下降给出溶质的摩尔分数，水的物质的量已知，溶质的物质的量就能求。
+
+**解**　由 [[cor-vapor-lowering]]，$x_{\mathrm B}=0.056/3.17=0.0177$。水的物质的量 $n_{\mathrm A}=200/18.02=11.1\unit{mol}$。由 $x_{\mathrm B}=\dfrac{n_{\mathrm B}}{n_{\mathrm A}+n_{\mathrm B}}$ 解出
+$$\begin{aligned}n_{\mathrm B}&=\frac{x_{\mathrm B}}{1-x_{\mathrm B}}\,n_{\mathrm A}=\frac{0.0177}{0.9823}\times11.1\unit{mol}\\&=0.20\unit{mol},\\ M&=\frac{12.0}{0.20}\unit{g\cdot mol^{-1}}=60\unit{g\cdot mol^{-1}}.\end{aligned}$$
+
+**回头看**　溶剂换成乙醇或别的液体，解法相同，只换 $p^{*}$ 和溶剂的摩尔质量。反过来给定要降多少、求加多少溶质（习题 15），也是先求 $x_{\mathrm B}$ 再求 $n_{\mathrm B}$。
+@/example
+
+@example 补充例题 5（书外补充，题型同习题 19）
+某葡萄糖溶液的凝固点是 $-0.558\,{}^\circ\mathrm{C}$，$M(\ch{C_6H_{12}O_6})=180.2\unit{g\cdot mol^{-1}}$。求它的质量分数，并估算它在 $37\,{}^\circ\mathrm{C}$ 的渗透压。
+@solve
+**怎么想到的**　凝固点和渗透压数的是同一批粒子，用 $b$ 作桥梁。
+
+**解**　由 [[form-bp-fp-shift]]，$b=0.558/1.86=0.300\unit{mol\cdot kg^{-1}}$。每 $1000\unit{g}$ 水里有葡萄糖 $0.300\times180.2=54.1\unit{g}$，
+$$w=\frac{54.1}{1000+54.1}=5.13\%.$$
+稀的水溶液 $c\approx b$，由 [[law-vant-hoff-osmotic]]，
+$$\begin{aligned}\Pi&\approx0.300\times8.314\times310.15\unit{kPa}\\&=7.7\times10^{2}\unit{kPa}.\end{aligned}$$
+
+**回头看**　求质量分数时分母是溶液的质量，别忘了把葡萄糖自己加进去。算出的渗透压和血液相当，这是一份等渗溶液。
+@/example
+
+<div class="widget" data-w="c1-drill-solution" data-title="练手：浓度换算与依数性" data-caption="随机出题：由质量分数和密度求物质的量浓度，求沸点升高或凝固点降低，求渗透压，估算强电解质溶液的凝固点降低，由凝固点降低或渗透压求摩尔质量。相对误差在 2% 到 3% 以内算对。"></div>
+
+@summary
+## 小结
+
+起点是实验定律 [[law-raoult]]。[[cor-vapor-lowering]] 看出蒸气压下降只数溶质粒子，[[prop-bp-fp-shift]] 用三条蒸气压曲线说明沸点升高、凝固点降低的原因，[[form-bp-fp-shift]] 把曲线当直线，推出两个正比关系。[[law-vant-hoff-osmotic]] 是另一条实验定律，给出渗透压。
+
+<div class="tbl"><table>
+<tr><th>依数性</th><th>公式</th><th>用哪种浓度</th><th>主要用在</th></tr>
+<tr><td>蒸气压下降</td><td>$\Delta p=p^{*}x_{\mathrm B}\approx Kb_{\mathrm B}$</td><td>摩尔分数</td><td>变化太小，很少直接测；它是另外三样的原因</td></tr>
+<tr><td>沸点升高</td><td>$\Delta T_{\mathrm b}=K_{\mathrm b}b_{\mathrm B}$</td><td>质量摩尔浓度</td><td>要求溶质难挥发，用得少</td></tr>
+<tr><td>凝固点降低</td><td>$\Delta T_{\mathrm f}=K_{\mathrm f}b_{\mathrm B}$</td><td>质量摩尔浓度</td><td>测小分子的摩尔质量，防冻，制冷</td></tr>
+<tr><td>渗透压</td><td>$\Pi=c_{\mathrm B}RT$</td><td>物质的量浓度</td><td>测大分子的摩尔质量，输液，反渗透</td></tr>
+</table></div>
+
+四个量都正比于同一个粒子浓度，知道一个就能换出另外三个。稀的水溶液里
+$$\frac{\Delta p}{K}=\frac{\Delta T_{\mathrm b}}{K_{\mathrm b}}=\frac{\Delta T_{\mathrm f}}{K_{\mathrm f}}=b_{\mathrm B}\approx\frac{\Pi}{RT}.$$
+
+四个公式都只对难挥发非电解质的稀溶液定量成立。碰到电解质，先数粒子再比较，定量时乘范特霍夫因子 $i$，见 [[emp-colligative-electrolyte]]。
+@/summary

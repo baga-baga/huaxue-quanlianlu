@@ -1,0 +1,371 @@
+@section s57-titration | line 5 | num 5.7 | title 酸碱滴定的基本原理：计量点前后那一滴 | short 5.7 酸碱滴定原理 | toc
+
+@intro
+### 这一节在全图里的位置
+
+[[def-titration]] 留下了一个问题：化学计量点本身看不见，指示剂只对 pH 起反应。要让它恰好在计量点附近变色，先得知道滴定过程中 pH 怎样随滴定剂的加入而变化。前四节的公式在这里全部用上：滴定开始前是弱酸溶液，滴到一半是缓冲溶液，计量点是弱碱溶液，过量以后是强碱溶液。一条滴定曲线把它们串在一起。
+
+这一节还要回答两个判断题：一种弱酸能不能用强碱准确滴定，一种多元酸能不能一个质子一个质子地滴定。答案 $cK_{\mathrm a}\ge10^{-8}$ 和 $K_{\mathrm a1}/K_{\mathrm a2}\ge10^4$ 都由两个约定推出来：终点误差允许多大，人眼能把终点判断到多准。约定一换，数字跟着变。
+
+@chain def-titration-jump form-titration-strong-acid meth-indicator-choice form-titration-weak-acid form-endpoint-error-acid prop-titration-criterion thm-stepwise-acid-titration
+
+**本节你会拿到**
+
+<ul>
+<li>滴定曲线和滴定突跃的定义，以及选指示剂的原则，沉淀、氧化还原、配位滴定照用。</li>
+<li>强碱滴定强酸、强碱滴定一元弱酸的四段公式，突跃怎样随浓度和 $K_{\mathrm a}$ 伸缩。</li>
+<li>终点误差的计算式。</li>
+<li>准确滴定判据和多元酸分步滴定判据的推导，磷酸和碳酸钠的滴定，混合酸能不能分别滴定。</li>
+</ul>
+
+两个判据都要掌握。这套课本 2017 年第二版的目录给它们单列了一小节，2023 版第 154 页还放了“多元弱酸的准确滴定”的二维码。这里把推导写全了，赶时间可以先记结论和使用条件，再回来看推导。
+@/intro
+
+## 5.7.1 滴定曲线与滴定突跃 {#s57-jump}
+
+@node def-titration-jump | def | core | 滴定曲线与滴定突跃 | deps: def-titration def-error
+@note 以滴定分数为横轴、决定指示剂颜色的参数（pH、pAg、pM、电势 φ）为纵轴作的图叫滴定曲线；化学计量点前后 ±0.1% 相对误差之间这个参数的变化范围叫滴定突跃。四种滴定通用。
+@motive
+[[def-titration]] 要求终点误差不超过 $0.1\%$。可是指示剂不知道加了多少滴定剂，它只对溶液的某个性质起反应：酸碱指示剂认 pH，铬酸钾认 $[\ch{Ag^+}]$，氧化还原指示剂认电势。如果在计量点前后各差 $0.1\%$ 的范围里这个性质变化很大，指示剂就有机会在这个范围里变色；如果它几乎不动，再好的指示剂也定不准终点。所以先要把这个性质在计量点附近的变化算出来。
+@stmt
+<ul>
+<li><b>滴定分数</b> $a$：已加入的滴定剂的物质的量与化学计量点所需的物质的量之比。$a=1$ 是化学计量点，$100a$ 叫滴定百分数。</li>
+<li><b>滴定曲线</b>：以 $a$（或滴定剂体积）为横坐标、以决定指示剂颜色的参数为纵坐标作的图。酸碱滴定用 pH，沉淀滴定用 $\mathrm{pAg}$，配位滴定用 $\mathrm{pM}$，氧化还原滴定用电势 $\ph$。</li>
+<li><b>滴定突跃</b>：从 $a=0.999$ 到 $a=1.001$，即滴定剂不足 $0.1\%$ 到过量 $0.1\%$ 之间，纵坐标参数发生的变化。这两点的参数值所夹的区间叫<b>突跃范围</b>。</li>
+</ul>
+@remark
+用滴定分数写，[[def-titration]] 里终点误差的定义变成
+$$E_{\mathrm t}=\frac{n_{\mathrm{ep}}-n_{\mathrm{sp}}}{n_{\mathrm{sp}}}=a_{\mathrm{ep}}-1 .$$
+所以 $|E_{\mathrm t}|\le0.1\%$ 与 $0.999\le a_{\mathrm{ep}}\le1.001$ 是一回事，突跃范围就是终点停在允许区间里时纵坐标可能取的全部值。$0.1\%$ 是常量滴定分析对[[def-error|相对误差]]的要求（[[prop-titration-requirements]]）。分步滴定多元酸时做不到 $0.1\%$，允许误差放宽到 $\pm0.5\%\sim\pm1\%$（[[thm-stepwise-acid-titration]] 说明这个数是怎么来的），突跃也按放宽后的界限取。
+
+突跃越大，能落进去的指示剂越多，终点越不容易定错。突跃的大小由什么决定，每种滴定各有答案，这一节先算酸碱滴定的。
+@role
+[[meth-indicator-choice]] 用它选指示剂。第 6 章的 [[form-precip-titration-curve]]、第 7 章的 [[meth-redox-titration-curve]] 和第 8 章的配位滴定都按这个定义取突跃。
+@end
+
+@node form-titration-strong-acid | form | main | 强碱滴定强酸的滴定曲线 | deps: def-titration-jump bor-electroneutrality prop-material-balance form-ph-strong-acid def-ph
+@note NaOH 滴定 HCl：[H⁺] − [OH⁻] = D，D 是尚未中和的酸的浓度。计量点前 [H⁺] = D，计量点 pH = 7.00，计量点后 [OH⁻] = −D。两种溶液都是 0.1000 mol·L⁻¹ 时突跃为 pH 4.30～9.70；浓度每增大 10 倍，两端各向外移 1 个单位。
+@motive
+最简单的情形：用 $0.1000\unit{mol\cdot L^{-1}}$ $\ch{NaOH}$ 滴定 $20.00\unit{mL}$ $0.1000\unit{mol\cdot L^{-1}}$ $\ch{HCl}$。滴到 $19.98\unit{mL}$ 和 $20.02\unit{mL}$ 时 pH 各是多少，决定了能用哪些指示剂。
+@stmt
+用浓度为 $c$ 的 $\ch{NaOH}$ 滴定体积为 $V_0$、浓度为 $c_0$ 的 $\ch{HCl}$，加入的体积为 $V$。记
+$$D=\frac{c_0V_0-cV}{V_0+V},$$
+它是按计量关系算出的、还没有被中和的 $\ch{HCl}$ 的浓度，计量点后为负。整个滴定过程中
+$$[\ch{H^+}]-[\ch{OH^-}]=D,\qquad [\ch{H^+}]=\frac{D+\sqrt{D^2+4K_{\mathrm w}}}{2}.$$
+四个阶段的简化式：
+
+<div class="tbl"><table>
+<tr><th>阶段</th><th>溶液</th><th>简化式</th></tr>
+<tr><td>滴定前 $a=0$</td><td>$\ch{HCl}$</td><td>$[\ch{H^+}]=c_0$</td></tr>
+<tr><td>计量点前 $0<a<1$</td><td>$\ch{HCl}$、$\ch{NaCl}$</td><td>$[\ch{H^+}]=D$</td></tr>
+<tr><td>计量点 $a=1$</td><td>$\ch{NaCl}$</td><td>$[\ch{H^+}]=\sqrt{K_{\mathrm w}}$，pH 7.00</td></tr>
+<tr><td>计量点后 $a>1$</td><td>$\ch{NaOH}$、$\ch{NaCl}$</td><td>$[\ch{OH^-}]=-D$</td></tr>
+</table></div>
+
+两种溶液浓度相同（$c=c_0$）时，[[def-titration-jump|突跃范围]]是
+$$\mathrm{pH}=(3.30-\lg c_0)\ \sim\ (10.70+\lg c_0).$$
+这个式子用的是简化式，要求 $c_0\ge2\times10^{-3}\unit{mol\cdot L^{-1}}$；更稀时两端用上面的精确式算。
+@proof
+:: [[bor-electroneutrality]]：$[\ch{Na^+}]+[\ch{H^+}]=[\ch{Cl^-}]+[\ch{OH^-}]$。两种强电解质完全解离，由 [[prop-material-balance]]，$[\ch{Na^+}]=cV/(V_0+V)$，$[\ch{Cl^-}]=c_0V_0/(V_0+V)$。代入即得 $[\ch{H^+}]-[\ch{OH^-}]=D$。
+
+:: 这和 [[form-ph-strong-acid]] 证明里的 $[\ch{H^+}]=c+[\ch{OH^-}]$ 形式相同，只是 $c$ 换成了 $D$，解也相同。按那里的判据，$D\ge10^{-6}$ 时 $[\ch{H^+}]=D$；$D\le-10^{-6}$ 时同理 $[\ch{OH^-}]=-D$；$D=0$ 时 $[\ch{H^+}]=[\ch{OH^-}]=\sqrt{K_{\mathrm w}}$。
+
+:: 等浓度时 $V=aV_0$，$D=c_0(1-a)/(1+a)$。$a=0.999$ 时 $D=c_0\times0.001/1.999=5.0\times10^{-4}c_0$，按 [[def-ph]]，$\mathrm{pH}=3.30-\lg c_0$；$a=1.001$ 时 $[\ch{OH^-}]=5.0\times10^{-4}c_0$，$\mathrm{pOH}=3.30-\lg c_0$，$\mathrm{pH}=10.70+\lg c_0$。简化式要求 $|D|=5.0\times10^{-4}c_0\ge10^{-6}$，即 $c_0\ge2\times10^{-3}$。 ∎
+@remark
+$c=c_0=0.1000\unit{mol\cdot L^{-1}}$，$V_0=20.00\unit{mL}$：
+
+<div class="tbl"><table>
+<tr><th>$V$ / mL</th><td>0</td><td>18.00</td><td>19.80</td><td>19.98</td><td>20.00</td><td>20.02</td><td>20.20</td><td>22.00</td><td>40.00</td></tr>
+<tr><th>pH</th><td>1.00</td><td>2.28</td><td>3.30</td><td>4.30</td><td>7.00</td><td>9.70</td><td>10.70</td><td>11.68</td><td>12.52</td></tr>
+</table></div>
+
+前 $19.98\unit{mL}$ pH 只升了 3.3 个单位，接下来的 $0.04\unit{mL}$（大约一滴）升了 5.4 个单位。原因在对数：剩余的酸每少掉 90%，pH 才升 1；越靠近计量点，剩下的酸越少，同样一滴碱占剩余量的比例就越大。
+
+浓度的影响（等浓度滴定，浓度为 $0.001000\unit{mol\cdot L^{-1}}$ 的那个范围用精确式算）：
+
+<div class="tbl"><table>
+<tr><th>$c$ / $\unit{mol\cdot L^{-1}}$</th><td>1.000</td><td>0.1000</td><td>0.01000</td><td>0.001000</td></tr>
+<tr><th>突跃范围</th><td>3.30～10.70</td><td>4.30～9.70</td><td>5.30～8.70</td><td>6.28～7.72</td></tr>
+</table></div>
+
+每稀释 10 倍，两端各向 7 靠近 1 个单位，突跃缩短 2 个单位。浓度降到 $10^{-3}$ 时水的解离开始起作用，两端比公式给的略往里收。
+
+用 $\ch{HCl}$ 滴定 $\ch{NaOH}$，曲线与此对称，pH 从高往低走，突跃仍是 9.70～4.30。
+@role
+[[meth-indicator-choice]] 拿这个突跃选指示剂。[[form-titration-weak-acid]] 的计量点后一段与这里相同。
+@end
+
+@node meth-indicator-choice | meth | main | 按滴定突跃选指示剂 | deps: def-titration-jump def-titration prop-indicator-ph-range
+@note 指示剂的变色点（终点时实际停下的那一点）必须落在滴定突跃之内，并尽量接近化学计量点。酸碱指示剂的变色范围较宽，要求它全部或大部分落在突跃之内。四种滴定通用。
+@motive
+[[form-titration-strong-acid]] 的突跃是 pH 4.30～9.70。[[prop-indicator-ph-range]] 表里的甲基橙、甲基红、酚酞，变色范围都和它沾边。三种都能用吗？哪一种更好？
+@stmt
+<ul>
+<li>指示剂的变色点，也就是滴定时实际停下的那一点的参数值（pH、pAg、pM 或 $\ph$），必须落在[[def-titration-jump|滴定突跃]]之内。</li>
+<li>满足上一条的前提下，变色点越接近化学计量点越好。</li>
+<li>酸碱指示剂的变色范围有 1～2 个 pH 单位，常常和突跃一样宽甚至更宽。这时要求变色范围全部或大部分落在突跃之内，终点停在变色范围里落进突跃的那一段。</li>
+</ul>
+@proof
+:: 由 [[def-titration]] 的定义，终点误差 $E_{\mathrm t}=a_{\mathrm{ep}}-1$。终点处的参数值落在突跃范围内，就意味着 $0.999\le a_{\mathrm{ep}}\le1.001$，即 $|E_{\mathrm t}|\le0.1\%$。
+
+:: 计量点附近滴定曲线是单调的，终点处的参数值离计量点的值越近，$a_{\mathrm{ep}}$ 离 1 越近，$|E_{\mathrm t}|$ 越小。
+
+:: 酸碱指示剂在 [[prop-indicator-ph-range]] 给出的整个范围里颜色逐渐过渡，操作者在哪一点停下，取决于他以哪种颜色为终点。变色范围大部分在突跃里，这个停点才有把握落进突跃。 ∎
+@remark
+$0.1000\unit{mol\cdot L^{-1}}$ 强酸强碱互滴，突跃 4.30～9.70：甲基红（4.4～6.2）整个落在突跃里，酚酞（8.0～10.0）只有最上面一小段伸出突跃。甲基橙（3.1～4.4）只有上端碰到突跃，用碱滴酸时要滴到溶液完全变黄（pH 约 4.4）才停，误差约 $-0.08\%$，勉强可用。浓度降到 $0.01000\unit{mol\cdot L^{-1}}$，突跃缩成 5.30～8.70，同样停在 pH 4.4，误差变成 $-0.8\%$，甲基橙就不能用了。这两个误差数字由下面的 [[form-endpoint-error-acid]] 算出。
+
+[[prop-indicator-ph-range]] 的备注里还有一条：颜色由浅入深容易看。所以碱滴酸常用酚酞（无色变红），酸滴碱常用甲基橙或甲基红。
+@role
+本章每一种滴定选指示剂都用它。第 7 章的 [[prop-redox-indicator-range]] 按同样的原则选氧化还原指示剂，第 6、8 章也一样。
+@end
+
+## 5.7.2 强碱滴定一元弱酸 {#s57-weak}
+
+@node form-titration-weak-acid | form | core | 强碱滴定一元弱酸的滴定曲线 | deps: def-titration-jump bor-electroneutrality form-distribution-fraction form-ph-weak-acid form-ph-buffer thm-conjugate-pair form-ph-mixed-acid
+@note NaOH 滴定 HA：滴定前用弱酸最简式，计量点前用缓冲公式 pH = pKa + lg[a/(1−a)]，计量点用共轭碱 A⁻ 的弱碱公式，计量点后按过量强碱算。计量点在碱性区；突跃下端约为 pKa + 3，Ka 越小越高；上端与强酸相同，浓度越小越低。
+@motive
+把 $\ch{HCl}$ 换成同浓度的醋酸，起点的 $[\ch{H^+}]$ 少了七十多倍；到计量点时溶液里是醋酸钠，它是碱。起点、计量点、突跃都要变。好在四个阶段的溶液各是什么，前几节都已经算过它们的 pH。
+@stmt
+用浓度为 $c$ 的 $\ch{NaOH}$ 滴定体积为 $V_0$、浓度为 $c_0$、解离常数为 $K_{\mathrm a}$ 的一元弱酸 $\ch{HA}$，滴定分数为 $a$。精确的关系是
+$$\frac{cV}{V_0+V}+[\ch{H^+}]=\frac{c_0V_0}{V_0+V}\cdot\frac{K_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}+\frac{K_{\mathrm w}}{[\ch{H^+}]}.$$
+四个阶段的简化式：
+
+<div class="tbl"><table>
+<tr><th>阶段</th><th>溶液</th><th>简化式</th></tr>
+<tr><td>滴定前 $a=0$</td><td>$\ch{HA}$</td><td>$[\ch{H^+}]=\sqrt{c_0K_{\mathrm a}}$</td></tr>
+<tr><td>计量点前 $0<a<1$</td><td>$\ch{HA}$、$\ch{A^-}$</td><td>$\mathrm{pH}=\mathrm pK_{\mathrm a}+\lg\dfrac{a}{1-a}$</td></tr>
+<tr><td>计量点 $a=1$</td><td>$\ch{A^-}$，浓度 $c_{\mathrm{sp}}$</td><td>$[\ch{OH^-}]=\sqrt{c_{\mathrm{sp}}K_{\mathrm w}/K_{\mathrm a}}$</td></tr>
+<tr><td>计量点后 $a>1$</td><td>$\ch{OH^-}$、$\ch{A^-}$</td><td>$[\ch{OH^-}]$ = 过量 $\ch{NaOH}$ 的浓度</td></tr>
+</table></div>
+
+用强酸滴定一元弱碱 $\ch{B}$，把 $\ch{H^+}$ 与 $\ch{OH^-}$ 对调：计量点前 $\mathrm{pH}=\mathrm pK_{\mathrm a}(\ch{BH^+})-\lg\dfrac{a}{1-a}$，计量点是弱酸 $\ch{BH^+}$ 的溶液，落在酸性区。
+@proof
+:: [[bor-electroneutrality]]：$[\ch{Na^+}]+[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$。其中 $[\ch{Na^+}]=cV/(V_0+V)$，$[\ch{A^-}]$ 按 [[form-distribution-fraction]] 等于酸的总浓度乘 $\delta(\ch{A^-})$，代入即得精确式。
+
+:: 滴定前只有弱酸，用 [[form-ph-weak-acid]]。
+
+:: 计量点前，加入的 $\ch{OH^-}$ 把等量的 $\ch{HA}$ 变成 $\ch{A^-}$，溶液里 $n(\ch{A^-}):n(\ch{HA})=a:(1-a)$，是缓冲溶液。代入 [[form-ph-buffer]]，同一溶液的体积约去。
+
+:: 计量点时 $\ch{HA}$ 全部变成 $\ch{A^-}$，是浓度为 $c_{\mathrm{sp}}$ 的一元弱碱，$K_{\mathrm b}=K_{\mathrm w}/K_{\mathrm a}$（[[thm-conjugate-pair]]），用 [[form-ph-weak-acid]] 的弱碱式。
+
+:: 计量点后，溶液是过量强碱与弱碱 $\ch{A^-}$ 的混合物。过量的 $\ch{OH^-}$ 压住 $\ch{A^-}$ 的解离，按 [[form-ph-mixed-acid]] 的 (1) 只算强碱。 ∎
+@remark
+$0.1000\unit{mol\cdot L^{-1}}$ $\ch{NaOH}$ 滴定 $20.00\unit{mL}$ $0.1000\unit{mol\cdot L^{-1}}$ $\ch{HAc}$，与同浓度 $\ch{HCl}$ 对照。表中醋酸的 pH 用简化式算，和精确式比较，差别都不超过 0.01：
+
+<div class="tbl"><table>
+<tr><th>$V$ / mL</th><td>0</td><td>10.00</td><td>18.00</td><td>19.80</td><td>19.98</td><td>20.00</td><td>20.02</td><td>20.20</td><td>22.00</td></tr>
+<tr><th>pH（HAc）</th><td>2.88</td><td>4.75</td><td>5.71</td><td>6.75</td><td>7.75</td><td>8.73</td><td>9.70</td><td>10.70</td><td>11.68</td></tr>
+<tr><th>pH（HCl）</th><td>1.00</td><td>1.48</td><td>2.28</td><td>3.30</td><td>4.30</td><td>7.00</td><td>9.70</td><td>10.70</td><td>11.68</td></tr>
+</table></div>
+
+读这张表能看出四件事。
+
+<ul>
+<li>起点高。半中和点 pH 等于 $\mathrm pK_{\mathrm a}$，那一带曲线最平，因为缓冲容量在那里最大（[[form-buffer-capacity]]）。</li>
+<li>计量点 pH 8.73，在碱性区，因为那里的溶液是醋酸钠。</li>
+<li>[[def-titration-jump|突跃]] 7.75～9.70，只剩 1.95 个单位。下端是缓冲公式在 $a=0.999$ 的值 $\mathrm pK_{\mathrm a}+\lg999=\mathrm pK_{\mathrm a}+3.00$，与浓度无关，$K_{\mathrm a}$ 每小 10 倍就上移 1。上端是过量 $0.1\%$ 的强碱，和滴定强酸时完全一样，浓度每小 10 倍就下移 1。两端合起来，突跃宽度约为 $7.70+\lg(c_0K_{\mathrm a})$。</li>
+<li>甲基橙、甲基红都在突跃以下，常用的三种里只有酚酞合适。变色范围更高的百里酚酞（9.4～10.6）下端落在突跃里，也可以用。</li>
+</ul>
+
+缓冲公式在起点附近不能用。它把溶液里的 $\ch{A^-}$ 全算成中和生成的，$a$ 很小时弱酸自己解离出的那一份不能忽略。上面的醋酸，$a=0.10$ 时公式给 3.80，精确值 3.81；$a=0.05$ 时是 3.48 对 3.51；$a=0.01$ 时公式给 2.76，比起点的 2.88 还低，已经不合理（精确值 3.04）。$a$ 在 0.1 以上再用它。
+
+宽度的估计在突跃还有一个单位以上时可靠。$c_0K_{\mathrm a}$ 降到 $10^{-7}$ 以下，计量点附近 $\ch{A^-}$ 的水解不能再忽略，两端的简化式都失效，要看精确解，见下面的图。
+
+对称的例子：$0.1000\unit{mol\cdot L^{-1}}$ $\ch{HCl}$ 滴定同浓度氨水，起点 pH 11.12，计量点是 $0.050\unit{mol\cdot L^{-1}}$ $\ch{NH_4Cl}$，pH 5.27，突跃 6.25～4.30，选甲基红。
+@role
+[[prop-titration-criterion]] 从它出发问：弱酸弱到什么程度就滴不准了。
+@end
+
+<div class="widget" data-w="c5-titration-curve" data-title="滴定曲线：强度和浓度怎样改变突跃" data-caption="横轴是加入滴定剂的体积，被滴定的溶液是 20.00 mL，滴定剂与它同浓度，曲线由完整的电荷平衡数值求解。浅色横带是滴定突跃（滴定百分数 99.9% 到 100.1%），黑点是化学计量点，虚线是同浓度强酸（或强碱）的曲线。右侧的竖条是几种指示剂的变色范围，与突跃有重叠的标成绿色。把 pKa 往大拖，看突跃从下端缩短；再把浓度调稀，看它从上端缩短。突跃窄到 0.4 个单位以下，就容不下目测终点 ±0.2 的出入。"></div>
+
+@box tease 小毒舌
+“中和就是滴到 pH 7。”用碱滴醋酸停在 pH 7，还有 $0.56\%$ 的醋酸没被中和，超过允许误差五倍多。计量点由计量关系决定，pH 7 只是强酸强碱碰巧凑出来的数。
+@/box
+
+## 5.7.3 终点误差 {#s57-error}
+
+@node form-endpoint-error-acid | form | main | 酸碱滴定的终点误差 | deps: def-titration meth-proton-balance prop-material-balance form-distribution-fraction def-kw
+@note 强碱滴定强酸：Et = ([OH⁻]ep − [H⁺]ep)/c_ep。强碱滴定一元弱酸：Et = ([OH⁻]ep − [H⁺]ep)/c_ep − δ(HA)ep。c_ep 是终点时被滴定物的分析浓度。强酸滴定碱把 H⁺、OH⁻ 对调。
+@motive
+[[meth-indicator-choice]] 只回答了“行不行”。终点偏离计量点 0.3 个 pH 单位，误差到底是 $0.01\%$ 还是 $1\%$，需要一个能算的式子。
+@stmt
+设终点时溶液的 pH 已知，被滴定的酸在终点溶液中的分析浓度为 $c_{\mathrm{ep}}$（近似等于 $c_{\mathrm{sp}}$）。
+
+(1) 强碱滴定强酸：
+$$E_{\mathrm t}=\frac{[\ch{OH^-}]_{\mathrm{ep}}-[\ch{H^+}]_{\mathrm{ep}}}{c_{\mathrm{ep}}}.$$
+
+(2) 强碱滴定一元弱酸 $\ch{HA}$：
+$$E_{\mathrm t}=\frac{[\ch{OH^-}]_{\mathrm{ep}}-[\ch{H^+}]_{\mathrm{ep}}}{c_{\mathrm{ep}}}-\delta(\ch{HA})_{\mathrm{ep}},\qquad \delta(\ch{HA})_{\mathrm{ep}}=\frac{[\ch{H^+}]_{\mathrm{ep}}}{[\ch{H^+}]_{\mathrm{ep}}+K_{\mathrm a}}.$$
+
+强酸滴定强碱或弱碱 $\ch{B}$ 时，把式中 $\ch{H^+}$ 与 $\ch{OH^-}$ 对调，$\delta(\ch{HA})$ 换成 $\delta(\ch{B})$。
+@idea
+终点溶液里有多少“多加或少加”的碱，质子条件式会直接告诉你：多出来的 $\ch{OH^-}$ 就是滴过头的碱，没被中和的 $\ch{HA}$ 就是还欠的碱。
+@proof
+:: 设终点时加入的 $\ch{NaOH}$ 折合成终点溶液中的浓度为 $b$。按 [[def-titration]]，$E_{\mathrm t}=(b-c_{\mathrm{ep}})/c_{\mathrm{ep}}$，两者在同一体积里，体积约去。
+
+:: 终点溶液的质子条件式（[[meth-proton-balance]]，零水准取 $\ch{HA}$、$\ch{H_2O}$，外加的强碱相当于放进了浓度为 $b$ 的 $\ch{OH^-}$）：$[\ch{H^+}]+b=[\ch{A^-}]+[\ch{OH^-}]$。由 [[prop-material-balance]]，$[\ch{A^-}]=c_{\mathrm{ep}}-[\ch{HA}]$，代入得
+$$b-c_{\mathrm{ep}}=[\ch{OH^-}]-[\ch{H^+}]-[\ch{HA}].$$
+
+:: 两边除以 $c_{\mathrm{ep}}$，$[\ch{HA}]/c_{\mathrm{ep}}=\delta(\ch{HA})$，按 [[form-distribution-fraction]] 写出，即 (2)。强酸完全解离，没有 $[\ch{HA}]$ 一项，即 (1)。$[\ch{OH^-}]$ 由 [[def-kw]] 从终点 pH 算出。 ∎
+@remark
+式子的读法：$[\ch{OH^-}]_{\mathrm{ep}}/c_{\mathrm{ep}}$ 是滴过头的部分，$\delta(\ch{HA})_{\mathrm{ep}}$ 是还没滴到的部分，哪个大误差就偏向哪边。终点在计量点之后为正，之前为负。
+@role
+[[prop-titration-criterion]] 用它推出准确滴定判据。
+@end
+
+@example 例 11
+用 $0.1000\unit{mol\cdot L^{-1}}$ $\ch{NaOH}$ 滴定 $0.1000\unit{mol\cdot L^{-1}}$ 的酸，终点时 $c_{\mathrm{ep}}\approx0.050\unit{mol\cdot L^{-1}}$。求终点误差：(1) 滴定 $\ch{HCl}$，终点 pH 分别为 4.0 和 9.0；(2) 滴定 $\ch{HAc}$，终点 pH 分别为 9.0 和 6.2。
+@solve
+**怎么想到的**　直接代 [[form-endpoint-error-acid]]。先看终点在计量点哪一侧，定下误差的符号，再算哪一项占主导。
+
+**解**　(1) pH 4.0：$[\ch{H^+}]=1.0\times10^{-4}$，$[\ch{OH^-}]$ 可略，$E_{\mathrm t}=-1.0\times10^{-4}/0.050=-0.20\%$。pH 9.0：$[\ch{OH^-}]=1.0\times10^{-5}$，$E_{\mathrm t}=+1.0\times10^{-5}/0.050=+0.02\%$。
+
+(2) pH 9.0：
+$$E_{\mathrm t}=\frac{1.0\times10^{-5}}{0.050}-\frac{1.0\times10^{-9}}{1.0\times10^{-9}+1.76\times10^{-5}}=0.020\%-0.006\%=+0.014\%.$$
+pH 6.2：$[\ch{H^+}]=6.3\times10^{-7}$，$\delta(\ch{HAc})=6.3\times10^{-7}/(6.3\times10^{-7}+1.76\times10^{-5})=3.5\%$，$E_{\mathrm t}=-3.5\%$。
+
+**回头看**　盐酸的终点比计量点（7.00）低 3 个单位，只差 $0.2\%$，因为 pH 4 时剩下的酸只有 $10^{-4}\unit{mol\cdot L^{-1}}$；醋酸的终点只比计量点（8.73）低约 2.5 个单位，却差 $3.5\%$，因为 pH 6.2 还在醋酸的缓冲区边上，大把的 $\ch{HAc}$ 没被中和。弱酸滴定对终点的位置挑剔得多。
+@/example
+
+## 5.7.4 准确滴定的判据 {#s57-criterion}
+
+@node emp-endpoint-uncertainty | emp | local | 目测终点有约 ±0.2～0.3 pH 的不确定 | deps: prop-indicator-ph-range emp-eye-ratio
+@note 用指示剂目测终点时，即使指示剂选得正好，判断出的终点 pH 与计量点 pH 之间也常有 ±0.2～0.3 个单位的出入。用混合指示剂或对照参比溶液可以缩小。
+@motive
+指示剂的颜色在 [[prop-indicator-ph-range|变色范围]]里是连续过渡的。终点停在哪一刻，靠的是眼睛觉得“变了”。这个判断本身有多大的含糊，是计算判据时绕不开的一个数。
+@stmt
+用单一指示剂目测终点，终点 pH 与指示剂理想变色点之间的不确定度约为
+$$\Delta\mathrm{pH}=\pm0.2\sim0.3 .$$
+@basis
+这是分析化学实践中的经验数字。它可以和 [[emp-eye-ratio]] 对照着理解：pH 变 0.2～0.3，两种型体的比值只变 1.6～2 倍，在过渡色里这样的变化刚刚能被察觉，再小就分不出了。
+
+数字因指示剂、光照、操作者而异，并不精确。混合指示剂变色敏锐，或者在旁边放一杯计量点组成的参比溶液对照颜色，不确定度能明显缩小。
+@role
+[[prop-titration-criterion]] 和 [[thm-stepwise-acid-titration]] 都把它当作已知条件。
+@end
+
+@node prop-titration-criterion | prop | core | 一元弱酸能否准确滴定：cKa ≥ 10⁻⁸ | deps: form-endpoint-error-acid emp-endpoint-uncertainty form-ph-weak-acid thm-conjugate-pair
+@note 终点偏离计量点 ΔpH 时，Et = (10^ΔpH − 10^−ΔpH)·√(Kw/(c_sp·Ka))。取 ΔpH = ±0.2、|Et| ≤ 0.1%，得 c_sp·Ka ≥ 10⁻⁸。弱碱同理：cKb ≥ 10⁻⁸。数字随这两个约定而变。
+@motive
+[[form-titration-weak-acid]] 的表说明，$K_{\mathrm a}$ 越小、浓度越稀，突跃越短。短到什么程度就不能用指示剂滴定了？需要一个只看 $c$ 和 $K_{\mathrm a}$ 就能下结论的判据。
+@stmt
+用强碱滴定一元弱酸，终点 pH 比计量点高 $\Delta\mathrm{pH}$（低则取负）时，
+$$E_{\mathrm t}=\bigl(10^{\Delta\mathrm{pH}}-10^{-\Delta\mathrm{pH}}\bigr)\sqrt{\frac{K_{\mathrm w}}{c_{\mathrm{sp}}K_{\mathrm a}}}.$$
+要求 $|E_{\mathrm t}|\le0.1\%$，并取目测终点的不确定 $\Delta\mathrm{pH}=\pm0.2$，得到能够准确滴定的条件
+$$c_{\mathrm{sp}}K_{\mathrm a}\ge10^{-8}.$$
+用强酸滴定一元弱碱，条件是 $c_{\mathrm{sp}}K_{\mathrm b}\ge10^{-8}$。通行的写法是 $cK_{\mathrm a}\ge10^{-8}$。
+@proof
+:: **计量点。** 溶液是浓度为 $c_{\mathrm{sp}}$ 的 $\ch{A^-}$，$K_{\mathrm b}=K_{\mathrm w}/K_{\mathrm a}$（[[thm-conjugate-pair]]），由 [[form-ph-weak-acid]]，$[\ch{OH^-}]_{\mathrm{sp}}=\sqrt{c_{\mathrm{sp}}K_{\mathrm w}/K_{\mathrm a}}$。$\ch{A^-}$ 溶液的质子条件式是 $[\ch{HA}]+[\ch{H^+}]=[\ch{OH^-}]$，碱性区 $[\ch{H^+}]$ 可略，所以 $[\ch{HA}]_{\mathrm{sp}}=[\ch{OH^-}]_{\mathrm{sp}}$。
+
+:: **终点。** pH 升高 $\Delta\mathrm{pH}$，$[\ch{OH^-}]$ 乘上 $10^{\Delta\mathrm{pH}}$。碱性区 $[\ch{H^+}]\ll K_{\mathrm a}$，$[\ch{HA}]=c\,\delta(\ch{HA})\approx c[\ch{H^+}]/K_{\mathrm a}$ 与 $[\ch{H^+}]$ 成正比，乘上 $10^{-\Delta\mathrm{pH}}$。
+
+:: 代入 [[form-endpoint-error-acid]] 的 (2)，略去 $[\ch{H^+}]$ 项，取 $c_{\mathrm{ep}}\approx c_{\mathrm{sp}}$：
+$$E_{\mathrm t}=\frac{[\ch{OH^-}]_{\mathrm{sp}}10^{\Delta\mathrm{pH}}-[\ch{HA}]_{\mathrm{sp}}10^{-\Delta\mathrm{pH}}}{c_{\mathrm{sp}}}=\bigl(10^{\Delta\mathrm{pH}}-10^{-\Delta\mathrm{pH}}\bigr)\sqrt{\frac{K_{\mathrm w}}{c_{\mathrm{sp}}K_{\mathrm a}}}.$$
+
+:: **判据。** 指示剂再合适，[[emp-endpoint-uncertainty]] 说终点也会偏 $\pm0.2$ 左右。$\Delta\mathrm{pH}=0.2$ 时括号等于 $0.954$。令 $0.954\sqrt{K_{\mathrm w}/(c_{\mathrm{sp}}K_{\mathrm a})}\le0.001$，得 $c_{\mathrm{sp}}K_{\mathrm a}\ge(954)^2\times10^{-14}=0.91\times10^{-8}$，取整为 $10^{-8}$。
+
+:: 弱碱的推导把 $\ch{H^+}$ 与 $\ch{OH^-}$ 对调，$K_{\mathrm a}$ 换成 $K_{\mathrm b}$，步骤相同。 ∎
+@remark
+用了哪些近似：计量点 pH 用最简式；碱性区略去 $[\ch{H^+}]$，并取 $\delta(\ch{HA})\approx[\ch{H^+}]/K_{\mathrm a}$；$c_{\mathrm{ep}}\approx c_{\mathrm{sp}}$。在判据附近这些近似的误差都在百分之几以内，不影响数量级。
+
+约定换了，界限跟着动：
+
+<div class="tbl"><table>
+<tr><th>允许误差</th><th>$\Delta\mathrm{pH}=\pm0.2$</th><th>$\Delta\mathrm{pH}=\pm0.3$</th></tr>
+<tr><td>$\pm0.1\%$</td><td>$c_{\mathrm{sp}}K_{\mathrm a}\ge0.9\times10^{-8}$</td><td>$c_{\mathrm{sp}}K_{\mathrm a}\ge2.2\times10^{-8}$</td></tr>
+<tr><td>$\pm0.2\%$</td><td>$c_{\mathrm{sp}}K_{\mathrm a}\ge2.3\times10^{-9}$</td><td>$c_{\mathrm{sp}}K_{\mathrm a}\ge5.6\times10^{-9}$</td></tr>
+</table></div>
+
+四种约定给出的界限都在 $10^{-8}$ 上下五倍之内，$10^{-8}$ 是它们共同的整数。它是一条约定的界线，过了它突跃不会突然消失，只是终点越来越难定准。通行写法里的 $c$ 有的书指被滴定酸的原始浓度，有的书指 $c_{\mathrm{sp}}$，等浓度滴定时两者差 2 倍，也在这个弹性之内。
+
+根号里的 $\sqrt{K_{\mathrm w}/(c_{\mathrm{sp}}K_{\mathrm a})}$ 有一个直白的意思：由第一步，它等于 $[\ch{HA}]_{\mathrm{sp}}/c_{\mathrm{sp}}$，即计量点时还没反应的酸占多少。$c_{\mathrm{sp}}K_{\mathrm a}=10^{-8}$ 时它恰好是 $0.1\%$，正是 [[prop-titration-requirements]] 要求的“计量点时反应完全程度达到 99.9%”。从反应完全程度出发和从目测误差出发，两条路落在同一个数上。
+
+中间那个式子叫林邦误差公式。拿图来看：浓度 $0.1\unit{mol\cdot L^{-1}}$、$\mathrm pK_{\mathrm a}=7$，即 $cK_{\mathrm a}=10^{-8}$ 时，突跃只剩约 0.3 个 pH 单位，和目测的不确定一样大。
+@role
+[[thm-stepwise-acid-titration]] 把它推广到多元酸。[[meth-ammonium-nitrogen]] 用它说明铵盐为什么不能直接滴定。
+@end
+
+@node thm-stepwise-acid-titration | thm | main | 多元酸分步滴定的判据 | deps: prop-titration-criterion form-endpoint-error-acid form-distribution-polyprotic form-ph-amphoteric emp-endpoint-uncertainty
+@note cKa1 ≥ 10⁻⁸ 时第一级质子能被滴定；再加上 Ka1/Ka2 ≥ 10⁴，第一计量点有可用的突跃，误差约 ±0.5%～1%。相邻两级比值小于 10⁴ 时两级一起被滴定。中间计量点的 pH 用两性物质公式算。
+@motive
+磷酸有三个质子。用 NaOH 滴定能看到几次突跃？[[prop-distribution-curve]] 说过，两级常数相差越大，中间型体越能“单独存在”。这句话要换成一个能下结论的数。
+@stmt
+用强碱滴定浓度为 $c$ 的多元酸（以二元酸 $\ch{H_2A}$ 为例）：
+
+<ul>
+<li>$cK_{\mathrm a1}\ge10^{-8}$ 且 $K_{\mathrm a1}/K_{\mathrm a2}\ge10^4$：第一级质子可以单独滴定，第一计量点有突跃，终点误差约 $\pm0.5\%\sim\pm1\%$。</li>
+<li>第二级同理：$cK_{\mathrm a2}\ge10^{-8}$ 时第二级质子能被滴定。三元酸再看 $K_{\mathrm a2}/K_{\mathrm a3}$ 和 $cK_{\mathrm a3}$。</li>
+<li>相邻两级之比小于 $10^4$，而后一级满足 $cK_{\mathrm a}\ge10^{-8}$：两级质子一起被滴定，只在最后形成一个突跃。</li>
+<li>$cK_{\mathrm{a}i}<10^{-8}$ 的那一级滴不出来。</li>
+</ul>
+
+中间计量点的溶液是两性物质，pH 用 [[form-ph-amphoteric]] 计算；最后一个计量点按弱碱计算。
+@proof
+:: **最后一级。** 前面各级已被中和，最后一级就是一元弱酸的滴定，直接用 [[prop-titration-criterion]]。第一级要能被滴到底，同样需要 $cK_{\mathrm a1}\ge10^{-8}$。
+
+:: **第一计量点的误差。** 设加入的强碱浓度为 $b$。仿照 [[form-endpoint-error-acid]]，写终点溶液的电荷平衡和物料平衡并相减，得 $b-c=[\ch{A^{2-}}]-[\ch{H_2A}]+[\ch{OH^-}]-[\ch{H^+}]$。浓度不太稀、计量点不太靠近两端时，最后两项比前两项小，先略去，于是 $E_{\mathrm t}\approx\delta_0-\delta_2$。
+
+:: 计量点的 pH 是 $\tfrac12(\mathrm pK_{\mathrm a1}+\mathrm pK_{\mathrm a2})$（[[form-ph-amphoteric]] 的最简式）。代入 [[form-distribution-polyprotic]]，这一点 $\delta_0=\delta_2=\dfrac{\sqrt{K_{\mathrm a2}/K_{\mathrm a1}}}{1+2\sqrt{K_{\mathrm a2}/K_{\mathrm a1}}}\approx\sqrt{K_{\mathrm a2}/K_{\mathrm a1}}$，误差为零。
+
+:: 终点 pH 偏离 $\Delta\mathrm{pH}$ 时，$\delta_1\approx1$，$\delta_0\approx K_{\mathrm a2}/[\ch{H^+}]$ 乘上 $10^{\Delta\mathrm{pH}}$，$\delta_2\approx[\ch{H^+}]/K_{\mathrm a1}$ 乘上 $10^{-\Delta\mathrm{pH}}$：
+$$E_{\mathrm t}\approx\bigl(10^{\Delta\mathrm{pH}}-10^{-\Delta\mathrm{pH}}\bigr)\sqrt{\frac{K_{\mathrm a2}}{K_{\mathrm a1}}}.$$
+
+:: 按 [[emp-endpoint-uncertainty]] 取 $\Delta\mathrm{pH}=\pm0.2$，括号为 $0.954$。$K_{\mathrm a1}/K_{\mathrm a2}=10^4$ 时 $|E_{\mathrm t}|\approx0.95\%$，$10^5$ 时约 $0.3\%$。比值小于 $10^4$，第一终点的误差超过 $1\%$，这一步就算分不开，两级只能一起滴定。 ∎
+@remark
+同一个式子在不同约定下的结果：
+
+<div class="tbl"><table>
+<tr><th>$K_{\mathrm a1}/K_{\mathrm a2}$</th><th>$\Delta\mathrm{pH}=\pm0.1$</th><th>$\pm0.2$</th><th>$\pm0.3$</th></tr>
+<tr><td>$10^4$</td><td>$\pm0.5\%$</td><td>$\pm1.0\%$</td><td>$\pm1.5\%$</td></tr>
+<tr><td>$10^5$</td><td>$\pm0.15\%$</td><td>$\pm0.3\%$</td><td>$\pm0.5\%$</td></tr>
+</table></div>
+
+所以“$10^4$”对应允许约 $\pm1\%$ 的误差，用混合指示剂把 $\Delta\mathrm{pH}$ 压到 $\pm0.1$ 时约 $\pm0.5\%$。要求 $\Delta\mathrm{pH}=\pm0.3$ 下也只差 $\pm0.5\%$，界限就得提到 $10^5$，有的书正是这样取的。
+
+$\sqrt{K_{\mathrm a2}/K_{\mathrm a1}}$ 就是 [[prop-distribution-curve]] 里中间型体的峰“缺”的那一点：计量点时还有这么多没走完第一步，又有这么多已经走到第二步。两步分得越开，缺口越小。
+
+<b>混合酸</b>用同样的推法。两种弱酸 $\ch{HA}$（浓度 $c_{\mathrm A}$、常数 $K_{\mathrm A}$，较强）和 $\ch{HB}$（$c_{\mathrm B}$、$K_{\mathrm B}$）混合，想先单独滴定 $\ch{HA}$。终点溶液里多出来的碱是已经失去质子的 $[\ch{B^-}]\approx c_{\mathrm B}K_{\mathrm B}/[\ch{H^+}]$，欠的碱是没被中和的 $[\ch{HA}]\approx c_{\mathrm A}[\ch{H^+}]/K_{\mathrm A}$，两者相等的那一点是计量点。照证明里的步骤走一遍：
+$$E_{\mathrm t}\approx\bigl(10^{\Delta\mathrm{pH}}-10^{-\Delta\mathrm{pH}}\bigr)\sqrt{\frac{c_{\mathrm B}K_{\mathrm B}}{c_{\mathrm A}K_{\mathrm A}}},$$
+判据是 $c_{\mathrm A}K_{\mathrm A}/(c_{\mathrm B}K_{\mathrm B})\ge10^4$。二元酸是 $c_{\mathrm A}=c_{\mathrm B}$ 的特例。
+
+强酸与弱酸 $\ch{HB}$ 混合时，强酸滴完的那一点溶液就是 $\ch{HB}$ 的溶液，$[\ch{H^+}]_{\mathrm{sp}}=\sqrt{c_{\mathrm B}K_{\mathrm B}}$。多出来的碱仍是 $[\ch{B^-}]$，欠的碱是 $[\ch{H^+}]$，于是 $E_{\mathrm t}\approx\bigl(10^{\Delta\mathrm{pH}}-10^{-\Delta\mathrm{pH}}\bigr)\sqrt{c_{\mathrm B}K_{\mathrm B}}/c_{\mathrm A}$，浓度都取这一点的值。例如盐酸和醋酸各 $0.10\unit{mol\cdot L^{-1}}$ 的混合液用同浓度的碱滴定，这一点两者都是 $0.050$，$\Delta\mathrm{pH}=\pm0.2$ 时误差约 $\pm1.8\%$：盐酸单独定不准，两种酸的总量照样能在第二个计量点准确滴定。弱酸的 $K_{\mathrm B}$ 小到 $10^{-7}$ 时这个误差降到 $\pm0.13\%$，强酸可以单独滴定。
+
+@role
+例 12 用它分析磷酸和碳酸钠。[[meth-mixed-alkali]] 的两个终点、[[meth-standard-acid-base]] 里草酸的滴定方式都由它决定。
+@end
+
+@example 例 12
+(1) 用 $0.10\unit{mol\cdot L^{-1}}$ $\ch{NaOH}$ 滴定 $0.10\unit{mol\cdot L^{-1}}$ $\ch{H_3PO_4}$，能形成几个突跃？各计量点的 pH 是多少，选什么指示剂？第三个质子为什么滴不出来？(2) 用 $0.10\unit{mol\cdot L^{-1}}$ $\ch{HCl}$ 滴定 $0.10\unit{mol\cdot L^{-1}}$ $\ch{Na_2CO_3}$ 呢？
+@solve
+**怎么想到的**　逐级检查 $cK_{\mathrm a}$ 和相邻比值。计量点溶液是什么就用什么公式：中间点是两性物质，最后是弱碱或弱酸。碳酸钠是二元碱，比值 $K_{\mathrm b1}/K_{\mathrm b2}$ 等于碳酸的 $K_{\mathrm a1}/K_{\mathrm a2}$。
+
+**解**　(1) $K_{\mathrm a1}/K_{\mathrm a2}=7.52\times10^{-3}/6.23\times10^{-8}=1.2\times10^5$，$K_{\mathrm a2}/K_{\mathrm a3}=2.8\times10^5$，都大于 $10^4$；$cK_{\mathrm a1}=7.5\times10^{-4}$，$cK_{\mathrm a2}=6.2\times10^{-9}$，后者略低于 $10^{-8}$，$cK_{\mathrm a3}=2.2\times10^{-14}$。所以前两级各有一个突跃，第二个误差稍大。
+
+第一计量点：$0.050\unit{mol\cdot L^{-1}}$ $\ch{NaH_2PO_4}$。$c/K_{\mathrm a1}=6.6<20$，分母保留 $K_{\mathrm a1}$：
+$$[\ch{H^+}]=\sqrt{\frac{K_{\mathrm a1}K_{\mathrm a2}c}{K_{\mathrm a1}+c}}=\sqrt{\frac{7.52\times10^{-3}\times6.23\times10^{-8}\times0.050}{7.52\times10^{-3}+0.050}}=2.0\times10^{-5},\qquad\mathrm{pH}=4.70.$$
+选溴甲酚绿（4.0～5.6）或甲基红（4.4～6.2）。用甲基橙要滴到完全变黄（pH 4.4），误差约 $-0.5\%$。
+
+第二计量点：$0.033\unit{mol\cdot L^{-1}}$ $\ch{Na_2HPO_4}$。$cK_{\mathrm a3}<20K_{\mathrm w}$，保留 $K_{\mathrm w}$：
+$$[\ch{H^+}]=\sqrt{\frac{K_{\mathrm a2}(K_{\mathrm a3}c+K_{\mathrm w})}{c}}=1.8\times10^{-10},\qquad\mathrm{pH}=9.74.$$
+选百里酚酞（9.4～10.6）。用酚酞会在 pH 9.0 左右提前停下，按两个质子的总量计约少滴 $0.8\%$。
+
+第三级：$\ch{HPO_4^{2-} + OH^-}\rightleftharpoons\ch{PO_4^{3-} + H_2O}$ 的平衡常数只有 $K_{\mathrm a3}/K_{\mathrm w}=22$。$\ch{PO_4^{3-}}$ 本身是相当强的碱（$K_{\mathrm b1}=K_{\mathrm w}/K_{\mathrm a3}=0.045$），到第三计量点时溶液的 pH 已被它推到 12.3 左右，再加 NaOH 也几乎不动：精确计算从 $a=2.999$ 到 $3.001$，pH 只变 0.001。
+
+(2) 碳酸 $K_{\mathrm a1}/K_{\mathrm a2}=4.30\times10^{-7}/5.61\times10^{-11}=7.7\times10^{3}$，略小于 $10^4$。第一计量点是 $0.050\unit{mol\cdot L^{-1}}$ $\ch{NaHCO_3}$，$\mathrm{pH}=\tfrac12(6.37+10.25)=8.31$，用酚酞，误差约 $1\%$。第二计量点是 $\ch{H_2CO_3}$，按饱和溶液约 $0.04\unit{mol\cdot L^{-1}}$ 计，$\mathrm{pH}=3.88$，用甲基橙。这一点 $c_{\mathrm{sp}}K_{\mathrm b2}=c_{\mathrm{sp}}K_{\mathrm w}/K_{\mathrm a1}\approx8\times10^{-10}$，突跃很小，所以快到终点时要把溶液煮沸赶走 $\ch{CO_2}$，冷却后再滴到终点。
+
+**回头看**　第二计量点用最简式会得 9.93，比 9.74 高出 0.2，因为 $\ch{HPO_4^{2-}}$ 给质子的能力和水差不多，水的贡献不能丢。第三个质子并非“不存在”：加入 $\ch{CaCl_2}$ 使磷酸根沉淀为 $\ch{Ca_3(PO_4)_2}$，$\ch{HPO_4^{2-}}$ 上的质子被释放成 $\ch{H^+}$，就可以滴定了。煮沸的道理相同：把产物从溶液里拿走，平衡就往反应完全的方向推。
+@/example
+
+@summary
+## 本节小结
+
+<ul>
+<li>[[def-titration-jump]]：计量点前后 $\pm0.1\%$ 之间被测参数的变化叫突跃；$E_{\mathrm t}=a_{\mathrm{ep}}-1$。[[meth-indicator-choice]]：变色点落在突跃里，越靠近计量点越好。这两条四种滴定通用。</li>
+<li>[[form-titration-strong-acid]]：$[\ch{H^+}]-[\ch{OH^-}]=D$，0.1 mol·L⁻¹ 时突跃 4.30～9.70，浓度每变 10 倍两端各移 1。</li>
+<li>[[form-titration-weak-acid]]：弱酸、缓冲、弱碱、强碱四段；计量点在碱性区；突跃下端 $\mathrm pK_{\mathrm a}+3$。</li>
+<li>[[form-endpoint-error-acid]]：$E_{\mathrm t}=([\ch{OH^-}]-[\ch{H^+}])/c_{\mathrm{ep}}-\delta(\ch{HA})$。</li>
+<li>[[prop-titration-criterion]]：$cK_{\mathrm a}\ge10^{-8}$，来自 $|E_{\mathrm t}|\le0.1\%$ 与目测 $\pm0.2$ pH。[[thm-stepwise-acid-titration]]：再加 $K_{\mathrm a1}/K_{\mathrm a2}\ge10^4$ 才能分步，误差约 $\pm1\%$；混合酸把比值换成 $c_{\mathrm A}K_{\mathrm A}/(c_{\mathrm B}K_{\mathrm B})$。</li>
+</ul>
+
+原理到这里讲完。下一节用它解决三件实际的事：标准溶液从哪里来，烧碱和纯碱混在一起怎样分别测，铵离子太弱滴不了怎么办。
+@/summary

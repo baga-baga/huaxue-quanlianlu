@@ -1,0 +1,305 @@
+@section s12-gas | line 1 | num 1.2 | title 气体：一条方程拴住四个量 | short 1.2 气体
+
+@intro
+### 这一节在全图里的位置
+
+三种常见的聚集状态里，气体最好对付。气体分子之间离得远，互相几乎不理睬，所以不管是氢气、氧气还是二氧化碳，压力、体积、温度和物质的量之间都服从同一条关系。
+
+分子离得远还带来气体的两个特征。一是**扩散性**，任何气体都会均匀充满它所在的容器；二是**可压缩性**，加压时体积明显缩小。几种不反应的气体放进同一个容器，每一种都像单独存在时那样充满整个容器，分压就是从这一点来的。
+
+这一节先立这条关系，再把它用到混合气体上，得到分压的概念。第 2 章算体积功、把 $p\Delta V$ 换成 $\Delta n(\mathrm g)RT$、写气相反应的平衡常数，用的都是这一节的两条定律。
+
+@chain def-amount law-ideal-gas form-gas-density law-dalton cor-partial-volume def-vapor-pressure meth-gas-over-water
+
+**本节你会拿到**
+
+<ul>
+<li>理想气体状态方程 $pV=nRT$，它从哪些实验来，什么时候可以放心用。</li>
+<li>由状态方程求气体的质量、摩尔质量和密度。</li>
+<li>分压的定义和分压定律，以及 $p_{\mathrm B}=x_{\mathrm B}\,p$；分体积，以及体积分数为什么等于摩尔分数。</li>
+<li>在水面上收集气体时怎样扣掉水蒸气。</li>
+</ul>
+
+课本这一节用到水的饱和蒸气压表，饱和蒸气压要到 1.4 节才解释。这里把 [[def-vapor-pressure]] 提前立在用到它的地方，1.4 节接着用。
+@/intro
+
+## 1.2.1 理想气体状态方程 {#s12-ideal-gas}
+
+@node law-ideal-gas | law | core | 理想气体状态方程 | deps: def-amount
+@note 压力不太高、温度不太低的气体满足 pV = nRT，R = 8.314 J·mol⁻¹·K⁻¹。
+@motive
+气体看不见摸不着，称它的质量也很麻烦。实验室里量气体，量的是压力、体积和温度。要把这三个读数换算成“有多少摩尔气体”，需要一条把四个量拴在一起的关系。
+@stmt
+[[def-amount|物质的量]]为 $n$ 的气体，在压力 $p$、体积 $V$、热力学温度 $T$ 下满足
+$$pV=nRT,\qquad R=8.314\unit{J\cdot mol^{-1}\cdot K^{-1}}.$$
+$R$ 叫摩尔气体常数。严格满足这条方程的气体叫**理想气体**，它是一个模型，有两条假设：分子自身不占体积，分子之间除了碰撞没有相互作用。真实气体在温度较高、压力较低时接近它。
+
+单位要配套。$p$ 用 $\unit{Pa}$、$V$ 用 $\unit{m^3}$ 时，$pV$ 的单位是 $\unit{J}$；$p$ 用 $\unit{kPa}$、$V$ 用 $\unit{L}$ 时，千和千分之一正好抵消，$pV$ 的单位仍然是 $\unit{J}$。所以 $R$ 也可以写成 $8.314\unit{Pa\cdot m^3\cdot mol^{-1}\cdot K^{-1}}$ 或 $8.314\unit{kPa\cdot L\cdot mol^{-1}\cdot K^{-1}}$，数值不变。
+
+温度一律用开尔文，$T/\mathrm{K}=t/{}^\circ\mathrm{C}+273.15$。课本例题把 $25\,{}^\circ\mathrm{C}$ 取成 $298\unit{K}$，这里取 $298.15\unit{K}$。例 1-1 和例 1-2 两种取法算到三位有效数字，结果相同。
+@basis
+这条方程是三条实验规律合并出来的。玻意耳发现温度不变时 $pV$ 是常数；查理和盖-吕萨克发现压力不变时 $V$ 与 $T$ 成正比；阿伏伽德罗提出同温同压下相同体积的气体含有相同数目的分子，也就是 $V$ 与 $n$ 成正比。三条合起来只能是 $pV\propto nT$，比例常数 $R$ 由实验测定。
+
+它成立的条件也来自实验：压力越低、温度越高，真实气体越接近它。原因是这时分子之间离得远，分子自身的体积和相互吸引都可以忽略。把这两样彻底忽略掉，就是理想气体的两条假设。压力很高或温度低到接近液化时，这两样都不能忽略，方程就不准了。真实气体在常温常压下大多与它相差百分之几以内，比如 $25\,{}^\circ\mathrm{C}$、$100\unit{kPa}$ 下二氧化碳的摩尔体积只比方程给出的值小 $0.5\%$ 左右。
+@remark
+常用的一个数：$273.15\unit{K}$、$101.325\unit{kPa}$ 这组条件叫标准状况，这时 $1\unit{mol}$ 理想气体的体积是 $V_{\mathrm m}=RT/p=22.4\unit{L}$。这个数只在这一个温度和压力下成立。压力换成第 2 章的标准压力 $100\unit{kPa}$，同样在 $273.15\unit{K}$ 下是 $22.7\unit{L}$；$298.15\unit{K}$、$100\unit{kPa}$ 下是 $24.8\unit{L}$。三个数对应三组条件，条件对不上就老老实实代方程。
+
+第 2 章反复出现的乘积 $RT$ 在 $298.15\unit{K}$ 时等于 $2.479\unit{kJ\cdot mol^{-1}}$，记住它能省很多按计算器的工夫。
+
+@added
+压力高到方程明显不准时，常用范德华方程来修正：
+$$\left(p+\frac{an^2}{V^2}\right)(V-nb)=nRT .$$
+$b$ 是 $1\unit{mol}$ 分子自身占去的体积，从 $V$ 里减掉。$a$ 反映分子间的吸引，吸引使实测压力偏低，所以给 $p$ 加回一项。$a$、$b$ 因气体而异，由实验测定，都取零就回到 $pV=nRT$。本章的计算不用它。
+@/added
+@role
+在第 2 章它出场三次：[[prop-heat-work-path]] 用它算气体膨胀的功，[[form-dh-du]] 用它把 $p\Delta V$ 换成 $\Delta n(\mathrm g)RT$，[[thm-gm-pressure]] 用它把体积之比换成压力之比。在本章，[[form-gas-density]] 把它改写成带质量和密度的样子，[[law-dalton]] 和 [[cor-partial-volume]] 把它用到混合气体上。
+@end
+
+@box tease 小毒舌
+$22.4$ 这个数人气太高，高到有人见了气体就拿体积除以它。题目写的是 $25\,{}^\circ\mathrm{C}$，你除的却是 $0\,{}^\circ\mathrm{C}$ 的数，结果差出 $9\%$ 还觉得自己算得挺快。看清温度和压力再动手。
+@/box
+
+@node form-gas-density | form | main | 状态方程的两个变形：质量、摩尔质量和密度 | deps: law-ideal-gas def-amount
+@note pV = (m/M)RT，pM = ρRT。量出 p、V、T 和质量就能求摩尔质量；知道摩尔质量就能求密度。
+@motive
+状态方程里的 $n$ 不能直接称出来，天平给的是质量。把 $n$ 换成质量，方程就能回答两类实际问题：这些气体有多重，以及这种气体的摩尔质量是多少。后一类问题在历史上很要紧，早年测定易挥发物质的相对分子质量靠的就是它。
+@stmt
+质量为 $m$、摩尔质量为 $M$ 的理想气体满足
+$$pV=\frac{m}{M}RT .$$
+设气体的密度为 $\rho=m/V$，则
+$$pM=\rho RT .$$
+$p$ 用 $\unit{kPa}$、$M$ 用 $\unit{g\cdot mol^{-1}}$ 时，算出的 $\rho$ 以 $\unit{g\cdot L^{-1}}$ 为单位。
+@idea
+方程本身不用重新推，只是把看不见的 $n$ 换成称得出的 $m$。
+@proof
+:: 由 [[def-amount]]，$n=m/M$。代入 [[law-ideal-gas]] 的 $pV=nRT$，得到 $pV=\dfrac{m}{M}RT$。
+
+:: 两边同除以 $V$ 再同乘 $M$：$pM=\dfrac{m}{V}RT=\rho RT$。∎
+@remark
+从 $pM=\rho RT$ 看，同温同压下气体的密度与摩尔质量成正比。空气的平均摩尔质量约 $29\unit{g\cdot mol^{-1}}$，摩尔质量比它小的气体（氢气、氨气、甲烷）比空气轻，比它大的气体（二氧化碳、氯气）比空气重。
+
+测摩尔质量时把式子写成 $M=\dfrac{mRT}{pV}=\dfrac{\rho RT}{p}$ 就行。
+
+同一种气体换了温度和压力，$M$ 不变。把两次的 $pM=\rho RT$ 相除，得
+$$\frac{\rho_2}{\rho_1}=\frac{p_2T_1}{p_1T_2}.$$
+由一组条件下的密度求另一组条件下的密度，用这个式子就行，不必先求 $M$。
+@role
+这两个变形只在气体的计算题里用，后面没有别的站点依赖它。
+@end
+
+@example 例 1-1
+在 $25\,{}^\circ\mathrm{C}$、$100\unit{kPa}$ 下收集到 $250\unit{mL}$ 二氧化碳，这些气体的质量是多少？
+@solve
+**怎么想到的**　已知 $p$、$V$、$T$，要的是质量，用带质量的那个变形，把 $m$ 解出来。
+
+**解**　$T=298.15\unit{K}$，$V=0.250\unit{L}$，$M(\ch{CO_2})=44.0\unit{g\cdot mol^{-1}}$。由 [[form-gas-density]]，
+$$\begin{aligned}m&=\frac{pVM}{RT}=\frac{100\times0.250\times44.0}{8.314\times298.15}\unit{g}\\[8pt]&=0.444\unit{g}.\end{aligned}$$
+
+**回头看**　压力用 $\unit{kPa}$、体积用 $\unit{L}$，和 $R=8.314$ 正好配套，所以毫升要先换成升。结果不到半克：一个小烧杯那么多的气体，天平上几乎没有分量，这也是量气体要量体积的原因。
+@/example
+
+@example 补充例题 1（书外补充）
+某气态氧化物在 $20\,{}^\circ\mathrm{C}$、$101.3\unit{kPa}$ 下的密度是 $2.66\unit{g\cdot L^{-1}}$。求它的摩尔质量。
+@solve
+**怎么想到的**　给的是密度，用 $pM=\rho RT$ 解出 $M$。
+
+**解**　$T=293.15\unit{K}$。由 [[form-gas-density]]，
+$$\begin{aligned}M&=\frac{\rho RT}{p}\\[8pt]&=\frac{2.66\times8.314\times293.15}{101.3}\unit{g\cdot mol^{-1}}\\[8pt]&=64.0\unit{g\cdot mol^{-1}}.\end{aligned}$$
+
+**回头看**　$64.0$ 与二氧化硫的 $64.06$ 相符。它的密度是同条件下空气的两倍多，和 $64/29$ 对得上。
+@/example
+
+## 1.2.2 道尔顿分压定律 {#s12-dalton}
+
+@node law-dalton | law | main | 分压定律 | deps: law-ideal-gas
+@note 混合气体的总压等于各组分分压之和；某组分的分压 = 它单独占据整个容器时的压力 = 摩尔分数 × 总压。
+@motive
+反应容器里很少只有一种气体。合成氨的塔里同时有氮气、氢气和氨。讨论“氨的浓度有多大”时，对气体更方便的说法是“氨贡献了多少压力”，这就需要把总压拆到每一种气体头上。
+@stmt
+混合气体中组分 B 的**分压** $p_{\mathrm B}$，定义为同一温度下 B 单独占据整个容器时所产生的压力：
+$$p_{\mathrm B}=\frac{n_{\mathrm B}RT}{V}.$$
+
+分压定律说，彼此不反应的气体在同一温度、同一容器里混合后，总压等于各组分分压之和：
+$$p=\sum_{\mathrm B}p_{\mathrm B}=\sum_{\mathrm B}\frac{n_{\mathrm B}RT}{V}=\frac{n_{\text{总}}RT}{V}.$$
+
+把 $p_{\mathrm B}$ 的定义式除以这个总压，$RT/V$ 消掉，得到最常用的形式
+$$\frac{p_{\mathrm B}}{p}=\frac{n_{\mathrm B}}{n_{\text{总}}}=x_{\mathrm B},\qquad p_{\mathrm B}=x_{\mathrm B}\,p,$$
+其中 $x_{\mathrm B}$ 是 B 的摩尔分数，1.3 节的 [[def-mole-fraction]] 会给它单独立卡。
+
+课本把分压也叫分压力，用下标 $i$ 表示第 $i$ 种组分，总物质的量直接写 $n$。课本第 6 页的 $p_i=x_ip$ 和这里的 $p_{\mathrm B}=x_{\mathrm B}\,p$ 是同一个式子。
+@basis
+道尔顿在 1801 年由实验总结出这条规律。用理想气体的图像看，它几乎是必然的：分子之间没有相互作用，每个分子撞器壁时并不知道旁边还有没有别的种类的分子，所以每种气体对器壁的压力和它独占容器时一样，总压只是把各自的贡献加起来。
+
+把 [[law-ideal-gas]] 分别写给每一种气体再相加，$\sum p_{\mathrm B}=\sum n_{\mathrm B}RT/V=n_{\text{总}}RT/V=p$，与实验一致。这也说明混合气体整体上同样服从 $pV=n_{\text{总}}RT$。压力高到分子间作用力不能忽略时，这条定律和理想气体状态方程一起失效，所以严格遵守分压定律的只有理想气体，实际气体在压力较低、温度较高时近似遵守。
+@remark
+摩尔分数那个式子的用法是：知道总压和各气体的物质的量之比，就能立刻写出每种气体的分压。第 2 章算平衡组成时几乎每道题都这么做，见 [[meth-equilibrium-calc]]。
+
+分压没法用压力表直接读出来，压力表只认总压。它是按定义算出来的量。
+@role
+[[def-standard-state]] 规定混合气体里某组分的标准态时看的是分压；[[def-k-standard]] 的气相表达式里填的也是分压。本节的 [[meth-gas-over-water]] 用它从湿气体的总压里扣掉水蒸气。
+@end
+
+<div class="widget" data-w="c1-partial-pressure" data-title="分压是什么：把另一种气体拿走试试" data-caption="蓝点是气体 A，橙点是气体 B，容器的宽度跟着体积变。取消勾选其中一种气体，等于把它抽走，剩下那种气体的压力不变，这个压力就是它的分压。右边的柱子把蓝、橙两段分压叠起来，高度就是总压。"></div>
+
+@node cor-partial-volume | cor | local | 分体积定律：体积分数等于摩尔分数 | deps: law-ideal-gas law-dalton | added
+@note 分体积 V(B) = n(B)RT/p（p 是总压）；各分体积之和等于总体积；体积分数 = 摩尔分数 = 分压 ÷ 总压。
+@motive
+气体的组成常用体积分数来报，比如空气里氧气占 $21\%$。可是混合以后每种气体都充满整个容器，“氧气占的体积”指什么，要先说清楚。
+@stmt
+混合气体中组分 B 的**分体积** $V_{\mathrm B}$，定义为同一温度下 B 单独存在、并且压力等于混合气体的总压 $p$ 时所占的体积：
+$$V_{\mathrm B}=\frac{n_{\mathrm B}RT}{p}.$$
+理想气体混合物的总体积等于各组分分体积之和，这叫阿马加分体积定律。$V_{\mathrm B}$ 占总体积的份额叫**体积分数** $\varphi_{\mathrm B}$，它等于摩尔分数：
+$$V=\sum_{\mathrm B}V_{\mathrm B},\quad \varphi_{\mathrm B}=\frac{V_{\mathrm B}}{V}=x_{\mathrm B}=\frac{p_{\mathrm B}}{p}.$$
+@idea
+分压是“体积取总体积，看压力”，分体积是“压力取总压，看体积”。两者都把 [[law-ideal-gas]] 单独写给一种组分，只是固定的量不同。
+@proof
+:: 把定义式对所有组分求和：$\sum V_{\mathrm B}=\sum n_{\mathrm B}RT/p=n_{\text{总}}RT/p$。[[law-dalton]] 已说明混合气体整体服从 $pV=n_{\text{总}}RT$，所以右边就是 $V$。
+
+:: 定义式除以 $V=n_{\text{总}}RT/p$，得 $V_{\mathrm B}/V=n_{\mathrm B}/n_{\text{总}}=x_{\mathrm B}$。
+
+:: 由 [[law-dalton]]，$p_{\mathrm B}/p=x_{\mathrm B}$，所以 $\varphi_{\mathrm B}=x_{\mathrm B}=p_{\mathrm B}/p$。∎
+@remark
+$100\unit{kPa}$ 的空气里氧气的体积分数是 $21\%$，它的分压就是 $0.21\times100=21\unit{kPa}$，不必知道温度和体积。
+
+分压和分体积不能同时代进方程。$p_{\mathrm B}V=n_{\mathrm B}RT$ 和 $pV_{\mathrm B}=n_{\mathrm B}RT$ 都对，$p_{\mathrm B}V_{\mathrm B}$ 什么也不等于。
+@role
+题目给出“某气体的体积分数”时，靠它换成摩尔分数，再由 [[law-dalton]] 求分压。
+@end
+
+@node def-vapor-pressure | def | main | 饱和蒸气压
+@note 密闭容器里液体的蒸发和蒸气的凝结速率相等时，蒸气的压力叫这个温度下的饱和蒸气压。它只随温度变，温度越高越大。
+@motive
+实验室常在水面上收集气体。这样收到的气体是湿的，里面混着水蒸气。要知道混进了多少水蒸气，得先知道水面上方的水蒸气能有多大的压力。
+@stmt
+把液体放进抽空的密闭容器。液体表面能量足够高的分子逸出成为蒸气，叫**蒸发**；蒸气分子撞回液面又被留住，叫**凝结**，课本写作“凝集”。开始时蒸气稀薄，蒸发比凝结快；蒸气越积越多，凝结越来越快，直到两者速率相等。这时液面上方的蒸气叫**饱和蒸气**，它的压力叫这种液体在该温度下的**饱和蒸气压**，简称蒸气压。
+
+对一种确定的液体，饱和蒸气压只由温度决定，温度升高，它增大。固体同样有饱和蒸气压，比如冰。
+
+水的饱和蒸气压如下，温度 $t$ 的单位是 ${}^\circ\mathrm{C}$，压力 $p$ 的单位是 $\unit{kPa}$：
+
+<div class="tbl"><table>
+<tr><th>$t$</th><th>$p$</th><th>$t$</th><th>$p$</th><th>$t$</th><th>$p$</th></tr>
+<tr><td>0</td><td>0.61</td><td>25</td><td>3.17</td><td>60</td><td>19.92</td></tr>
+<tr><td>5</td><td>0.87</td><td>30</td><td>4.24</td><td>70</td><td>31.16</td></tr>
+<tr><td>10</td><td>1.23</td><td>35</td><td>5.63</td><td>80</td><td>47.34</td></tr>
+<tr><td>15</td><td>1.71</td><td>40</td><td>7.37</td><td>90</td><td>70.10</td></tr>
+<tr><td>20</td><td>2.33</td><td>50</td><td>12.33</td><td>100</td><td>101.32</td></tr>
+</table></div>
+
+室温附近做实验最常用，再补几个，单位同上：
+
+<div class="tbl"><table>
+<tr><th>$t$</th><th>$p$</th><th>$t$</th><th>$p$</th></tr>
+<tr><td>16</td><td>1.81</td><td>21</td><td>2.49</td></tr>
+<tr><td>17</td><td>1.93</td><td>22</td><td>2.64</td></tr>
+<tr><td>18</td><td>2.07</td><td>23</td><td>2.81</td></tr>
+<tr><td>19</td><td>2.20</td><td>24</td><td>2.97</td></tr>
+</table></div>
+
+两张表都取课本表 1-2（第 7 页）的数。有的手册在 $20\,{}^\circ\mathrm{C}$ 给 $2.34\unit{kPa}$，在 $40\,{}^\circ\mathrm{C}$ 给 $7.38\unit{kPa}$，做题以题目给的为准。
+
+课本表里 $98\,{}^\circ\mathrm{C}$ 印的是 $90.30\unit{kPa}$，比 $97\,{}^\circ\mathrm{C}$ 的 $90.94\unit{kPa}$ 还低，与“温度升高，蒸气压增大”矛盾。手册值约 $94.3\unit{kPa}$，多半是印错了一位。
+@intuition
+蒸发的快慢取决于液面上有多少分子的能量够得上逸出，这只和温度有关。凝结的快慢取决于单位时间里有多少蒸气分子撞到液面，这和蒸气的压力成正比。两者相等时的那个压力，自然就只由温度决定。
+
+所以只要容器里还剩有液体，饱和蒸气压与液体的多少、容器的大小都无关。容器变大，更多的液体蒸发，把压力补回原来的数值。温度升高，够得上逸出的分子变多，蒸发变快，要更高的蒸气压才能让凝结追上它。
+@remark
+液面上方如果还有别的气体，比如空气，只要压力不高，这些气体对蒸发和凝结的平衡几乎没有影响，水蒸气的分压仍然等于表里的数。这是下一张卡能成立的前提。
+@role
+[[meth-gas-over-water]] 直接查这张表。1.4 节从它出发：[[law-raoult]] 讲溶质怎样压低溶剂的蒸气压，[[def-boiling-freezing]] 用它定义沸点和凝固点。
+@end
+
+@node meth-gas-over-water | meth | main | 排水集气：扣掉水蒸气 | deps: law-dalton def-vapor-pressure law-ideal-gas
+@note 在水面上收集的气体混有饱和水蒸气：p(气体) = p(总) − p(水的饱和蒸气压)，再代状态方程求物质的量。
+@motive
+用排水法收集氢气，量筒里读出的体积属于“氢气加水蒸气”的混合物。直接拿总压和这个体积去算氢气的物质的量，会把水蒸气也算成氢气。
+@stmt
+在水面上收集不溶于水的气体时，按三步处理。
+
+<ul>
+<li>调节集气容器，使里外水面相平，这时容器内的总压等于大气压。</li>
+<li>按当时的温度查出水的饱和蒸气压，从总压里减掉：$p(\text{气体})=p(\text{总})-p(\ch{H_2O})$。</li>
+<li>用 $p(\text{气体})$、量出的体积和温度代入 $pV=nRT$，求出气体的物质的量。</li>
+</ul>
+@idea
+湿气体是所收集的气体和水蒸气的混合物。混合气体的总压能按分压拆开，其中水蒸气那一份是个只跟温度有关的已知数。
+@proof
+:: 容器内的气体由待测气体和水蒸气组成。由 [[law-dalton]]，$p(\text{总})=p(\text{气体})+p(\ch{H_2O})$。
+
+:: 气体一直和液态水接触，水的蒸发与凝结已经达到平衡。由 [[def-vapor-pressure]]，水蒸气的分压等于该温度下水的饱和蒸气压，可以查表得到。于是 $p(\text{气体})=p(\text{总})-p(\ch{H_2O})$。
+
+:: 分压的定义是这种气体独占整个容器时的压力，所以对待测气体用 [[law-ideal-gas]]：$n=\dfrac{p(\text{气体})\,V}{RT}$，其中 $V$ 是量出的湿气体的体积。∎
+@remark
+这个办法只适用于难溶于水、也不和水反应的气体，比如氢气、氧气、氮气。氨和氯化氢极易溶于水，不能用排水法收集。
+
+温度越高，水蒸气占的份额越大。$25\,{}^\circ\mathrm{C}$ 时水蒸气的分压是 $3.17\unit{kPa}$，占大气压的 $3\%$；到 $60\,{}^\circ\mathrm{C}$ 就是 $19.92\unit{kPa}$，占到两成。
+@role
+这是 [[law-dalton]] 在实验室里最常见的用法。下面的例 1-2 里，反应生成的液态水也带来同样的一份水蒸气。
+@end
+
+@example 例 1-2
+$25\,{}^\circ\mathrm{C}$ 时，把 $0.100\unit{mol}$ 氧气和 $0.350\unit{mol}$ 氢气装进 $3.00\unit{L}$ 的密闭容器，通电使它们反应生成水，氢气有剩余。分别求反应前和反应后容器里各气体的分压和总压。已知 $25\,{}^\circ\mathrm{C}$ 时水的饱和蒸气压为 $3.17\unit{kPa}$。
+@solve
+**怎么想到的**　反应前是两种气体的混合物，各算各的分压再相加。反应后容器里有剩下的氢气和生成的水。$25\,{}^\circ\mathrm{C}$ 时水主要是液体，液态水上方有饱和水蒸气，所以气相是氢气加水蒸气。
+
+**解**　反应前，由 [[law-dalton]] 中分压的定义，
+$$\begin{aligned}p(\ch{O_2})&=\frac{n(\ch{O_2})RT}{V}\\[8pt]&=\frac{0.100\times8.314\times298.15}{3.00}\unit{kPa}\\[8pt]&=82.6\unit{kPa},\end{aligned}$$
+$$\begin{aligned}p(\ch{H_2})&=\frac{0.350\times8.314\times298.15}{3.00}\unit{kPa}\\[8pt]&=289\unit{kPa},\end{aligned}$$
+总压 $p=82.6+289=372\unit{kPa}$。
+
+反应 $\ch{2H_2 + O_2}\to\ch{2H_2O}$ 中，$0.100\unit{mol}$ 氧气消耗 $0.200\unit{mol}$ 氢气，生成 $0.200\unit{mol}$ 水，剩下氢气 $0.350-0.200=0.150\unit{mol}$。反应后回到 $25\,{}^\circ\mathrm{C}$，
+$$\begin{aligned}p(\ch{H_2})&=\frac{0.150\times8.314\times298.15}{3.00}\unit{kPa}\\[8pt]&=124\unit{kPa},\end{aligned}$$
+水蒸气的分压就是饱和蒸气压，$p(\ch{H_2O})=3.17\unit{kPa}$，
+总压 $p=124+3.17=127\unit{kPa}$。
+
+**回头看**　要确认水确实以液体为主。$3.00\unit{L}$ 的空间在 $25\,{}^\circ\mathrm{C}$ 最多容纳 $n=\dfrac{3.17\times3.00}{8.314\times298.15}=0.0038\unit{mol}$ 水蒸气，生成的水有 $0.200\unit{mol}$，绝大部分只能留在液态，水蒸气的分压就是饱和蒸气压。$0.200\unit{mol}$ 液态水的体积只有 $3.6\unit{mL}$，和 $3.00\unit{L}$ 相比可以忽略，所以氢气占的体积仍按 $3.00\unit{L}$ 算。
+
+如果错把 $0.200\unit{mol}$ 水全当成气体代进状态方程，会得到 $165\unit{kPa}$ 的“水蒸气分压”，远远超过 $3.17\unit{kPa}$。任何温度下，蒸气的分压都不可能超过这个温度的饱和蒸气压，多出来的部分一定凝结成了液体。
+@/example
+
+@example 补充例题 2（书外补充）
+$20\,{}^\circ\mathrm{C}$、大气压 $100.5\unit{kPa}$ 下，用排水法收集到 $250\unit{mL}$ 氢气，集气瓶内外水面相平。求氢气的物质的量。$20\,{}^\circ\mathrm{C}$ 时水的饱和蒸气压为 $2.33\unit{kPa}$。
+@solve
+**怎么想到的**　瓶里是氢气和水蒸气的混合物，先扣水蒸气再代方程。
+
+**解**　按 [[meth-gas-over-water]]，$p(\ch{H_2})=100.5-2.33=98.2\unit{kPa}$，$T=293.15\unit{K}$，$V=0.250\unit{L}$。
+$$\begin{aligned}n(\ch{H_2})&=\frac{98.2\times0.250}{8.314\times293.15}\unit{mol}\\[8pt]&=1.01\times10^{-2}\unit{mol}.\end{aligned}$$
+
+**回头看**　不扣水蒸气会算出 $1.03\times10^{-2}\unit{mol}$。按压力之比 $100.5/98.17=1.024$ 看，偏大 $2.4\%$。压力用氢气的分压，体积用量出来的总体积。
+@/example
+
+@example 补充例题 3（书外补充）
+$25\,{}^\circ\mathrm{C}$、$100.0\unit{kPa}$ 下在水面上收集到 $600\unit{mL}$ 湿氮气。温度不变，把它压缩到 $200\unit{mL}$，氮气的分压和总压各是多少？$25\,{}^\circ\mathrm{C}$ 时水的饱和蒸气压为 $3.17\unit{kPa}$。
+@solve
+**怎么想到的**　压缩时氮气一点没少，水蒸气却会凝结掉一部分，两种气体要分开算。
+
+**解**　压缩前由 [[meth-gas-over-water]]，$p(\ch{N_2})=100.0-3.17=96.83\unit{kPa}$。氮气的温度和物质的量不变，$pV$ 就不变：
+$$\begin{aligned}p'(\ch{N_2})&=\frac{96.83\times600}{200}\unit{kPa}\\[8pt]&=290.5\unit{kPa}.\end{aligned}$$
+水蒸气原来已经饱和，体积缩小后凝结掉一部分。由 [[def-vapor-pressure]]，它的分压仍是 $3.17\unit{kPa}$。总压为 $290.5+3.17=293.7\unit{kPa}$。
+
+**回头看**　直接把总压乘 $3$ 得 $300\unit{kPa}$，等于让水蒸气的分压涨到 $9.51\unit{kPa}$，超过了饱和蒸气压。
+@/example
+
+@example 补充例题 4（书外补充）
+$25\,{}^\circ\mathrm{C}$ 时苯的饱和蒸气压为 $12.7\unit{kPa}$。在这个温度和 $100.0\unit{kPa}$ 下，让 $2.00\unit{L}$ 干燥空气慢慢鼓泡通过液态苯，出来的气体被苯蒸气饱和，总压仍是 $100.0\unit{kPa}$。求出来的混合气体的体积和被带走的苯的质量。$M(\text{苯})=78.11\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　空气的物质的量不变，它的分压从 $100.0\unit{kPa}$ 降了下来，体积就要变大。先由空气求总体积，再由苯的分压求苯。
+
+**解**　由 [[law-dalton]]，混合气体中空气的分压是 $100.0-12.7=87.3\unit{kPa}$。空气的 $pV$ 不变，
+$$V=\frac{100.0\times2.00}{87.3}\unit{L}=2.291\unit{L}.$$
+苯蒸气的分压是 $12.7\unit{kPa}$，占的也是整个 $2.291\unit{L}$。由 [[form-gas-density]]，
+$$\begin{aligned}m(\text{苯})&=\frac{pVM}{RT}\\[8pt]&=\frac{12.7\times2.291\times78.11}{8.314\times298.15}\unit{g}\\[8pt]&=0.917\unit{g}.\end{aligned}$$
+所以混合气体的体积是 $2.29\unit{L}$，带走苯 $0.917\unit{g}$。
+
+**回头看**　体积误用 $2.00\unit{L}$ 会得到 $0.800\unit{g}$，偏小 $13\%$。这和排水集气是同一个道理，水换成了苯。
+@/example
+
+<div class="widget" data-w="c1-drill-gas" data-title="练手：气体的计算" data-caption="每次随机出一道题，四种题型随机出现：求质量、由密度求摩尔质量、由摩尔分数求分压、排水集气扣水蒸气。相对误差在 2% 以内算对。"></div>
+
+@summary
+## 小结
+
+[[law-ideal-gas]] 是实验定律，把 $p$、$V$、$T$、$n$ 拴在一起；把 $n$ 换成 $m/M$ 就得到 [[form-gas-density]]。[[law-dalton]] 把总压拆成各组分的分压，$p_{\mathrm B}=x_{\mathrm B}\,p$ 是后面用得最多的形式；[[cor-partial-volume]] 补上体积分数等于摩尔分数。[[def-vapor-pressure]] 说液体上方的蒸气压力只由温度决定，[[meth-gas-over-water]] 把这两样合起来处理湿气体。
+
+算题时留意单位和条件。温度换成开尔文，压力和体积的单位与 $R$ 配套，$22.4\unit{L}$ 只留给 $273.15\unit{K}$、$101.325\unit{kPa}$，$273.15\unit{K}$、$100\unit{kPa}$ 下是 $22.7\unit{L}$。
+@/summary

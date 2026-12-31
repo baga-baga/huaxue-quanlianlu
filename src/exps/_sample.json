@@ -1,0 +1,6 @@
+[
+ {"id":"agcl-nh3","t":"氯化银溶于氨水，加硝酸又回来","sec":"s112-cations","n":["prop-cation-tests"],"s":[["AgNO3",3],["NaCl",3],["NH3",5],["HNO3",8]],"g":{"at":2,"q":"加氨水以后，白色沉淀会怎样？","o":["溶解","变黑","没有变化"],"a":0}},
+ {"id":"cu-nh3","t":"硫酸铜里滴氨水","sec":"s104-ds-block","n":["prop-copper-compounds"],"s":[["CuSO4",4],["NH3",0.3],["NH3",6]],"g":{"at":2,"q":"氨水继续加到过量会看到什么？","o":["蓝色沉淀越来越多","沉淀溶解，变成深蓝色溶液","沉淀变黑"],"a":1}},
+ {"id":"al-oh","t":"氢氧化铝溶于过量的碱","sec":"s112-cations","n":["prop-cation-tests"],"s":[["AlCl3",3],["NaOH",1],["NaOH",6],["NH4Cl",8]]},
+ {"id":"br-cl2","t":"氯水把溴离子氧化成溴","sec":"s113-anions","n":["meth-halide-mixture"],"s":[["KBr",3],["CCl4",2],["Cl2",3]]}
+]

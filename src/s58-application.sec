@@ -1,0 +1,177 @@
+@section s58-application | line 5 | num 5.8 | title 酸碱滴定法的应用：标准溶液、混合碱和铵盐中的氮 | short 5.8 酸碱滴定的应用 | toc
+
+@intro
+### 这一节在全图里的位置
+
+上一节的原理在这里用来解决三件实际的事：酸碱标准溶液本身怎样得到，烧碱和纯碱混在一起怎样分别测出来，铵盐里的氮怎样测。每一件事里选什么基准物质、用什么指示剂、为什么要绕道，都能从计量点的 pH 和 [[prop-titration-criterion]] 读出来。
+
+@chain def-standard-solution meth-standard-acid-base thm-stepwise-acid-titration meth-mixed-alkali prop-titration-criterion meth-ammonium-nitrogen
+
+**本节你会拿到**
+
+<ul>
+<li>盐酸、氢氧化钠标准溶液为什么只能标定，用什么基准物质和指示剂，吸收的 $\ch{CO_2}$ 怎样影响结果。</li>
+<li>双指示剂法：由两段体积判断混合碱的组成并算出含量。</li>
+<li>铵盐中氮的蒸馏法和甲醛法。</li>
+<li>硼酸这样的极弱酸怎样加试剂“强化”后再滴。</li>
+</ul>
+@/intro
+
+## 5.8.1 酸碱标准溶液的配制与标定 {#s58-standard}
+
+@node meth-standard-acid-base | meth | core | 酸碱标准溶液的配制与标定 | deps: def-standard-solution form-titration-stoich meth-indicator-choice form-ph-weak-acid form-titration-weak-acid thm-stepwise-acid-titration
+@note HCl、NaOH 都先配成约 0.1 mol·L⁻¹ 再标定。HCl 用无水 Na₂CO₃（甲基橙）或硼砂（甲基红）标定；NaOH 用邻苯二甲酸氢钾或草酸（酚酞）标定。NaOH 吸收 CO₂ 后，对酚酞终点的有效浓度降低，对甲基橙终点不变。
+@motive
+酸碱滴定的结果最后都要乘上标准溶液的浓度，而最常用的两种标准溶液偏偏都不能直接配：浓盐酸会挥发，含量不确定；氢氧化钠固体吸水，还吸收空气中的二氧化碳。
+@stmt
+<b>配制。</b>按 [[def-standard-solution]] 的标定法，先配成约 $0.1\unit{mol\cdot L^{-1}}$ 的溶液，再用基准物质标定。
+
+<div class="tbl"><table>
+<tr><th>标定</th><th>基准物质</th><th>反应</th><th>计量点</th><th>指示剂</th></tr>
+<tr><td>HCl</td><td>无水 $\ch{Na_2CO_3}$</td><td>$\ch{CO_3^{2-} + 2H^+}\to\ch{H_2CO_3}$</td><td>$\ch{H_2CO_3}$，pH 约 3.9</td><td>甲基橙</td></tr>
+<tr><td>HCl</td><td>硼砂 $\ch{Na_2B_4O_7\cdot10H_2O}$</td><td>$\ch{B_4O_7^{2-} + 2H^+ + 5H_2O}\to\ch{4H_3BO_3}$</td><td>$\ch{H_3BO_3}$，pH 约 5.1</td><td>甲基红</td></tr>
+<tr><td>NaOH</td><td>邻苯二甲酸氢钾</td><td>$\ch{HP^- + OH^-}\to\ch{P^{2-} + H_2O}$</td><td>$\ch{P^{2-}}$，pH 约 9.1</td><td>酚酞</td></tr>
+<tr><td>NaOH</td><td>草酸 $\ch{H_2C_2O_4\cdot2H_2O}$</td><td>$\ch{H_2C_2O_4 + 2OH^-}\to\ch{C_2O_4^{2-} + 2H_2O}$</td><td>$\ch{C_2O_4^{2-}}$，pH 约 8.4</td><td>酚酞</td></tr>
+</table></div>
+
+$\ch{HP^-}$、$\ch{P^{2-}}$ 指邻苯二甲酸氢根和邻苯二甲酸根。两种标定盐酸的基准物质都消耗 2 个 $\ch{H^+}$：$c(\ch{HCl})=\dfrac{2m}{MV}$。邻苯二甲酸氢钾只给出 1 个 $\ch{H^+}$，$c(\ch{NaOH})=\dfrac{m}{MV}$；草酸给出 2 个，$c(\ch{NaOH})=\dfrac{2m}{MV}$。
+
+<b>$\ch{CO_2}$ 的影响。</b>氢氧化钠溶液吸收 $\ch{CO_2}$：$\ch{2OH^- + CO_2}\to\ch{CO_3^{2-} + H_2O}$。以甲基橙为指示剂时没有影响；以酚酞为指示剂时，溶液的有效浓度降低。所以配碱要用煮沸除去 $\ch{CO_2}$ 的水，存放时隔绝空气，并尽量用同一种指示剂标定和使用。
+@proof
+:: 计量关系由 [[form-titration-stoich]] 得出：硼砂和碳酸钠都与 $\ch{H^+}$ 按 $1:2$ 反应。
+
+:: 计量点 pH。硼砂溶于水相当于等量的 $\ch{H_3BO_3}$ 和 $\ch{H_2BO_3^-}$，被盐酸滴定的是 $\ch{H_2BO_3^-}$，它的 $K_{\mathrm b}=K_{\mathrm w}/K_{\mathrm a}=1.7\times10^{-5}$，满足 $cK_{\mathrm b}\ge10^{-8}$。滴完全部变成硼酸，约 $0.1\unit{mol\cdot L^{-1}}$，$K_{\mathrm a}=5.8\times10^{-10}$，由 [[form-ph-weak-acid]]，$[\ch{H^+}]=\sqrt{0.1\times5.8\times10^{-10}}=7.6\times10^{-6}$，pH 5.1。碳酸钠滴到第二计量点得到饱和碳酸，pH 3.9（例 12）。邻苯二甲酸的 $K_{\mathrm a2}=3.9\times10^{-6}$，计量点是约 $0.05\unit{mol\cdot L^{-1}}$ 的 $\ch{P^{2-}}$，按 [[form-titration-weak-acid]] 的计量点公式，pH 9.05。按 [[meth-indicator-choice]] 对号入座。
+
+:: 草酸 $K_{\mathrm a1}/K_{\mathrm a2}=5.90\times10^{-2}/6.40\times10^{-5}=9.2\times10^{2}$，远小于 $10^4$，由 [[thm-stepwise-acid-titration]]，两个质子只能一起滴定。第二级 $cK_{\mathrm a2}$ 远大于 $10^{-8}$，可以准确滴到底。计量点约 $0.033\unit{mol\cdot L^{-1}}$ 草酸根，pH 8.4。
+
+:: $\ch{CO_2}$。吸收前两个 $\ch{OH^-}$ 能中和 2 个 $\ch{H^+}$。吸收后变成一个 $\ch{CO_3^{2-}}$：滴到甲基橙终点（pH 约 4）时它变成 $\ch{H_2CO_3}$，仍然中和 2 个 $\ch{H^+}$，浓度不变；滴到酚酞终点（pH 约 9）时它只变成 $\ch{HCO_3^-}$，只中和 1 个，等于丢了一个 $\ch{OH^-}$。 ∎
+@remark
+例如 $0.1000\unit{mol\cdot L^{-1}}$ 的碱液有 $2\%$ 的 $\ch{OH^-}$ 变成了碳酸根，用酚酞时有效浓度只剩 $0.0990$。计算时仍按 $0.1000$，滴同样多的酸要多用 $1\%$ 的碱液，测得的酸含量偏高约 $1\%$。被滴定的溶液里溶有 $\ch{CO_2}$ 时也一样，酚酞终点会把它滴成 $\ch{HCO_3^-}$，多耗碱。酚酞终点以粉红色半分钟不褪为准，因为溶液继续吸收空气中的 $\ch{CO_2}$，红色会慢慢褪去。如果碱液在配制时就含碳酸钠，用邻苯二甲酸氢钾以酚酞标定、再以酚酞使用，误差大部分抵消。要配不含碳酸钠的碱液，可以先配成饱和的氢氧化钠溶液，碳酸钠在其中几乎不溶而沉到底部，取上层清液用不含 $\ch{CO_2}$ 的水稀释。
+
+例：称取邻苯二甲酸氢钾（$M=204.22\unit{g\cdot mol^{-1}}$）$0.5105\unit{g}$，用 NaOH 溶液滴到酚酞终点，消耗 $24.85\unit{mL}$，$c(\ch{NaOH})=0.5105/(204.22\times24.85\times10^{-3})=0.1006\unit{mol\cdot L^{-1}}$。称取无水碳酸钠（$M=105.99$）$0.1325\unit{g}$，用盐酸滴到甲基橙终点，消耗 $24.60\unit{mL}$，$c(\ch{HCl})=2\times0.1325/(105.99\times24.60\times10^{-3})=0.1016\unit{mol\cdot L^{-1}}$。
+
+两种标定盐酸的基准物质各有短处。碳酸钠易吸湿，用前要在 $270\sim300{}^\circ\mathrm C$ 烘干；每个 $\ch{H^+}$ 只对应 $53\unit{g}$，标定 $0.1\unit{mol\cdot L^{-1}}$ 盐酸、消耗 $20\sim30\unit{mL}$ 只需称 $0.11\sim0.16\unit{g}$，称量的相对误差偏大。硼砂每个 $\ch{H^+}$ 对应 $190.7\unit{g}$，称量误差小（[[form-min-sample]]），但空气太干时会失去结晶水，要保存在相对湿度约 60% 的恒湿器里。
+@role
+后面各种酸碱滴定所用的标准溶液都按这里得到。
+@end
+
+## 5.8.2 混合碱的测定 {#s58-mixed}
+
+@node meth-mixed-alkali | meth | core | 双指示剂法测定混合碱 | deps: thm-stepwise-acid-titration form-ph-amphoteric form-titration-stoich meth-indicator-choice prop-stepwise-ka
+@note 用 HCl 先滴到酚酞终点（pH≈8.3）耗 V₁，再加甲基橙滴到第二终点（pH≈3.9）又耗 V₂。V₁ > V₂：NaOH + Na₂CO₃；V₁ < V₂：Na₂CO₃ + NaHCO₃；V₁ = V₂：只有 Na₂CO₃。NaOH 与 NaHCO₃ 不能共存。
+@motive
+烧碱在空气里吸收二氧化碳，总会混进一些碳酸钠；纯碱里又常带有碳酸氢钠。一份试样只滴一次，能不能把两种成分分别测出来？办法藏在碳酸钠的分步滴定里：它的中间站 $\ch{NaHCO_3}$ 恰好给了一个可用的终点。
+@stmt
+用浓度为 $c$ 的 $\ch{HCl}$ 滴定混合碱试样：先以酚酞为指示剂，滴到红色恰好消失，消耗 $V_1$；再加甲基橙，继续滴到溶液由黄变橙，又消耗 $V_2$。
+
+<div class="tbl"><table>
+<tr><th>$V_1$ 与 $V_2$</th><th>组成</th><th>各组分的物质的量</th></tr>
+<tr><td>$V_1>V_2>0$</td><td>$\ch{NaOH}$ + $\ch{Na_2CO_3}$</td><td>$n(\ch{Na_2CO_3})=cV_2$，$n(\ch{NaOH})=c(V_1-V_2)$</td></tr>
+<tr><td>$V_2>V_1>0$</td><td>$\ch{Na_2CO_3}$ + $\ch{NaHCO_3}$</td><td>$n(\ch{Na_2CO_3})=cV_1$，$n(\ch{NaHCO_3})=c(V_2-V_1)$</td></tr>
+<tr><td>$V_1=V_2>0$</td><td>$\ch{Na_2CO_3}$</td><td>$n=cV_1$</td></tr>
+<tr><td>$V_1>0$，$V_2=0$</td><td>$\ch{NaOH}$</td><td>$n=cV_1$</td></tr>
+<tr><td>$V_1=0$，$V_2>0$</td><td>$\ch{NaHCO_3}$</td><td>$n=cV_2$</td></tr>
+</table></div>
+@proof
+:: **第一终点。** 碳酸的 $K_{\mathrm a1}/K_{\mathrm a2}=7.7\times10^3$，接近 $10^4$，由 [[thm-stepwise-acid-titration]]（例 12），$\ch{CO_3^{2-}}$ 可以先被滴到 $\ch{HCO_3^-}$，误差约 $1\%$。这时溶液是两性物质 $\ch{NaHCO_3}$，由 [[form-ph-amphoteric]]，$\mathrm{pH}=\tfrac12(6.37+10.25)=8.31$，按 [[meth-indicator-choice]] 用酚酞。$\ch{NaOH}$ 是强碱，在此之前早已中和完；原有的 $\ch{HCO_3^-}$ 本来就是这一站的型体，还没开始反应。
+
+:: **第二终点。** 所有 $\ch{HCO_3^-}$，包括 $\ch{CO_3^{2-}}$ 变来的和原有的，都被滴成 $\ch{H_2CO_3}$，pH 约 3.9，用甲基橙。
+
+:: **列方程。** 设三种成分依次为 $x$、$y$、$z$（单位 mol）。由 [[form-titration-stoich]]，$cV_1=x+y$，$cV_2=y+z$，两式相减 $c(V_1-V_2)=x-z$。
+
+:: $\ch{NaOH}$ 和 $\ch{NaHCO_3}$ 不能共存：$\ch{OH^- + HCO_3^-}\to\ch{CO_3^{2-} + H_2O}$ 的平衡常数是 $1/K_{\mathrm b1}=K_{\mathrm a2}/K_{\mathrm w}=5.6\times10^3$（[[prop-stepwise-ka]]），两者相遇基本反应完全。所以 $x$、$z$ 至少一个为零。$V_1>V_2$ 时 $x>z\ge0$，只能 $z=0$，于是 $x=c(V_1-V_2)$，$y=cV_2$；$V_2>V_1$ 时 $x=0$，$y=cV_1$，$z=c(V_2-V_1)$。另外三种情形同理。 ∎
+@remark
+第一终点的误差约 $1\%$ 是这个方法的短板。改用变色点在 8.3 附近的混合指示剂（[[def-mixed-indicator]]），或者在旁边放一杯同浓度的 $\ch{NaHCO_3}$ 溶液加同量酚酞对照颜色，可以把 $\Delta\mathrm{pH}$ 压小，误差降到约 $0.5\%$。这一段要慢慢滴、不停摇动，否则局部过量的酸会把 $\ch{HCO_3^-}$ 变成 $\ch{CO_2}$ 跑掉。第二终点附近溶液里的 $\ch{CO_2}$ 容易过饱和，使终点提前，临近终点要剧烈摇动。
+
+$\ch{NaOH}$ 与 $\ch{Na_2CO_3}$ 的混合物还可以用氯化钡法。取两份等量的试液：一份以甲基橙为指示剂滴定总碱量，消耗 $V_{\mathrm a}$；另一份先加过量 $\ch{BaCl_2}$ 把碳酸根沉淀为 $\ch{BaCO_3}$，再以酚酞为指示剂滴定 $\ch{NaOH}$，消耗 $V_{\mathrm b}$。$n(\ch{NaOH})=cV_{\mathrm b}$，$n(\ch{Na_2CO_3})=\tfrac12c(V_{\mathrm a}-V_{\mathrm b})$。它不经过 $\ch{NaHCO_3}$ 那个误差大的终点，比双指示剂法准，但要多做一份。
+@role
+例 13 是一道完整的计算。
+@end
+
+@example 例 13
+称取混合碱试样 $0.5000\unit{g}$，溶于水后用 $0.2000\unit{mol\cdot L^{-1}}$ $\ch{HCl}$ 滴定，酚酞终点消耗 $15.33\unit{mL}$，再加甲基橙继续滴定，又消耗 $20.98\unit{mL}$。判断试样的组成并求各组分的质量分数。$M(\ch{Na_2CO_3})=105.99$，$M(\ch{NaHCO_3})=84.01\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　先比较 $V_1$ 和 $V_2$ 定组成，再按 [[meth-mixed-alkali]] 的表取物质的量。
+
+**解**　$V_1=15.33\unit{mL}<V_2=20.98\unit{mL}$，组成是 $\ch{Na_2CO_3}$ + $\ch{NaHCO_3}$。
+$$w(\ch{Na_2CO_3})=\frac{0.2000\times15.33\times10^{-3}\times105.99}{0.5000}=64.99\%,$$
+$$w(\ch{NaHCO_3})=\frac{0.2000\times(20.98-15.33)\times10^{-3}\times84.01}{0.5000}=18.99\%.$$
+
+**回头看**　$V_2$ 里有 $15.33\unit{mL}$ 是碳酸钠第一步变来的 $\ch{HCO_3^-}$ 消耗的，多出的 $5.65\unit{mL}$ 才属于原有的碳酸氢钠。两者之和不到 $100\%$，其余是不与酸反应的杂质和水分。
+@/example
+
+## 5.8.3 铵盐中氮的测定 {#s58-nitrogen}
+
+@node meth-ammonium-nitrogen | meth | core | 铵盐中氮的测定：蒸馏法和甲醛法 | deps: prop-titration-criterion thm-conjugate-pair def-titration-modes form-titration-stoich meth-indicator-choice form-ph-weak-acid
+@note NH₄⁺ 的 Ka = 5.65×10⁻¹⁰，cKa ≪ 10⁻⁸，不能用 NaOH 直接滴定。蒸馏法：加浓碱蒸出 NH₃，用硼酸吸收后以 HCl 滴定，或用过量标准酸吸收后以 NaOH 返滴定，都用甲基红。甲醛法：4NH₄⁺ + 6HCHO → (CH₂)₆N₄H⁺ + 3H⁺ + 6H₂O，以酚酞为指示剂用 NaOH 滴定，n(N) = n(NaOH)。
+@motive
+硫酸铵、氯化铵等氮肥的含氮量，蛋白质的含量，最后都归结为测铵离子。铵离子是一种酸，很自然的想法是用氢氧化钠直接滴定。
+@stmt
+(1) $\ch{NH_4^+}$ 不能用强碱直接准确滴定。
+
+(2) <b>蒸馏法。</b>试样加过量浓 $\ch{NaOH}$ 加热，$\ch{NH_4^+ + OH^-}\to\ch{NH_3\uparrow + H_2O}$，蒸出的 $\ch{NH_3}$ 用下面两种办法之一吸收和测定：
+
+<ul>
+<li>用过量的硼酸溶液吸收，$\ch{NH_3 + H_3BO_3}\to\ch{NH_4^+ + H_2BO_3^-}$，再用 HCl 标准溶液滴定生成的 $\ch{H_2BO_3^-}$，甲基红为指示剂，$n(\ch{N})=c(\ch{HCl})V(\ch{HCl})$。硼酸只需过量，浓度不必准确。</li>
+<li>用一定量过量的 HCl 标准溶液吸收，剩余的酸用 NaOH 标准溶液返滴定，甲基红为指示剂，$n(\ch{N})=c(\ch{HCl})V(\ch{HCl})-c(\ch{NaOH})V(\ch{NaOH})$。</li>
+</ul>
+
+(3) <b>甲醛法。</b>
+$$\ch{4NH_4^+ + 6HCHO}\to\ch{(CH_2)_6N_4H^+ + 3H^+ + 6H_2O},$$
+生成的 $\ch{H^+}$ 和六亚甲基四胺的共轭酸 $\ch{(CH_2)_6N_4H^+}$ 一起用 NaOH 标准溶液滴定，酚酞为指示剂，$n(\ch{N})=n(\ch{NaOH})$。它只适用于氯化铵、硫酸铵、硝酸铵这类强酸的铵盐。算出的 $n(\ch{N})$ 只含铵态氮。硝酸铵里 $\ch{NO_3^-}$ 的氮不参加反应，它的总氮是测得值的 2 倍，用蒸馏法测也一样。甲醛中常含甲酸，要事先以酚酞为指示剂用碱中和；试样中的游离酸要先以甲基红为指示剂中和掉。
+@proof
+:: **(1)** 由 [[thm-conjugate-pair]]，$K_{\mathrm a}(\ch{NH_4^+})=1.0\times10^{-14}/1.77\times10^{-5}=5.65\times10^{-10}$。$c=0.1\unit{mol\cdot L^{-1}}$ 时 $cK_{\mathrm a}=5.6\times10^{-11}$，比 [[prop-titration-criterion]] 的 $10^{-8}$ 低两个多数量级，没有可用的突跃。
+
+:: **(2)** 硼酸法是 [[def-titration-modes]] 里的间接滴定：$\ch{NH_3}$ 先换成等量的 $\ch{H_2BO_3^-}$。硼酸本身太弱，不与 HCl 反应；它的共轭碱 $\ch{H_2BO_3^-}$ 的 $K_{\mathrm b}=K_{\mathrm w}/(5.8\times10^{-10})=1.7\times10^{-5}$，与氨差不多强，满足 $cK_{\mathrm b}\ge10^{-8}$，能被 HCl 准确滴定。计量点溶液是 $\ch{NH_4^+}$ 和过量 $\ch{H_3BO_3}$，两种都是很弱的酸，pH 约 5（[[form-ph-weak-acid]] 的思路），用甲基红。返滴定法的计量点溶液是 $\ch{NH_4Cl}$，pH 约 5.3，也用甲基红。计量关系由 [[form-titration-stoich]] 写出，每个 $\ch{NH_3}$ 对应一个 $\ch{H^+}$。
+
+:: **(3)** 每 4 个 $\ch{NH_4^+}$ 生成 3 个强酸性的 $\ch{H^+}$ 和 1 个 $\ch{(CH_2)_6N_4H^+}$。后者 $\mathrm pK_{\mathrm a}=5.15$，$cK_{\mathrm a}$ 约 $10^{-7}$，可以一并滴定，所以一共放出 4 个可滴定的质子，$n(\ch{N})=n(\ch{NaOH})$。计量点溶液是弱碱六亚甲基四胺，约 $0.01\unit{mol\cdot L^{-1}}$，$K_{\mathrm b}=1.4\times10^{-9}$，pH 约 8.6，按 [[meth-indicator-choice]] 用酚酞。 ∎
+@remark
+有机物中的氮（如蛋白质）先用浓硫酸消化，把氮转成 $\ch{NH_4^+}$，再用蒸馏法测定，这就是凯氏定氮法。消化时加硫酸铜作催化剂，加硫酸钾提高硫酸的沸点。蛋白质的含氮量平均约 $16\%$，所以蛋白质的质量分数按氮的质量分数乘 $6.25$ 估算。
+
+例：称取硫酸铵试样 $0.1500\unit{g}$，用甲醛法测定，消耗 $0.1000\unit{mol\cdot L^{-1}}$ NaOH $21.80\unit{mL}$。$w(\ch{N})=0.1000\times21.80\times10^{-3}\times14.01/0.1500=20.36\%$。纯硫酸铵含氮 $21.20\%$，这份试样的纯度约 $96.0\%$。
+@role
+本章最后一个应用。它把“弱到不能直接滴”的东西换一种形式再滴，第 6～8 章的间接滴定都是这个思路。
+@end
+
+@box tease 小毒舌
+蒸馏法用过量盐酸吸收氨、再用 NaOH 返滴定时，有人顺手加了酚酞。滴到 pH 9 左右，吸收下来的 $\ch{NH_4^+}$ 已有三分之一被拉回成 $\ch{NH_3}$，这部分碱算到了剩余盐酸头上，测出的氮少了三成多。计量点溶液是氯化铵，酸性的，该用甲基红。
+@/box
+
+## 5.8.4 极弱酸的强化：硼酸的测定 {#s58-boric}
+
+@node meth-boric-acid-titration | meth | local | 硼酸的测定：加多元醇强化 | deps: prop-titration-criterion form-titration-weak-acid meth-indicator-choice form-titration-stoich
+@note H₃BO₃ 的 Ka = 5.8×10⁻¹⁰，cKa 远小于 10⁻⁸，不能直接滴定。加入甘露醇或甘油，生成酸性强得多的配合酸，就能以酚酞为指示剂用 NaOH 滴定，n(H₃BO₃) = n(NaOH)。
+@motive
+铵离子太弱，[[meth-ammonium-nitrogen]] 绕道把它换成了别的酸。硼酸同样弱，却有更直接的办法：往溶液里加一种试剂，让它自己变强。
+@stmt
+硼酸不能用 NaOH 直接准确滴定。向硼酸溶液中加入过量的甘露醇或甘油这类多元醇（记作 $\ch{R(OH)_2}$），生成配合酸：
+$$\ch{H_3BO_3 + 2R(OH)_2}\rightleftharpoons\ch{H^+ + [B(O_2R)_2]^- + 3H_2O}.$$
+它的酸性比硼酸强几个数量级（用甘露醇时表观的 $K_{\mathrm a}$ 约在 $10^{-5}$ 数量级），可以用 NaOH 标准溶液滴定，酚酞为指示剂，$n(\ch{H_3BO_3})=n(\ch{NaOH})$。
+@proof
+:: $c=0.1\unit{mol\cdot L^{-1}}$ 时 $cK_{\mathrm a}=5.8\times10^{-11}$，比 [[prop-titration-criterion]] 的 $10^{-8}$ 低两个多数量级。
+
+:: 多元醇相邻的两个羟基与硼结合成稳定的环，把配阴离子从平衡里拿走，硼酸给出质子的平衡被拉向右边。表观解离常数增大多少是实验测定的。按 $K_{\mathrm a}\approx10^{-5}$、$c_{\mathrm{sp}}\approx0.05$ 估计，$c_{\mathrm{sp}}K_{\mathrm a}\approx5\times10^{-7}$，判据满足。
+
+:: 按 [[form-titration-weak-acid]] 的计量点公式，$[\ch{OH^-}]=\sqrt{0.05\times10^{-14}/10^{-5}}=7\times10^{-6}$，pH 约 8.8，按 [[meth-indicator-choice]] 用酚酞。硼酸是一元酸，由 [[form-titration-stoich]]，$n(\ch{H_3BO_3})=n(\ch{NaOH})$。 ∎
+@remark
+多元醇里常带少量酸性杂质，用前要以酚酞为指示剂中和。强化的思路和例 12 里加 $\ch{CaCl_2}$ 滴磷酸的第三个质子相同：把产物从平衡里拿走，反应就完全了。
+@role
+它和 [[meth-ammonium-nitrogen]] 一起说明，$cK_{\mathrm a}<10^{-8}$ 只是不能直接滴，换个形式常常还能滴。
+@end
+
+## 随机练手 {#s58-drill}
+
+<div class="widget" data-w="c5-drill-titration" data-title="练手：滴定曲线、计量点、突跃和混合碱" data-caption="六类题随机出：强酸被滴定时某一点的 pH，弱酸被滴定时某一点的 pH，计量点的 pH，突跃范围的一端，双指示剂法求混合碱各组分的含量，蒸馏法或甲醛法求氮的含量。pH 保留两位小数。"></div>
+
+@summary
+## 本节小结
+
+<ul>
+<li>[[meth-standard-acid-base]]：盐酸、氢氧化钠只能标定。盐酸用碳酸钠（甲基橙）或硼砂（甲基红），氢氧化钠用邻苯二甲酸氢钾或草酸（酚酞）。吸收的 $\ch{CO_2}$ 只在酚酞终点造成误差。</li>
+<li>[[meth-mixed-alkali]]：酚酞终点 $V_1$、甲基橙终点 $V_2$，比大小定组成，$\ch{NaOH}$ 与 $\ch{NaHCO_3}$ 不共存。</li>
+<li>[[meth-ammonium-nitrogen]]：$\ch{NH_4^+}$ 的 $cK_{\mathrm a}\ll10^{-8}$，要么蒸出氨再滴，要么用甲醛把它换成能滴的酸。</li>
+<li>[[meth-boric-acid-titration]]：硼酸加甘露醇或甘油强化后，用 NaOH 以酚酞为指示剂滴定。</li>
+</ul>
+
+酸碱这一章到此结束。第 6 章的沉淀滴定会用同一套办法：先算滴定曲线，再取 $\pm0.1\%$ 的突跃，再选指示剂。
+@/summary

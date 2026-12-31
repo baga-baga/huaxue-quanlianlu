@@ -1,0 +1,133 @@
+/* app.css：颜色、字号、公用零件。亮是刚印好的书页，暗是同一间实验室夜里的黑板。各屏的样式写在自己的 css 里，选择器都以 #s-<屏> 开头。 */
+:root {
+  --paper: #fdfdfc; --ink: #141518; --ink-2: #4b4d52; --rule: #c9cacb; --slab: #17181b; --on-slab: #fdfdfc;
+  --note: #fdfdfc; --note-ink: #141518; --stamp: #141518; --on-stamp: #fdfdfc; --wash: #f1f2f1;
+  --red: #c4231c; --blue: #1b4fb8; --green: #13794a; --amber: #a85a00;
+  --kai: HxKai, "LXGW WenKai", "LXGW WenKai TC", STKaiti, "Kaiti SC", KaiTi, serif;
+  --sys: system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", MiSans, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --math: KaTeX_Main, "STIX Two Text", "Times New Roman", "Noto Serif", serif;
+  --fs-title: 25px; --fs-h2: 21px; --fs-h3: 18px; --fs-body: 16.5px; --fs-small: 14.5px; --fs-label: 13px;
+  --tabs: 58px; --pad: 16px; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #1d2723; --ink: #eef0e8; --ink-2: #b4bbb2; --rule: #56615b; --slab: #101613; --on-slab: #eef0e8;
+  --note: #26312c; --note-ink: #eef0e8; --stamp: #e6e9df; --on-stamp: #18201c; --wash: #26312c;
+  --red: #ff9a8c; --blue: #9cc3ff; --green: #8fdcae; --amber: #ffc67a; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --paper: #1d2723; --ink: #eef0e8; --ink-2: #b4bbb2; --rule: #56615b; --slab: #101613; --on-slab: #eef0e8;
+  --note: #26312c; --note-ink: #eef0e8; --stamp: #e6e9df; --on-stamp: #18201c; --wash: #26312c;
+  --red: #ff9a8c; --blue: #9cc3ff; --green: #8fdcae; --amber: #ffc67a; color-scheme: dark;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html.held { overflow: hidden; }
+body { background: var(--paper); color: var(--ink); font: var(--fs-body)/1.7 var(--sys); overflow-wrap: break-word; line-break: strict; padding-bottom: calc(var(--tabs) + env(safe-area-inset-bottom)); }
+.dark body { background-image: var(--board); background-size: 420px 640px; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; touch-action: manipulation; }
+i, em { font-style: normal; } i.v { font-family: var(--math); font-style: italic; font-size: 1.06em; }
+sub, sup { font-size: .7em; line-height: 0; } sup.o { font-family: var(--math); }
+ul, ol { list-style: none; }
+canvas, svg { display: block; }
+table { border-collapse: collapse; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.nw { white-space: nowrap; } .dim { color: var(--ink-2); font-size: var(--fs-small); } .red { color: var(--red); } .green { color: var(--green); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+canvas[data-icon] { width: 26px; height: 26px; }
+
+/* ---------- 一屏 ---------- */
+.scr { display: block; overflow-x: clip; min-height: calc(100vh - var(--tabs)); min-height: calc(100dvh - var(--tabs)); }
+.wait { padding: 40px var(--pad) 0; text-align: center; color: var(--ink-2); font-family: var(--kai); font-size: 18px; }
+.top { display: flex; align-items: center; gap: 4px; min-height: 54px; padding: 3px 8px 0 var(--pad); }
+.top.sub { padding-left: 2px; }
+.top h1 { flex: 1; font: 700 var(--fs-title)/1.2 var(--kai); letter-spacing: .02em; }
+.top.sub h1 { font-size: 21px; letter-spacing: 0; }
+.top .r { display: flex; align-items: center; flex: none; }
+.top .subs { flex: 1; display: flex; align-items: baseline; margin-left: -8px; }
+.top .subs a { padding: 9px 8px; min-height: 44px; font: 400 18px/1.45 var(--kai); color: var(--ink-2); white-space: nowrap; } .top .subs [aria-current] { font-weight: 700; font-size: var(--fs-title); line-height: 1.04; color: var(--ink); }
+.ib { width: 44px; height: 44px; display: grid; place-items: center; flex: none; }
+.dark .top:not(.sub) h1, .dark .chalk { -webkit-mask: var(--chalk) 0 0/128px; mask: var(--chalk) 0 0/128px; }
+h2 { font: 700 var(--fs-h2)/1.35 var(--kai); } h3 { font: 700 var(--fs-h3)/1.4 var(--kai); }
+
+/* ---------- 按钮。stamp 实心章，一屏最多一个；box-b 线框；txt 只有字 ---------- */
+.stamp, .box-b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 0 22px; font: 700 17px/1.2 var(--kai); letter-spacing: .06em; border: 1px solid transparent; text-align: center; }
+.stamp { color: var(--on-stamp); border-image: var(--sl-stamp) 36 fill / 12px / 2px var(--br, stretch); background: linear-gradient(var(--stamp), var(--stamp)) content-box; background-clip: padding-box; }
+.box-b { border-image: var(--sl-box) 30 / 10px / 2px var(--br, stretch); }
+.stamp:active, .box-b:active, .chip:active { transform: translateY(2px); }
+.stamp:disabled, .box-b:disabled { opacity: .4; }
+a.txt { display: inline-flex; align-items: center; }
+.txt { min-height: 44px; padding: 0 8px; font: 700 16px/1.2 var(--kai); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+/* 字按钮左边有 8px 点按的余地。打头的那个往左收 8px，字才和上面的正文对齐；排在 seg、顶栏里的不动 */
+:where(.row > .txt:first-child, .row > [hidden]:first-child + .txt, .q > .txt[data-skip], .ask > .txt, p:not(.alt) > .txt:only-child, .prose + .txt) { margin-left: -8px; }
+.row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+
+/* 框、分段选择、标签条、小签 */
+.box { border: 1px solid transparent; border-image: var(--sl-box) 30 / 10px / 2px var(--br, stretch); padding: 14px; }
+.box2 { border: 1px solid transparent; border-image: var(--sl-box2) 36 / 12px / 2px var(--br, stretch); padding: 16px; }
+.seg { display: flex; border: 1px solid transparent; border-image: var(--sl-box) 30 / 10px / 2px var(--br, stretch); }
+.seg button { flex: 1; min-height: 44px; padding: 0 6px; font: 400 16px/1.2 var(--kai); border: 1px solid transparent; }
+.seg button + button { background: linear-gradient(var(--ink), var(--ink)) 0 50%/1px 100% no-repeat; }
+.seg [aria-checked="true"], .seg [aria-selected="true"], .seg [aria-pressed="true"] { color: var(--on-stamp); font-weight: 700; background: none; border-image: var(--sl-on) 24 fill / 8px / 1px var(--br, stretch); }
+.strip { display: flex; overflow-x: auto; scrollbar-width: none; padding: 0 calc(var(--pad) - 10px); overscroll-behavior-x: contain; } .strip::-webkit-scrollbar { display: none; }
+.strip button, .strip a { flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; font: 400 16px/1 var(--kai); color: var(--ink-2); position: relative; }
+.strip [aria-selected="true"], .strip [aria-current] { color: var(--ink); font-weight: 700; }
+.strip [aria-selected="true"]::after, .strip [aria-current]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 5px; height: 3px; background: var(--ink); }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 10px; margin: 3px 6px 3px 0; font: 400 15px/1.3 var(--kai); border: 1px solid transparent; border-image: var(--sl-thin) 30 / 10px / 0 var(--br, stretch); }
+.hr { height: 10px; border: 0; background: var(--sl-hr) 0 0/160px 160px repeat-x; background-size: 160px 160px; }
+.grade { display: inline-block; padding: 1px 7px; font: 700 13px/1.5 var(--kai); color: var(--paper); background: var(--ink); } .grade[style] { color: #fff; background: var(--g); } .grade.new { color: var(--ink-2); background: none; box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* 输入 */
+.field { width: 100%; min-height: 48px; padding: 10px 14px; font-size: 16px; background: none; border: 1px solid transparent; border-image: var(--sl-box) 30 / 10px / 1px var(--br, stretch); outline: none; border-radius: 0; appearance: none; -webkit-appearance: none; }
+.field:focus { border-image: var(--sl-box2) 36 / 12px / 2px var(--br, stretch); } .field::placeholder { color: var(--ink-2); opacity: 1; }
+
+/* 正文 */
+/* 书、站卡和回答里的表 */
+:is(#s-book, #s-ask, .peek) .tbl { overflow-x: auto; scrollbar-width: none; margin-top: 12px; padding-top: 1px; padding-bottom: 1px; } :is(#s-book, #s-ask, .peek) .tbl::-webkit-scrollbar { display: none; }
+:is(#s-book, #s-ask, .peek) table { min-width: 100%; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 15px; line-height: 1.6; } :is(#s-book, #s-ask, .peek) th { font: 700 15.5px/1.5 var(--kai); text-align: left; border-bottom: 1px solid var(--ink); } :is(#s-book, #s-ask, .peek) th, :is(#s-book, #s-ask, .peek) td { padding: 7px 14px 7px 0; vertical-align: top; } :is(#s-book, #s-ask, .peek) .sh { white-space: nowrap; } :is(#s-book, #s-ask, .peek) .lg { min-width: 8.5em; } :is(#s-book, #s-ask, .peek) .xl { min-width: 13em; } :is(#s-book, #s-ask, .peek) tr > :last-child { padding-right: 0; } :is(#s-book, #s-ask, .peek) tr + tr td { border-top: 1px solid var(--rule); } :is(#s-book, #s-ask, .peek) tr:has(> td) > th { border-bottom: 0; } :is(#s-book, #s-ask, .peek) tr + tr:has(> td) > th { border-top: 1px solid var(--rule); }
+/* 窄屏放不下的表：sm、sq、xs 一级比一级紧，tp 行列对调，tcs 一行摊成一小块，pin 钉住第一列，见 fit.js */
+:is(#s-book, #s-ask, .peek) .tbl.sm table { font-size: 14px; line-height: 1.55; } :is(#s-book, #s-ask, .peek) .tbl.sm th { font-size: 14.5px; } :is(#s-book, #s-ask, .peek) .tbl.sm :is(th, td) { padding: 6px 9px 6px 0; } :is(#s-book, #s-ask, .peek) .tbl.sm tr > :last-child { padding-right: 0; } :is(#s-book, #s-ask, .peek) .tbl.sm .lg { min-width: 6.6em; } :is(#s-book, #s-ask, .peek) .tbl.sm .xl { min-width: 10em; } :is(#s-book, #s-ask, .peek) .tbl.sm { --kx: 1; } :is(#s-book, #s-ask, .peek) .tbl.sm .katex { font-size: 1em; }
+:is(#s-book, #s-ask, .peek) .tbl.sq .lg { min-width: 4.6em; } :is(#s-book, #s-ask, .peek) .tbl.sq .xl { min-width: 7.4em; } :is(#s-book, #s-ask, .peek) .tbl.sq tr:first-child th:not(:first-child) { white-space: normal; min-width: calc(2em + 9px); } :is(#s-book, #s-ask, .peek) .tbl.sq :is(th, td) { padding-right: 7px; }
+:is(#s-book, #s-ask, .peek) .tbl.xs table { font-size: 13px; } :is(#s-book, #s-ask, .peek) .tbl.xs th { font-size: 13.5px; } :is(#s-book, #s-ask, .peek) .tbl.xs :is(th, td) { padding-right: 5px; } :is(#s-book, #s-ask, .peek) .tbl.xs .lg { min-width: 4em; } :is(#s-book, #s-ask, .peek) .tbl.xs .xl { min-width: 6.4em; }
+:is(#s-book, #s-ask, .peek) .tbl.tp th:first-child { border-bottom: 0; } :is(#s-book, #s-ask, .peek) .tbl.tp tr:first-child th { border-bottom: 1px solid var(--ink); } :is(#s-book, #s-ask, .peek) .tbl.tp tr + tr th { border-top: 1px solid var(--rule); }
+:is(#s-book, #s-ask, .peek) .tbl.pin tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 7px 0 6px -5px var(--rule); }
+:is(#s-book, #s-ask, .peek) .tcs { text-indent: 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); font-size: 15px; line-height: 1.6; } :is(#s-book, #s-ask, .peek) .tc { padding: 8px 0; } :is(#s-book, #s-ask, .peek) .tc + .tc { border-top: 1px solid var(--rule); } :is(#s-book, #s-ask, .peek) .tch { display: block; font: 700 16px/1.5 var(--kai); } :is(#s-book, #s-ask, .peek) .tcv { margin: 2px 0 0; } :is(#s-book, #s-ask, .peek) .tcl { color: var(--ink-2); font-family: var(--kai); } :is(#s-book, #s-ask, .peek) .tcl::after { content: "："; }
+.prose > * + * { margin-top: .75em; } .prose b { font-weight: 700; } .prose a { text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.prose ul, .prose ol { padding-left: 1.4em; } .prose ul { list-style: disc; } .prose ol { list-style: decimal; }
+:root { --kx: 1.21; } .katex { font-size: calc(var(--kx) * 1em); position: relative; }   /* 公式比周围的字大几倍。KaTeX 自己的样式后加载，写的也是 1.21，别处要改大小就连 --kx 一起改，粘在公式上的标点靠它缩回正文的大小 */
+ .katex:not(.katex-display .katex) > .katex-html .base:has(.mfrac) { margin: 3px 0; }   /* 行里的分数上下留一点，挨着的两行都有分数时不叠在一起 */
+ button .katex, label .katex { pointer-events: none; } .katex-display { margin: .7em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; scrollbar-width: none; } .katex-display::-webkit-scrollbar { display: none; }
+/* 窄屏放不下的公式，拆开以后怎么摆，见 fit.js */
+.katex-display.fl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5em 2em; } .katex-display.fl.lf { justify-content: flex-start; }
+.katex-display.st > .katex, .katex-display.lf > .katex { text-align: left; } .katex-display.st > .katex + .katex { margin-top: .4em; } .katex-display:is(.st, .lf) > .on { padding-left: 1.4em; }
+.katex-display > .brk > .katex-html { padding-left: 1.4em; text-indent: -1.4em; } .katex-display > .brk .base { margin: .12em 0; text-indent: 0; } .katex-display > .brk .base:has(.mfrac) { margin: .3em 0; } .katex-display.lf .base:has(.mfrac .mtable) { margin-bottom: 9px; }
+.m-glue { white-space: nowrap; } .m-punct, .m-open { font-family: var(--sys); font-size: calc(1em / var(--kx)); }
+.fx { font-family: var(--kai); white-space: nowrap; }
+
+/* ---------- 标签栏 ---------- */
+.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: center; height: calc(var(--tabs) + env(safe-area-inset-bottom)); padding: 6px 0 env(safe-area-inset-bottom); background: var(--paper); }
+.dark .tabs { background-image: var(--board); background-size: 420px 640px; }
+.tabs > canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.tabs a { flex: 1; max-width: 132px; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 400 13px/1.2 var(--kai); color: var(--ink-2); }
+.tabs a[aria-current] { color: var(--ink); font-weight: 700; }
+
+/* ---------- 弹层 ---------- */
+.veil { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgb(10 12 11 / 0); transition: background .2s; }
+.veil.in { background: rgb(10 12 11 / .5); } .veil.out { background: rgb(10 12 11 / 0); pointer-events: none; }
+.sheet { position: relative; width: 100%; max-width: 680px; max-height: min(86vh, 86dvh); display: flex; flex-direction: column; background: var(--paper); transform: translateY(102%); transition: transform .24s cubic-bezier(.2, .8, .3, 1); outline: none; padding-bottom: env(safe-area-inset-bottom); }
+.dark .sheet { background-image: var(--board); background-size: 420px 640px; }
+.veil.in .sheet { transform: none; } .veil.out .sheet { transform: translateY(102%); }
+.sheet .rip { position: absolute; left: 0; bottom: calc(100% - 1px); pointer-events: none; }
+.sheet header { display: flex; align-items: center; padding: 6px 6px 2px var(--pad); touch-action: none; } .sheet header h2 { flex: 1; }
+.sheet .body { overflow-y: auto; overscroll-behavior: contain; padding: 2px var(--pad) 22px; } .sheet .body > * + * { margin-top: .75em; }
+.toast { position: fixed; left: 50%; bottom: calc(var(--tabs) + 16px + env(safe-area-inset-bottom)); z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none; width: max-content; max-width: calc(100vw - 32px); display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--stamp); color: var(--on-stamp); font: 400 16px/1.4 var(--kai); transition: opacity .18s, transform .18s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; } .toast button { flex: none; white-space: nowrap; min-height: 36px; padding: 0 6px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+
+@media (min-width: 700px) { :root { --fs-title: 30px; --fs-h2: 23px; --pad: 28px; } }
+@media (min-width: 1100px) { :root { --fs-title: 34px; --fs-body: 17px; --tabs: 62px; --pad: 40px; } .veil { align-items: center; } .sheet { max-height: 80vh; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+@media print { .tabs, .top .r, .toast { display: none !important; } body { padding: 0; } }

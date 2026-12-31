@@ -1,0 +1,11 @@
+// KaTeX fonts arrive late (first visit on a slow network): does the answer stay broken at the wrong place?
+const { openP } = require('./lib2.js'), X = require('./ask-text.js'), stub = require('../claude-stub.js'); const w = +(process.argv[2] || 360), delay = +(process.argv[3] || 1500), P = process.argv[4] ? require(process.argv[4]) : {}, tag = process.argv[5] || 'old';
+(async () => {
+  const x = await openP('http://127.0.0.1:8800/#ask', { w, h: 760, dpr: 2, fontDelay: delay, stub: stub.src({ text: X.A.replace(/\| pH[\s\S]*?能 \|\n\n推导/, '推导'), step: 8, chunk: 60, think: 30 }) }, P); await x.p.waitForTimeout(700);
+  await x.p.fill('#s-ask .pen textarea', '讲一讲'); await x.p.click('#s-ask .send'); await x.p.waitForFunction(() => document.querySelector('#s-ask .end'), null, { timeout: 60000 });
+  const look = () => x.p.evaluate(() => ({ fonts: [...document.fonts].filter(f => /KaTeX/.test(f.family) && f.status === 'loaded').map(f => f.family + f.style[0]).length, d: [...document.querySelectorAll('#s-ask .doc .katex-display')].map(k => [k.className.replace('katex-display', '').trim(), k.scrollWidth, k.clientWidth, k.style.fontSize, k.querySelectorAll('br').length]) }));
+  await x.p.waitForTimeout(150); console.log('answer done  ', JSON.stringify(await look()));
+  await x.p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } }); console.log('scrolled     ', JSON.stringify(await look()));
+  await x.p.waitForTimeout(delay + 1200); await x.p.evaluate(async () => { for (let y = 0; y < document.documentElement.scrollHeight; y += 300) { scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } scrollTo(0, 0); }); await x.p.waitForTimeout(200); console.log('fonts arrived', JSON.stringify(await look()));
+  const b = await (await x.p.$('#s-ask .doc')).boundingBox(); await x.p.evaluate(() => { document.querySelector('#s-ask .pen').style.position = 'static'; document.querySelector('.tabs').style.display = 'none'; }); await x.p.screenshot({ path: `${__dirname}/askfont-${tag}-${w}.png`, fullPage: true, clip: { x: 0, y: b.y - 6, width: w, height: Math.min(1500, b.height + 12) } }); console.log(x.errs); await x.b.close();
+})();

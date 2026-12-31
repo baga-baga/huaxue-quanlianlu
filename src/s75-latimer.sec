@@ -1,0 +1,126 @@
+@section s75-latimer | line 7 | num 7.5 | title 元素电势图：一种元素各个价态的全景 | short 7.5 元素电势图 | toc
+
+@intro
+### 这一节在全图里的位置
+
+锰有 $+7$、$+6$、$+4$、$+3$、$+2$、$0$ 六种常见的氧化数，两两组合有十五个电对，表里只列得下几个。把同一元素的各种物种按氧化数排成一行，只标出相邻物种之间的电势，其余的都能算出来。这样一张图还能一眼看出哪个价态在溶液里站不住。
+
+这一节只用两样东西：[[thm-nernst-cell]] 把电势换回吉布斯函数变，[[thm-redox-direction]] 判断方向。
+
+@chain def-electrode-potential thm-nernst-cell meth-latimer thm-redox-direction thm-disproportionation
+
+**本节你会拿到**
+
+<ul>
+<li>元素电势图的画法。</li>
+<li>由相邻电对的 $\ph\st$ 求不相邻电对的 $\ph\st$：按电子数加权平均。</li>
+<li>歧化判据：右边的电势大于左边的电势。</li>
+</ul>
+@/intro
+
+## 7.5.1 元素电势图和电势的加权平均 {#s75-diagram}
+
+@node meth-latimer | meth | core | 元素电势图与未知电对电势的计算 | deps: def-electrode-potential thm-nernst-cell prop-state-function-path
+@note 把同一元素的物种按氧化数由高到低排成一行，连线上标出相邻电对的 φ°。不相邻电对的 φ° = Σ(nᵢφᵢ°) / Σnᵢ。
+@motive
+已知 $\ph\st(\ch{Cu^{2+}/Cu^+})=0.153\unit{V}$ 和 $\ph\st(\ch{Cu^+/Cu})=0.521\unit{V}$，想求 $\ph\st(\ch{Cu^{2+}/Cu})$。两个半反应相加正好是第三个，很多人顺手把两个电势也加起来，得到 $0.674\unit{V}$。表里的值是 $0.337\unit{V}$。[[prop-electrode-potential-rules]] 提醒过：电势不能直接相加，能相加的是 $\rGs$。
+@stmt
+**元素电势图**的画法：把同一元素的各种物种按[[def-oxidation-number|氧化数]]从高到低、自左向右排成一行，相邻两个物种之间连一条线，线上写出这两个物种组成的电对的[[def-electrode-potential|标准电极电势]]。酸性溶液和碱性溶液各画一张：酸性图的标准态是 $c(\ch{H^+})=1\unit{mol\cdot L^{-1}}$，碱性图的标准态是 $c(\ch{OH^-})=1\unit{mol\cdot L^{-1}}$，物种也写成它在该介质里的存在形式。例如铜（酸性，单位 V）：
+$$\ch{Cu^{2+}}\ \overset{0.153}{\rule[0.5ex]{3em}{0.5pt}}\ \ch{Cu^+}\ \overset{0.521}{\rule[0.5ex]{3em}{0.5pt}}\ \ch{Cu}$$
+
+**求不相邻电对的电势。** 设图中有
+$$\mathrm A\ \overset{\ph\st_1,\ n_1}{\rule[0.5ex]{4em}{0.5pt}}\ \mathrm B\ \overset{\ph\st_2,\ n_2}{\rule[0.5ex]{4em}{0.5pt}}\ \mathrm C ,$$
+$n_1$、$n_2$ 是每一步里每个该元素的原子得到的电子数，也就是氧化数降低的数值。那么
+$$\ph\st(\mathrm{A/C})=\frac{n_1\ph\st_1+n_2\ph\st_2}{n_1+n_2} .$$
+跨过更多物种时，分子和分母各自多加几项：$\ph\st=\sum n_i\ph\st_i\big/\sum n_i$。
+@proof
+:: 三个电对的半反应分别是 $\mathrm A+n_1\e^-\to\mathrm B$、$\mathrm B+n_2\e^-\to\mathrm C$ 和 $\mathrm A+(n_1+n_2)\e^-\to\mathrm C$。前两个相加得到第三个。
+
+:: 按 [[def-electrode-potential]]，每个半反应都与标准氢电极组成电池，电池反应分别消耗 $\tfrac{n_1}2$、$\tfrac{n_2}2$、$\tfrac{n_1+n_2}2$ 个氢分子。所以三个电池反应之间也是“前两个相加等于第三个”。这三个电池的标准电动势就是三个电对的 $\ph\st$，由 [[thm-nernst-cell]]，它们的标准摩尔反应吉布斯函数变分别是 $-n_1F\ph\st_1$、$-n_2F\ph\st_2$ 和 $-(n_1+n_2)F\ph\st(\mathrm{A/C})$。
+
+:: 吉布斯函数是状态函数。由 [[prop-state-function-path]]，从 A 一步到 C 与经过 B 分两步到 C，$\rGs$ 相同：
+$$-(n_1+n_2)F\ph\st(\mathrm{A/C})=-n_1F\ph\st_1-n_2F\ph\st_2 .$$
+
+:: 两边除以 $-(n_1+n_2)F$，得到所求的式子。 ∎
+@remark
+结果是两个电势按电子数的加权平均，一定落在 $\ph\st_1$ 和 $\ph\st_2$ 之间。对铜，$n_1=n_2=1$：
+$$\ph\st(\ch{Cu^{2+}/Cu})=\frac{1\times0.153+1\times0.521}{2}=0.337\unit{V},$$
+与表中的数据一致。
+
+物种里该元素的原子数不同时，电子数按每个原子计。$\ch{HClO}\to\tfrac12\ch{Cl_2}$ 这一步氯的氧化数从 $+1$ 降到 $0$，$n=1$。
+@role
+它让一张只有五六个数的图顶替了一张十几行的表。下一张卡用它判断歧化。
+@end
+
+@example 例 10
+已知锰在酸性溶液中的元素电势图（单位 V）：
+$$\ch{MnO_4^-}\ \overset{0.564}{\rule[0.5ex]{1.8em}{0.5pt}}\ \ch{MnO_4^{2-}}\ \overset{2.26}{\rule[0.5ex]{1.8em}{0.5pt}}\ \ch{MnO_2}\ \overset{0.95}{\rule[0.5ex]{1.8em}{0.5pt}}\ \ch{Mn^{3+}}\ \overset{1.51}{\rule[0.5ex]{1.8em}{0.5pt}}\ \ch{Mn^{2+}}\ \overset{-1.18}{\rule[0.5ex]{1.8em}{0.5pt}}\ \ch{Mn}$$
+求 $\ph\st(\ch{MnO_4^-/MnO_2})$ 和 $\ph\st(\ch{MnO_4^-/Mn^{2+}})$。
+@solve
+**怎么想到的**　先数每一步的电子数。锰的氧化数依次是 $+7$、$+6$、$+4$、$+3$、$+2$、$0$，所以各步的 $n$ 是 $1$、$2$、$1$、$1$、$2$。
+
+**解**　从 $\ch{MnO_4^-}$ 到 $\ch{MnO_2}$ 跨两步：
+$$\ph\st(\ch{MnO_4^-/MnO_2})=\frac{1\times0.564+2\times2.26}{1+2}=\frac{5.084}{3}=1.695\unit{V}.$$
+从 $\ch{MnO_4^-}$ 到 $\ch{Mn^{2+}}$ 跨四步：
+$$\ph\st(\ch{MnO_4^-/Mn^{2+}})=\frac{1\times0.564+2\times2.26+1\times0.95+1\times1.51}{5}=\frac{7.544}{5}=1.51\unit{V}.$$
+
+**回头看**　两个结果都与 7.3 节的表一致。再验一个：$\ph\st(\ch{MnO_2/Mn^{2+}})=(0.95+1.51)/2=1.23\unit{V}$，也与表相同。一张电势图上的数必须这样互相对得上，对不上就说明有数据抄错了。图上 $\ch{Mn^{3+}/Mn^{2+}}$ 和算出的 $\ch{MnO_4^-/Mn^{2+}}$ 都是 $1.51\unit{V}$，这只是数值上的巧合，是两个不同的电对。
+@/example
+
+## 7.5.2 歧化判据 {#s75-disproportionation}
+
+@node thm-disproportionation | thm | core | 歧化反应的判据：右边电势大于左边电势 | deps: meth-latimer thm-redox-direction def-disproportionation
+@note 元素电势图中，物种 B 左边电对的电势为 φ°(左)，右边电对的电势为 φ°(右)。φ°(右) > φ°(左) 时 B 在标准态下自发歧化；反之 B 稳定，它两侧的物种会归中生成 B。
+@motive
+中间价态的物种既能得电子又能失电子。如果它自己的一部分去氧化另一部分，就是[[def-disproportionation|歧化]]。这件事会不会发生，把它当成一个普通的氧化还原反应来判断就行。
+@stmt
+在元素电势图中取中间物种 B，A 在它左边，C 在它右边：
+$$\mathrm A\ \overset{\ph\st(左)}{\rule[0.5ex]{4em}{0.5pt}}\ \mathrm B\ \overset{\ph\st(右)}{\rule[0.5ex]{4em}{0.5pt}}\ \mathrm C$$
+<ul>
+<li>$\ph\st(右)>\ph\st(左)$：标准态下 B 自发歧化为 A 和 C。</li>
+<li>$\ph\st(右)<\ph\st(左)$：B 不会歧化为 A 和 C；A 和 C 相遇会自发归中，生成 B。</li>
+</ul>
+A、C 不必与 B 相邻。不相邻时，$\ph\st(左)$、$\ph\st(右)$ 先用 [[meth-latimer]] 算出来。判据每次只管一对 A、C：要断定 B 完全不歧化，得把它左边和右边的物种逐对比过。
+@proof
+:: 歧化反应 $\mathrm B\to\mathrm A+\mathrm C$ 中，一部分 B 被还原为 C，这部分 B 是氧化剂，所在电对是 B/C，电势为 $\ph\st(右)$。另一部分 B 被氧化为 A，这部分 B 是还原剂，所在电对是 A/B，电势为 $\ph\st(左)$。
+
+:: 由 [[thm-redox-direction]]，标准态下 $E\st=\ph\st_+-\ph\st_-=\ph\st(右)-\ph\st(左)$。它大于零时歧化自发；小于零时逆反应自发，逆反应正是 A 与 C 归中生成 B。 ∎
+@remark
+歧化进行的程度由 [[form-redox-k]] 估计。几个例子：
+
+<ul>
+<li><b>$\ch{Cu^+}$。</b>右 $0.521\unit{V}$ 大于左 $0.153\unit{V}$，$\ch{2Cu^+}=\ch{Cu^{2+} + Cu}$ 的 $E\st=0.368\unit{V}$，$\lg\Ks=0.368/0.0592=6.22$，$\Ks=1.6\times10^{6}$。水溶液里几乎不存在简单的 $\ch{Cu^+}$。一价铜只能以难溶物或配合物的形式存在，例如 7.3 节例 6 里的碘化亚铜。</li>
+<li><b>$\ch{Fe^{2+}}$。</b>图是 $\ch{Fe^{3+}}\ \overset{0.771}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Fe^{2+}}\ \overset{-0.440}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Fe}$，右小于左，$\ch{Fe^{2+}}$ 不歧化，而 $\ch{2Fe^{3+} + Fe}=\ch{3Fe^{2+}}$ 自发。保存亚铁盐溶液时放几枚铁钉，用的就是这个归中反应。</li>
+<li><b>$\ch{H_2O_2}$。</b>图是 $\ch{O_2}\ \overset{0.695}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{H_2O_2}\ \overset{1.763}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{H_2O}$，右远大于左，过氧化氢分解成水和氧气在热力学上很彻底。它能在瓶子里放上一阵子，原因是分解慢，这是下一节的话题。</li>
+<li><b>$\ch{HClO}$。</b>酸性图 $\ch{ClO_3^-}\ \overset{1.21}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{HClO_2}\ \overset{1.64}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{HClO}\ \overset{1.63}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Cl_2}\ \overset{1.358}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Cl^-}$ 中，只看相邻的两个数，右 $1.63$ 小于左 $1.64$，次氯酸不会歧化成 $\ch{HClO_2}$ 和 $\ch{Cl_2}$。换一对：$\ph\st(\ch{HClO/Cl^-})=(1.63+1.358)/2=1.494\unit{V}$，大于 $\ph\st(\ch{ClO_3^-/HClO})=(2\times1.21+2\times1.64)/4=1.425\unit{V}$，所以 $\ch{3HClO}=\ch{ClO_3^- + 2Cl^- + 3H^+}$ 在标准态下自发。只比相邻的数会漏掉这种情况。</li>
+<li><b>$\ch{MnO_4^{2-}}$。</b>酸性溶液中右 $2.26\unit{V}$ 远大于左 $0.564\unit{V}$，锰酸根遇酸立即歧化：$\ch{3MnO_4^{2-} + 4H^+}=\ch{2MnO_4^- + MnO_2 + 2H_2O}$。强碱性溶液中这两个数是 $0.60\unit{V}$ 和 $0.564\unit{V}$，只差 $0.036\unit{V}$，$\lg\Ks=2\times0.036/0.0592=1.2$，歧化的倾向很弱，碱再浓一些就被压住了。7.2 节那张表里，强碱性溶液中高锰酸根的还原产物是绿色的锰酸根。锰酸根能在强碱里留下来，原因在这里。</li>
+</ul>
+@role
+它把“某个价态稳不稳定”变成了比较两个数的大小。提醒一句：判据说的是标准态下的热力学倾向，浓度和酸度不同时要用能斯特方程重新算，反应快慢也不归它管。
+@end
+
+@example 例 11
+氯的元素电势图中，酸性溶液有 $\ch{HClO}\ \overset{1.63}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Cl_2}\ \overset{1.358}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Cl^-}$，碱性溶液有 $\ch{ClO^-}\ \overset{0.42}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Cl_2}\ \overset{1.358}{\rule[0.5ex]{2em}{0.5pt}}\ \ch{Cl^-}$。氯气在两种溶液中能否歧化？
+@solve
+**解**　两种介质里歧化反应都是一个氯原子升一价、一个氯原子降一价，$n=1$。
+
+酸性：$\ph\st(右)-\ph\st(左)=1.358-1.63=-0.272\unit{V}<0$，标准态下氯气不歧化。对 $\ch{Cl_2 + H_2O}=\ch{HClO + H^+ + Cl^-}$，$\lg\Ks=1\times(-0.272)/0.0592=-4.6$，$\Ks\approx2.5\times10^{-5}$。
+
+碱性：$\ph\st(右)-\ph\st(左)=1.358-0.42=0.938\unit{V}>0$，氯气歧化：$\ch{Cl_2 + 2OH^-}=\ch{Cl^- + ClO^- + H_2O}$。$\lg\Ks=1\times0.938/0.0592=15.8$，反应很完全。
+
+**回头看**　氯电对 $\ch{Cl_2/Cl^-}$ 的半反应里没有 $\ch{H^+}$，电势不随酸度变；次氯酸电对的半反应里有，碱性下电势大幅下降，左边的数从 $1.63$ 掉到 $0.42$，判据就翻了过来。氯气通入氢氧化钠溶液制漂白液，用的是碱性下的歧化。酸性下 $\Ks$ 虽小却不等于零。氯气溶于纯水时不是标准态，$\ch{H^+}$、$\ch{Cl^-}$、$\ch{HClO}$ 一开始都几乎没有，$Q<\Ks$，所以仍有一部分歧化，直到三者的浓度各达到 $10^{-2}\unit{mol\cdot L^{-1}}$ 的量级为止。7.1 节举的就是这个反应。酸性下逆反应自发，含次氯酸盐的漂白剂与含盐酸的洁厕剂混在一起会放出氯气，道理相同。
+@/example
+
+<div class="widget" data-w="c7-latimer" data-title="元素电势图工具" data-caption="选一种元素和介质。线上的数字是相邻电对的标准电极电势，红点是在标准态下会歧化的物种，绿点是不歧化的物种，灰点是两端的物种。用两个滑块选起点和终点，下方给出这个电对按电子数加权平均算出的电势。歧化反应的 n 按这种元素每个原子的氧化数升降配到最小，例如过氧化氢按 H₂O₂ = H₂O + ½O₂ 计，n = 1；次氯酸和次氯酸根相邻的数看不出歧化，图里按实际的产物氯酸根和氯离子来算。"></div>
+
+@box tease 小毒舌
+求 $\ph\st(\ch{Fe^{3+}/Fe})$，把 $0.771$ 和 $-0.440$ 一加，得 $0.331\unit{V}$，和铜电对的 $0.337\unit{V}$ 几乎一样，铁于是成了跟铜差不多不活泼的金属。正确的算法是 $(1\times0.771+2\times(-0.440))/3=-0.036\unit{V}$。电势是每个电子的平均身价，三个电子的总账要先乘后加再除。
+@/box
+
+@summary
+## 本节小结
+
+[[meth-latimer]] 的依据是吉布斯函数可以相加，所以电势要乘上电子数以后才能相加，结果是加权平均。[[thm-disproportionation]] 把歧化看成物种自己和自己的氧化还原反应，判据是右边的电势大于左边的电势。
+
+这一节和上一节的判断全是热力学的：能不能发生，能进行到什么程度。过氧化氢“应该”分解却能存放，说明还缺一半信息。下一节补上它。
+@/summary

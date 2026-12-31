@@ -1,0 +1,113 @@
+{
+ "prop-redox-feasibility": {
+  "ask": "电势差 0.36 V 这个门槛是怎么冒出来的？",
+  "w": "反应到 $99.9\\%$，每种生成物至少是剩余反应物的 $10^3$ 倍，这给平衡常数定了下限，平衡常数又由电势差决定，门槛就换算成了伏特。",
+  "by": {
+   "form-redox-k": "把平衡常数换成电势差",
+   "def-conditional-potential": "给出实际介质中的电势",
+   "def-titration": "提出反应要定量完全的要求"
+  }
+ },
+ "meth-redox-titration-curve": {
+  "ask": "溶液里有两个电对，凭什么只用一个来算？",
+  "w": "每加一滴都重新达到平衡，两个电对的电势相等，算哪个都一样，所以计量点前后各挑浓度比写得出来的那个电对。",
+  "by": {
+   "form-nernst-298": "由浓度比算出电势",
+   "def-conditional-potential": "提供这种介质中的常数项",
+   "thm-redox-direction": "平衡时两个电对电势相等",
+   "def-titration-jump": "规定曲线的横轴和纵轴"
+  }
+ },
+ "form-equivalence-potential": {
+  "ask": "计量点的电势为什么是按电子数加权的平均？",
+  "w": "两个能斯特方程各乘自己的电子数再相加，计量点时剩余反应物和生成物都符合计量比，对数项恰好抵消，只剩加权平均。",
+  "by": {
+   "meth-redox-titration-curve": "指出计量点两个电对电势相等",
+   "form-nernst-298": "写出两个电对的电势式"
+  }
+ },
+ "prop-redox-jump": {
+  "ask": "突跃的两个端点里为什么找不到浓度？",
+  "w": "滴定 $99.9\\%$ 和 $100.1\\%$ 时，对称电对两种形态之比固定为 $10^3$ 和 $10^{-3}$，稀释时分子分母一起变小，比值不动，电势也不动。",
+  "by": {
+   "meth-redox-titration-curve": "给出计量点前后的电势算式",
+   "def-titration-jump": "规定突跃取前后千分之一"
+  }
+ },
+ "def-redox-indicator": {
+  "ask": "指示剂为什么要分成三类？",
+  "w": "电势跳变肉眼看不见，要靠颜色报告，而颜色有三种来路：滴定剂自己有色、试剂专认某种反应物、指示剂自己被氧化还原后变色。",
+  "by": {
+   "def-titration": "滴定终点要靠看得见的变化来定"
+  }
+ },
+ "prop-redox-indicator-range": {
+  "ask": "指示剂变色为什么也归能斯特方程管？",
+  "w": "指示剂自己就是一个电对，两种颜色的浓度比由溶液电势决定，人眼要 10 倍才分得清，对应电势偏离条件电势 $0.0592/n$ 伏。",
+  "by": {
+   "def-redox-indicator": "说明指示剂的两种形态颜色不同",
+   "form-nernst-298": "把颜色之比换成电势",
+   "prop-redox-jump": "给出变色点该落进的区间",
+   "meth-indicator-choice": "提供按突跃选指示剂的原则"
+  }
+ },
+ "meth-redox-pretreatment": {
+  "ask": "为什么不能溶完样品就直接滴？",
+  "w": "样品溶解后同一元素常有几种价态，滴定剂只与其中一种反应，先统一价态才能测到总量，多余的试剂也会耗滴定剂，所以必须除尽。",
+  "by": {
+   "def-titration": "要求待测物与滴定剂定量反应",
+   "thm-redox-direction": "判断预处理反应能否进行",
+   "cor-oxidant-strength": "按电势高低挑有选择性的试剂"
+  }
+ },
+ "meth-permanganate": {
+  "ask": "高锰酸钾法哪来这么多操作规定？",
+  "w": "它的产物随酸度改变，溶液会慢慢分解，与草酸反应又起步慢，硫酸酸化、标定、加热、先慢后快，每一条都在对付其中一个麻烦。",
+  "by": {
+   "prop-potential-acidity": "说明为什么要强酸性",
+   "thm-redox-direction": "判断它能氧化氯离子和水",
+   "emp-induced-reaction": "解释为什么不能用盐酸",
+   "prop-redox-slow": "解释溶液为什么还能存放",
+   "def-standard-solution": "说明它不够格直接配制",
+   "prop-redox-rate-factors": "说明标定时为什么加热",
+   "emp-autocatalysis": "解释滴定为什么先慢后快",
+   "def-redox-indicator": "说明它能自己指示终点",
+   "def-titration-modes": "提供测钙和测 COD 的方式"
+  }
+ },
+ "meth-dichromate": {
+  "ask": "氧化能力更弱的重铬酸钾，凭什么更适合测铁？",
+  "w": "它纯而稳定，可以直接配制，在稀盐酸中的电势又低于氯电对，不碰氯离子，用盐酸溶解的铁矿，还原成亚铁后就能滴定。",
+  "by": {
+   "def-standard-solution": "说明它为什么能直接配制",
+   "def-conditional-potential": "给出它在盐酸中的电势",
+   "thm-redox-direction": "判断它不能氧化氯离子",
+   "prop-potential-complex": "解释磷酸为什么压低铁的电势",
+   "prop-redox-jump": "算出加磷酸后突跃的下端",
+   "prop-redox-indicator-range": "检验二苯胺磺酸钠是否合用"
+  }
+ },
+ "meth-iodometry": {
+  "ask": "为什么同一个碘既能测还原剂又能测氧化剂？",
+  "w": "碘电对的电势在中段，$\\ch{I_2}$ 能氧化较强的还原剂，$\\ch{I^-}$ 能还原较强的氧化剂，后者析出的 $\\ch{I_2}$ 再用硫代硫酸钠定量滴定。",
+  "by": {
+   "def-electrode-potential": "给出碘电对居中的电势值",
+   "cor-oxidant-strength": "判断碘能氧化谁、碘离子能还原谁",
+   "def-titration-modes": "提供先置换再滴定的思路",
+   "form-redox-k": "算出滴定反应足够完全",
+   "def-redox-indicator": "说明淀粉为什么能指示碘",
+   "prop-redox-rate-factors": "解释酸度怎样影响碘离子被氧化",
+   "def-standard-solution": "说明硫代硫酸钠为什么要标定",
+   "prop-potential-precipitate": "解释铜离子为什么能氧化碘离子"
+  }
+ },
+ "meth-redox-titration-calc": {
+  "ask": "不配平方程式，光数电子怎么就能算？",
+  "w": "一方失去的电子必定全被另一方得到，中间物质回到原状时得失相消，所以首尾两种物质的电子数相等，物质的量之比随之确定。",
+  "by": {
+   "form-titration-stoich": "给出计量数之比的用法",
+   "prop-electron-balance": "保证得失电子总数相等",
+   "meth-titration-calc": "说明多步反应的比例可以连乘"
+  }
+ }
+}

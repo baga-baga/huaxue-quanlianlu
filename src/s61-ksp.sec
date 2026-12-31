@@ -1,0 +1,226 @@
+@section s61-ksp | line 6 | num 6.1 | title 难溶电解质的溶解平衡：溶度积 | short 6.1 溶度积 | toc
+
+@intro
+### 这一节在全图里的位置
+
+第 2 章结尾说过，后面四章是把同一套平衡原理套到四类反应上。这一章套的是固体和它溶下来的离子之间的平衡。
+
+硫酸钡不溶于水，所以能拿来做钡餐；可是把它泡在水里，水里又确实测得到钡离子。两句话都对，差别只在“溶了多少”。这一节先把“溶了多少”变成一个平衡常数，再得到判断沉淀生成还是溶解的规则。用到的工具全是第 2 章现成的：[[def-k-standard]]、[[thm-k-gibbs]]、[[thm-q-criterion]]。
+
+@chain def-solubility-equilibrium def-ksp form-ksp-gibbs form-ksp-solubility prop-ksp-compare thm-ksp-rule
+
+**本节你会拿到**
+
+<ul>
+<li>溶度积 $K_{\mathrm{sp}}$ 的写法，以及它和第 2 章标准平衡常数的关系。</li>
+<li>由热力学数据算出溶度积的式子。</li>
+<li>溶度积与溶解度互相换算的式子，和这种换算在什么情况下不能用。</li>
+<li>溶度积规则：比较离子积 $Q$ 和 $K_{\mathrm{sp}}$，判断沉淀生成还是溶解。</li>
+</ul>
+@/intro
+
+## 6.1.1 溶解度和溶度积 {#s61-ksp-def}
+
+@node def-solubility-equilibrium | def | main | 难溶电解质与沉淀溶解平衡 | deps: def-reversible def-conc
+@note 难溶电解质的饱和溶液里，固体溶解和离子沉淀两个过程速率相等，这种状态叫沉淀溶解平衡。
+@motive
+“不溶”是日常说法。绝对不溶的物质并不存在，氯化银在 $1\unit{L}$ 水里也能溶下大约 $2\unit{mg}$。要定量讨论沉淀，先得承认它溶了一点，再去问这一点是多少、由什么决定。
+@stmt
+一定温度下，物质在 $100\unit{g}$ 水中达到饱和时溶解的质量叫**溶解度**。习惯上把溶解度小于 $0.01\unit{g}$ 的电解质叫**难溶电解质**。这一章为了计算方便，溶解度 $s$ 改用饱和溶液的[[def-conc|物质的量浓度]]表示，单位 $\unit{mol\cdot L^{-1}}$。
+
+把难溶电解质的固体放进水里，表面的离子在水分子的作用下进入溶液，这是**溶解**；溶液里的离子碰到固体表面又回到晶格上，这是**沉淀**。两个过程速率相等时，溶液成为饱和溶液，固体的量和离子的浓度都不再变化，这种状态叫**沉淀溶解平衡**。以氯化银为例：
+$$\ch{AgCl(s)}\rightleftharpoons\ch{Ag^+(aq) + Cl^-(aq)}.$$
+@remark
+它是 [[def-reversible]] 讲的化学平衡的一个特例，那里的三个特征照样成立：动态的，有条件的，从两边都能到达。从固体出发让它溶，和从两种离子出发让它们沉淀，同一温度下到达的是同一个饱和溶液。
+
+难溶的强电解质溶得虽少，溶下来的部分是完全解离的。这一章默认溶液里没有未解离的分子，例外在 [[form-ksp-solubility]] 的备注里交代。
+@role
+下一张卡 [[def-ksp]] 给这个平衡写平衡常数。
+@end
+
+@node def-ksp | def | core | 溶度积 Ksp | deps: def-solubility-equilibrium def-k-standard
+@note 沉淀溶解平衡的标准平衡常数叫溶度积：AmBn(s) ⇌ mAⁿ⁺ + nBᵐ⁻，Ksp = [Aⁿ⁺]ᵐ[Bᵐ⁻]ⁿ，固体不写入。它只随温度变。
+@motive
+[[def-solubility-equilibrium|沉淀溶解平衡]]既然是化学平衡，就有标准平衡常数，写法 [[def-k-standard]] 已经规定好了，不需要新的原理。它值得单独起一个名字，是因为固体那一项按规定记作 1，表达式里只剩离子浓度的乘积，形状特别简单。
+@stmt
+对难溶电解质 $\mathrm{A}_m\mathrm{B}_n$ 的沉淀溶解平衡
+$$\mathrm{A}_m\mathrm{B}_n\mathrm{(s)}\rightleftharpoons m\,\mathrm{A}^{n+}\mathrm{(aq)}+n\,\mathrm{B}^{m-}\mathrm{(aq)},$$
+按 [[def-k-standard]] 写出的标准平衡常数叫**溶度积常数**，简称**溶度积**：
+$$K_{\mathrm{sp}}=[\mathrm{A}^{n+}]^m\,[\mathrm{B}^{m-}]^n .$$
+它就是第 2 章的 $\Ks$，只是专用于溶解反应。和第 5 章的 $K_{\mathrm a}$、$K_{\mathrm w}$ 一样，有了专门的下标以后，习惯上不再写右上角的 $\ominus$。
+方括号表示平衡时的相对浓度 $[\mathrm B]=c_{\mathrm B}/\cs$，数值上等于以 $\unit{mol\cdot L^{-1}}$ 为单位的平衡浓度，这一章都这样写。例如
+$$K_{\mathrm{sp}}(\ch{AgCl})=[\ch{Ag^+}][\ch{Cl^-}],\qquad K_{\mathrm{sp}}(\ch{Ag_2CrO_4})=[\ch{Ag^+}]^2[\ch{CrO_4^{2-}}],\qquad K_{\mathrm{sp}}(\ch{Mg(OH)_2})=[\ch{Mg^{2+}}][\ch{OH^-}]^2 .$$
+
+本章用到的溶度积（$298\unit{K}$）列在下面，全章只用这一套数。
+
+<div class="tbl"><table>
+<tr><th>物质</th><th>$K_{\mathrm{sp}}$</th><th>物质</th><th>$K_{\mathrm{sp}}$</th><th>物质</th><th>$K_{\mathrm{sp}}$</th></tr>
+<tr><td>$\ch{AgCl}$</td><td>$1.77\times10^{-10}$</td><td>$\ch{BaSO_4}$</td><td>$1.08\times10^{-10}$</td><td>$\ch{Mg(OH)_2}$</td><td>$5.61\times10^{-12}$</td></tr>
+<tr><td>$\ch{AgBr}$</td><td>$5.35\times10^{-13}$</td><td>$\ch{BaCO_3}$</td><td>$2.58\times10^{-9}$</td><td>$\ch{Fe(OH)_3}$</td><td>$2.79\times10^{-39}$</td></tr>
+<tr><td>$\ch{AgI}$</td><td>$8.52\times10^{-17}$</td><td>$\ch{CaCO_3}$</td><td>$3.36\times10^{-9}$</td><td>$\ch{MnS}$</td><td>$2.5\times10^{-13}$</td></tr>
+<tr><td>$\ch{AgSCN}$</td><td>$1.03\times10^{-12}$</td><td>$\ch{CaC_2O_4}$</td><td>$2.32\times10^{-9}$</td><td>$\ch{FeS}$</td><td>$6.3\times10^{-18}$</td></tr>
+<tr><td>$\ch{Ag_2CrO_4}$</td><td>$1.12\times10^{-12}$</td><td>$\ch{CaSO_4}$</td><td>$4.93\times10^{-5}$</td><td>$\ch{ZnS}$</td><td>$2.5\times10^{-22}$</td></tr>
+<tr><td>$\ch{CaF_2}$</td><td>$3.45\times10^{-11}$</td><td>$\ch{PbI_2}$</td><td>$9.8\times10^{-9}$</td><td>$\ch{CuS}$</td><td>$6.3\times10^{-36}$</td></tr>
+</table></div>
+@remark
+固体不出现在表达式里，这是 [[def-k-standard]] 的规定：纯固体的 $a=1$。规定背后的道理在 [[thm-gm-pressure]]：纯固体的摩尔吉布斯函数只由温度决定，不随固体的多少和溶液的组成变化，在平衡常数里留不下可变的项。从速率看也一样：溶解和沉淀都发生在固体表面，表面积加倍，两个速率同时加倍，平衡位置不动。它带来一个要紧的后果：只要还有固体剩下，剩多剩少对平衡没有影响。往饱和溶液里再加一勺氯化银，离子浓度不变。
+
+$K_{\mathrm{sp}}$ 和所有标准平衡常数一样只是温度的函数（[[cor-k-temperature-only]]）。多数难溶盐的溶解是吸热的，按 [[thm-vant-hoff]]，升温时 $K_{\mathrm{sp}}$ 增大。
+
+不同手册的溶度积常常差在末位，硫化物和氢氧化物这类很难测准的，差到一个数量级的也有。做题以题目给的为准，量级判断不受影响。
+
+严格的表达式里应当是活度。用浓度代替活度，在离子很稀的时候没有问题，难溶电解质的饱和溶液正好很稀；溶液里另有大量别的离子时会出偏差，见 [[emp-salt-effect-solubility]]。
+@role
+这一章所有计算的出发点。[[form-ksp-gibbs]] 说明它可以从热力学数据算出来，[[form-ksp-solubility]] 把它和溶解度连起来，[[thm-ksp-rule]] 用它判断沉淀的生成和溶解。
+@end
+
+@node form-ksp-gibbs | form | main | 由热力学数据计算溶度积 | deps: def-ksp thm-k-gibbs form-rxn-gibbs
+@note ln Ksp = −ΔrGm°/(RT)，ΔrGm° 是溶解反应的标准摩尔吉布斯函数变，由生成吉布斯函数算出。
+@motive
+溶度积小到 $10^{-50}$ 的硫化物，饱和溶液里的离子少得没法直接测。溶度积既然是标准平衡常数，就可以绕开测量，用热力学数据把它算出来。
+@stmt
+对溶解反应 $\mathrm{A}_m\mathrm{B}_n\mathrm{(s)}\rightleftharpoons m\,\mathrm{A}^{n+}\mathrm{(aq)}+n\,\mathrm{B}^{m-}\mathrm{(aq)}$，
+$$\ln K_{\mathrm{sp}}=-\frac{\rGs}{RT},$$
+其中 $\rGs$ 是这个溶解反应的标准摩尔吉布斯函数变。
+@proof
+:: 由 [[def-ksp]]，$K_{\mathrm{sp}}$ 就是溶解反应的标准平衡常数。
+
+:: [[thm-k-gibbs]] 对任何反应成立：$\rGs=-RT\ln\Ks$。把溶解反应代进去，即得上式。$\rGs$ 按 [[form-rxn-gibbs]] 由各物质的标准摩尔生成吉布斯函数求出。 ∎
+@remark
+@example 例 1
+已知 $298.15\unit{K}$ 时 $\fGs$ 的数据：$\ch{AgCl(s)}$ 为 $-109.79$，$\ch{Ag^+(aq)}$ 为 $77.11$，$\ch{Cl^-(aq)}$ 为 $-131.23$，单位都是 $\unit{kJ\cdot mol^{-1}}$。求氯化银的溶度积。
+@solve
+**怎么想到的**　溶度积是 $\ch{AgCl(s)}\rightleftharpoons\ch{Ag^+ + Cl^-}$ 的标准平衡常数，先求这个反应的 $\rGs$，再换成 $\Ks$。
+
+**解**　生成物减反应物：
+$$\rGs=77.11+(-131.23)-(-109.79)=55.67\unit{kJ\cdot mol^{-1}}.$$
+$$\ln K_{\mathrm{sp}}=-\frac{55.67\times10^{3}}{8.314\times298.15}=-22.46,\qquad K_{\mathrm{sp}}=1.76\times10^{-10}.$$
+
+**回头看**　$\rGs$ 是个不小的正数：两种离子都是 $1\unit{mol\cdot L^{-1}}$ 时溶解不自发，要到离子稀得使 $Q=K_{\mathrm{sp}}$ 才平衡，所以氯化银难溶。算出的数和表里的 $1.77\times10^{-10}$ 只差在末位，差别来自数据的舍入。手册里有不少溶度积就是这样由热力学数据算出来的。
+@/example
+@role
+第 7 章还会给出第三条路：用电极电势求溶度积。
+@end
+
+## 6.1.2 溶度积与溶解度的换算 {#s61-solubility}
+
+@node form-ksp-solubility | form | core | 溶度积与溶解度的换算 | deps: def-ksp def-conc
+@note 纯水中、离子不发生副反应时：AB 型 Ksp = s²，A₂B 或 AB₂ 型 Ksp = 4s³，AB₃ 或 A₃B 型 Ksp = 27s⁴，一般的 AmBn 型 Ksp = mᵐnⁿs^(m+n)。
+@motive
+实验上好测的是溶解度，手册上查到的是溶度积。两个量说的是同一件事，需要一个换算关系。
+@stmt
+设难溶电解质 $\mathrm{A}_m\mathrm{B}_n$ 在纯水中的溶解度为 $s$（单位 $\unit{mol\cdot L^{-1}}$，式中取它的数值），溶下来的部分完全解离，离子不再发生别的反应，则
+$$K_{\mathrm{sp}}=m^m n^n\,s^{\,m+n}.$$
+常用的三种情形：
+
+<div class="tbl"><table>
+<tr><th>类型</th><th>例子</th><th>关系</th><th>解出 $s$</th></tr>
+<tr><td>AB 型</td><td>$\ch{AgCl}$、$\ch{BaSO_4}$</td><td>$K_{\mathrm{sp}}=s^2$</td><td>$s=\sqrt{K_{\mathrm{sp}}}$</td></tr>
+<tr><td>A₂B 型、AB₂ 型</td><td>$\ch{Ag_2CrO_4}$、$\ch{Mg(OH)_2}$</td><td>$K_{\mathrm{sp}}=4s^3$</td><td>$s=\sqrt[3]{K_{\mathrm{sp}}/4}$</td></tr>
+<tr><td>AB₃ 型、A₃B 型</td><td>$\ch{Fe(OH)_3}$、$\ch{Ag_3PO_4}$（只是形式上，见下文的条件）</td><td>$K_{\mathrm{sp}}=27s^4$</td><td>$s=\sqrt[4]{K_{\mathrm{sp}}/27}$</td></tr>
+</table></div>
+@proof
+:: 每升溶液里溶解了 $s$ 摩尔 $\mathrm{A}_m\mathrm{B}_n$。按[[def-conc|浓度]]的定义和化学式里的个数比，溶液中 $[\mathrm{A}^{n+}]=ms$，$[\mathrm{B}^{m-}]=ns$。这一步用到了两个条件：水里原来没有这两种离子，离子溶下来以后不被别的反应消耗。
+
+:: 代入 [[def-ksp]]：$K_{\mathrm{sp}}=(ms)^m(ns)^n=m^mn^n\,s^{m+n}$。
+
+:: 取 $m=n=1$ 得 $s\cdot s=s^2$。取 $m=2,n=1$ 得 $(2s)^2\cdot s=4s^3$，取 $m=1,n=2$ 得 $s\cdot(2s)^2=4s^3$，两种写法结果相同。取 $m=1,n=3$ 得 $s\cdot(3s)^3=27s^4$，$m=3,n=1$ 同样是 $27s^4$。再往上，$\mathrm{A_3B_2}$ 型是 $(3s)^3(2s)^2=108s^5$。 ∎
+@remark
+@example 例 2
+求氯化银和铬酸银在纯水中的溶解度，分别用 $\unit{mol\cdot L^{-1}}$ 和 $\unit{g\cdot L^{-1}}$ 表示。$M(\ch{AgCl})=143.32\unit{g\cdot mol^{-1}}$，$M(\ch{Ag_2CrO_4})=331.73\unit{g\cdot mol^{-1}}$。
+@solve
+**解**　氯化银是 AB 型：
+$$s=\sqrt{1.77\times10^{-10}}=1.33\times10^{-5}\unit{mol\cdot L^{-1}},\qquad 1.33\times10^{-5}\times143.32=1.91\times10^{-3}\unit{g\cdot L^{-1}}.$$
+铬酸银是 A₂B 型，$[\ch{Ag^+}]=2s$，$[\ch{CrO_4^{2-}}]=s$：
+$$s=\sqrt[3]{\frac{1.12\times10^{-12}}{4}}=6.54\times10^{-5}\unit{mol\cdot L^{-1}},\qquad 6.54\times10^{-5}\times331.73=2.17\times10^{-2}\unit{g\cdot L^{-1}}.$$
+
+**回头看**　铬酸银那个 4 是 $(2s)^2$ 里的 $2^2$，漏掉它是这类题最常见的错。
+@/example
+
+这套换算要下面三条同时满足才成立，常见的沉淀里不满足的不少。
+
+<ul>
+<li>离子不水解。$\ch{S^{2-}}$、$\ch{CO_3^{2-}}$、$\ch{PO_4^{3-}}$ 这类弱酸根在水里结合质子，游离的酸根少于 $ns$，实际溶解度比公式给的大。碳酸钙按 $\sqrt{K_{\mathrm{sp}}}$ 算是 $5.8\times10^{-5}$，把碳酸根的水解算进去是 $1.1\times10^{-4}\unit{mol\cdot L^{-1}}$，差将近一倍，硫化物差得更多。算法见 [[form-acid-effect-solubility]]。</li>
+<li>溶下来的部分一步完全解离，不留下离子对、分子或配离子。$\ch{CaSO_4}$ 的饱和溶液里有相当一部分是没有拆开的离子对，实测溶解度约 $0.015\unit{mol\cdot L^{-1}}$，是 $\sqrt{K_{\mathrm{sp}}}=7.0\times10^{-3}$ 的两倍左右。$\ch{Fe(OH)_3}$、$\ch{Al(OH)_3}$ 这类高价金属的氢氧化物是分步解离的，溶液里还有 $\ch{Fe(OH)_2^+}$ 一类带羟基的离子。这两种情形实际溶解度也比公式给的大。</li>
+<li>水自身解离出的离子可以忽略。$\ch{Fe(OH)_3}$ 按 $27s^4$ 算得 $s=1.0\times10^{-10}$，$3s$ 远小于水自己的 $[\ch{OH^-}]=1.0\times10^{-7}$，所以 $[\ch{OH^-}]=3s$ 不成立。$[\ch{OH^-}]$ 实际由水决定，$[\ch{Fe^{3+}}]=K_{\mathrm{sp}}/(1.0\times10^{-7})^3=2.8\times10^{-18}$，公式在这里把游离 $\ch{Fe^{3+}}$ 高估了七个数量级。</li>
+</ul>
+
+三条都满足得好的是强酸根的盐和卤化银：$\ch{AgCl}$、$\ch{AgBr}$、$\ch{AgI}$、$\ch{BaSO_4}$。$\ch{Ag_2CrO_4}$、$\ch{CaF_2}$、$\ch{Mg(OH)_2}$ 的偏差在一成以内，本章照公式算。
+@role
+[[prop-ksp-compare]] 用它比较不同沉淀谁更难溶；[[prop-common-ion]] 把“纯水”这个条件去掉以后重新推一遍。
+@end
+
+@node prop-ksp-compare | prop | main | 溶度积的大小能不能直接比 | deps: form-ksp-solubility
+@note 同类型的难溶电解质，Ksp 越小溶解度越小；不同类型的不能直接比 Ksp，要换算成溶解度再比。
+@motive
+拿到两个沉淀的溶度积，最想知道的是谁更难溶。直接比两个数的大小，有时候会得到相反的结论。
+@stmt
+(1) 类型相同的难溶电解质（都是 AB 型，或都是 A₂B 型），只要都满足 [[form-ksp-solubility]] 的换算条件，$K_{\mathrm{sp}}$ 小的溶解度一定小。
+
+(2) 类型不同的难溶电解质，$K_{\mathrm{sp}}$ 小的溶解度不一定小，必须各自换算成溶解度再比较。“溶度积小而溶解度大”只会出现在类型不同的沉淀之间。
+@proof
+:: **(1)** 类型相同，[[form-ksp-solubility]] 里的 $m$、$n$ 相同，$s=\bigl(K_{\mathrm{sp}}/m^mn^n\bigr)^{1/(m+n)}$ 是 $K_{\mathrm{sp}}$ 的增函数，大小次序不变。
+
+:: **(2)** 举一个反例就够。例 2 算过：$K_{\mathrm{sp}}(\ch{AgCl})=1.77\times10^{-10}$ 比 $K_{\mathrm{sp}}(\ch{Ag_2CrO_4})=1.12\times10^{-12}$ 大一百多倍，溶解度却是 $1.33\times10^{-5}$ 对 $6.54\times10^{-5}$，氯化银反而只有铬酸银的五分之一。反过来，由 (1)，同类型之间不会有这种颠倒。 ∎
+@intuition
+两种类型的 $K_{\mathrm{sp}}$ 是不同次数的乘积。氯化银的是两个浓度相乘，铬酸银的是三个浓度相乘。浓度都是远小于 1 的数，多乘一个，乘积自然小得多。拿二次的量和三次的量比大小，和拿面积跟体积比大小一样没有意义。
+@role
+[[meth-fractional-precipitation]] 判断谁先沉淀时会再遇到这个问题。
+@end
+
+## 6.1.3 溶度积规则 {#s61-rule}
+
+@node thm-ksp-rule | thm | core | 溶度积规则 | deps: def-ksp def-reaction-quotient thm-q-criterion
+@note 离子积 Q 小于 Ksp，溶液不饱和，有固体则溶解；等于 Ksp，饱和；大于 Ksp，过饱和，析出沉淀直到 Q = Ksp。
+@motive
+实际遇到的问题很少是“纯水里能溶多少”。常见的是：两种溶液混在一起会不会出沉淀，加了酸以后沉淀会不会溶。这时溶液里的离子浓度是任意的，不一定是平衡值，需要一个对任意浓度都能用的判据。
+@stmt
+对 $\mathrm{A}_m\mathrm{B}_n\mathrm{(s)}\rightleftharpoons m\,\mathrm{A}^{n+}+n\,\mathrm{B}^{m-}$，用任意时刻的相对浓度写出的乘积
+$$Q=c^m(\mathrm{A}^{n+})\,c^n(\mathrm{B}^{m-})$$
+叫**离子积**。把它和溶度积比较：
+
+<ul>
+<li>$Q<K_{\mathrm{sp}}$：溶液不饱和，没有沉淀析出；如果有固体存在，固体溶解，直到 $Q=K_{\mathrm{sp}}$ 或固体溶完。</li>
+<li>$Q=K_{\mathrm{sp}}$：饱和溶液，沉淀和溶解处于平衡。</li>
+<li>$Q>K_{\mathrm{sp}}$：过饱和溶液，沉淀析出，直到 $Q$ 降到 $K_{\mathrm{sp}}$。</li>
+</ul>
+@proof
+:: 离子积就是溶解反应的[[def-reaction-quotient|反应商]]：固体的 $a=1$，剩下的正是离子浓度按计量数取幂的乘积。
+
+:: 溶解反应的标准平衡常数是 $K_{\mathrm{sp}}$（[[def-ksp]]）。由 [[thm-q-criterion]]，$Q<\Ks$ 时正反应自发，正反应是溶解；$Q>\Ks$ 时逆反应自发，逆反应是沉淀；$Q=\Ks$ 时平衡。
+
+:: 溶解使离子浓度增大，$Q$ 增大；沉淀使离子浓度减小，$Q$ 减小。两种情况下 $Q$ 都朝 $K_{\mathrm{sp}}$ 移动，到相等时停下。 ∎
+@remark
+@example 例 3
+把 $10\unit{mL}$ $0.010\unit{mol\cdot L^{-1}}$ 的氯化钡溶液和 $30\unit{mL}$ $0.0050\unit{mol\cdot L^{-1}}$ 的硫酸钠溶液混合，有没有硫酸钡沉淀生成？
+@solve
+**怎么想到的**　混合以后体积变成 $40\unit{mL}$，两种离子都被稀释了。离子积要用混合后的浓度算，这一步最容易忘。
+
+**解**　混合后
+$$c(\ch{Ba^{2+}})=0.010\times\frac{10}{40}=2.5\times10^{-3},\qquad c(\ch{SO_4^{2-}})=0.0050\times\frac{30}{40}=3.75\times10^{-3}.$$
+$$Q=2.5\times10^{-3}\times3.75\times10^{-3}=9.4\times10^{-6}>K_{\mathrm{sp}}=1.08\times10^{-10},$$
+有硫酸钡沉淀生成。
+@/example
+
+规则回答的是热力学上的方向，没有管快慢。$Q$ 只比 $K_{\mathrm{sp}}$ 大一点时，晶核难以形成，溶液可以在过饱和状态停留一阵。肉眼要看得出浑浊，沉淀得有每升几毫克以上，算出“有沉淀”而看不见的情况并不矛盾。
+@role
+后面三节的每一张卡都在用它。[[prop-common-ion]] 等讲怎样用外加的试剂改变 $Q$；[[meth-precipitation-calc]]、[[meth-fractional-precipitation]]、[[cor-dissolution-ways]]、[[thm-precipitate-conversion]] 是它的四类应用。
+@end
+
+## 随机练手 {#s61-drill}
+
+<div class="widget" data-w="c6-drill-ksp" data-title="练手：溶度积和溶解度互相换算" data-caption="五类题轮着出。先看清是哪种类型的盐，再决定用 s²、4s³ 还是 27s⁴。"></div>
+
+@summary
+## 本节小结
+
+<div class="tbl"><table>
+<tr><th>拿到了什么</th><th>式子</th><th>身份</th></tr>
+<tr><td>[[def-ksp]]</td><td>$K_{\mathrm{sp}}=[\mathrm A^{n+}]^m[\mathrm B^{m-}]^n$</td><td>定义，是 [[def-k-standard]] 的特例</td></tr>
+<tr><td>[[form-ksp-gibbs]]</td><td>$\ln K_{\mathrm{sp}}=-\rGs/(RT)$</td><td>推出来的</td></tr>
+<tr><td>[[form-ksp-solubility]]</td><td>AB 型 $s^2$；A₂B、AB₂ 型 $4s^3$；AB₃、A₃B 型 $27s^4$</td><td>推出来的，只管纯水、无副反应</td></tr>
+<tr><td>[[thm-ksp-rule]]</td><td>$Q>K_{\mathrm{sp}}$ 沉淀，$Q<K_{\mathrm{sp}}$ 溶解</td><td>推出来的，是 [[thm-q-criterion]] 的特例</td></tr>
+</table></div>
+
+这一节没有引入任何新的原理。溶度积是标准平衡常数换了个名字，溶度积规则是反应商判据换了个名字。下一节 [[s62-shift]] 看外加的离子、酸和配位剂怎样拉动这个平衡。
+@/summary

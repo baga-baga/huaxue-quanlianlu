@@ -1,0 +1,46 @@
+{
+ "def-ion-exchange-resin": {
+  "ask": "为什么要把能解离的基团长在一张高分子网上？",
+  "w": "基团固定在不溶的网上，跟着固体走，它吸住的异号离子却能和溶液里的离子互换，过滤就能把换上去的离子和溶液分开。",
+  "by": {
+   "def-phase": "树脂自成一个固相，易与溶液分开",
+   "def-ka": "基团酸碱性的强弱决定可用的酸度"
+  }
+ },
+ "prop-ion-exchange-equilibrium": {
+  "ask": "同一种离子，为什么稀溶液里吸得牢，浓酸里又掉下来？",
+  "w": "换上一个 $\\ch{M^{z+}}$ 就要放出 $z$ 个 $\\ch{H^+}$，所以分配系数与 $[\\ch{H^+}]^z$ 成反比，酸一浓就往回走，价数越高变化越陡。",
+  "by": {
+   "def-ion-exchange-resin": "提供能交换的 $\\ch{H^+}$ 和固定的位置",
+   "def-k-standard": "给出交换反应平衡常数的写法",
+   "def-partition-coefficient-chrom": "用两相浓度之比表示吸附程度"
+  }
+ },
+ "emp-affinity-order": {
+  "ask": "$\\ch{Li^+}$ 明明最小，树脂怎么最抓不牢它？",
+  "w": "顺序是在常温稀溶液中测选择系数得到的：电荷高的引力大；电荷相同时，裸离子越小裹的水越厚，离固定基团越远，引力越弱。",
+  "by": {
+   "prop-ion-exchange-equilibrium": "用选择系数的大小衡量亲和力"
+  }
+ },
+ "meth-ion-exchange-apps": {
+  "ask": "一根树脂柱凭什么能把离子几乎换干净？",
+  "w": "溶液往下流，一路遇到新鲜树脂，等于交换了许多次；想取回离子就用酸洗脱，亲和力小的走得快、先流出，彼此也就分开了。",
+  "by": {
+   "emp-affinity-order": "定出各种离子洗脱的先后",
+   "prop-ion-exchange-equilibrium": "说明浓酸为什么能洗下离子",
+   "def-kw": "$\\ch{H^+}$ 与 $\\ch{OH^-}$ 成水，把阴柱的交换拉到底"
+  }
+ },
+ "meth-water-softening": {
+  "ask": "树脂明明更爱抓钙，食盐水凭什么把钙赶下来？",
+  "w": "每抓一个 $\\ch{Ca^{2+}}$ 要放两个 $\\ch{Na^+}$，分配系数与 $[\\ch{Na^+}]^2$ 成反比。食盐水里的 $\\ch{Na^+}$ 比硬水浓几百倍，这一项就差了几万倍，反应便倒着走。",
+  "by": {
+   "prop-ion-exchange-equilibrium": "给出分配系数里的浓度项",
+   "def-ion-exchange-resin": "用交换容量算树脂有多少位置",
+   "emp-affinity-order": "说明稀溶液里钙镁为什么上得去",
+   "prop-hard-water": "指明要除掉的是 $\\ch{Ca^{2+}}$ 和 $\\ch{Mg^{2+}}$",
+   "meth-water-hardness": "给出水中钙镁的总浓度"
+  }
+ }
+}

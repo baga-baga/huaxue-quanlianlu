@@ -1,0 +1,138 @@
+{
+ "prop-s-trends": {
+  "ask": "碱金属为什么这么软、这么容易熔化？",
+  "w": "金属靠正离子与自由电子的吸引结合，碱金属每个原子只交出一个电子，半径又是同周期里最大的，吸引最弱；往下半径更大，熔点更低。",
+  "by": {
+   "thm-periodic-structure": "同族每往下一格多一个电子层",
+   "prop-radius-trend": "给出同族、同周期的半径次序",
+   "prop-ionization-trend": "给出第一电离能的递变方向",
+   "mod-metallic-bond": "说明结合力来自自由电子",
+   "bor-coulomb": "距离越大，吸引越弱"
+  }
+ },
+ "prop-s-metal-reducing": {
+  "ask": "凭什么说 s 区金属都能把水还原？",
+  "w": "它们只要失去一两个价电子就成为稀有气体构型，电极电势都低于 $-1.8\\unit{V}$，而水的氢电对在强碱里也只降到 $-0.83\\unit{V}$，电势差总是正的。",
+  "by": {
+   "thm-periodic-structure": "价电子只有 $ns$ 上的一两个",
+   "def-ionization-energy": "电离能突跃定出最多失去几个电子",
+   "prop-ionization-trend": "同族往下失电子更容易",
+   "def-electrode-potential": "用一个数衡量水溶液中的还原能力",
+   "prop-potential-acidity": "算出中性水和碱液中氢电对的电势",
+   "thm-redox-direction": "电动势大于零，反应正向自发"
+  }
+ },
+ "prop-lithium-potential": {
+  "ask": "锂最难电离，怎么电极电势反倒最负？",
+  "w": "电极电势管的是固体金属变成水合离子的全过程，$\\ch{Li^+}$ 半径最小，水合放热最多，抵过了它在升华和电离上多花的能量。",
+  "by": {
+   "prop-s-metal-reducing": "提供锂、钠、钾的电极电势次序",
+   "thm-hess": "把升华、电离、水合三步焓变相加",
+   "def-ionization-energy": "给出气态原子电离那一步的能量",
+   "thm-nernst-cell": "把电极电势换算成吉布斯函数变"
+  }
+ },
+ "law-s-oxides": {
+  "ask": "同样在空气里烧，产物里的氧为什么越往下越多？",
+  "w": "燃烧实验测得如此；小阳离子换成普通氧化物时多得的晶格能多，过氧化物留不住，阳离子大了，这份好处变小，大的过氧离子、超氧离子才留得下来。",
+  "by": {
+   "prop-s-metal-reducing": "金属容易把电子交给氧",
+   "prop-lattice-energy-trend": "阴离子越小，晶格能对阳离子半径越敏感"
+  }
+ },
+ "law-ionic-hydride": {
+  "ask": "氢总显 $+1$ 价，NaH 里怎么成了 $-1$ 价？",
+  "w": "钠比氢容易丢电子，电子便归了氢。可是拆开 H–H 键再让氢得电子，合计要吸热 $145\\unit{kJ}$，得靠最活泼的金属和晶格能来补，所以离子型氢化物集中在 s 区。",
+  "by": {
+   "prop-s-metal-reducing": "s 区金属最容易交出电子",
+   "def-bond-parameters": "拆开 H–H 键要花多少能量",
+   "def-electron-affinity": "氢原子得电子只放出 73 千焦",
+   "prop-lattice-energy-trend": "晶格能补上亏空，LiH 最稳定",
+   "thm-redox-direction": "由电势判断它遇水放出氢气"
+  }
+ },
+ "law-liquid-ammonia": {
+  "ask": "钠在水里几秒就没了，在液氨里怎么能一直蓝着？",
+  "w": "两处都先放出电子。水容易交出质子，电子立刻把它还原成 $\\ch{H_2}$；氨交出质子难得多，又冷到 $-33$ °C，电子只好被氨分子裹着，把溶液染成蓝色。",
+  "by": {
+   "prop-s-metal-reducing": "金属容易把价电子交给溶剂",
+   "emp-complementary-color": "吸去红、橙、黄光，剩下的显蓝",
+   "def-bronsted": "比较水和氨交出质子的本领"
+  }
+ },
+ "law-flame-color": {
+  "ask": "为什么看火焰颜色就能认出金属？",
+  "w": "分光镜观察到每种元素都有固定的谱线：火焰把外层电子激发到高能级，电子回落时放出能量等于能级差的光子，而各元素的能级差互不相同。",
+  "by": {
+   "bor-photon": "把能级差换算成光的波长",
+   "def-ground-state": "电子从基态激发，再向低能级回落"
+  }
+ },
+ "emp-ionic-potential": {
+  "ask": "同样是 R–O–H，凭什么有的放碱、有的放酸？",
+  "w": "R 的 $z/r$ 越大，拉氧、推质子的静电作用越强，R–O 键牢而 O–H 键弱，就放出 $\\ch{H^+}$；$z/r$ 小则 R–O 键先断。界限值由实验数据定出，管不到 18 电子构型。",
+  "by": {
+   "bor-coulomb": "静电作用随电荷增大、随距离减小",
+   "def-ion-features": "提供离子的电荷、半径和电子构型"
+  }
+ },
+ "emp-s-solubility": {
+  "ask": "氢氧化物往下越来越易溶，硫酸盐为什么倒过来？",
+  "w": "溶解要拿水合能抵晶格能；阴离子小，阳离子变大时晶格能降得更快，溶解度增大；阴离子大，晶格能降得不多而水合能明显减小，溶解度就减小。",
+  "by": {
+   "prop-lattice-energy-trend": "晶格能取决于阴、阳离子半径之和",
+   "prop-ksp-compare": "同类型的盐可直接用溶度积比大小",
+   "bor-coulomb": "晶格能和水合能都来自静电作用"
+  }
+ },
+ "emp-diagonal-rule": {
+  "ask": "铍明明和镁同族，为什么反而像铝？",
+  "w": "向右一格电荷增大，向下一格半径增大，对离子势的影响大致抵消，铍和铝的离子势几乎相等，极化力相近，化合物的性质就相近。",
+  "by": {
+   "emp-ionic-potential": "用离子势比较对角两元素的离子",
+   "mod-ion-polarization": "极化力相近，化合物共价程度也相近"
+  }
+ },
+ "prop-halide-melting": {
+  "ask": "锂离子最小，氯化锂的熔点怎么反而比食盐低？",
+  "w": "从钠到铯，离子间距变大，晶格能减小，熔点跟着降。$\\ch{Li^+}$ 太小，把 $\\ch{Cl^-}$ 的电子云拉了过来，键带上共价成分，熔点又掉下去；$\\ch{BeCl_2}$、$\\ch{MgCl_2}$ 偏低也是这个缘故。",
+  "by": {
+   "prop-lattice-energy-trend": "离子间距越大，晶格能越小",
+   "mod-ion-polarization": "小而电荷高的阳离子极化力强",
+   "prop-polarization-effects": "极化增强，熔点降低"
+  }
+ },
+ "prop-carbonate-stability": {
+  "ask": "阳离子越小，碳酸盐为什么越容易分解？",
+  "w": "分解是把 $\\ch{CO_3^{2-}}$ 换成更小的 $\\ch{O^{2-}}$，阳离子越小，换完多得的晶格能越多，分解吸热越少；四个反应的熵变又差不多，分解温度就越低。",
+  "by": {
+   "meth-temp-approx": "用焓变除以熵变估算分解温度",
+   "prop-lattice-energy-trend": "比较碳酸盐和氧化物的晶格能",
+   "mod-ion-polarization": "阳离子极化力强，会削弱 C–O 键"
+  }
+ },
+ "prop-hard-water": {
+  "ask": "硬水煮一煮，为什么就能变软？",
+  "w": "$\\ch{Ca^{2+}}$ 与 $\\ch{HCO_3^-}$ 生成 $\\ch{CaCO_3}$ 和 $\\ch{CO_2}$ 的平衡常数约为 $3.9\\times10^4$，加热赶走 $\\ch{CO_2}$，反应商变小，沉淀便不断析出。",
+  "by": {
+   "emp-s-solubility": "氢氧化物溶解度从镁到钙增大",
+   "thm-multi-eq": "由三个常数合成总反应的平衡常数",
+   "thm-q-criterion": "反应商小于平衡常数，反应向右",
+   "thm-ksp-rule": "算出加沉淀剂后残留的离子浓度",
+   "thm-precipitate-conversion": "解释碳酸镁变成氢氧化镁"
+  }
+ },
+ "prop-alkali-uses": {
+  "ask": "碱金属这么活泼，拿来能做什么？",
+  "w": "每种用途挑中一条性质。铯易放电子，作光电管；锂电势最负又最轻，作电池；钠熔点低、导热好，作冷却剂，还原性强，用来制钛，发黄光，用于钠灯。",
+  "by": {
+   "prop-s-trends": "提供电离能和熔点的数据",
+   "prop-s-metal-reducing": "锂、钠的电极电势很负",
+   "bor-photon": "把打出电子的能量换成波长",
+   "def-faraday": "算每克金属能放出多少电荷",
+   "mod-metallic-bond": "自由电子使金属导热快",
+   "form-rxn-gibbs": "算钠还原四氯化钛的推动力",
+   "law-flame-color": "钠灯用的是焰色里那条黄线"
+  }
+ }
+}

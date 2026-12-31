@@ -1,0 +1,514 @@
+@section s91-spectrophotometry | line 9 | num 9.1 | title 紫外-可见分光光度法：数一数溶液吞掉了多少光 | short 9.1 分光光度法 | toc
+
+@intro
+### 这一节在全图里的位置
+
+前面几章的定量分析靠化学计量关系，相对误差能做到千分之一，可是待测组分只有百万分之几时，沉淀称不出，滴定剂也滴不准。仪器分析改测一种随浓度变化的物理量，这一节测的是溶液吸收了多少光。要用到第 3 章的光子和分立能级、第 2 章的平衡常数和第 4 章的误差传递。
+
+@chain def-light-regions prop-selective-absorption mod-thin-layer thm-lambert-beer prop-beer-deviation form-photometric-error meth-calibration-curve meth-phenanthroline-iron
+
+**本节你会拿到**：$A=\varepsilon bc$ 的推导、标准曲线弯曲的原因、最佳吸光度 $0.434$ 的推导、标准曲线法和示差法，还有分光光度计的操作次序和邻二氮菲测铁的全过程。薄层模型和这几处推导是书外补充。
+@/intro
+
+## 9.1.1 光与物质对光的选择性吸收 {#s91-light}
+
+@node def-light-regions | def | main | 单色光、复合光与紫外–可见区 | deps: bor-photon emp-complementary-color
+@note 分光光度法用近紫外区（约 200–400 nm）和可见区（约 400–760 nm）的光。只含一种波长的光叫单色光，含多种波长的叫复合光，白光是复合光。颜色、波长和互补色的对应见第 8 章那张表。
+@motive
+硫酸铜溶液是蓝的，高锰酸钾溶液是紫红的，水是无色的。要把颜色和浓度联系起来，先得把“颜色”换成能计算的量，也就是波长。
+@stmt
+光是电磁波，同时是一份一份的[[bor-photon|光子]]，每个光子的能量 $E=h\nu=hc/\lambda$。分光光度法用到**近紫外区**（约 $200\sim400\unit{nm}$，人眼看不见）和**可见光区**（约 $400\sim760\unit{nm}$，波长由短到长依次呈紫、蓝、绿、黄、橙、红）。
+
+只含一种波长的光叫**单色光**，含多种波长的光叫**复合光**。白光是可见区各种波长的光按一定强度混合成的复合光。两种色光按适当的强度混合成白光，就互为**互补色光**，各段波长的颜色和它的互补色列在 [[emp-complementary-color]] 的表里。
+@remark
+牛顿用棱镜把白光分成彩色光带，又用第二块棱镜合回白光，说明白光是复合光。
+
+代入 $E=hc\lambda^{-1}$ 再乘以阿伏加德罗常数：$760\unit{nm}$ 的光每摩尔光子 $157\unit{kJ}$，$400\unit{nm}$ 是 $299\unit{kJ}$，$200\unit{nm}$ 是 $598\unit{kJ}$。这和化学键能、分子中电子能级的间隔同一个量级，所以紫外光和可见光被吸收时，变化的是分子里电子的状态。
+@role
+[[prop-selective-absorption]] 用它解释溶液的颜色，[[def-absorbance]] 要求入射光是单色光。
+@end
+
+@node prop-selective-absorption | prop | core | 选择性吸收：溶液呈被吸收光的互补色 | deps: bor-photon bor-wavefunction emp-complementary-color
+@note 分子只吸收能量恰好等于两个能级之差的光子，所以只吸收某些波长；白光透过溶液后少了被吸收的那一段，眼睛看到的是它的互补色。溶液中分子的吸收是几十纳米宽的吸收带。
+@motive
+同样被白光照着，有的溶液无色，有的有色，颜色还各不相同。差别只能出在溶液对不同波长的光吸收得不一样。
+@stmt
+(1) 一种物质只吸收某些波长的光，这叫**选择性吸收**。被吸收的波长满足 $hc/\lambda=E_2-E_1$，$E_1$、$E_2$ 是分子的两个能级。
+
+(2) 白光照射溶液时，如果某一段波长被吸收，透过的光就呈这段光的互补色，溶液的颜色就是这个互补色。各种波长都透过，溶液无色透明；可见光全被吸收，溶液是黑的。
+
+(3) 溶液中分子的吸收是一个有一定宽度的**吸收带**，常宽达几十纳米。
+@proof
+:: 由 [[bor-wavefunction]]，束缚在原子、分子里的电子只能处在能量分立的状态上。吸收一个光子，光子消失，电子从能级 $E_1$ 跳到 $E_2$，能量守恒要求光子的能量 $h\nu$（[[bor-photon]]）恰好等于 $E_2-E_1$。能量对不上的光子无法被吸收，直接穿过去。于是得到 (1)。
+
+:: 白光被吸收掉一段以后，剩下的光由其余波长组成。按 [[emp-complementary-color]]，被吸收的那段与剩下的光合起来是白光，所以剩下的光正是被吸收光的互补色，于是得到 (2)。
+
+:: 分子里除了电子的能级，原子核的振动和整个分子的转动也是量子化的，它们的能级间隔比电子能级小得多。电子跃迁时总伴随着振动、转动状态的改变，一个电子跃迁对应一大群相近的能量差。溶液中的分子还不停地受溶剂分子碰撞，能级被进一步拉宽。许多相近的吸收连在一起，就成了宽带，于是得到 (3)。 ∎
+@remark
+高锰酸钾溶液对 $525\unit{nm}$ 附近的绿光吸收最强，查 [[emp-complementary-color]] 的表，绿光的互补色是紫红，和实际看到的颜色一致。
+@role
+溶液对各个波长吸收多少，画出来就是 [[def-molar-absorptivity]] 里的吸收曲线。
+@end
+
+## 9.1.2 光吸收定律 {#s91-law}
+
+@node def-absorbance | def | core | 透光率与吸光度 | deps: def-light-regions
+@note 透光率 T = I/I₀，吸光度 A = lg(I₀/I) = −lg T。T 在 0 到 1 之间，A 从 0 到无穷大。
+@motive
+“吸收得多还是少”需要一个数来表示。仪器能测的是光的强度：照进溶液之前的强度和穿出来以后的强度。
+@stmt
+一束[[def-light-regions|单色光]]照射盛在吸收池里的溶液，入射光强度为 $I_0$，透过光强度为 $I$。定义
+
+$$\text{透光率}\ \ T=\frac{I}{I_0},\qquad \text{吸光度}\ \ A=\lg\frac{I_0}{I}=-\lg T .$$
+
+$T$ 常写成百分数。全部透过时 $T=100\%$，$A=0$；透过一半时 $A=0.301$；透过十分之一时 $A=1$。
+@remark
+实际测量时 $I_0$ 取的是光通过盛有参比溶液的吸收池后的强度，器壁反射和溶剂、试剂的吸收由此扣掉，见 [[meth-measurement-conditions]]。
+@role
+[[thm-lambert-beer]] 给出 $A$ 与浓度、液层厚度的关系。
+@end
+
+@node mod-thin-layer | mod | main | 薄层吸收模型：每一薄层吸收同样比例的光 | deps: bor-photon def-conc | added
+@note 单色光穿过一层很薄的溶液，被吸收的光子占进入这层的光子的比例，与这层里吸光粒子的数目成正比：−dI/I = k·c·dx，k 只与物质和波长有关。
+@motive
+要知道吸光度怎样随浓度和液层厚度变化，得看光在溶液里一路是怎样变弱的。光的强度就是单位时间里通过的[[bor-photon|光子]]数，可以从单个光子的命运想起。
+@stmt
+设入射光是平行的单色光，溶液中吸光粒子的[[def-conc|浓度]]为 $c$。把液层切成许多厚度为 $\d x$ 的薄层。模型假定：
+
+<ul>
+<li>每个吸光粒子对这种波长的光有一个确定的有效截面 $\sigma$，射到这个截面上的光子被吸收，射不到的就穿过去；</li>
+<li>粒子之间互不影响，薄层很薄时它们的截面彼此不重叠；</li>
+<li>除了这种粒子，溶液对光没有别的作用（不散射、不发荧光、不发生反应）。</li>
+</ul>
+
+那么进入某一薄层的光，被这一层吸收掉的比例是
+$$-\frac{\d I}{I}=k\,c\,\d x ,$$
+比例系数 $k$ 正比于 $\sigma$，由吸光物质和光的波长决定（溶剂和温度会略微改变它），与浓度和液层厚度无关。
+@basis
+面积为 $S$ 的光束穿过厚 $\d x$ 的薄层，层里有 $cN_{\mathrm A}S\,\d x$ 个粒子（$c$ 以每单位体积的物质的量计），它们遮住的面积是 $\sigma cN_{\mathrm A}S\,\d x$，占光束截面的比例为 $\sigma N_{\mathrm A}c\,\d x$。每个光子是否被吸收只看它落在哪里，与别的光子无关，所以被吸收的光子数占进入的光子数的同样比例。于是 $k=\sigma N_{\mathrm A}$（再乘一个单位换算系数）。
+
+入射光不单色时 $\sigma$ 不止一个值；溶液太浓时第二条不成立；溶液浑浊时第三条不成立。吸光粒子参与解离或缔合时模型仍然成立，但式中的 $c$ 是吸光粒子自己的浓度，不再与配入的总浓度成正比。后果见 [[prop-beer-deviation]]。
+@role
+[[thm-lambert-beer]] 把这些薄层一层层累加起来。
+@end
+
+@node thm-lambert-beer | thm | core | 朗伯–比尔定律 A = εbc | deps: mod-thin-layer def-absorbance | added
+@note 单色光通过浓度为 c、厚度为 b 的均匀溶液，透过光按指数规律衰减，I = I₀·10^(−εbc)，吸光度 A = εbc；几种吸光物质共存时吸光度相加。
+@motive
+[[mod-thin-layer]] 只说了一薄层的事。比色皿有一两厘米厚，要把成千上万个薄层的效果叠起来。
+@stmt
+(1) 单色光通过浓度为 $c$、液层厚度为 $b$ 的均匀溶液，
+$$I=I_0\cdot10^{-\varepsilon bc},\qquad A=\varepsilon bc,\qquad T=10^{-\varepsilon bc}.$$
+$b$ 以 $\unit{cm}$ 计、$c$ 以 $\unit{mol\cdot L^{-1}}$ 计时，比例系数 $\varepsilon$ 叫**摩尔吸光系数**，单位 $\unit{L\cdot mol^{-1}\cdot cm^{-1}}$。
+
+(2) **吸光度的加和性**：溶液中有几种互不作用的吸光物质时，总吸光度等于各自吸光度之和，
+$$A=\varepsilon_1bc_1+\varepsilon_2bc_2+\cdots .$$
+@idea
+每一薄层吸收掉同样的**比例**。光越往里走越弱，同样的比例对应的光子数就越少。“变化率与自身成正比”的量按指数衰减，一级反应的浓度、放射性物质的原子数都是这样。
+@proof
+:: 溶液均匀，$c$ 处处相同。由 [[mod-thin-layer]]，$\dfrac{\d I}{I}=-kc\,\d x$。
+
+:: 从入射面 $x=0$（强度 $I_0$）积分到出射面 $x=b$（强度 $I$）：
+$$\int_{I_0}^{I}\frac{\d I}{I}=-kc\int_0^b\d x\quad\Longrightarrow\quad\ln\frac{I}{I_0}=-kcb\quad\Longrightarrow\quad I=I_0\,\e^{-kcb}.$$
+
+:: 换成常用对数，$\lg\dfrac{I_0}{I}=\dfrac{kcb}{\ln10}=\dfrac{k}{2.303}\,bc$。记 $\varepsilon=k/2.303$，由 [[def-absorbance]] 得 $A=\varepsilon bc$，$T=I/I_0=10^{-\varepsilon bc}$。
+
+:: 几种粒子同时存在时，由 [[mod-thin-layer]] 的第二条假定，它们各自遮住自己那份截面，一薄层吸收的比例相加：$-\d I/I=(k_1c_1+k_2c_2+\cdots)\d x$。照上面同样积分，得到 (2)。 ∎
+@remark
+朗伯（1760 年）和比尔（1852 年）分别从实验总结出 $A$ 与 $b$、与 $c$ 成正比。这里从模型推出，定律也就只在模型的假定成立时成立。
+
+$A$ 与 $c$、$b$ 都成正比，$T$ 却是指数关系：液层加厚一倍，$A$ 加倍，$T$ 变成原来的平方，所以定量时用 $A$。
+
+浓度用质量浓度 $\rho$（$\unit{g\cdot L^{-1}}$）表示时，写成 $A=ab\rho$，$a$ 叫质量吸光系数，单位 $\unit{L\cdot g^{-1}\cdot cm^{-1}}$。把 $\rho=cM$（$M$ 是摩尔质量）代入得 $A=aMbc$，与 $A=\varepsilon bc$ 比较，$\varepsilon=Ma$。
+@role
+本节其余的内容都建立在它上面：[[def-molar-absorptivity]] 解释 $\varepsilon$，[[prop-beer-deviation]] 说明它什么时候失效，[[form-photometric-error]] 用它算误差。
+@end
+
+<div class="widget" data-w="c9-lambert-beer" data-title="朗伯–比尔定律：光在溶液里怎样变弱" data-caption="上图：蓝线是光强 I/I₀ 随深入比色皿的距离衰减，灰色虚线是比色皿外的延长，红点是出射处的透光率。下图：吸光度 A（蓝）和透光率 T（红）随浓度的变化。拖动滑块，看 A 保持直线而 T 弯下去。"></div>
+
+@example 例 1
+邻二氮菲与 $\ch{Fe^{2+}}$ 生成橙红色配合物，在 $510\unit{nm}$ 处的摩尔吸光系数为 $1.1\times10^{4}\unit{L\cdot mol^{-1}\cdot cm^{-1}}$。某溶液含铁 $1.00\unit{mg\cdot L^{-1}}$，铁全部转化为该配合物。分别用 $1\unit{cm}$ 和 $2\unit{cm}$ 的比色皿测定，求吸光度和透光率。铁的摩尔质量取 $55.85\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　$\varepsilon$ 的单位里浓度是 $\unit{mol\cdot L^{-1}}$，先把质量浓度换算过去，再代 [[thm-lambert-beer]]。
+
+**解**　$c=\dfrac{1.00\times10^{-3}\unit{g\cdot L^{-1}}}{55.85\unit{g\cdot mol^{-1}}}=1.79\times10^{-5}\unit{mol\cdot L^{-1}}$。
+
+$b=1\unit{cm}$：$A=1.1\times10^{4}\times1\times1.79\times10^{-5}=0.197$，$T=10^{-0.197}=63.5\%$。
+
+$b=2\unit{cm}$：$A=0.394$，$T=10^{-0.394}=40.4\%$。
+
+**回头看**　液层加倍，$A$ 正好加倍，$T$ 从 $0.6353$ 变成 $0.6353^2=0.4036$。每升一毫克的铁滴定法测不了，这里却得到读得清楚的吸光度。
+@/example
+
+@node def-molar-absorptivity | def | main | 摩尔吸光系数与吸收曲线 | deps: thm-lambert-beer prop-selective-absorption
+@note ε 是吸光物质在一定波长下的特征常数，随波长变化；固定浓度测 A 随波长的变化得到吸收曲线，峰顶对应最大吸收波长 λmax。ε 越大，测定越灵敏，实测最大值在 10⁵ 量级。桑德尔灵敏度 S = M/ε，单位 μg·cm⁻²。
+@motive
+[[thm-lambert-beer]] 里的 $\varepsilon$ 决定了同样的浓度能给出多大的吸光度，也就决定了方法能测到多稀。需要弄清它由什么决定、能有多大。
+@stmt
+**摩尔吸光系数** $\varepsilon$ 在数值上等于吸光物质浓度为 $1\unit{mol\cdot L^{-1}}$、液层厚度为 $1\unit{cm}$ 时的吸光度。它由吸光物质、入射光波长、溶剂和温度决定，与浓度和液层厚度无关。
+
+由于[[prop-selective-absorption|选择性吸收]]，$\varepsilon$ 随波长变化。固定浓度和液层厚度，测吸光度随波长的变化，画出的曲线叫**吸收曲线**（吸收光谱）。曲线峰顶对应的波长叫**最大吸收波长** $\lambda_{\max}$。
+
+同一物质不同浓度的吸收曲线形状相同、$\lambda_{\max}$ 不变，高度与浓度成正比，这是定量的依据；不同物质的曲线形状和 $\lambda_{\max}$ 各不相同，这是定性的依据。
+
+$\varepsilon$ 越大，测定越灵敏。一般认为 $\varepsilon$ 达到 $10^4$ 以上的显色体系才算灵敏。
+
+灵敏度也用**桑德尔灵敏度** $S$ 表示：吸光度为 $0.001$ 时，截面积为 $1\unit{cm^2}$ 的液柱中所含吸光物质的质量，单位 $\unit{\mu g\cdot cm^{-2}}$。它与 $\varepsilon$ 的关系是
+$$S=\frac{M}{\varepsilon},$$
+$M$ 是摩尔质量（$\unit{g\cdot mol^{-1}}$）。$S$ 越小越灵敏。
+@remark
+$S=M/\varepsilon$ 的来历：令 $A=\varepsilon bc=0.001$，得 $bc=0.001/\varepsilon$，单位是 $\unit{cm\cdot mol\cdot L^{-1}}$。$1\unit{L}=1000\unit{cm^3}$，所以每平方厘米截面的液柱里有 $bc\times10^{-3}\unit{mol}$ 吸光物质，乘 $M$ 化成克，再乘 $10^{6}$ 化成微克：
+$$S=\frac{0.001}{\varepsilon}\times10^{-3}\times M\times10^{6}=\frac{M}{\varepsilon}.$$
+邻二氮菲亚铁以铁计，$S=55.85/(1.1\times10^{4})=0.0051\unit{\mu g\cdot cm^{-2}}$。
+
+@added
+$\varepsilon$ 能有多大，可以从 [[mod-thin-layer]] 的截面估出来。按那里的推理，$c$ 以 $\unit{mol\cdot L^{-1}}$、$x$ 以 $\unit{cm}$ 计时 $k=\sigma N_{\mathrm A}/1000$，$\sigma$ 以 $\unit{cm^2}$ 计。所以
+$$\varepsilon=\frac{k}{2.303}=\frac{\sigma N_{\mathrm A}}{2303},\qquad \sigma=\frac{2303\,\varepsilon}{N_{\mathrm A}}.$$
+$\varepsilon=10^5$ 对应 $\sigma=3.8\times10^{-16}\unit{cm^2}=0.038\unit{nm^2}$。一个有色的有机分子本身的截面在零点几平方纳米，有效截面不可能比它大很多，所以实测的 $\varepsilon$ 最大在 $10^5$ 量级。邻二氮菲亚铁的 $\varepsilon=1.1\times10^4$，对应 $0.004\unit{nm^2}$。
+@/added
+@role
+[[meth-measurement-conditions]] 用吸收曲线选入射波长，[[meth-color-reaction]] 要求显色产物的 $\varepsilon$ 足够大。
+@end
+
+@node prop-beer-deviation | prop | main | 偏离朗伯–比尔定律的原因 | deps: thm-lambert-beer mod-thin-layer def-k-standard
+@note 标准曲线在浓度较大处常弯向浓度轴。原因有四：入射光不是严格的单色光，单色器漏进杂散光，吸光物质参与解离、缔合等平衡，浓度太大使粒子不再互不影响。
+@motive
+实际画出的 $A$–$c$ 线常常在浓度较大的一段弯下来。[[mod-thin-layer]] 的前提（单色光）和三条假定，每破一条都会造成偏离，需要知道各自往哪边偏、偏多少。
+@stmt
+(1) **入射光不是单色光。** 入射光含有 $\varepsilon$ 不同的几种波长时，测得的吸光度小于按平均 $\varepsilon$ 算出的值，浓度越大差得越多，$A$–$c$ 线弯向浓度轴（负偏离）。各波长的 $\varepsilon$ 相差越大，弯得越厉害。
+
+(2) **杂散光。** 单色器漏出的、不在所选波段内的少量光叫杂散光，试样几乎不吸收它。设它的强度是 $I_0$ 的 $s$ 倍，则
+$$A_{测}=-\lg\frac{T+s}{1+s},$$
+总小于真实的 $A=-\lg T$（负偏离），而且溶液再浓也超不过 $\lg\dfrac{1+s}{s}$。$s=0.1\%$ 时，真实的 $A=1$ 读成 $0.996$，$A=2$ 读成 $1.96$，$A=3$ 读成 $2.70$。
+
+(3) **化学因素。** 吸光物质如果参与解离、缔合、配位或酸碱平衡，它的平衡浓度与加入的总浓度不成正比，$A$ 对总浓度不成直线，可以正偏也可以负偏。
+
+(4) **浓度过大或溶液浑浊。** 浓度超过约 $0.01\unit{mol\cdot L^{-1}}$ 时，粒子靠得很近，彼此改变对方吸光的能力，$\varepsilon$ 不再是常数。溶液浑浊时，微粒把一部分光散射到别的方向，读出的吸光度偏高。
+@proof
+@added
+:: **(1)** 设入射光由强度各为 $I_0/2$ 的两种波长组成，摩尔吸光系数为 $\varepsilon_1>\varepsilon_2$。每种波长各自服从 [[thm-lambert-beer]]，检测器收到的是两者之和：
+$$A_{测}=-\lg\frac{10^{-\varepsilon_1bc}+10^{-\varepsilon_2bc}}{2}.$$
+
+:: 浓度很小时，用 $10^{-x}\approx1-2.303x$ 展开，得 $A_{测}\approx\bar\varepsilon bc$，$\bar\varepsilon=(\varepsilon_1+\varepsilon_2)/2$，起始斜率是平均值。浓度很大时，第一项远小于第二项，$A_{测}\approx\varepsilon_2bc+\lg2$，斜率降到较小的 $\varepsilon_2$。斜率从 $\bar\varepsilon b$ 一路减小到 $\varepsilon_2b$，曲线弯向浓度轴。
+
+:: 曲线始终在直线 $A=\bar\varepsilon bc$ 的下方：$10^{-x}$ 是下凸函数，两个函数值的平均不小于平均点处的函数值，即 $\tfrac12(10^{-\varepsilon_1bc}+10^{-\varepsilon_2bc})\ge10^{-\bar\varepsilon bc}$，取负对数得 $A_{测}\le\bar\varepsilon bc$，只有 $\varepsilon_1=\varepsilon_2$ 时取等号。
+@/added
+
+:: **(2)** 杂散光不被吸收，原样到达检测器。测参比时检测器收到 $I_0+sI_0$，测试样时收到 $TI_0+sI_0$，读出的透光率是两者之比 $\dfrac{T+s}{1+s}$。$T<1$ 时 $T+s>T(1+s)$，这个比值大于 $T$，所以 $A_{测}<A$。$T\to0$ 时比值趋于 $\dfrac{s}{1+s}$，$A_{测}$ 有上限。吸光度越高，$s$ 在 $T+s$ 中占的份量越大，偏离越明显。
+
+:: **(3)** [[thm-lambert-beer]] 里的 $c$ 是吸光粒子自己的浓度。若它参与平衡，例如 $\ch{Cr_2O_7^{2-} + H_2O}\rightleftharpoons\ch{2HCrO_4^-}$，平衡常数 $\Ks=[\ch{HCrO_4^-}]^2/[\ch{Cr_2O_7^{2-}}]$（[[def-k-standard]]）中分子是平方、分母是一次方，溶液稀释时两者不能按同一比例减小，重铬酸根所占的比例随总浓度改变，$A$ 对总浓度就不成直线。
+
+:: **(4)** 浓度过大时 [[mod-thin-layer]] 的第二条假定不再成立，积分时 $k$ 不能当常数提出来。浑浊破坏的是第三条假定，被散射掉的光也算成了被吸收的光。 ∎
+@intuition
+取 $\varepsilon_1=1.0\times10^4$，$\varepsilon_2=0.5\times10^4$，$b=1\unit{cm}$：
+
+<div class="tbl"><table>
+<tr><th>$c/(\mathrm{mol\cdot L^{-1}})$</th><th>$2\times10^{-5}$</th><th>$5\times10^{-5}$</th><th>$1\times10^{-4}$</th><th>$2\times10^{-4}$</th></tr>
+<tr><td>$\bar\varepsilon bc$</td><td>0.150</td><td>0.375</td><td>0.750</td><td>1.500</td></tr>
+<tr><td>$A_{测}$</td><td>0.147</td><td>0.357</td><td>0.682</td><td>1.260</td></tr>
+<tr><td>偏低</td><td>2%</td><td>5%</td><td>9%</td><td>16%</td></tr>
+</table></div>
+@remark
+对策与原因一一对应：入射波长选在吸收峰顶，那里 $\varepsilon$ 随波长变化最平缓；吸光度不读得太高，杂散光占的份量就小；固定化学条件；控制在稀而清亮的溶液范围。
+@role
+[[def-spectrophotometer]] 的单色器、[[meth-measurement-conditions]] 选峰顶、[[meth-calibration-curve]] 不外推，理由都在这里。
+@end
+
+## 9.1.3 分光光度计 {#s91-instrument}
+
+@node def-spectrophotometer | def | main | 分光光度计的五个部件 | deps: thm-lambert-beer prop-beer-deviation
+@note 光源、单色器、吸收池、检测器、信号显示系统五部分依次排列；每一部分对应朗伯–比尔定律的一个要求。
+@motive
+[[thm-lambert-beer]] 要求单色光、确定的液层厚度，还要能分别测出 $I_0$ 和 $I$。仪器的结构就是照着这几条要求搭起来的。
+@stmt
+<div class="tbl"><table>
+<tr><th>部件</th><th>常见形式</th><th>为什么需要</th></tr>
+<tr><td>光源</td><td>可见区用钨灯或卤钨灯（约 $320{\sim}2500\unit{nm}$），紫外区用氘灯（约 $180{\sim}375\unit{nm}$）；配稳压电源</td><td>先后测参比和试样时 $I_0$ 必须不变</td></tr>
+<tr><td>单色器</td><td>棱镜或光栅把复合光色散开，再用狭缝取出很窄的一段波长</td><td>[[prop-beer-deviation]] 第一条：光越单色，偏离越小；狭缝太窄光又太弱</td></tr>
+<tr><td>吸收池<br>（比色皿）</td><td>可见区用玻璃，紫外区必须用石英（石英在可见区也能用）</td><td>固定液层厚度 $b$；玻璃吸收紫外光</td></tr>
+<tr><td>检测器</td><td>光电管、光电倍增管</td><td>把光强变成电流，电流与光强成正比</td></tr>
+<tr><td>信号显示系统</td><td>表头、数字显示或计算机</td><td>按 $A=\lg(I_0/I)$ 换算后显示 $T$ 或 $A$</td></tr>
+</table></div>
+
+单色器放在吸收池前面，试样只受所测波长的光照射。
+@remark
+**怎么操作。** 课本第 253 页有“分光光度计使用方法”的视频二维码。型号不同，按键不一样，次序和理由是相同的。
+
+<ol>
+<li><b>预热</b>约 $20\unit{min}$。灯和检测器刚通电时输出一直在漂，这时定下的 $I_0$ 过一会儿就不准了。</li>
+<li><b>选波长，调零。</b>把波长转到测定值，断开光路（多数仪器打开样品室的盖子就断开，有的要放挡光块），把 $T$ 调到 $0\%$。没有光照时检测器也有一点暗电流，先扣掉它。</li>
+<li><b>用参比调 $100\%$。</b>放入[[meth-measurement-conditions|参比溶液]]，盖好盖子，把 $T$ 调到 $100\%$，也就是 $A=0$。这一步把透过参比的光强定为 $I_0$，比色皿的反射、溶剂和试剂的吸收都已经算在里面，后面读到的只剩待测产物的吸收。$0\%$ 和 $100\%$ 会互相牵动，要来回调两三次。换了波长，灯的亮度和检测器的灵敏度都跟着变，必须重新调。</li>
+<li><b>装比色皿。</b>手指捏住磨砂的两面，透光面沾上指纹会挡光。先用待装的溶液润洗两三次，免得皿里残留的水把它冲稀。液面到皿高的三分之二至四分之三：太低，光束会擦着液面过去；太满，推拉时会洒进仪器。外壁的水用擦镜纸吸干，透光面对准光路。</li>
+<li><b>从稀到浓测。</b>换溶液时皿里总会残留一点上一份，上一份比下一份稀，影响最小。每次读完就打开盖子，让检测器少受光照，免得它疲劳。</li>
+</ol>
+@role
+9.3 节的原子吸收仪器部件大体对应，但单色器的位置不同。
+@end
+
+## 9.1.4 显色反应及其条件 {#s91-color}
+
+@node meth-color-reaction | meth | main | 显色反应与显色条件 | deps: def-molar-absorptivity def-k-standard def-ka thm-lambert-beer
+@note 把吸收很弱的待测离子转化为 ε 大的有色化合物再测。要求灵敏、选择性好、组成恒定、与显色剂颜色差别大；要控制显色剂用量、酸度、时间、温度、溶剂并消除干扰。
+@motive
+许多金属离子本身颜色很浅或无色，[[def-molar-absorptivity|摩尔吸光系数]]只有几十，几乎测不出来。办法是让它和某种试剂反应，生成 $\varepsilon$ 大得多的有色化合物，这种反应叫**显色反应**，所用试剂叫**显色剂**。显色剂多为有机配位剂，生成的多是配合物。
+@stmt
+**对显色反应的要求**：灵敏度高，产物的 $\varepsilon$ 一般要在 $10^4$ 以上；选择性好，显色剂最好只与待测离子显色；产物组成恒定、性质稳定，在测定时间内吸光度不变；产物与显色剂的颜色差别大，两者的 $\lambda_{\max}$ 一般相差 $60\unit{nm}$ 以上。
+
+**显色条件**
+
+显色剂用量、酸度、时间和温度都取吸光度不随它们变化的那一段（由实验画 $A$ 随该条件变化的曲线找出平台），酸度用缓冲溶液控制；干扰用掩蔽剂、控制酸度、选波长或参比消除，必要时预先分离。有些有色配合物在水中部分解离，颜色偏浅，加入丙酮、乙醇这类与水混溶的有机溶剂，或把产物萃取到有机溶剂里再测，可以提高灵敏度；标准溶液和试液的溶剂组成必须相同。
+@proof
+:: **用量。** 设显色反应为 $\ch{M} + n\ch{R}\rightleftharpoons\ch{MR_n}$，平衡常数为 $\Ks$（[[def-k-standard]]），则 $[\ch{MR_n}]/[\ch{M}]=\Ks[\ch{R}]^n$。要让待测离子几乎全部转成有色产物，$[\ch{R}]$ 必须足够大，所以显色剂要过量；若能逐级生成几种颜色不同的配合物，用量还须严格控制。具体用量由实验定，因为显色剂本身也可能吸光。
+
+:: **酸度。** 显色剂多是有机弱酸 HR，按 [[def-ka]]，$[\ch{R^-}]$ 随 $[\ch{H^+}]$ 增大而减小。酸度太高，有效的显色剂浓度不够；酸度太低，金属离子水解成氢氧化物。三价铁与磺基水杨酸这类体系在不同 pH 下生成颜色不同的配合物，酸度更要严格控制。
+
+:: **时间与温度。** 显色反应有快有慢，有的产物放置后又分解；温度既改变速率也改变平衡常数。
+
+:: **溶剂。** 有机溶剂的介电常数比水小，离子之间的吸引更强，配合物的解离受到抑制，$[\ch{MR_n}]$ 增大。溶剂还会改变产物的 $\varepsilon$ 和 $\lambda_{\max}$（[[def-molar-absorptivity]]），所以溶剂组成要固定。
+
+:: **干扰。** 由 [[thm-lambert-beer]] 的加和性，共存的有色离子会叠加自己的吸光度；共存离子消耗显色剂，又使显色不完全。掩蔽剂与干扰离子生成更稳定的无色配合物，把它拉出显色平衡。 ∎
+@remark
+邻二氮菲测铁是一个典型的例子：先加盐酸羟胺把 $\ch{Fe^{3+}}$ 还原成 $\ch{Fe^{2+}}$，在 pH 约 $2\sim9$ 的范围内显色，于 $510\unit{nm}$ 处测定。各步的用量、先后和理由，连同一组算到底的数据，在 [[meth-phenanthroline-iron]]。
+@role
+显色反应的条件定好以后，再按 [[meth-measurement-conditions]] 选测量条件。
+@end
+
+## 9.1.5 测量条件的选择 {#s91-conditions}
+
+@node meth-measurement-conditions | meth | main | 入射光波长与参比溶液的选择 | deps: def-molar-absorptivity prop-beer-deviation thm-lambert-beer
+@note 入射光一般选最大吸收波长，原则是“吸收最大，干扰最小”；参比溶液要含有除待测组分的有色产物以外的一切吸光成分，按试样和显色剂各自有没有颜色，分溶剂参比、试剂参比、试液参比和掩蔽待测离子后的显色液四种。
+@motive
+同一份显色溶液，换个波长、换个参比，读出的吸光度就不同。读数要尽可能大，又只代表待测物质。
+@stmt
+**入射光波长。** 没有干扰时选 $\lambda_{\max}$。若干扰物在 $\lambda_{\max}$ 处也有强吸收，改选待测物吸收仍较强而干扰物吸收很小的波长。
+
+**参比溶液。** 用来调节 $T=100\%$（$A=0$）的溶液。按溶液中还有什么吸光，选择如下：
+
+<div class="tbl"><table>
+<tr><th>情况</th><th>参比溶液</th></tr>
+<tr><td>只有显色产物吸光</td><td>溶剂参比，通常用蒸馏水</td></tr>
+<tr><td>显色剂或其他试剂也吸光，试样本身无色</td><td>试剂参比：不加试样、其余试剂照加</td></tr>
+<tr><td>试样中有其他有色离子，显色剂不吸光</td><td>试液参比：取同量试样，不加显色剂</td></tr>
+<tr><td>试样中有其他有色离子，显色剂也吸光</td><td>取同量试样，先加掩蔽剂把待测离子掩蔽起来，再照常加显色剂和其他试剂</td></tr>
+</table></div>
+@proof
+:: **波长。** 由 [[def-molar-absorptivity]]，$\lambda_{\max}$ 处 $\varepsilon$ 最大，同样浓度给出最大的 $A$，灵敏度最高。峰顶处 $\varepsilon$ 对波长的变化率为零，单色器的带宽和波长读数的小误差引起的 $\varepsilon$ 变化最小，按 [[prop-beer-deviation]] 的第一条，偏离也最小。
+
+:: **参比。** 由 [[thm-lambert-beer]] 的加和性，测得的吸光度是溶液中所有吸光成分之和，再加上器壁反射造成的损失。参比溶液把除待测产物以外的部分原样复制一份，用它把 $A$ 调成零，扣掉的正好是这一份，剩下的只属于待测产物。第四种参比里，待测离子被掩蔽后不再显色，试样里的有色离子和过量的显色剂一样不少。 ∎
+@role
+还剩一个条件，吸光度读在什么范围，由 [[form-photometric-error]] 回答。
+@end
+
+@node form-photometric-error | form | core | 浓度的测量误差与最佳吸光度 A = 0.434 | deps: thm-lambert-beer def-absorbance prop-propagation-systematic | added
+@note 透光率的读数误差 ΔT 一定时，浓度的相对误差 Δc/c = 0.434ΔT/(T·lgT)；它在 T = 0.368、A = 0.434 处绝对值最小，等于 e·ΔT；A 在 0.2–0.8 之间时误差不超过最小值的约 1.3 倍。
+@motive
+仪器读透光率总有一个误差，比如 $\pm0.5\%$。同一个 $\Delta T$，落在刻度的不同位置，换算到浓度上的误差并不一样。吸光度太小，透过的光和入射光差不多，浓度藏在两个相近的大数之差里；吸光度太大，透过的光太少，读不准。中间应该有一个最好的位置。
+@stmt
+设透光率的绝对读数误差 $\Delta T$ 在整个刻度上相同，则浓度的相对误差为
+$$\frac{\Delta c}{c}=\frac{0.434\,\Delta T}{T\lg T}.$$
+它的绝对值在
+$$T=\e^{-1}=0.368,\qquad A=\lg\e=0.434$$
+处最小，最小值等于 $\e\,\Delta T=2.72\,\Delta T$。
+
+<div class="tbl"><table>
+<tr><th>$A$</th><th>0.10</th><th>0.20</th><th>0.434</th><th>0.80</th><th>1.00</th><th>1.50</th><th>2.00</th></tr>
+<tr><td>$T$</td><td>79.4%</td><td>63.1%</td><td>36.8%</td><td>15.8%</td><td>10.0%</td><td>3.2%</td><td>1.0%</td></tr>
+<tr><td>$\lvert\Delta c/c\rvert$（$\Delta T=0.5\%$）</td><td>2.7%</td><td>1.7%</td><td>1.36%</td><td>1.7%</td><td>2.2%</td><td>4.6%</td><td>10.9%</td></tr>
+</table></div>
+
+测定时调节试液浓度或比色皿厚度，使吸光度落在 $0.2\sim0.8$（$T$ 约 $63\%\sim16\%$）之间。这个范围也常写成 $T=15\%\sim65\%$（$A=0.82\sim0.19$），误差不超过最小值的约 $1.3$ 倍。
+@proof
+:: 由 [[thm-lambert-beer]]，$c=A/(\varepsilon b)$，$\varepsilon$、$b$ 没有误差，按 [[prop-propagation-systematic]] 的乘除规则，$\dfrac{\Delta c}{c}=\dfrac{\Delta A}{A}$。
+
+:: 由 [[def-absorbance]]，$A=-\lg T$。按同一张卡的对数规则，$\Delta A=-0.434\,\dfrac{\Delta T}{T}$。
+
+:: 代入第一步，并把分母中的 $A$ 写回 $-\lg T$：
+$$\frac{\Delta c}{c}=\frac{-0.434\,\Delta T}{T\cdot(-\lg T)}=\frac{0.434\,\Delta T}{T\lg T}.$$
+
+:: $\Delta T$ 是常数，求误差绝对值的最小值，就是求 $f(T)=T\lg T$ 在 $0<T<1$ 上的最小值（$f$ 为负，越负 $|f|$ 越大）。$f(T)=T\ln T/2.303$，
+$$f'(T)=\frac{\ln T+1}{2.303}=0\quad\Longrightarrow\quad T=\e^{-1}=0.368 .$$
+$f''(T)=\dfrac{1}{2.303\,T}>0$，这里确是最小值。对应 $A=-\lg\e^{-1}=\lg\e=0.434$。
+
+:: 最小误差 $\dfrac{0.434\,\Delta T}{0.368\times0.434}=\dfrac{\Delta T}{0.368}=\e\,\Delta T$。表中各值由同一个式子逐点算出。 ∎
+@remark
+在 $0.2\sim0.8$ 内误差不超过最小值的 $1.27$ 倍，往外上升得很快，到 $A=2$ 已是最小值的八倍。
+
+推导的前提是 $\Delta T$ 与读数大小无关，这对以读数刻度和暗电流噪声为主要误差的仪器是合适的。噪声来源不同的仪器，最佳点会移到别的位置，但“两头误差大、中间有一段好区间”这个结论不变。
+@role
+[[meth-calibration-curve]] 按它安排标准溶液的浓度，[[meth-differential]] 用它说明示差法为什么更准。
+@end
+
+<div class="widget" data-w="c9-photometric-error" data-title="浓度相对误差随吸光度的变化" data-caption="蓝线是 ΔT 一定时的浓度相对误差 |Δc/c|，红点是最小点 A = 0.434，绿带是 A = 0.2～0.8。拖动 ΔT，曲线按比例升降而最小点不动；拖动 A，看当前读数处的误差。"></div>
+
+## 9.1.6 定量方法 {#s91-methods}
+
+@node meth-calibration-curve | meth | core | 标准曲线法 | deps: thm-lambert-beer prop-beer-deviation form-photometric-error meth-measurement-conditions
+@note 配一系列浓度已知的标准溶液，与试液在相同条件下显色、测吸光度，画 A–c 直线，由试液的吸光度在直线上查出浓度；试液的吸光度要落在标准系列的范围内。
+@motive
+有了 $A=\varepsilon bc$，查到 $\varepsilon$ 再测一个 $A$ 似乎就能算出 $c$。实际很少这样做，因为同一个显色体系在不同仪器、不同条件下测得的 $\varepsilon$ 并不一样。
+@stmt
+<ol>
+<li>配制 5 个左右浓度已知、能覆盖试液浓度的标准溶液，与试液同样显色，在选定波长下用同一种参比溶液和同一对比色皿测吸光度。</li>
+<li>以 $A$ 为纵坐标、$c$ 为横坐标作图，得到一条通过或接近原点的直线，叫**标准曲线**（工作曲线）。常用最小二乘法求出直线方程。</li>
+<li>测试液的吸光度，由直线求出浓度。试液的吸光度应落在标准系列之内，并尽量在 $0.2\sim0.8$。</li>
+</ol>
+@proof
+:: [[thm-lambert-beer]] 保证在适用范围内 $A$ 与 $c$ 成直线，这是作图的依据。
+
+:: 直线的斜率 $\varepsilon b$ 与单色器的带宽有关（[[prop-beer-deviation]] 第一条），与显色是否完全、温度如何有关（第三条）。标准溶液和试液在同一台仪器上、同样条件下处理，这些因素对两者的影响相同，斜率是现场量出来的，不必知道它们各自有多大。
+
+:: 只在测过的浓度范围内知道是直线。高浓度一端可能弯曲，所以不能外推，试液必须落在标准系列之内。读数范围按 [[form-photometric-error]] 安排。
+
+:: 参比溶液和比色皿相同，由 [[meth-measurement-conditions]]，扣掉的背景对每份溶液都一样。 ∎
+@remark
+标准曲线确实通过原点时，可以只用一份浓度与试液接近的标准溶液，按 $c_x=c_s\,A_x/A_s$ 计算，叫比较法，但一个点检查不出曲线是否过原点。
+@role
+9.3 节的原子吸收法原样使用它。
+@end
+
+@node meth-differential | meth | extra | 示差分光光度法 | deps: form-photometric-error thm-lambert-beer
+@note 用浓度略低于试液的标准溶液作参比并调成 T = 100%，测得 A_r = εb(c_x − c_s)；读数误差只作用在差值上，浓度的相对误差约缩小为 (c_x − c_s)/c_x 倍。
+@motive
+高含量组分的吸光度常在 $1$ 以上，按 [[form-photometric-error]] 误差已经变大；稀释又会引入新的误差。示差法换个参比解决这个问题。
+@stmt
+取一份浓度 $c_s$ 略低于试液浓度 $c_x$ 的标准溶液作参比，调节仪器使它的透光率读作 $100\%$，再测试液，读得的相对吸光度为
+$$A_r=\varepsilon b\,(c_x-c_s).$$
+由 $A_r$ 求出差值，$c_x=c_s+A_r/(\varepsilon b)$，实际工作中也用 $A_r$ 对 $(c-c_s)$ 的标准曲线。浓度的相对误差为
+$$\frac{\Delta c_x}{c_x}=\frac{0.434\,\Delta T}{T_r\lg T_r}\cdot\frac{c_x-c_s}{c_x},$$
+$T_r=10^{-A_r}$ 是相对透光率。
+@proof
+:: 由 [[thm-lambert-beer]]，参比和试液的透过光强分别是 $I_0\cdot10^{-\varepsilon bc_s}$ 和 $I_0\cdot10^{-\varepsilon bc_x}$。把前者调成 $100\%$，读到的是两者之比 $T_r=10^{-\varepsilon b(c_x-c_s)}$，于是 $A_r=-\lg T_r=\varepsilon b(c_x-c_s)$。
+
+:: 新刻度上的读数误差仍是 $\Delta T$。把 [[form-photometric-error]] 用到差值 $c_x-c_s$ 上：$\dfrac{\Delta(c_x-c_s)}{c_x-c_s}=\dfrac{0.434\,\Delta T}{T_r\lg T_r}$。
+
+:: $c_s$ 是标准溶液的浓度，视为准确，所以 $\Delta c_x=\Delta(c_x-c_s)$。两边除以 $c_x$ 即得。 ∎
+@remark
+参比以空白为准的透光率只有 $T_s=10^{-\varepsilon bc_s}$，现在被当作 $100\%$，整条标尺放大了 $1/T_s=10^{\varepsilon bc_s}$ 倍。例如 $T_s=10\%$ 的参比把标尺放大 $10$ 倍，原来读作 $5\%$ 的试液现在读作 $50\%$。因为 $(c_x-c_s)/c_x=A_r/A_x$、$T_r=T_x/T_s$（下标 $x$ 指试液以空白为参比时的值），上面的误差式可以写成 $\dfrac{0.434\,\Delta T}{T_rA_x}$，直接测定是 $\dfrac{0.434\,\Delta T}{T_xA_x}$，两者之比正好是 $1/T_s$：标尺放大多少倍，浓度的相对误差就缩小多少倍。放大靠开大狭缝或提高检测器的增益来实现，所以要求光源足够强、检测器足够灵敏，$c_s$ 不能任意加大。
+@end
+
+@example 例 2
+某试液以空白作参比时 $A=1.50$。透光率读数误差 $\Delta T=0.5\%$。(1) 直接测定时浓度的相对误差是多少？(2) 改用以空白作参比时 $A=1.20$ 的标准溶液作参比，浓度的相对误差是多少？
+@solve
+**怎么想到的**　(1) 直接套 [[form-photometric-error]]。(2) 先求相对吸光度，再用 [[meth-differential]] 的式子，最后乘上差值占总浓度的比例。
+
+**解**　(1) $T=10^{-1.50}=0.0316$，
+$$\left|\frac{\Delta c}{c}\right|=\frac{0.434\times0.005}{0.0316\times1.50}=4.6\% .$$
+(2) $A_r=1.50-1.20=0.30$，$T_r=10^{-0.30}=0.501$。差值的相对误差
+$$\frac{0.434\times0.005}{0.501\times0.30}=1.44\% ,$$
+差值占 $c_x$ 的比例是 $A_r/A=0.30/1.50=0.20$，所以
+$$\left|\frac{\Delta c_x}{c_x}\right|=1.44\%\times0.20=0.29\% .$$
+
+**回头看**　误差从 $4.6\%$ 降到 $0.29\%$，缩小到约十六分之一。参比的 $T_s=10^{-1.20}=6.3\%$，标尺放大了 $1/T_s=15.8$ 倍，试液的读数从 $3.16\%$ 变成 $50.1\%$，两个倍数一致。
+@/example
+
+@node meth-multicomponent | meth | extra | 多组分的同时测定：解联立方程 | deps: thm-lambert-beer def-molar-absorptivity
+@note 两种组分的吸收曲线互相重叠时，在两个波长下各测一次总吸光度，按加和性列出二元一次方程组，解出两个浓度。
+@motive
+试液里有两种吸光物质 x 和 y，吸收曲线互相重叠，找不到只有一种组分吸收的波长，又不想先分离。
+@stmt
+选两个波长 $\lambda_1$、$\lambda_2$（通常取两种组分各自的 $\lambda_{\max}$），用纯 x、纯 y 的标准溶液测出它们在两个波长下的四个摩尔吸光系数，再测混合液在两个波长下的吸光度 $A_1$、$A_2$，则
+$$A_1=\varepsilon_{x1}bc_x+\varepsilon_{y1}bc_y,\qquad A_2=\varepsilon_{x2}bc_x+\varepsilon_{y2}bc_y ,$$
+$$c_x=\frac{A_1\varepsilon_{y2}-A_2\varepsilon_{y1}}{b\,(\varepsilon_{x1}\varepsilon_{y2}-\varepsilon_{x2}\varepsilon_{y1})},\qquad c_y=\frac{A_2\varepsilon_{x1}-A_1\varepsilon_{x2}}{b\,(\varepsilon_{x1}\varepsilon_{y2}-\varepsilon_{x2}\varepsilon_{y1})}.$$
+@proof
+:: 两个方程是 [[thm-lambert-beer]] 的加和性分别写在 $\lambda_1$ 和 $\lambda_2$ 处。$\varepsilon$ 随波长变化（[[def-molar-absorptivity]]），所以两个方程的系数不同，能解出两个未知数。
+
+:: 第一式乘 $\varepsilon_{y2}$、第二式乘 $\varepsilon_{y1}$，相减消去 $c_y$，得 $c_x$；同样消去 $c_x$ 得 $c_y$。 ∎
+@intuition
+取 $b=1\unit{cm}$，$\varepsilon_{x1}=1.50\times10^{4}$，$\varepsilon_{y1}=2.0\times10^{3}$，$\varepsilon_{x2}=3.0\times10^{3}$，$\varepsilon_{y2}=1.20\times10^{4}$（单位 $\unit{L\cdot mol^{-1}\cdot cm^{-1}}$），测得 $A_1=0.530$、$A_2=0.570$。分母是 $1.74\times10^{8}$，解得 $c_x=3.00\times10^{-5}\unit{mol\cdot L^{-1}}$，$c_y=4.00\times10^{-5}\unit{mol\cdot L^{-1}}$。不管重叠、直接用 $A_1/(\varepsilon_{x1}b)$ 算，会得到 $3.53\times10^{-5}$，偏高 $18\%$。
+@remark
+分母 $\varepsilon_{x1}\varepsilon_{y2}-\varepsilon_{x2}\varepsilon_{y1}$ 越接近零，说明两条吸收曲线越相似，读数的小误差在结果里被放得越大。两个波长要选在两种组分吸收差别最大的地方。
+@end
+
+@box tease 小毒舌
+吸光度读到 $1.8$，标准曲线最高只做到 $1.0$，于是拿尺子把直线往上一延长，读出浓度交上去。最容易弯的那一段恰好是你没测过的那一段，而且这一段的读数误差已经是最好时的好几倍。稀释一下再测，花不了五分钟。
+@/box
+
+## 9.1.7 应用实例：邻二氮菲测铁 {#s91-iron}
+
+@node meth-phenanthroline-iron | meth | main | 邻二氮菲测铁：从取样到结果 | deps: meth-color-reaction meth-measurement-conditions meth-calibration-curve def-stability-constant def-ka thm-ksp-rule
+@note 先加盐酸羟胺把 Fe³⁺ 全部还原成 Fe²⁺，再加邻二氮菲和 pH 约 5 的 HAc–NaAc 缓冲溶液，生成橙红色的 [Fe(phen)₃]²⁺；放 10 min，以试剂空白为参比在 510 nm 测吸光度，由标准曲线查出铁的浓度，再乘稀释倍数。
+@motive
+显色条件、波长和参比、标准曲线，前面各讲了一站。真站到实验台前，先加哪样、后加哪样、拿什么调零，要一口气接下来，次序错了颜色就出不全。水里每升几毫克以下的铁，用滴定测不准，正好拿它走一遍全程。
+@stmt
+用到两个反应。盐酸羟胺把 $\ch{Fe^{3+}}$ 还原成 $\ch{Fe^{2+}}$：
+$$\begin{aligned}&\ch{2Fe^{3+} + 2NH_2OH\cdot HCl}\\&\quad=\ch{2Fe^{2+} + N_2{\uparrow} + 2H_2O}\\&\qquad+\ch{4H^+ + 2Cl^-}.\end{aligned}$$
+邻二氮菲（$\ch{C_{12}H_8N_2}$，记作 phen，用两个氮原子配位）与 $\ch{Fe^{2+}}$ 生成橙红色的配离子，$\lg\beta_3=21.3$：
+$$\ch{Fe^{2+} + 3phen}\rightleftharpoons\ch{[Fe(phen)_3]^{2+}}.$$
+
+操作分五步：
+
+<ol>
+<li><b>分装。</b>取七只 $50\unit{mL}$ 容量瓶，前六只依次加入 $0$、$2.00$、$4.00$、$6.00$、$8.00$、$10.00\unit{mL}$ 浓度为 $10.0\unit{\mu g\cdot mL^{-1}}$ 的铁标准溶液，第七只加入准确体积的试液。</li>
+<li><b>还原。</b>各加 $1\unit{mL}$ 10% 盐酸羟胺溶液，摇匀，放 $2\unit{min}$。</li>
+<li><b>显色。</b>各加 $2\unit{mL}$ 0.15% 邻二氮菲溶液和 $5\unit{mL}$ pH 约 5 的 $\ch{HAc\!-\!NaAc}$ 缓冲溶液，加水到刻度，摇匀，放 $10\unit{min}$。</li>
+<li><b>测量。</b>以第一只瓶子里的溶液（没有加铁，别的试剂都加了，叫试剂空白）为参比，在 $510\unit{nm}$ 从稀到浓测吸光度。</li>
+<li><b>计算。</b>用标准系列画 $A$–$\rho$ 直线，$\rho$ 是瓶中铁的质量浓度。由试液的 $A$ 查出 $\rho$，再乘稀释倍数。</li>
+</ol>
+@idea
+要测的是铁的总量。会出错的地方有两类：铁没有全部变成橙红色的配合物，或者读数里混进了别的吸收。五步里每个动作防的都是其中一类。
+@proof
+:: **为什么先还原。** 橙红色属于 $\ch{Fe^{2+}}$ 的配合物。$\ch{Fe^{3+}}$ 与邻二氮菲生成的是淡蓝色的配合物，在 $510\unit{nm}$ 吸收很弱。水样里的铁常常已经被空气氧化成 $\ch{Fe^{3+}}$，不还原就漏掉了。盐酸羟胺按上面的用量过量几百倍，氧化产物是氮气和水，不带来颜色。
+
+:: **为什么还原在前，调 pH 在后。** 缓冲溶液把 pH 定在 5 左右，$[\ch{OH^-}]=1.0\times10^{-9}\unit{mol\cdot L^{-1}}$。取 $K_{\mathrm{sp}}(\ch{Fe(OH)_3})=2.79\times10^{-39}$，由 [[thm-ksp-rule]]，这时溶液里最多容得下 $2.8\times10^{-12}\unit{mol\cdot L^{-1}}$ 的 $\ch{Fe^{3+}}$，瓶里的铁却有 $10^{-5}\unit{mol\cdot L^{-1}}$ 上下。先调 pH，$\ch{Fe^{3+}}$ 就水解成氢氧化铁，再还原又慢又不完全。
+
+:: **为什么 pH 取 5。** 邻二氮菲是弱碱，它的共轭酸 $\mathrm pK_{\mathrm a}=4.96$（[[def-ka]]），酸度高了，氮原子被质子占住。瓶中邻二氮菲的总浓度约 $3.0\times10^{-4}\unit{mol\cdot L^{-1}}$，铁取标准系列里最浓的 $3.6\times10^{-5}\unit{mol\cdot L^{-1}}$，各级[[def-stability-constant|累积稳定常数]]的 $\lg\beta$ 取 5.9、11.1、21.3，没有变成 $\ch{[Fe(phen)_3]^{2+}}$ 的铁与变成的之比是
+$$\frac{1+\beta_1L+\beta_2L^2}{\beta_3L^3},$$
+$L$ 是没带质子的游离邻二氮菲的浓度。pH 5 时，总浓度扣掉配位用去的 $3\times3.6\times10^{-5}$，还剩 $1.9\times10^{-4}\unit{mol\cdot L^{-1}}$，没带质子的占 $1/(1+10^{4.96-5})=0.52$，$L=1.0\times10^{-4}\unit{mol\cdot L^{-1}}$，代入得 $7\times10^{-7}$，不到百万分之一。同样的算法，pH 3 时约 0.02%；pH 2 时有 5% 多，这时配位的铁少了，$L$ 要按两个平衡一起解。
+
+pH 高过 9，$\ch{Fe^{2+}}$ 会水解，又容易被空气氧化。能用的范围是 2 到 9，取 5 离两头都远，酸度有些出入也不影响颜色，满足[[meth-color-reaction|显色条件]]要取在平台上的要求。
+
+:: **为什么放 10 min。** 还原和配位都要一点时间。颜色出全以后很稳定，放几个小时吸光度也不变，测的时候不用赶。
+
+:: **为什么用 $510\unit{nm}$ 和试剂空白。** $510\unit{nm}$ 是这个配合物吸收曲线的峰顶，邻二氮菲和盐酸羟胺在可见区都不吸收，没有干扰，按[[meth-measurement-conditions|选波长的原则]]就选它。试剂既然无色，蒸馏水似乎也能作参比。用试剂空白，是因为水和试剂里难免带进一点铁，它同样显色，每只瓶里都有一份，拿空白调零正好扣掉。
+
+:: **为什么每次都要做标准系列。** 七只瓶子加同样的试剂、放同样的时间、在同一台仪器上测。按 [[meth-calibration-curve]]，显色是否完全、仪器的带宽有多大，对它们的影响相同，都包含在直线的斜率里，不必单独知道。 ∎
+@remark
+这个配合物的吸收带很宽，从蓝光一直盖到绿光，透过来的黄、橙、红光合在一起是橙红色。
+
+取水样时要加酸。不加酸，$\ch{Fe^{3+}}$ 水解后吸附在瓶壁上，取出来的试液里铁就少了。钴、镍、铜的离子也与邻二氮菲配位，含量高时要多加显色剂，或者先掩蔽、分离。
+
+课本第 255 页有“标准曲线制作”的视频二维码，讲的应当是第 5 步。第 260 页还有“邻二氮菲–$\ch{Fe^{2+}}$ 络合物滴定操作”的视频二维码，名字里写的是滴定，和这里的分光光度法是不是同一套操作，以视频为准。
+@role
+9.1 节前面各站在这里接成一次完整的测定，例 3 给出一组数据算到底。
+@end
+
+@example 例 3
+按上面的步骤测一份井水中的铁。铁标准溶液的浓度是 $10.0\unit{\mu g\cdot mL^{-1}}$，各瓶定容到 $50.00\unit{mL}$，用 $2.0\unit{cm}$ 比色皿，以试剂空白为参比，在 $510\unit{nm}$ 测得
+
+<div class="tbl"><table>
+<tr><th>加入的铁标准溶液 / mL</th><th>$A$</th></tr>
+<tr><td>0</td><td>0.000</td></tr>
+<tr><td>2.00</td><td>0.158</td></tr>
+<tr><td>4.00</td><td>0.317</td></tr>
+<tr><td>6.00</td><td>0.471</td></tr>
+<tr><td>8.00</td><td>0.632</td></tr>
+<tr><td>10.00</td><td>0.786</td></tr>
+</table></div>
+
+取井水 $10.00\unit{mL}$ 同样处理，测得 $A=0.437$。求井水中铁的质量浓度，并由直线的斜率求 $\ch{[Fe(phen)_3]^{2+}}$ 的摩尔吸光系数。铁的摩尔质量取 $55.85\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　先把加入的毫升数换成瓶中的浓度，求出直线方程。直线给出的是瓶中的浓度，还要换算回井水。斜率等于 $\varepsilon b$，换一下单位就得到 $\varepsilon$。
+
+**解**　瓶中 $\rho=10.0\times V/50.00$（$1\unit{\mu g\cdot mL^{-1}}=1\unit{mg\cdot L^{-1}}$），六只瓶子依次是 $0$、$0.400$、$0.800$、$1.20$、$1.60$、$2.00\unit{mg\cdot L^{-1}}$。用最小二乘法求出直线
+$$A=0.3933\,\rho+0.0007 .$$
+试液的 $0.437$ 落在标准系列中间，
+$$\rho=\frac{0.437-0.0007}{0.3933}=1.109\unit{mg\cdot L^{-1}},$$
+$$\begin{aligned}\rho(\text{井水})&=1.109\times\frac{50.00}{10.00}\\&=5.55\unit{mg\cdot L^{-1}}.\end{aligned}$$
+斜率 $0.3933\unit{L\cdot mg^{-1}}$ 乘 $55.85\times10^{3}\unit{mg\cdot mol^{-1}}$，再除以液层厚度，
+$$\begin{aligned}\varepsilon&=\frac{0.3933\times55.85\times10^{3}}{2.0}\\&=1.1\times10^{4}\unit{L\cdot mol^{-1}\cdot cm^{-1}},\end{aligned}$$
+与例 1 用的数相同。
+
+**回头看**　忘了乘稀释倍数，报出来的只有实际的五分之一。我国生活饮用水标准规定铁不超过 $0.3\unit{mg\cdot L^{-1}}$，这口井超了十几倍。试液的 $A$ 如果超过 $0.8$，就少取几毫升井水重做，不要把直线往外延长。
+@/example
+
+## 随机练手 {#s91-drill}
+
+<div class="widget" data-w="c9-drill-beer" data-title="练手：朗伯–比尔定律的计算" data-caption="A、T、ε、c 互求，用标准曲线的直线方程求浓度，以及由读数误差求浓度的相对误差。透光率和相对误差按百分数填。"></div>
+
+@summary
+## 本节小结
+
+主线是 [[prop-selective-absorption]]、[[mod-thin-layer]]、[[thm-lambert-beer]]：分子只吸收能量对得上的光子，每个吸光粒子独立地拦截光子，于是 $A=\varepsilon bc$ 且吸光度可加。[[prop-beer-deviation]] 说明这条定律何时失效，[[form-photometric-error]] 说明读数在 $A=0.434$ 附近最准，[[meth-calibration-curve]] 和 [[meth-differential]] 是由此而来的定量方法，[[meth-multicomponent]] 用加和性同时测两种组分。[[meth-phenanthroline-iron]] 把显色、选条件、做标准曲线接成一次完整的测定。
+
+下一节 [[s92-potentiometry]] 换一种物理量，测电动势，靠的是第 7 章的能斯特方程。
+@/summary

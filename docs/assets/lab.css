@@ -1,0 +1,106 @@
+/* lab.css：实验台。一屏排完：台面占大头，下面是现象、试剂、剂量。宽屏左台面右试剂 */
+#s-lab { display: flex; flex-direction: column; height: calc(100vh - var(--tabs) - env(safe-area-inset-bottom)); height: calc(100dvh - var(--tabs) - env(safe-area-inset-bottom)); min-height: 520px; overflow: hidden; }
+#s-lab .top { flex: none; }
+#s-lab .top .tx { min-height: 44px; min-width: 44px; padding: 0 9px; font: 700 16px/1 var(--kai); }
+#s-lab .bench { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#s-lab .low { flex: none; display: flex; flex-direction: column; }
+
+/* ---------- 台面 ---------- */
+#s-lab .stage { position: relative; flex: 1; min-height: 150px; overflow: hidden; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#s-lab .stage > canvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+#s-lab .acts { position: absolute; left: 4px; top: -2px; display: flex; z-index: 3; }
+#s-lab .acts button { display: flex; align-items: center; gap: 1px; height: 44px; padding: 0 6px 0 5px; font: 400 15px/1 var(--kai); }
+#s-lab .acts canvas { width: 22px; height: 22px; } #s-lab .acts button:disabled { opacity: .38; }
+#s-lab .mark { position: absolute; white-space: nowrap; font: 400 15px/22px var(--kai); transform-origin: 0 50%; pointer-events: none; }
+#s-lab .mark .fx { display: block; } #s-lab .mark small { display: block; font-size: 14px; line-height: 18px; }
+#s-lab .mark b { font: 700 21px/24px var(--kai); font-variant-numeric: tabular-nums; } #s-lab .mark.temp b { font-size: 17px; }
+#s-lab .mark.sol, #s-lab .mark.ppt, #s-lab .mark.org { opacity: 0; transition: opacity .35s; } #s-lab .mark.on { opacity: 1; }
+#s-lab .mark .li { display: block; } #s-lab .low-t .mark .fx, #s-lab .low-t .mark small { display: inline; line-height: 22px; } #s-lab .low-t .mark .fx + small { margin-left: 5px; }
+#s-lab .no-t .temp { visibility: hidden; }
+#s-lab .rack button { position: absolute; z-index: 2; display: flex; justify-content: center; align-items: flex-start; } #s-lab .rack span { font: 400 14px/20px var(--kai); white-space: nowrap; }
+#s-lab .tools { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; display: flex; justify-content: space-around; padding: 0 2px; color: var(--on-slab); z-index: 2; }
+#s-lab .tools button { flex: 1; max-width: 84px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: 400 13px/16px var(--kai); white-space: nowrap; }
+#s-lab .tools canvas { width: 25px; height: 25px; } #s-lab .tools [data-off] { opacity: .45; } #s-lab .tools button:active { transform: translateY(2px); }
+#s-lab .tools [aria-pressed="true"] span { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+#s-lab .pop { position: absolute; z-index: 6; display: flex; flex-direction: column; min-width: 116px; background: var(--paper); border: 1px solid transparent; border-image: var(--sl-box) 30 / 10px / 2px var(--br, stretch); }
+#s-lab .pop button { min-height: 46px; padding: 0 18px; font: 700 17px/1.2 var(--kai); text-align: center; color: var(--ink); } #s-lab .pop button + button { background: linear-gradient(var(--rule), var(--rule)) 50% 0/calc(100% - 20px) 1px no-repeat; }
+
+/* ---------- 看到了什么 ---------- */
+#s-lab .seen { padding: 7px 14px 0 var(--pad); height: 100px; display: flex; flex-direction: column; overflow: hidden; }
+#s-lab .seen h2 { font: 700 18px/1.35 var(--kai); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; } #s-lab .seen h2.lg { font-size: 16.5px; } #s-lab .seen h2.xl { font-size: 15.5px; line-height: 1.4; }
+#s-lab .seen.tall { height: auto; min-height: 100px; padding-bottom: 4px; } #s-lab .seen.tall h2 { flex: none; display: block; overflow: visible; } #s-lab .seen.tall .line { flex: none; min-height: 44px; }
+#s-lab .seen h2.xs, #s-lab .seen h2.xs.xs { font-size: 14px; line-height: 1.3; } #s-lab .seen .xs + .line .eq { font-size: 13.5px; line-height: 1.35; }
+#s-lab .seen .line { display: flex; align-items: center; gap: 10px; flex: 1 0 44px; }
+#s-lab .eq { flex: 1; font-size: 15px; line-height: 1.5; letter-spacing: -.01em; white-space: normal; } #s-lab .eq .and { font-size: 14px; color: var(--ink-2); margin-left: 8px; white-space: nowrap; } #s-lab .eq .and:first-child { margin-left: 0; }
+#s-lab .eq .txt:first-child { padding-left: 0; }
+#s-lab .why { flex: none; min-height: 44px; padding: 0 12px; font-size: 16px; letter-spacing: .04em; }
+
+/* ---------- 试剂 ---------- */
+#s-lab .kinds { display: flex; align-items: center; padding-left: 6px; } #s-lab .kinds .strip { flex: 1; padding: 0 8px 0 0; }
+#s-lab .tray { position: relative; display: flex; align-items: flex-end; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 2px 10px 0; height: 102px; flex: none; background: linear-gradient(var(--ink), var(--ink)) 0 100%/100% 4px no-repeat; } #s-lab .tray::-webkit-scrollbar { display: none; }
+#s-lab .tray li { flex: none; width: 74px; }
+#s-lab .bot { position: relative; display: block; width: 74px; height: 98px; user-select: none; -webkit-user-select: none; }
+#s-lab .bot canvas { position: absolute; transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); }
+#s-lab .bot .lab { position: absolute; display: grid; place-items: center; white-space: nowrap; transition: transform .2s cubic-bezier(.3, 1.5, .5, 1); } #s-lab .bot .lab b { font: 700 13.5px/1.2 var(--kai); letter-spacing: -.02em; }
+#s-lab .bot::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 0; background: var(--ink); }
+#s-lab .bot[aria-pressed="true"] canvas, #s-lab .bot[aria-pressed="true"] .lab, #s-lab .bot:active canvas, #s-lab .bot:active .lab { transform: translateY(-6px); } #s-lab .bot[aria-pressed="true"]::after { height: 6px; bottom: 3px; }
+#s-lab .dose { flex: none; display: flex; align-items: center; gap: 10px; padding: 6px 12px 6px var(--pad); }
+#s-lab .who { flex: 1; font-family: var(--kai); line-height: 1.25; } #s-lab .who b { display: block; font-size: 16px; } #s-lab .who small { display: block; font-size: 14px; color: var(--ink-2); }
+#s-lab .dose .seg { flex: none; width: 216px; } #s-lab .dose .seg button { min-height: 46px; padding: 0 2px; font-weight: 700; } #s-lab .dose .seg button:disabled { opacity: .4; cursor: default; }
+@keyframes hx-hit { from { background-color: var(--ink); color: var(--paper); } } #s-lab .dose .seg .hit { animation: hx-hit .34s; }
+
+/* ---------- 照书做、闯关 ---------- */
+/* 每种面板的高度是定死的（闯关的随题目，一关之内不变），台面才不会跟着字数一伸一缩 */
+#s-lab .panel { height: 206px; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; } #s-lab[data-mode="x"] .panel { height: 236px; } #s-lab[data-mode="m"] .panel { height: auto; max-height: 300px; } #s-lab .panel > * { flex: none; } #s-lab .panel > .dim, #s-lab .panel > .row { padding: 0 var(--pad); } #s-lab .panel > .row { padding-bottom: 12px; }
+#s-lab .panel header, #s-lab .goal { display: flex; align-items: center; padding: 0 6px 0 var(--pad); } #s-lab .panel header h3 { flex: 1; font-size: 17px; line-height: 1.3; } #s-lab .panel header small { flex: none; margin-left: 10px; font-size: 14px; color: var(--ink-2); }
+#s-lab .run { padding: 2px var(--pad) 12px; } #s-lab .run > * + * { margin-top: 8px; }
+#s-lab .next { display: flex; align-items: center; gap: 12px; } #s-lab .next p { flex: 1; font: 700 18px/1.4 var(--kai); }
+#s-lab .run .ask { font: 700 17px/1.45 var(--kai); } #s-lab .opts { display: flex; flex-wrap: wrap; gap: 8px; } #s-lab .opt { min-height: 44px; padding: 6px 12px; font: 400 16px/1.35 var(--kai); text-align: left; border: 1px solid transparent; border-image: var(--sl-box) 30 / 10px / 1px var(--br, stretch); }
+#s-lab .told { font: 400 17px/1.4 var(--kai); } #s-lab .told + .tell { margin-top: 2px; } #s-lab .tell { font-size: 15.5px; line-height: 1.6; } #s-lab .tell .txt { min-height: 0; padding: 10px 4px; margin: -10px 0; font-size: 15px; line-height: 1.6; } #s-lab .run .stamp, #s-lab .run .box-b { padding: 0 16px; }
+#s-lab .goal { min-height: 46px; align-items: flex-start; } #s-lab .goal p { flex: 1; padding-top: 7px; font: 700 16.5px/1.45 var(--kai); } #s-lab .say { display: flex; align-items: center; min-height: 40px; padding: 0 8px 0 var(--pad); } #s-lab .say span { flex: 1; font: 400 15px/1.35 var(--kai); color: var(--ink-2); } #s-lab .say .green { font-size: 17px; } #s-lab .say .txt { font-weight: 400; min-height: 44px; }
+
+#s-lab .diary, #s-lab .far { display: none; }
+
+/* 提示条：在实验台上摆到“看到了什么”那一条，不盖剂量键 */
+.at-lab .toast { left: var(--lab-tx); bottom: var(--lab-ty); } .at-lab .toast button { min-height: 44px; margin: -4px 0; padding: 0 10px; }
+
+/* ---------- 纸上 ---------- */
+.lab-sheet .finder > * + * { margin-top: 10px; } .lab-sheet .res { min-height: 46vh; }
+.lab-sheet .jump { position: sticky; top: -2px; z-index: 1; margin: 0 -10px; padding: 0; background: var(--paper); } .dark .lab-sheet .jump { background-image: var(--board); background-size: 420px 640px; } .lab-sheet .jump small { margin-left: 4px; font-size: 13px; color: var(--ink-2); } .lab-sheet h3 { margin-top: 16px; scroll-margin-top: 48px; } .lab-sheet .res > h3:first-child { margin-top: 4px; }
+.lab-sheet ul:not(.x) li + li { border-top: 1px solid var(--rule); } .lab-sheet li > a, .lab-sheet li > button { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; width: 100%; min-height: 50px; padding: 7px 0; text-align: left; font-family: var(--kai); } .lab-sheet li > a b, .lab-sheet li > button b { font-size: 17px; line-height: 1.4; } .lab-sheet li small { font-size: 14px; color: var(--ink-2); margin-left: auto; } .lab-sheet li small.green { color: var(--green); } .lab-sheet li a .ask { order: 3; flex-basis: 100%; font: 400 15px/1.5 var(--kai); color: var(--ink-2); } .lab-sheet li > button .fx { font-size: 15.5px; }
+.lab-sheet .log, #s-lab .log { list-style: decimal; padding-left: 1.7em; font-family: var(--kai); } .lab-sheet .log li::marker { font-family: var(--kai); font-size: 16px; } .lab-sheet .log li + li { margin-top: 10px; } .lab-sheet .log b { font-size: 17px; } .lab-sheet .log p { line-height: 1.6; } .lab-sheet .log .fx { white-space: normal; font-size: 15.5px; }
+.lab-sheet .raw { font: 400 16px/1.5 var(--kai); margin-top: 12px; user-select: text; -webkit-user-select: text; }
+.why-sheet .lead { font: 700 18px/1.45 var(--kai); } .why-sheet section { margin-top: 20px; } .why-sheet section > * + * { margin-top: 8px; } .why-sheet .big { font-size: 18px; line-height: 1.6; white-space: normal; } .why-sheet h3 { margin-top: 0; }
+.why-sheet .kx { overflow-x: auto; scrollbar-width: none; } .why-sheet .kx::-webkit-scrollbar { display: none; } .why-sheet .kx p { padding: 3px 0; white-space: nowrap; } .why-sheet .kx p:has(.mfrac) { padding: 7px 0; }
+.why-sheet .bars { margin-top: 6px; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: 12px; grid-auto-rows: 30px; align-items: center; } .why-sheet .bars li { display: contents; } .why-sheet .bars small { text-align: right; font: 400 14.5px/1.3 var(--kai); color: var(--ink); margin: 0; white-space: nowrap; } .why-sheet .bars i { display: block; height: 100%; padding: 10px 0; background: repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px calc(100% / 7.5)); } .why-sheet .bars i b { display: block; height: 10px; background: var(--ink); } .why-sheet .bars i .idle { box-shadow: inset 0 0 0 1.5px var(--ink); background: var(--paper); }
+.why-sheet .row { margin-top: 20px; } .why-sheet p .fx { white-space: normal; }
+.why-sheet .volts { position: relative; } .why-sheet .volts canvas { position: absolute; left: 0; top: 0; } .why-sheet .volts p { position: absolute; margin: 0; right: 0; line-height: 1.3; } .why-sheet .volts .fx { font-size: 17px; display: block; } .why-sheet .volts small { font-size: 14px; color: var(--ink-2); }
+
+@media (max-width: 374px) { #s-lab .top .tx { padding: 0 6px; font-size: 15px; } #s-lab .top .subs a { padding: 9px 6px; font-size: 17px; } #s-lab .dose .seg { width: 196px; } #s-lab .tools button { font-size: 13px; letter-spacing: -.02em; } }
+#s-lab .rec { flex: none; display: flex; align-items: center; gap: 10px; } #s-lab .rec[hidden], #s-lab .dose .seg[hidden] { display: none; } #s-lab .rec .stamp { padding: 0 18px; }
+@media (max-height: 700px) and (max-width: 999px) {
+  #s-lab .top { min-height: 48px; } #s-lab .seen { height: 92px; padding-top: 2px; } #s-lab .seen h2 { font-size: 17px; line-height: 1.3; } #s-lab .seen h2.lg { font-size: 15.5px; } #s-lab .seen h2.xl { font-size: 14.5px; line-height: 1.3; }
+  #s-lab .tools { height: 52px; } #s-lab .tray { height: 86px; } #s-lab .tray li, #s-lab .bot { width: 68px; } #s-lab .bot { height: 82px; } #s-lab .bot .lab b { font-size: 13px; } #s-lab .dose { padding-top: 4px; padding-bottom: 4px; }
+  #s-lab .panel { height: 186px; } #s-lab[data-mode="x"] .panel { height: 206px; } #s-lab .goal p { font-size: 15px; line-height: 1.4; padding-top: 4px; } #s-lab .run { padding-bottom: 8px; }
+}
+@media (min-width: 600px) { #s-lab .seen h2 { font-size: 20px; } #s-lab .eq { font-size: 17px; } #s-lab .dose .seg { width: 300px; } #s-lab .run { max-width: 640px; } }
+@media (min-width: 1000px) {
+  #s-lab { min-height: 560px; }
+  #s-lab .bench { flex-direction: row; position: relative; } #s-lab .stage { flex: 1.25; } #s-lab .far:not([hidden]) { display: block; position: absolute; pointer-events: none; } #s-lab .low { position: relative; padding-bottom: calc(var(--slab, 86px) + 6px); flex: 1; max-width: 640px; min-height: 0; padding-left: 12px; }
+  #s-lab .seen { padding-top: 16px; height: 160px; } #s-lab .seen h2, #s-lab .seen h2.lg { font-size: 22px; } #s-lab .seen h2.xl { font-size: 19px; } #s-lab .eq { font-size: 18px; } #s-lab .seen .line { flex: none; margin-top: 6px; }
+  #s-lab .panel, #s-lab[data-mode] .panel { flex: 0 1 auto; min-height: 0; height: auto; } #s-lab .kinds { align-items: flex-start; }
+  #s-lab .diary { display: block; flex: 1 1 120px; min-height: 0; overflow-y: auto; padding: 4px var(--pad) 16px; } #s-lab .diary .log { margin-top: 6px; } #s-lab .diary li + li { margin-top: 8px; } #s-lab .diary .log + h3 { margin-top: 14px; } #s-lab .diary .todo { font-size: 16.5px; line-height: 1.5; color: var(--ink-2); } #s-lab .diary .todo li + li { margin-top: 4px; }
+  #s-lab .acts { left: calc(var(--pad) - 8px); } #s-lab .diary:empty { display: none; } #s-lab .top { padding-right: calc(var(--pad) - 9px); } #s-lab .seen { padding-right: var(--pad); } #s-lab .panel header { padding-right: calc(var(--pad) - 12px); } #s-lab .diary li b { font-size: 16.5px; } #s-lab .diary li p { font-size: 15.5px; line-height: 1.55; color: var(--ink-2); } #s-lab .goal { flex: none; } #s-lab .kinds .strip { flex-wrap: wrap; } #s-lab .kinds .strip button { padding: 0 7px; } #s-lab .tray { flex-wrap: wrap; align-content: flex-start; row-gap: 12px; height: auto; flex: 0 1 auto; overflow-y: auto; background: none; padding-bottom: 6px; } #s-lab .tray li { background: linear-gradient(var(--ink), var(--ink)) 0 100%/100% 4px no-repeat; }
+  #s-lab .dose { padding: 14px var(--pad); } #s-lab .mark { font-size: 17px; } #s-lab .mark small { font-size: 15px; line-height: 20px; } #s-lab .tools button { font-size: 14px; max-width: 92px; }
+}
+
+/* 宽屏：做题的面板先占够自己的高，剩下的才给记录，两样之间隔一道线 */
+@media (min-width: 1000px) { #s-lab[data-mode="x"] .panel, #s-lab[data-mode="m"] .panel { flex: 0 0 auto; max-height: calc(100% - 200px); } #s-lab .diary:not(:empty) { margin-top: 6px; border-top: 1px solid var(--rule); } }
+
+/* 手机横过来：左边台面，右边试剂和剂量，倒的时候看得见颜色 */
+@media (orientation: landscape) and (max-height: 480px) and (max-width: 999px) {
+  #s-lab { min-height: 0; } #s-lab .top { min-height: 44px; } #s-lab .bench { flex-direction: row; }
+  #s-lab .stage { flex: 1 1 50%; min-height: 0; } #s-lab .low { flex: 1 1 50%; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #s-lab .seen, #s-lab .seen.tall { height: auto; min-height: 46px; padding: 1px 10px 1px 12px; flex-direction: row; align-items: center; gap: 10px; } #s-lab .seen h2, #s-lab .seen h2.lg, #s-lab .seen h2.xl { font-size: 15px; line-height: 1.35; display: block; flex: 1; } #s-lab .seen .line { flex: none; } #s-lab .seen .eq { display: none; }
+  #s-lab .panel, #s-lab[data-mode] .panel { height: auto; max-height: none; overflow: visible; } #s-lab .dose { position: sticky; bottom: 0; z-index: 2; padding: 0 10px 2px 12px; background: var(--paper); } #s-lab .dose .seg { width: 190px; } #s-lab .dose .seg button { min-height: 44px; } #s-lab .who small { font-size: 13px; }
+}

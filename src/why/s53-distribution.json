@@ -1,0 +1,7 @@
+{
+ "def-analytical-conc": {"ask": "同一瓶醋酸，浓度为什么要分成两种说？", "w": "配溶液时只知道一共放了多少，平衡常数里用的却是每种型体此刻实际有多少。解离会把两者拉开，各起一个名字才能写进同一个式子。", "by": {"def-conc": "两种浓度都是物质的量除以体积", "def-ka": "它的式子里只认平衡浓度"}},
+ "prop-material-balance": {"ask": "各型体加起来，凭什么正好等于放进去的量？", "w": "酸碱反应只搬动质子，醋酸根这样的原子团既不生成也不消失，只是带或者不带质子，所以把每种型体里的它加起来，一定等于当初放进去的总量。", "by": {"def-analytical-conc": "区分总量和各型体的量", "law-mass-conservation": "保证原子数目前后不变"}},
+ "form-distribution-fraction": {"ask": "算占比的式子里，总浓度怎么没了？", "w": "$[\\ch{H^+}]$ 一定，$K_{\\mathrm a}$ 就把 $[\\ch{A^-}]$ 与 $[\\ch{HA}]$ 的比定成 $K_{\\mathrm a}/[\\ch{H^+}]$；比定了，各占几分之几也就定了，总量多少不影响。", "by": {"prop-material-balance": "让两种型体加起来等于总量", "def-ka": "给出两种型体的比值"}},
+ "form-distribution-polyprotic": {"ask": "分母里那一长串是怎么排出来的？", "w": "每丢一个质子，浓度就比前一种型体多乘一个 $K_{\\mathrm a}/[\\ch{H^+}]$。把各型体都写成 $[\\ch{H_2A}]$ 的倍数，加起来通分，分母的每一项正好对应一种型体。", "by": {"form-distribution-fraction": "一元酸的推法，这里多做一步", "prop-stepwise-ka": "给出相邻两种型体的比值"}},
+ "prop-distribution-curve": {"ask": "曲线交叉的地方为什么恰好是 $\\mathrm pK_{\\mathrm a}$？", "w": "相邻两种型体的比等于 $K_{\\mathrm a}/[\\ch{H^+}]$，$[\\ch{H^+}]$ 等于 $K_{\\mathrm a}$ 时比值为 1，两条曲线就碰头；pH 每偏 1，$[\\ch{H^+}]$ 变 10 倍，比值也变 10 倍。", "by": {"form-distribution-fraction": "给出一元酸两种型体的比", "form-distribution-polyprotic": "给出中间型体的占比，用来求峰", "def-ph": "把十倍的浓度变化换成 1 个单位"}}
+}

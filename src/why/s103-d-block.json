@@ -1,0 +1,85 @@
+{
+ "prop-d-block-general": {
+  "ask": "过渡金属凭什么价态多、颜色多、配合物也多？",
+  "w": "$(n-1)d$ 与 $ns$ 能量相近，d 电子能一个个参与成键，价态就多；d 层没填满，电子能在分裂的 d 轨道间跃迁而显色；空的价轨道又能接受配体的电子对。",
+  "by": {
+   "emp-energy-levels": "说明 3d 与 4s 能量相差很小",
+   "meth-electron-configuration": "定出各离子还剩几个 d 电子",
+   "prop-complex-color": "用 d–d 跃迁解释水合离子的颜色",
+   "mod-vb-complex": "空的价轨道杂化后接受孤对电子"
+  }
+ },
+ "prop-oxidation-state-acidity": {
+  "ask": "同是锰，怎么低价的是碱，高价的成了强酸？",
+  "w": "氧化数升高，中心原子电荷更大、半径更小，把氧上的电子拉得更紧，断开的就从 M–O 键变成了 O–H 键；不连氢的氧也随之增多，酸性再加强。",
+  "by": {
+   "emp-ionic-potential": "电荷与半径之比决定断哪根键",
+   "emp-pauling-oxoacid": "由非羟基氧的数目估计酸的强弱"
+  }
+ },
+ "prop-titanium-compounds": {
+  "ask": "四氯化钛为什么一开瓶盖就冒白烟？",
+  "w": "$+4$ 价钛电荷高、半径小，把水的 O–H 键极化得很厉害，质子大量离去，$\\ch{TiCl_4}$ 遇湿气就水解出 HCl 和 $\\ch{TiO_2}$；$\\ch{Ti^{3+}}$ 多一个 d 电子，所以有色又肯给电子。",
+  "by": {
+   "emp-ionic-potential": "离子势大，说明 Ti(IV) 强烈水解",
+   "prop-complex-color": "解释 d¹ 紫红而 d⁰ 无色"
+  }
+ },
+ "prop-chromium-redox": {
+  "ask": "同一个过氧化氢，怎么一会儿氧化铬，一会儿还原铬？",
+  "w": "Cr(VI) 变成 Cr(III) 要消耗大量 $\\ch{H^+}$，酸中 1.33 V，高于 $\\ch{O_2/H_2O_2}$ 的 0.695 V；碱中只有 $-0.13\\unit{V}$，低于 $\\ch{HO_2^-/OH^-}$ 的 0.878 V，方向就翻转了。",
+  "by": {
+   "prop-potential-acidity": "算出 pH 每升 1 电势降 0.138 V",
+   "thm-redox-direction": "比较电势高低，定出谁氧化谁",
+   "form-redox-k": "算出两个方向的反应都很完全",
+   "cor-le-chatelier": "判断铬酸根与重铬酸根随酸度的转化",
+   "prop-amphoteric-hydroxide": "说明 Cr(OH)₃ 溶于过量强碱"
+  }
+ },
+ "prop-chromium-oxide": {
+  "ask": "重铬酸铵里没有外加还原剂，为什么一点着就自己烧下去，还留下绿色粉末？",
+  "w": "铵根里的氮失去 6 个电子，重铬酸根里的铬正好得到 6 个，一份盐内部就配平了。反应放热又放出气体，任何温度都自发。留下的三氧化二铬靠 d 电子显绿色，靠高电荷难熔。",
+  "by": {
+   "prop-chromium-redox": "重铬酸根氧化性强；碱中 Cr(III) 易被氧化",
+   "law-nitrogen-compounds": "酸根有氧化性的铵盐受热，氮被氧化",
+   "prop-four-cases": "放热又增熵，任何温度都自发",
+   "prop-lattice-energy-trend": "电荷积为 6，晶格能大，熔点高",
+   "prop-complex-color": "$d^3$ 吸收两段可见光，剩下绿光",
+   "prop-amphoteric-hydroxide": "氢氧化铬有两性，氧化物也有"
+  }
+ },
+ "prop-manganese-oxidation-states": {
+  "ask": "高锰酸钾的还原产物，为什么换个酸碱度就换一个？",
+  "w": "各级电对消耗的 $\\ch{H^+}$ 数不同，电势随 pH 下降的快慢也不同：酸中 $\\ch{MnO_2}$ 还能继续得电子变成 $\\ch{Mn^{2+}}$，中性时这一步推动力大减，浓碱中锰酸根不再歧化。",
+  "by": {
+   "meth-latimer": "由相邻电势求出不相邻电对的电势",
+   "thm-disproportionation": "判断 Mn³⁺、锰酸根会不会歧化",
+   "prop-potential-acidity": "算出各电对的电势随 pH 怎样变",
+   "form-redox-k": "算出歧化和归中进行的程度",
+   "thm-redox-direction": "挑出能把 Mn²⁺ 氧化到 +7 价的试剂"
+  }
+ },
+ "prop-iron-ions": {
+  "ask": "氢氧化亚铁怎么一见空气就保不住？",
+  "w": "$\\ch{Fe(OH)_3}$ 比 $\\ch{Fe(OH)_2}$ 难溶得多，碱中 $\\ch{Fe^{3+}}$ 的浓度被压得更低，电对的电势从 0.771 V 降到 $-0.55\\unit{V}$，远低于氧气的 0.401 V，二价铁就很容易被氧化。",
+  "by": {
+   "thm-redox-direction": "由电势高低判断 Fe³⁺ 能氧化谁",
+   "form-redox-k": "算出空气氧化和铁钉还原的程度",
+   "prop-potential-precipitate": "由两个溶度积算出碱性中的电势",
+   "form-hydroxide-ph": "算出两种氢氧化物沉淀的 pH",
+   "prop-potential-complex": "说明加 F⁻、CN⁻ 后电势下降"
+  }
+ },
+ "prop-iron-cobalt-nickel": {
+  "ask": "Co³⁺ 连水都能氧化，怎么到了氨水里反而最稳？",
+  "w": "氨与 Co(III) 结合得比与 Co(II) 牢 $10^{30}$ 倍，游离的 $\\ch{Co^{3+}}$ 极少，电势从 1.92 V 降到 0.14 V，低于氧气的电势，Co(II) 反被空气氧化成 Co(III)。",
+  "by": {
+   "prop-iron-ions": "提供铁的电势和同样的算法",
+   "mod-shielding": "说明从铁到镍 3d 电子越来越难失去",
+   "thm-high-low-spin": "低自旋 d⁶ 给 Co(III) 很大的稳定化能",
+   "prop-complex-redox": "把两个稳定常数换算成电势",
+   "form-redox-k": "算出 Co³⁺ 氧化水的程度",
+   "thm-redox-direction": "与氧气、氯气的电势比较定方向"
+  }
+ }
+}

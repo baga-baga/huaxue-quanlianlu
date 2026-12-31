@@ -1,0 +1,366 @@
+@section s63-rule-use | line 6 | num 6.3 | title 溶度积规则的应用 | short 6.3 规则的应用 | toc
+
+@intro
+### 这一节在全图里的位置
+
+前两节备好了工具：[[thm-ksp-rule]] 管方向，[[prop-common-ion]] 等几张卡说明外加的试剂怎样改变离子浓度。这一节用它们回答四类问题：沉淀能不能生成、沉得完全不完全；两种离子能不能先后沉淀而分开；沉淀怎样溶解；一种沉淀能不能变成另一种。做法都一样：把题目的条件写成 $Q$ 和 $K_{\mathrm{sp}}$ 的大小关系，解出所需的浓度或 pH。
+
+@chain def-complete-precipitation form-hydroxide-ph meth-fractional-precipitation thm-acid-dissolution thm-precipitate-conversion
+
+**本节你会拿到**
+
+<ul>
+<li>“沉淀完全”的约定，和判断沉淀是否完全的计算步骤。</li>
+<li>氢氧化物开始沉淀和沉淀完全的 pH，硫化物沉淀所需的酸度。</li>
+<li>分步沉淀的判断方法，以及两种离子能否分离干净的标准。</li>
+<li>沉淀溶于酸的平衡常数，和沉淀转化的平衡常数。</li>
+</ul>
+@/intro
+
+## 6.3.1 沉淀的生成和沉淀完全 {#s63-formation}
+
+@node def-complete-precipitation | def | main | 沉淀完全的约定 | deps: thm-ksp-rule prop-common-ion
+@note 溶液中被沉淀离子的残留浓度不超过 1.0×10⁻⁵ mol·L⁻¹ 时，认为它已沉淀完全。这是约定。
+@motive
+按 [[thm-ksp-rule]]，沉淀析出到 $Q=K_{\mathrm{sp}}$ 为止，溶液里总会留下一点离子。“沉淀完全”如果指一个离子都不剩，那就永远做不到。要让这个词能用，得先约定剩多少算完全。
+@stmt
+溶液中被沉淀离子的残留浓度不超过 $1.0\times10^{-5}\unit{mol\cdot L^{-1}}$ 时，认为这种离子已经**沉淀完全**。
+
+这是一条约定。定量分析的要求更严，通常要求溶解损失不超过分析天平的称量误差 $0.2\unit{mg}$，折合成残留浓度在 $10^{-6}\unit{mol\cdot L^{-1}}$ 的量级。
+@remark
+对摩尔质量 100 左右的离子，$10^{-5}\unit{mol\cdot L^{-1}}$ 相当于每升 1 毫克，一般的定性反应已经检不出它。起始浓度若是 $0.01\unit{mol\cdot L^{-1}}$，到这时已有 99.9% 沉淀。
+
+要让离子沉得更完全，办法都来自前两节：选溶度积更小的沉淀形式；让沉淀剂适当过量，利用[[prop-common-ion|同离子效应]]；沉淀是弱酸盐或氢氧化物时，控制好酸度。
+
+沉淀剂过量要有分寸，一般过量 20%～50%。重量分析里，灼烧时能挥发除去的沉淀剂可以过量 50%～100%，不挥发的只过量 20%～30%，免得它沾在沉淀上洗不掉。过量再多，盐效应和配位效应会让溶解度回升，上一节讲[[prop-common-ion|同离子效应]]时说过。
+@role
+本节后面每一次说“完全”，指的都是这条约定。
+@end
+
+@node meth-precipitation-calc | meth | main | 沉淀生成与沉淀完全的计算 | deps: thm-ksp-rule def-complete-precipitation meth-equilibrium-calc def-reversible
+@note 先算混合后的浓度和离子积；有沉淀时，先让沉淀反应进行到底，再让沉淀在剩余的过量离子里溶解，求出残留浓度。
+@motive
+两种溶液混合，问有没有沉淀、某种离子沉得是否完全。例 3 只回答了前一半。后一半如果直接列方程，要解一个不好解的二次式；换个顺序想，就只剩一步除法。
+@stmt
+**步骤**
+
+<ol>
+<li>求混合后、反应前各离子的浓度，注意体积变了。</li>
+<li>求离子积 $Q$ 并与 $K_{\mathrm{sp}}$ 比较。$Q\le K_{\mathrm{sp}}$，没有沉淀，到此为止。</li>
+<li>$Q>K_{\mathrm{sp}}$ 时，先假定沉淀反应进行到底：量少的那种离子全部进入沉淀，算出另一种离子剩下的浓度 $c_{\text{余}}$。</li>
+<li>再让沉淀在含有 $c_{\text{余}}$ 的溶液里溶解到平衡。这是同离子效应的问题，AB 型沉淀的残留浓度约为 $K_{\mathrm{sp}}/c_{\text{余}}$。</li>
+<li>把残留浓度与 $1.0\times10^{-5}$ 比较，判断是否完全。</li>
+</ol>
+@proof
+:: 第 2 步是 [[thm-ksp-rule]]。
+
+:: 第 3、4 步没有按反应实际发生的过程走，这样做是允许的。[[def-reversible]] 讲过，平衡状态可以从两边到达：物质的总量和温度定了，平衡状态就定了，和中间怎么走无关。所以可以任选一条好算的路。
+
+:: 沉淀反应的平衡常数是 $1/K_{\mathrm{sp}}$，非常大。从“完全沉淀”这一头出发，到平衡只需往回溶解极少的量，符合 [[meth-equilibrium-calc]] 里“变化量很小可以忽略”的条件，于是有第 4 步的近似。第 5 步是 [[def-complete-precipitation]]。 ∎
+@remark
+@example 例 7
+接着例 3：$10\unit{mL}$ $0.010\unit{mol\cdot L^{-1}}$ 氯化钡溶液与 $30\unit{mL}$ $0.0050\unit{mol\cdot L^{-1}}$ 硫酸钠溶液混合后，$\ch{Ba^{2+}}$ 沉淀完全了吗？
+@solve
+**解**　例 3 已求出混合后 $c(\ch{Ba^{2+}})=2.5\times10^{-3}$，$c(\ch{SO_4^{2-}})=3.75\times10^{-3}$，并且 $Q>K_{\mathrm{sp}}$。$\ch{Ba^{2+}}$ 量少，假定它全部沉淀，$\ch{SO_4^{2-}}$ 剩下
+$$c_{\text{余}}=3.75\times10^{-3}-2.5\times10^{-3}=1.25\times10^{-3}.$$
+硫酸钡在其中溶解达到平衡：
+$$[\ch{Ba^{2+}}]=\frac{1.08\times10^{-10}}{1.25\times10^{-3}}=8.6\times10^{-8}<1.0\times10^{-5},$$
+沉淀完全。
+
+**回头看**　如果两种溶液里的溶质恰好等物质的量，没有哪种离子过量，残留的就是纯水中的溶解度 $\sqrt{1.08\times10^{-10}}=1.04\times10^{-5}$，刚好够不上完全。沉淀剂要过量，数字上的理由在这里。本题的硫酸钠过量 50%，残留的 $\ch{Ba^{2+}}$ 就降到了约定值的百分之一以下。
+@/example
+@role
+后面各张卡的例题都按这个顺序算。
+@end
+
+## 6.3.2 用 pH 控制沉淀：氢氧化物和硫化物 {#s63-ph}
+
+@node form-hydroxide-ph | form | core | 氢氧化物开始沉淀和沉淀完全的 pH | deps: thm-ksp-rule def-complete-precipitation def-kw def-ph
+@note 金属离子 Mⁿ⁺ 起始浓度为 c₀：开始沉淀时 [OH⁻] = (Ksp/c₀)^(1/n)，沉淀完全时 [OH⁻] = (Ksp/10⁻⁵)^(1/n)，再换算成 pH。
+@motive
+大多数金属的氢氧化物难溶，沉淀剂 $\ch{OH^-}$ 的浓度由 pH 决定。不同金属的氢氧化物溶度积相差几十个数量级，调节 pH 就能让一种金属离子沉淀而另一种留在溶液里。除去溶液中的铁离子，常用的就是这个办法。
+@stmt
+对难溶氢氧化物 $\ch{M(OH)}_n$，金属离子的起始浓度为 $c_0$。$298\unit{K}$ 时：
+
+<div class="tbl"><table>
+<tr><th></th><th>$[\ch{OH^-}]$</th><th>pH</th></tr>
+<tr><td>开始沉淀</td><td>$\sqrt[n]{K_{\mathrm{sp}}/c_0}$</td><td>$14.00+\dfrac1n\lg\dfrac{K_{\mathrm{sp}}}{c_0}$</td></tr>
+<tr><td>沉淀完全</td><td>$\sqrt[n]{K_{\mathrm{sp}}/(1.0\times10^{-5})}$</td><td>$14.00+\dfrac1n\lg\dfrac{K_{\mathrm{sp}}}{1.0\times10^{-5}}$</td></tr>
+</table></div>
+
+沉淀完全的 pH 与起始浓度无关。
+@proof
+:: $\ch{M(OH)}_n\mathrm{(s)}\rightleftharpoons\ch{M}^{n+}+n\,\ch{OH^-}$，$K_{\mathrm{sp}}=[\ch{M}^{n+}][\ch{OH^-}]^n$。
+
+:: **开始沉淀。** pH 逐渐升高时，离子积 $Q=c_0\,c^n(\ch{OH^-})$ 逐渐增大。按 [[thm-ksp-rule]]，$Q$ 达到 $K_{\mathrm{sp}}$ 时开始有沉淀，此时 $c(\ch{OH^-})=\sqrt[n]{K_{\mathrm{sp}}/c_0}$。
+
+:: **沉淀完全。** 按 [[def-complete-precipitation]]，完全时 $[\ch{M}^{n+}]=1.0\times10^{-5}$，沉淀与溶液平衡，$[\ch{OH^-}]=\sqrt[n]{K_{\mathrm{sp}}/(1.0\times10^{-5})}$。式中没有 $c_0$。
+
+:: **换成 pH。** 由 [[def-kw]] 和 [[def-ph]]，$298\unit{K}$ 时 $\mathrm{pH}=14.00-\mathrm{pOH}=14.00+\lg[\ch{OH^-}]$。把上面两个 $[\ch{OH^-}]$ 代入并取对数，得到表中右列。 ∎
+@remark
+@example 例 8
+某溶液含 $0.10\unit{mol\cdot L^{-1}}$ $\ch{Mg^{2+}}$ 和 $0.010\unit{mol\cdot L^{-1}}$ $\ch{Fe^{3+}}$。(1) 要使 $\ch{Fe^{3+}}$ 沉淀完全而 $\ch{Mg^{2+}}$ 不沉淀，pH 应控制在什么范围？(2) 如果溶液里还有 $0.10\unit{mol\cdot L^{-1}}$ 的氨水，至少要有多少氯化铵才能保证不出现氢氧化镁沉淀？$K_{\mathrm b}(\ch{NH_3})=1.77\times10^{-5}$。
+@solve
+**解**　(1) $\ch{Fe(OH)_3}$ 沉淀完全：
+$$[\ch{OH^-}]=\sqrt[3]{\frac{2.79\times10^{-39}}{1.0\times10^{-5}}}=6.5\times10^{-12},\qquad \mathrm{pH}=14.00+\lg(6.5\times10^{-12})=2.82.$$
+$\ch{Mg(OH)_2}$ 开始沉淀：
+$$[\ch{OH^-}]=\sqrt{\frac{5.61\times10^{-12}}{0.10}}=7.5\times10^{-6},\qquad \mathrm{pH}=14.00+\lg(7.5\times10^{-6})=8.87.$$
+pH 控制在 $2.82$ 到 $8.87$ 之间。
+
+(2) 要求 $[\ch{OH^-}]<7.5\times10^{-6}$。氨和氯化铵组成缓冲溶液，按 [[form-ph-buffer]]，$[\ch{OH^-}]=K_{\mathrm b}\,c(\ch{NH_3})/c(\ch{NH_4^+})$，所以
+$$c(\ch{NH_4^+})>\frac{1.77\times10^{-5}\times0.10}{7.5\times10^{-6}}=0.24\unit{mol\cdot L^{-1}}.$$
+
+**回头看**　两个 pH 之间隔着六个单位。$\ch{Fe(OH)_3}$ 在 pH 不到 3 的酸性溶液里就沉淀完全了，“氢氧化物要在碱性条件下才沉淀”这个印象对三价铁不成立。第 (2) 问说明，铵盐能阻止氢氧化镁沉淀，靠的是把氨水的 $[\ch{OH^-}]$ 压下去。
+@/example
+
+这些 pH 是按溶度积算出的参考值。实际操作中，新生成的氢氧化物沉淀溶度积偏大，有的金属先生成碱式盐，所以实验用的 pH 要留余地。
+
+@added
+**两性氢氧化物还有上限。** 氢氧化铝、氢氧化锌既溶于酸，也溶于过量的强碱：
+$$\ch{Al(OH)_3 + OH^-}=\ch{[Al(OH)_4]^-},\qquad \ch{Zn(OH)_2 + 2OH^-}=\ch{[Zn(OH)_4]^{2-}}.$$
+表里的两个 pH 对它们只是下限。pH 再升高，$\ch{OH^-}$ 从沉淀剂变成了配位剂，沉淀重新溶解，道理同 [[prop-complex-effect-solubility]]。所以沉淀两性氢氧化物，pH 要控制在一个窗口里：氢氧化铝大约在 pH 5 沉淀完全，超过 8 开始明显溶解，到 11 左右溶完；氢氧化锌的窗口大约是 pH 8 到 10。这几个数是经验约数。沉淀铝常用氨水而不用氢氧化钠，因为氨水沉淀铝离子时会生成铵盐，和剩下的氨水组成缓冲溶液，pH 多停在 9 到 10，溶回去的氢氧化铝很少；再加些铵盐把 pH 稳在 9 以下，沉淀更完全。
+@/added
+@role
+[[thm-acid-dissolution]] 从反方向看同一个平衡：酸怎样把氢氧化物溶掉。
+@end
+
+@node form-sulfide-acidity | form | main | 用酸度控制硫离子浓度：硫化物的沉淀 | deps: def-ka thm-multi-eq thm-ksp-rule def-complete-precipitation
+@note 硫化氢饱和溶液（约 0.10 mol·L⁻¹）中 [S²⁻] = 1.0×10⁻²⁰/[H⁺]²。调节酸度就能控制 [S²⁻]，使溶度积小的硫化物沉淀、溶度积大的不沉淀。
+@motive
+金属硫化物的溶度积从 $10^{-13}$ 一直排到 $10^{-36}$ 以下，差别比氢氧化物还大，很适合用来分离金属离子。沉淀剂 $\ch{S^{2-}}$ 是弱酸 $\ch{H_2S}$ 的酸根，它的浓度可以通过溶液的酸度来调，调节范围有十几个数量级。
+@stmt
+常温常压下，硫化氢饱和溶液的浓度约为 $0.10\unit{mol\cdot L^{-1}}$。在通硫化氢至饱和的溶液里，
+$$[\ch{S^{2-}}]=\frac{K_{\mathrm{a1}}K_{\mathrm{a2}}\,[\ch{H_2S}]}{[\ch{H^+}]^2}=\frac{1.0\times10^{-20}}{[\ch{H^+}]^2},$$
+其中 $K_{\mathrm{a1}}=9.1\times10^{-8}$、$K_{\mathrm{a2}}=1.1\times10^{-12}$ 是 $\ch{H_2S}$ 的两级解离常数。
+
+对 $\ch{M^{2+}}$（起始浓度 $c_0$）和它的硫化物 $\mathrm{MS}$：
+
+<ul>
+<li>不生成沉淀的条件：$[\ch{H^+}]>\sqrt{1.0\times10^{-20}\,c_0/K_{\mathrm{sp}}}$；</li>
+<li>沉淀完全的条件：$[\ch{H^+}]\le\sqrt{1.0\times10^{-20}\times1.0\times10^{-5}/K_{\mathrm{sp}}}$。</li>
+</ul>
+@proof
+:: 按 [[def-ka]] 写出两步解离：$\ch{H_2S}\rightleftharpoons\ch{H^+ + HS^-}$，常数 $K_{\mathrm{a1}}$；$\ch{HS^-}\rightleftharpoons\ch{H^+ + S^{2-}}$，常数 $K_{\mathrm{a2}}$。两式相加得 $\ch{H_2S}\rightleftharpoons\ch{2H^+ + S^{2-}}$，由 [[thm-multi-eq]]，
+$$\frac{[\ch{H^+}]^2[\ch{S^{2-}}]}{[\ch{H_2S}]}=K_{\mathrm{a1}}K_{\mathrm{a2}}=9.1\times10^{-8}\times1.1\times10^{-12}=1.0\times10^{-19}.$$
+
+:: 持续通入硫化氢，溶液一直与硫化氢气体保持溶解平衡，分子态的 $[\ch{H_2S}]$ 就定在饱和浓度 $0.10$ 上，解离掉多少，气体补进多少。代入得 $[\ch{S^{2-}}]=1.0\times10^{-20}/[\ch{H^+}]^2$。
+
+:: 按 [[thm-ksp-rule]]，不生成 $\mathrm{MS}$ 沉淀要求 $c_0[\ch{S^{2-}}]<K_{\mathrm{sp}}$；按 [[def-complete-precipitation]]，沉淀完全要求 $[\ch{S^{2-}}]\ge K_{\mathrm{sp}}/(1.0\times10^{-5})$。把 $[\ch{S^{2-}}]$ 的式子代进去，解出 $[\ch{H^+}]$，就是上面两个条件。 ∎
+@remark
+@example 例 9
+溶液中含 $\ch{Zn^{2+}}$ 和 $\ch{Mn^{2+}}$ 各 $0.10\unit{mol\cdot L^{-1}}$，通硫化氢至饱和。pH 控制在什么范围，可以使 $\ch{Zn^{2+}}$ 沉淀完全而 $\ch{Mn^{2+}}$ 不沉淀？
+@solve
+**解**　$\ch{ZnS}$ 沉淀完全：
+$$[\ch{H^+}]\le\sqrt{\frac{1.0\times10^{-20}\times1.0\times10^{-5}}{2.5\times10^{-22}}}=0.020,\qquad \mathrm{pH}\ge1.70.$$
+$\ch{MnS}$ 不沉淀：
+$$[\ch{H^+}]>\sqrt{\frac{1.0\times10^{-20}\times0.10}{2.5\times10^{-13}}}=6.3\times10^{-5},\qquad \mathrm{pH}<4.20.$$
+pH 应控制在 $1.70$ 到 $4.20$ 之间。
+
+**回头看**　沉淀反应 $\ch{Zn^{2+} + H_2S}=\ch{ZnS\downarrow + 2H^+}$ 自己会放出 $\ch{H^+}$。$0.10\unit{mol\cdot L^{-1}}$ 的 $\ch{Zn^{2+}}$ 沉淀下来，溶液里多出近 $0.20\unit{mol\cdot L^{-1}}$ 的 $\ch{H^+}$，pH 掉到 $0.7$，低于 $1.70$，按平衡算还有约 $1\times10^{-3}\unit{mol\cdot L^{-1}}$ 的 $\ch{Zn^{2+}}$ 留在溶液里。所以实际操作要加缓冲溶液，把 pH 稳在算出的范围内。
+@/example
+@role
+它是酸效应（[[form-acid-effect-solubility]]）用在沉淀剂上的版本。倒过来问“多浓的酸能把硫化物溶掉”，就是 [[thm-acid-dissolution]]。
+@end
+
+@box warn 总反应式不能当成一步解离
+$\ch{H_2S}\rightleftharpoons\ch{2H^+ + S^{2-}}$ 只表示三种浓度之间满足 $[\ch{H^+}]^2[\ch{S^{2-}}]/[\ch{H_2S}]=K_{\mathrm{a1}}K_{\mathrm{a2}}$。它没有说 $\ch{H_2S}$ 一步放出两个质子，更不能由它得出 $[\ch{H^+}]=2[\ch{S^{2-}}]$。上面各式里的 $[\ch{H^+}]$ 是溶液的总酸度，主要由外加的强酸或缓冲溶液决定。
+@/box
+
+## 6.3.3 分步沉淀 {#s63-fractional}
+
+@node meth-fractional-precipitation | meth | core | 分步沉淀 | deps: thm-ksp-rule def-complete-precipitation prop-ksp-compare
+@note 溶液里有几种离子能和同一种沉淀剂生成沉淀时，所需沉淀剂浓度小的先沉淀。后一种开始沉淀时前一种的残留浓度不超过 10⁻⁵ mol·L⁻¹，两者就能分开。
+@motive
+溶液里同时有 $\ch{Cl^-}$ 和 $\ch{I^-}$，慢慢滴入硝酸银，两种沉淀哪一种先出现，会不会同时出现，这是分离离子时首先要弄清的事。
+@stmt
+溶液中有两种（或几种）离子都能与同一沉淀剂生成沉淀。逐滴加入沉淀剂时，它们按一定的先后次序沉淀，叫**分步沉淀**。
+
+**判断步骤**
+
+<ol>
+<li>由 $Q=K_{\mathrm{sp}}$ 分别求出每种离子开始沉淀所需的沉淀剂浓度。</li>
+<li>所需浓度小的先沉淀。</li>
+<li>求后一种离子开始沉淀的时刻，先沉淀的那种离子的残留浓度。它不超过 $1.0\times10^{-5}$，两种离子可以用分步沉淀分开；超过了，就分不干净。</li>
+</ol>
+
+两种沉淀类型相同（例如 $\ch{AgCl}$ 和 $\ch{AgI}$）时，从第二种开始沉淀起，溶液里两种离子的浓度比保持不变：
+$$\frac{[\ch{I^-}]}{[\ch{Cl^-}]}=\frac{K_{\mathrm{sp}}(\ch{AgI})}{K_{\mathrm{sp}}(\ch{AgCl})}.$$
+@proof
+:: 逐滴加入沉淀剂，它在溶液中的浓度从零开始增大。按 [[thm-ksp-rule]]，某种离子开始沉淀，是在它的离子积刚达到溶度积的时刻。哪种离子的这个门槛低，沉淀剂的浓度就先到达哪个门槛。这是第 1、2 步。
+
+:: 第一种沉淀出现以后，它与溶液保持平衡。以 $\ch{AgI}$ 为例，$[\ch{Ag^+}]=K_{\mathrm{sp}}(\ch{AgI})/[\ch{I^-}]$：$\ch{I^-}$ 越沉越少，$[\ch{Ag^+}]$ 才随之慢慢升高。等 $[\ch{Ag^+}]$ 升到第二种离子的门槛，第二种沉淀开始出现，此时的 $[\ch{I^-}]=K_{\mathrm{sp}}(\ch{AgI})/[\ch{Ag^+}]$ 就是第 3 步要求的残留浓度。是否算分开，按 [[def-complete-precipitation]] 判断。
+
+:: 两种沉淀同时存在时，同一个 $[\ch{Ag^+}]$ 同时满足两个溶度积，$[\ch{Ag^+}]=K_{\mathrm{sp}}(\ch{AgI})/[\ch{I^-}]=K_{\mathrm{sp}}(\ch{AgCl})/[\ch{Cl^-}]$，移项即得浓度比。 ∎
+@remark
+@example 例 10
+(1) 溶液中 $\ch{Cl^-}$ 和 $\ch{I^-}$ 的浓度都是 $0.010\unit{mol\cdot L^{-1}}$，逐滴加入硝酸银溶液（忽略体积变化）。哪种离子先沉淀？能否分开？(2) 把 $\ch{I^-}$ 换成 $0.010\unit{mol\cdot L^{-1}}$ 的 $\ch{CrO_4^{2-}}$，结果如何？
+@solve
+**解**　(1) 开始沉淀所需的 $[\ch{Ag^+}]$：
+$$\ch{AgI}:\ \frac{8.52\times10^{-17}}{0.010}=8.5\times10^{-15};\qquad \ch{AgCl}:\ \frac{1.77\times10^{-10}}{0.010}=1.77\times10^{-8}.$$
+$\ch{AgI}$ 先沉淀。$\ch{AgCl}$ 开始沉淀时，
+$$[\ch{I^-}]=\frac{8.52\times10^{-17}}{1.77\times10^{-8}}=4.8\times10^{-9}\ll1.0\times10^{-5},$$
+$\ch{I^-}$ 早已沉淀完全，两种离子可以分开。
+
+(2) $\ch{Ag_2CrO_4}$ 开始沉淀所需的 $[\ch{Ag^+}]$ 要开平方：
+$$[\ch{Ag^+}]=\sqrt{\frac{1.12\times10^{-12}}{0.010}}=1.06\times10^{-5}>1.77\times10^{-8},$$
+所以 $\ch{AgCl}$ 先沉淀。$\ch{Ag_2CrO_4}$ 开始沉淀时，
+$$[\ch{Cl^-}]=\frac{1.77\times10^{-10}}{1.06\times10^{-5}}=1.7\times10^{-5},$$
+$\ch{Cl^-}$ 已经沉淀了 99.8%，离约定的“完全”只差一点。
+
+**回头看**　第 (2) 问里 $K_{\mathrm{sp}}(\ch{Ag_2CrO_4})$ 比 $K_{\mathrm{sp}}(\ch{AgCl})$ 小，先沉淀的却是氯化银。类型不同的沉淀不能凭溶度积的大小排次序（[[prop-ksp-compare]]），必须算出各自需要的沉淀剂浓度。砖红色的铬酸银恰好在氯离子差不多沉淀完时才出现，莫尔法（[[meth-mohr]]）就拿它当指示剂。
+@/example
+
+沉淀的次序还和浓度有关。如果例 10 第 (2) 问里 $\ch{Cl^-}$ 只有 $1.0\times10^{-6}\unit{mol\cdot L^{-1}}$，氯化银开始沉淀需要 $[\ch{Ag^+}]=1.77\times10^{-4}$，高于铬酸银的 $1.06\times10^{-5}$，先沉淀的就变成铬酸银了。
+@role
+离子分离的基本方法。[[form-hydroxide-ph]] 和 [[form-sulfide-acidity]] 里的“一种沉淀完全而另一种不沉淀”是它的特例，那里的沉淀剂浓度由 pH 控制。
+@end
+
+<div class="widget" data-w="c6-fractional" data-title="分步沉淀：往两种离子的混合液里滴加硝酸银" data-caption="两种离子起始浓度相同。横轴是加入的硝酸银与每种离子起始量的物质的量之比，忽略体积变化；纵轴是各离子浓度的对数，每格 100 倍。红点是第二种离子开始沉淀的时刻，看它在 10⁻⁵ 这条线的上面还是下面。"></div>
+
+## 6.3.4 沉淀的溶解 {#s63-dissolution}
+
+@node thm-acid-dissolution | thm | main | 沉淀溶于酸的平衡常数 | deps: def-ksp thm-multi-eq def-ka def-kw
+@note 硫化物溶于强酸：K = Ksp/(Ka1·Ka2)。氢氧化物溶于强酸：K = Ksp/Kwⁿ。用的是弱酸时，再乘上该弱酸解离常数的相应次方。
+@motive
+碳酸钙溶于盐酸，硫化锌溶于盐酸，硫化铜却不溶。三者的差别只是程度：酸夺走阴离子的能力对上沉淀抓住阴离子的能力，看哪一边更强。把这场较量写成一个平衡常数，就能算出需要多浓的酸。
+@stmt
+(1) 难溶硫化物 $\mathrm{MS}$ 溶于强酸：
+$$\mathrm{MS(s)}+\ch{2H^+}\rightleftharpoons\ch{M^{2+} + H_2S},\qquad \Ks=\frac{K_{\mathrm{sp}}}{K_{\mathrm{a1}}K_{\mathrm{a2}}}.$$
+难溶碳酸盐同理，$K_{\mathrm{a1}}$、$K_{\mathrm{a2}}$ 换成碳酸的。
+
+(2) 难溶氢氧化物 $\ch{M(OH)}_n$ 溶于强酸：
+$$\ch{M(OH)}_n\mathrm{(s)}+n\,\ch{H^+}\rightleftharpoons\ch{M}^{n+}+n\,\ch{H_2O},\qquad \Ks=\frac{K_{\mathrm{sp}}}{K_{\mathrm w}^{\,n}}.$$
+
+(3) 提供质子的是弱酸 $\mathrm{HB}$ 时，上面的 $\Ks$ 再乘上 $K_{\mathrm a}(\mathrm{HB})$ 的相应次方。例如氢氧化镁溶于铵盐：
+$$\ch{Mg(OH)_2(s) + 2NH_4^+}\rightleftharpoons\ch{Mg^{2+} + 2NH_3\cdot H_2O},\qquad \Ks=\frac{K_{\mathrm{sp}}}{K_{\mathrm b}^{\,2}(\ch{NH_3})}.$$
+@proof
+:: **(1)** 溶解 $\mathrm{MS(s)}\rightleftharpoons\ch{M^{2+} + S^{2-}}$，常数 $K_{\mathrm{sp}}$（[[def-ksp]]）。$\ch{H_2S}$ 的两步解离（[[def-ka]]）相加是 $\ch{H_2S}\rightleftharpoons\ch{2H^+ + S^{2-}}$，常数 $K_{\mathrm{a1}}K_{\mathrm{a2}}$。前式减去后式，$\ch{S^{2-}}$ 消去，得到总反应。由 [[thm-multi-eq]]，方程式相加，平衡常数相乘；方程式相减，平衡常数相除。
+
+:: **(2)** 溶解 $\ch{M(OH)}_n\mathrm{(s)}\rightleftharpoons\ch{M}^{n+}+n\,\ch{OH^-}$，常数 $K_{\mathrm{sp}}$。中和 $\ch{H^+ + OH^-}\rightleftharpoons\ch{H_2O}$ 是水解离的逆反应，常数 $1/K_{\mathrm w}$（[[def-kw]]）。前式加上后式的 $n$ 倍，常数是 $K_{\mathrm{sp}}\cdot(1/K_{\mathrm w})^n$。
+
+:: **(3)** 弱酸先解离出质子 $\mathrm{HB}\rightleftharpoons\ch{H^+}+\mathrm{B^-}$，常数 $K_{\mathrm a}$。总反应里用了几个 $\mathrm{HB}$，就再加几次这个方程，常数乘几次 $K_{\mathrm a}$。铵盐的例子可以直接验证：溶解 $\ch{Mg(OH)_2(s)}\rightleftharpoons\ch{Mg^{2+} + 2OH^-}$ 的常数是 $K_{\mathrm{sp}}$；$\ch{NH_4^+ + OH^-}\rightleftharpoons\ch{NH_3\cdot H_2O}$ 是氨解离的逆反应，常数 $1/K_{\mathrm b}$。前式加上后式的两倍，得 $K_{\mathrm{sp}}/K_{\mathrm b}^2$。 ∎
+@remark
+@example 例 11
+要把 $0.10\unit{mol}$ 的 $\ch{MnS}$、$\ch{FeS}$、$\ch{ZnS}$、$\ch{CuS}$ 分别溶解在 $1.0\unit{L}$ 盐酸里，盐酸的起始浓度各至少是多少？
+@solve
+**怎么想到的**　按 [[meth-equilibrium-calc]]，先写出恰好溶完时各物质的平衡浓度，再用 $\Ks$ 求出平衡时还需要保持的 $[\ch{H^+}]$，最后加上反应消耗掉的酸。
+
+**解**　恰好溶完时 $[\ch{M^{2+}}]=0.10$。生成的硫化氢使溶液饱和，$[\ch{H_2S}]=0.10$，多余的逸出。由 $\Ks=\dfrac{[\ch{M^{2+}}][\ch{H_2S}]}{[\ch{H^+}]^2}$，
+$$[\ch{H^+}]=\sqrt{\frac{0.10\times0.10}{\Ks}},\qquad c_{\text{起始}}(\ch{HCl})=[\ch{H^+}]+2\times0.10 .$$
+
+<div class="tbl"><table>
+<tr><th>硫化物</th><th>$K_{\mathrm{sp}}$</th><th>$\Ks=K_{\mathrm{sp}}/(1.0\times10^{-19})$</th><th>平衡时 $[\ch{H^+}]$</th><th>盐酸起始浓度</th></tr>
+<tr><td>$\ch{MnS}$</td><td>$2.5\times10^{-13}$</td><td>$2.5\times10^{6}$</td><td>$6.3\times10^{-5}$</td><td>$0.20$</td></tr>
+<tr><td>$\ch{FeS}$</td><td>$6.3\times10^{-18}$</td><td>$63$</td><td>$0.013$</td><td>$0.21$</td></tr>
+<tr><td>$\ch{ZnS}$</td><td>$2.5\times10^{-22}$</td><td>$2.5\times10^{-3}$</td><td>$2.0$</td><td>$2.2$</td></tr>
+<tr><td>$\ch{CuS}$</td><td>$6.3\times10^{-36}$</td><td>$6.3\times10^{-17}$</td><td>$1.3\times10^{7}$</td><td>做不到</td></tr>
+</table></div>
+
+**回头看**　硫化锰和硫化亚铁用稀盐酸就能溶，酸几乎只花在反应的消耗上。硫化锌要 $2\unit{mol\cdot L^{-1}}$ 以上的盐酸。硫化铜需要的 $[\ch{H^+}]$ 是一千万，市售浓盐酸只有 $12\unit{mol\cdot L^{-1}}$，所以它不溶于盐酸。四种沉淀的反应式一模一样，结果的差别全部来自 $K_{\mathrm{sp}}$。
+@/example
+
+氢氧化物也这样算。$\ch{Mg(OH)_2}$ 溶于铵盐的 $\Ks=5.61\times10^{-12}/(1.77\times10^{-5})^2=1.8\times10^{-2}$，较浓的氯化铵溶液就能把它溶掉。$\ch{Fe(OH)_3}$ 的对应常数是 $2.79\times10^{-39}/(1.77\times10^{-5})^3=5.0\times10^{-25}$，铵盐溶不了它；用强酸时 $\Ks=2.79\times10^{-39}/(1.0\times10^{-14})^3=2.8\times10^{3}$。
+
+把强酸换成醋酸，按 (3) 要乘上 $K_{\mathrm a}^2=(1.76\times10^{-5})^2=3.1\times10^{-10}$。$\ch{MnS}$ 的 $\Ks$ 变成 $7.7\times10^{-4}$，照例 11 的算法（平衡时 $[\ch{Ac^-}]=0.20$），溶完 $0.10\unit{mol}$ 需要起始浓度约 $0.9\unit{mol\cdot L^{-1}}$ 的醋酸，做得到。$\ch{ZnS}$ 的变成 $7.7\times10^{-13}$，同样算下来要两万多 $\unit{mol\cdot L^{-1}}$，所以硫化锌不溶于醋酸。碳酸钙溶于强酸的 $\Ks=3.36\times10^{-9}/(4.30\times10^{-7}\times5.61\times10^{-11})=1.4\times10^{8}$，换成醋酸还有 $0.043$，醋能除掉水垢里的碳酸钙。
+@role
+[[cor-dissolution-ways]] 把它和另外两条途径放在一起比较。
+@end
+
+@node cor-dissolution-ways | cor | main | 使沉淀溶解的三条途径 | deps: thm-ksp-rule thm-acid-dissolution prop-complex-effect-solubility prop-redox-effect-solubility
+@note 沉淀溶解的条件是 Q < Ksp。办法是降低某种离子的浓度：生成弱电解质，生成配离子，或发生氧化还原反应。溶度积越小，需要的手段越强。
+@motive
+前面零散地见过酸溶、氨水溶、硝酸溶。把它们放到一起看，是同一个条件的三种实现方式。
+@stmt
+使沉淀溶解的条件是 $Q<K_{\mathrm{sp}}$，也就是设法降低溶液里构成沉淀的某种离子的浓度。常用的途径有三条：
+
+<ul>
+<li>**生成弱电解质。** 加酸，使弱酸根变成弱酸，或使 $\ch{OH^-}$ 变成水；加铵盐，使 $\ch{OH^-}$ 变成 $\ch{NH_3\cdot H_2O}$。</li>
+<li>**生成配离子。** 加配位剂，把金属离子结合成稳定的配离子。</li>
+<li>**发生氧化还原反应。** 加氧化剂或还原剂，把某种离子变成别的物质。</li>
+</ul>
+
+沉淀的溶度积越小，需要把离子浓度压得越低，要用的手段就越强。
+@proof
+:: 条件 $Q<K_{\mathrm{sp}}$ 来自 [[thm-ksp-rule]]。$Q$ 是离子浓度的乘积，要它变小，只能让某种离子的浓度变小。
+
+:: 三条途径分别由 [[thm-acid-dissolution]]、[[prop-complex-effect-solubility]]、[[prop-redox-effect-solubility]] 给出，各自说明了离子的浓度是怎样降下去的。 ∎
+@remark
+硫化物是最好的例子，溶度积一路变小，溶解用的试剂一路升级：
+
+<div class="tbl"><table>
+<tr><th>硫化物</th><th>$K_{\mathrm{sp}}$</th><th>溶于</th><th>途径</th></tr>
+<tr><td>$\ch{MnS}$</td><td>$2.5\times10^{-13}$</td><td>醋酸</td><td>生成弱电解质 $\ch{H_2S}$</td></tr>
+<tr><td>$\ch{FeS}$、$\ch{ZnS}$</td><td>$10^{-18}\sim10^{-22}$</td><td>稀盐酸</td><td>同上，要强酸</td></tr>
+<tr><td>$\ch{CuS}$</td><td>$6.3\times10^{-36}$</td><td>硝酸</td><td>氧化 $\ch{S^{2-}}$</td></tr>
+<tr><td>$\ch{HgS}$</td><td>比 $\ch{CuS}$ 还小十几个数量级</td><td>王水</td><td>氧化 $\ch{S^{2-}}$，同时把 $\ch{Hg^{2+}}$ 结合成 $\ch{[HgCl_4]^{2-}}$</td></tr>
+</table></div>
+
+硫化汞要两条途径同时用上，两种离子的浓度一起降，$Q$ 才降得到 $K_{\mathrm{sp}}$ 以下：
+$$\ch{3HgS + 2HNO_3 + 12HCl}=\ch{3H_2[HgCl_4] + 3S\downarrow + 2NO\uparrow + 4H_2O}.$$
+@role
+定性分析里按溶解性给硫化物分组，依据就是这张表。
+@end
+
+## 6.3.5 沉淀的转化 {#s63-conversion}
+
+@node thm-precipitate-conversion | thm | main | 沉淀转化的平衡常数 | deps: def-ksp thm-multi-eq thm-q-criterion
+@note 同类型沉淀的转化 MA(s) + B ⇌ MB(s) + A，K = Ksp(MA)/Ksp(MB)。K 大于 1 时转化容易；K 小于 1 但不太小时，加大 B 的浓度也能转化。
+@motive
+锅炉里的水垢含硫酸钙，它不溶于酸，很难清除。用碳酸钠溶液泡过以后，它变成了能溶于酸的碳酸钙。一种沉淀就这样变成了另一种，叫**沉淀的转化**。能不能转、转到什么程度，同样由一个平衡常数决定。
+@stmt
+两种同类型的沉淀 $\mathrm{MA}$ 和 $\mathrm{MB}$ 之间的转化反应（电荷略去）
+$$\mathrm{MA(s)}+\mathrm{B}\rightleftharpoons\mathrm{MB(s)}+\mathrm{A},\qquad \Ks=\frac{[\mathrm A]}{[\mathrm B]}=\frac{K_{\mathrm{sp}}(\mathrm{MA})}{K_{\mathrm{sp}}(\mathrm{MB})}.$$
+只要溶液中 $c(\mathrm A)/c(\mathrm B)<\Ks$，转化就能进行。溶解度大的沉淀转化成溶解度小的，$\Ks>1$，容易进行。反过来的转化 $\Ks<1$，要靠保持 $\mathrm{B}$ 的浓度远大于 $\mathrm{A}$ 来实现，$\Ks$ 太小就做不到了。
+@proof
+:: $\mathrm{MA(s)}\rightleftharpoons\mathrm{M}+\mathrm{A}$，常数 $K_{\mathrm{sp}}(\mathrm{MA})$；$\mathrm{MB(s)}\rightleftharpoons\mathrm{M}+\mathrm{B}$，常数 $K_{\mathrm{sp}}(\mathrm{MB})$（[[def-ksp]]）。前式减后式得到转化反应，由 [[thm-multi-eq]]，$\Ks=K_{\mathrm{sp}}(\mathrm{MA})/K_{\mathrm{sp}}(\mathrm{MB})$。
+
+:: 两种固体都不进入表达式，转化反应的反应商是 $Q=c(\mathrm A)/c(\mathrm B)$。由 [[thm-q-criterion]]，$Q<\Ks$ 时正反应自发。 ∎
+@remark
+@example 例 12
+(1) 求硫酸钙转化为碳酸钙的平衡常数。(2) 硫酸钡不溶于酸，分析时常先把它转化成碳酸钡。用 $1.0\unit{L}$ $1.6\unit{mol\cdot L^{-1}}$ 的碳酸钠溶液处理 $0.10\unit{mol}$ 硫酸钡，一次能转化多少？
+@solve
+**解**　(1) $\ch{CaSO_4(s) + CO_3^{2-}}\rightleftharpoons\ch{CaCO_3(s) + SO_4^{2-}}$，
+$$\Ks=\frac{K_{\mathrm{sp}}(\ch{CaSO_4})}{K_{\mathrm{sp}}(\ch{CaCO_3})}=\frac{4.93\times10^{-5}}{3.36\times10^{-9}}=1.5\times10^{4}.$$
+转化很完全。
+
+(2) $\ch{BaSO_4(s) + CO_3^{2-}}\rightleftharpoons\ch{BaCO_3(s) + SO_4^{2-}}$，
+$$\Ks=\frac{1.08\times10^{-10}}{2.58\times10^{-9}}=0.042.$$
+设转化了 $x\unit{mol}$，平衡时 $[\ch{SO_4^{2-}}]=x$，$[\ch{CO_3^{2-}}]=1.6-x$：
+$$\frac{x}{1.6-x}=0.042,\qquad x=0.064 .$$
+一次转化 $0.064\unit{mol}$。倒掉溶液，换新的碳酸钠溶液再处理一次，剩下的 $0.036\unit{mol}$ 也能转化。
+
+**回头看**　硫酸钡比碳酸钡难溶，照样能转化成碳酸钡。$\Ks=0.042$ 的意思是只要 $[\ch{CO_3^{2-}}]$ 保持在 $[\ch{SO_4^{2-}}]$ 的 24 倍以上，反应就向右走，浓的碳酸钠溶液做得到。“只能由溶解度大的转化为溶解度小的”这句话说得太满。
+@/example
+
+再看两头各一个例子。氯化银转化为碘化银，$\Ks=1.77\times10^{-10}/(8.52\times10^{-17})=2.1\times10^{6}$，往白色的氯化银上滴碘化钾溶液，沉淀立刻变黄。反过来把碘化银变成氯化银，$\Ks=4.8\times10^{-7}$：要在 $1\unit{L}$ 溶液里转化 $0.010\unit{mol}$，平衡时得有 $[\ch{Cl^-}]=0.010/(4.8\times10^{-7})=2\times10^{4}\unit{mol\cdot L^{-1}}$，没有这样的溶液。由难溶的转成较易溶的，要三条都满足：$\Ks$ 不能太小，例 12 的 $0.042$ 可以，$10^{-7}$ 不行；转化试剂要浓；一次转不完就倒掉溶液换新的，把生成的 $\mathrm A$ 移走。
+
+两种沉淀类型不同时，写出配平的转化反应，照样用 [[thm-multi-eq]]，只是溶度积要带上相应的次方。例如
+$$\ch{Ag_2CrO_4(s) + 2Cl^-}\rightleftharpoons\ch{2AgCl(s) + CrO_4^{2-}},\qquad \Ks=\frac{K_{\mathrm{sp}}(\ch{Ag_2CrO_4})}{K_{\mathrm{sp}}^{\,2}(\ch{AgCl})}=3.6\times10^{7}.$$
+还有一个下一节要用的数：$\ch{AgCl(s) + SCN^-}\rightleftharpoons\ch{AgSCN(s) + Cl^-}$ 的 $\Ks=1.77\times10^{-10}/(1.03\times10^{-12})=172$。
+@role
+下一节两次用到它：莫尔法里局部生成的铬酸银在摇动后转化成氯化银（[[meth-mohr]]），佛尔哈德法里氯化银会转化成硫氰酸银而带来误差（[[meth-volhard]]）。
+@end
+
+@box tease 小毒舌
+比两个溶度积的大小就断定“甲能转化成乙，乙不能转化成甲”，是把平衡常数当成了开关。平衡常数管的是浓度比要到多少：0.042 和 10⁻²⁰ 都小于 1，前者换两次溶液就够，后者换到天荒地老也没用。
+@/box
+
+## 随机练手 {#s63-drill}
+
+<div class="widget" data-w="c6-drill-precip" data-title="练手：会不会沉淀，沉淀条件怎么定" data-caption="离子积、同离子效应、氢氧化物的 pH、硫化物的酸度、分步沉淀，五类题轮着出。"></div>
+
+@summary
+## 本节小结
+
+<div class="tbl"><table>
+<tr><th>问题</th><th>做法</th><th>卡片</th></tr>
+<tr><td>沉淀是否完全</td><td>残留浓度与 $1.0\times10^{-5}$ 比较</td><td>[[def-complete-precipitation]]、[[meth-precipitation-calc]]</td></tr>
+<tr><td>氢氧化物在什么 pH 沉淀</td><td>$[\ch{OH^-}]=\sqrt[n]{K_{\mathrm{sp}}/c}$，再换成 pH</td><td>[[form-hydroxide-ph]]</td></tr>
+<tr><td>硫化物在什么酸度沉淀</td><td>$[\ch{S^{2-}}]=1.0\times10^{-20}/[\ch{H^+}]^2$</td><td>[[form-sulfide-acidity]]</td></tr>
+<tr><td>谁先沉淀，能否分开</td><td>比较各自所需的沉淀剂浓度，再看残留</td><td>[[meth-fractional-precipitation]]</td></tr>
+<tr><td>沉淀怎样溶解</td><td>降低某种离子的浓度；酸溶时 $\Ks=K_{\mathrm{sp}}/(K_{\mathrm{a1}}K_{\mathrm{a2}})$ 等</td><td>[[thm-acid-dissolution]]、[[cor-dissolution-ways]]</td></tr>
+<tr><td>沉淀能否转化</td><td>$\Ks=K_{\mathrm{sp}}(\mathrm{MA})/K_{\mathrm{sp}}(\mathrm{MB})$</td><td>[[thm-precipitate-conversion]]</td></tr>
+</table></div>
+
+六行用的是同一条规则和同一个技巧：规则是 [[thm-ksp-rule]]，技巧是把几个平衡的方程式相加减（[[thm-multi-eq]]）。下一节 [[s64-analysis]] 把沉淀反应用于定量分析。
+@/summary

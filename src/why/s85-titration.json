@@ -1,0 +1,136 @@
+{
+ "def-edta": {
+  "ask": "滴定剂那么多，怎么偏偏挑中它？",
+  "w": "EDTA 一个分子带两个氮和四个羧基氧，六个配位原子一次抓牢一个金属离子，没有氨那种逐级配位，计量比固定，才当得了滴定剂。",
+  "by": {
+   "def-ligand": "数出它有六个配位原子",
+   "def-ka": "给六级酸常数一个定义",
+   "prop-stepwise-ka": "说明六个质子分步离开"
+  }
+ },
+ "prop-edta-complex": {
+  "ask": "离子电荷不同，怎么都是一个配一个？",
+  "w": "金属离子常见配位数是 4 或 6，一个 $\\ch{Y^{4-}}$ 的六个配位原子就把位置占满，第二个插不进去；同时围成五个五元环，熵增大，所以又稳定。",
+  "by": {
+   "def-edta": "提供六个配位原子的结构",
+   "def-coordination-number": "金属离子只有 4 到 6 个位置",
+   "prop-chelate-effect": "成环使熵增大，常数变大"
+  }
+ },
+ "def-side-reaction": {
+  "ask": "为什么要另外定义一个 α？",
+  "w": "主反应的 M 和 Y 会被 $\\ch{H^+}$、$\\ch{OH^-}$、氨等抢走一部分，用“没成 MY 的总量比游离量”这一个数，就能把所有抢走的份额一次记清。",
+  "by": {
+   "def-edta": "Y 有多种结合质子的型体",
+   "def-stability-constant": "它只认游离的 M 和 Y"
+  }
+ },
+ "form-alpha-y-h": {
+  "ask": "这一长串加法是从哪来的？",
+  "w": "没配位的 EDTA 是七种型体之和，每多结合一个质子就多乘一个 $[\\ch{H^+}]/K_{\\mathrm a}$，全部除以 $[\\ch{Y^{4-}}]$ 就得到这串和，里面只剩 $[\\ch{H^+}]$ 一个变量。",
+  "by": {
+   "def-side-reaction": "规定 α 是总量比游离量",
+   "def-edta": "提供七种型体和六个酸常数",
+   "form-distribution-polyprotic": "把各型体都用一种型体表示"
+  }
+ },
+ "form-alpha-m": {
+  "ask": "氨抢走了多少金属，凭什么算得出来？",
+  "w": "每一级配离子的浓度都等于 $\\beta_i[\\mathrm M][\\mathrm L]^i$，把它们与游离的 M 加起来再除以 $[\\mathrm M]$，金属浓度约掉，只要知道游离配体浓度就能算。",
+  "by": {
+   "def-side-reaction": "规定 α 是总量比游离量",
+   "form-complex-distribution": "给出各级配离子的份额"
+  }
+ },
+ "def-conditional-stability": {
+  "ask": "已经有稳定常数了，为什么还要一个带撇的？",
+  "w": "$K_{\\mathrm{MY}}$ 只认游离的 M 和 Y，滴定关心的是加进去的总量有多少真成了 MY，把两个副反应系数除进去，得到的常数才反映这个 pH 下的反应程度。",
+  "by": {
+   "def-side-reaction": "把总浓度换成游离浓度乘 α",
+   "form-alpha-y-h": "给出酸效应该扣多少",
+   "def-stability-constant": "提供被修正的原常数"
+  }
+ },
+ "form-edta-titration-curve": {
+  "ask": "突跃的两头各由谁说了算？",
+  "w": "差 0.1% 时 $[\\mathrm M']$ 就是没滴完的千分之一，只看浓度；过量 0.1% 时 $[\\mathrm M']$ 靠 MY 解离，过量的 Y 压着它，只看 $K'$。",
+  "by": {
+   "def-conditional-stability": "联系 MY、M′、Y′ 三个浓度",
+   "def-titration-jump": "规定看前后 0.1% 之间",
+   "form-titration-stoich": "确定反应按 1∶1 进行",
+   "prop-material-balance": "写出金属和 EDTA 的总量"
+  }
+ },
+ "thm-edta-criterion": {
+  "ask": "这个 6 是谁定的？",
+  "w": "眼睛看终点约有 0.2 个 pM 的出入，误差又只许 0.1%，代入误差公式得 $\\sqrt{c_{\\mathrm{sp}}K'}\\ge954$，平方后约为 $10^6$，换一套约定这个 6 就会变。",
+  "by": {
+   "form-edta-titration-curve": "给出计量点的 M′ 和 Y′",
+   "def-titration": "规定终点误差怎么算",
+   "def-conditional-stability": "保证 M′ 与 Y′ 之积不变"
+  }
+ },
+ "meth-min-ph": {
+  "ask": "pH 为什么既不能太低也不能太高？",
+  "w": "太低时质子抢走 Y，$K'$ 不够大；太高时 $\\ch{OH^-}$ 抢走金属，生成氢氧化物沉淀。前一头由判据反查 $\\alpha_{\\mathrm{Y(H)}}$，后一头由溶度积估算。",
+  "by": {
+   "thm-edta-criterion": "定出 K′ 至少要多大",
+   "form-alpha-y-h": "把允许的 α 反查成 pH",
+   "def-conditional-stability": "把 K′ 的要求换成 α 的要求",
+   "thm-ksp-rule": "算出氢氧化物何时开始沉淀"
+  }
+ },
+ "def-metal-indicator": {
+  "ask": "终点那一下变色，到底是谁变了？",
+  "w": "指示剂先与少量金属结合显一种颜色，游离金属耗尽后，EDTA 把这点金属也夺走，指示剂恢复游离时的颜色，变色正好报告金属用完了。",
+  "by": {
+   "def-titration": "规定变色处就是终点",
+   "def-acid-base-indicator": "借用两种型体不同色的思路",
+   "def-stability-constant": "比较 MIn 与 MY 谁更牢"
+  }
+ },
+ "prop-metal-indicator": {
+  "ask": "有时 EDTA 加过头也不变色，怎么回事？",
+  "w": "变色靠 EDTA 从 MIn 手里夺金属，平衡常数是两个条件稳定常数之比；MIn 更稳或交换太慢就夺不动，夺得动时变色点就在 $\\lg K'_{\\mathrm{MIn}}$。",
+  "by": {
+   "def-metal-indicator": "给出夺取金属的变色反应",
+   "emp-eye-ratio": "定出变色范围约为正负 1",
+   "def-conditional-stability": "给 MIn 也写出条件常数"
+  }
+ },
+ "meth-selective-titration": {
+  "ask": "EDTA 什么都抓，怎么让它只抓一种？",
+  "w": "干扰离子 N 抢 Y 的本事由 $c_{\\mathrm N}K_{\\mathrm{NY}}$ 决定，它比 M 小五个数量级时误差不超过 0.3%；不够小，就用掩蔽剂把游离的 N 压下去。",
+  "by": {
+   "thm-edta-criterion": "放宽到 0.3% 时给出界线 5",
+   "def-side-reaction": "把 N 的干扰写成 α",
+   "def-conditional-stability": "把 N 的干扰并入 K′",
+   "meth-min-ph": "定出先滴 M 时的 pH"
+  }
+ },
+ "meth-water-hardness": {
+  "ask": "测两次硬度，凭什么能把钙镁分开？",
+  "w": "pH 10 时钙镁都能准确滴定，得到总量；pH 12 以上镁沉淀成 $\\ch{Mg(OH)_2}$，只剩钙与 EDTA 反应，两次都是 1∶1，相减就是镁。",
+  "by": {
+   "form-titration-stoich": "按 1∶1 由体积算出含量",
+   "prop-metal-indicator": "说明终点为什么由镁来管",
+   "meth-min-ph": "说明 pH 10 时钙镁都能滴",
+   "def-ksp": "算出 pH 12 时镁沉淀完全"
+  }
+ },
+ "meth-edta-modes": {
+  "ask": "判据说铝能滴，怎么一滴就乱？",
+  "w": "判据只管平衡。铝配位慢、封闭指示剂，pH 3.7 就开始水解，所以先用过量 EDTA 煮沸配完，再用 $\\ch{Zn^{2+}}$ 滴剩下的；结合太弱的靠置换，不与 EDTA 反应的靠沉淀转换。",
+  "by": {
+   "def-titration-modes": "给出绕开四条要求的三种办法",
+   "meth-titration-calc": "把几步反应的量接起来",
+   "prop-edta-complex": "提供各离子的常数和 1∶1 的比例",
+   "def-stability-constant": "给出银、铝配离子的常数",
+   "def-conditional-stability": "算出 pH 3.5 时铝配得多全",
+   "thm-edta-criterion": "判定银不能直接滴",
+   "meth-min-ph": "说明铝没有可用的 pH",
+   "prop-metal-indicator": "说明指示剂怎样被封闭",
+   "thm-multi-eq": "把两个常数合成置换的常数"
+  }
+ }
+}

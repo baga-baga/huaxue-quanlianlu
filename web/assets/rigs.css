@@ -1,0 +1,34 @@
+/* rigs.css：装置间 */
+#s-rigs .pad { max-width: 1180px; margin: 0 auto; padding: 0 var(--pad) 24px; }
+#s-rigs .one { max-width: 720px; }
+/* 搁板 */
+#s-rigs .racks { position: relative; margin: 6px 0 10px; } #s-rigs .racks > canvas { position: absolute; left: 0; top: 0; }
+#s-rigs .racks a { position: absolute; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; padding: 0 2px 4px; font-family: var(--kai); line-height: 1.3; }
+#s-rigs .racks a b { font-size: 17px; } #s-rigs .racks a span { font-size: 13px; color: var(--ink-2); } #s-rigs .racks a:active { transform: translateY(2px); }
+#s-rigs .go { margin: 8px 0 0; } #s-rigs .wh { margin: 26px 0 2px; }
+#s-rigs .dirs { margin-top: 10px; } #s-rigs details { background: linear-gradient(var(--rule), var(--rule)) 0 100%/100% 1px no-repeat; }
+#s-rigs summary { display: flex; align-items: center; gap: 12px; min-height: 50px; cursor: pointer; font: 400 17px/1.4 var(--kai); list-style: none; } #s-rigs summary::-webkit-details-marker { display: none; } #s-rigs summary b { flex: 1; } #s-rigs summary span { font-size: 15px; color: var(--ink-2); }
+#s-rigs .dirs ul { padding: 0 0 12px; } #s-rigs .dirs li a { display: flex; gap: 10px; align-items: baseline; min-height: 44px; padding: 8px 0; line-height: 1.55; font-size: 16px; } #s-rigs .dirs li i { flex: none; width: 36px; font-family: var(--kai); color: var(--ink-2); } #s-rigs .dirs li a:active { text-decoration: underline; }
+/* 一台装置 */
+#s-rigs .lft canvas.stage { margin: 0 auto; touch-action: pan-y; } #s-rigs .lft { min-height: 250px; }
+#s-rigs .ask { margin: 10px 0 6px; } #s-rigs .ask h2 { margin-bottom: 2px; } #s-rigs .opts { display: grid; gap: 10px; margin: 12px 0 6px; } #s-rigs .opts .box-b { min-height: 52px; padding: 8px 14px; justify-content: flex-start; text-align: left; font-weight: 400; font-size: 17px; line-height: 1.4; letter-spacing: 0; display: block; }
+#s-rigs .ask.thin { display: flex; align-items: center; gap: 10px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); } #s-rigs .ask.thin p { flex: 1; } #s-rigs .ask.thin .txt { flex: none; color: var(--ink); }
+#s-rigs .ctl > * + * { margin-top: 10px; } #s-rigs .pull { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; } #s-rigs .pull:empty { display: none; } #s-rigs .pull > .stamp, #s-rigs .pull > .box-b { flex: 1 1 140px; padding: 0 12px; }
+#s-rigs .pickrow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; } #s-rigs .pickrow .nm { flex: none; min-width: 66px; font: 400 16px/1.3 var(--kai); } #s-rigs .pickrow .seg { flex: 1 1 200px; } #s-rigs .pull .pickrow { flex: 1 1 100%; } #s-rigs .seg button { line-height: 1.25; }
+#s-rigs .w-sl { display: grid; font: 400 16px/1.4 var(--kai); min-height: 44px; } #s-rigs .knobs > * + * { margin-top: 8px; }
+#s-rigs .w-pick { display: flex; align-items: center; gap: 12px; font: 400 16px/1.3 var(--kai); } #s-rigs .w-pick .nm { min-width: 66px; } #s-rigs select.pick { flex: 1; -webkit-appearance: none; appearance: none; min-height: 46px; padding: 0 32px 0 12px; font: 400 16px/1.3 var(--kai); background: var(--w-down) right 8px center/18px 18px no-repeat; border: 1px solid transparent; border-image: var(--sl-box) 30 / 10px / 1px var(--br, stretch); } #s-rigs option { background: var(--paper); }
+#s-rigs .hint { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+#s-rigs .say { font-size: 16px; line-height: 1.7; } #s-rigs .say > * + *, #s-rigs .work > * + * { margin-top: .5em; } #s-rigs .work { font-size: 15.5px; line-height: 2; overflow-x: auto; overflow-y: hidden; padding-bottom: 8px; scrollbar-width: none; }
+#s-rigs .tab { width: 100%; font: 400 16px/1.4 var(--kai); text-align: center; } #s-rigs .tab caption { text-align: left; font-weight: 700; padding: 4px 0; } #s-rigs .tab th { font-weight: 400; color: var(--ink-2); font-size: 14.5px; } #s-rigs .tab td, #s-rigs .tab th { padding: 5px 2px; background: linear-gradient(var(--rule), var(--rule)) 0 100%/100% 1px no-repeat; } #s-rigs .tab td .txt { font-size: 15px; font-weight: 400; padding: 0 4px; }
+#s-rigs .sw { display: inline-block; width: 34px; height: 22px; vertical-align: middle; outline: 1px solid var(--ink); }
+#s-rigs .gr { margin: 0 auto; } #s-rigs .ana > * + * { margin-top: 10px; } #s-rigs .ana { padding-top: 6px; }
+#s-rigs .rack { display: grid; grid-template-columns: repeat(7, 1fr); } #s-rigs .rack button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0 6px; font: 400 15px/1.3 var(--kai); border: 1px solid transparent; } #s-rigs .rack [aria-checked="true"] { font-weight: 700; border-image: var(--sl-box) 30 / 9px / 0 var(--br, stretch); }
+#s-rigs .urow { margin: 8px 0; gap: 10px; } #s-rigs .urow .field { flex: 1 1 120px; width: auto; } #s-rigs .un { font-family: var(--kai); } #s-rigs .ures { font: 700 16px/1.6 var(--kai); } #s-rigs .ures:empty { display: none; }
+#s-rigs .ans { padding-top: 12px; scroll-margin-top: 8px; } #s-rigs .ans > * + * { margin-top: 10px; } #s-rigs .ans h2 { display: flex; align-items: center; gap: 6px; } #s-rigs .qq { color: var(--ink-2); font-size: 15px; line-height: 1.65; }
+#s-rigs .hop { display: flex; justify-content: space-between; align-items: center; max-width: 720px; margin: 14px auto 10px; padding: 0 var(--pad); } #s-rigs .one .hop { padding: 0; } #s-rigs .hop .txt { display: inline-flex; align-items: center; } #s-rigs .hop .txt:first-child { margin-left: -8px; } #s-rigs .hop .txt:last-child { margin-right: -8px; }
+@media (min-width: 900px) {
+  #s-rigs .bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: 48px; align-items: start; } #s-rigs .lft { position: sticky; top: 12px; padding-top: 20px; }
+  #s-rigs .dirs { columns: 2; column-gap: 56px; } #s-rigs details { break-inside: avoid; margin-bottom: 10px; } #s-rigs .dirs li a { min-height: 40px; padding: 7px 0; } #s-rigs .racks { margin: 14px 0 20px; }
+}
+/* 手机上调原电池：台面钉在顶上，拖滑块时电压表和颜色一直看得见 */
+@media (max-width: 899px) and (min-height: 540px) { #s-rigs .stick .lft { position: sticky; top: 0; z-index: 3; min-height: 0; } #s-rigs .stick .lft::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--pad) * -1); background: var(--paper); } #s-rigs .stick .lft::before { border-bottom: 1px solid var(--rule); } .dark #s-rigs .stick .lft::before { background-image: var(--board); background-size: 420px 640px; } }

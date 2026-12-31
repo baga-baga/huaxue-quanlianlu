@@ -1,0 +1,21 @@
+{
+ "prop-volatility-separation": {
+  "ask": "离子为什么蒸不出来，变成分子就行？",
+  "w": "离子被晶格或水分子以很强的静电作用拉住，进不了气相；共价小分子之间吸引弱，一加热就逸出。它一走，平衡就继续往生成它的方向移。",
+  "by": {
+   "def-vapor-pressure": "衡量物质气化的倾向",
+   "mod-intermolecular-forces": "说明小分子间的吸引较弱",
+   "def-ka": "算出铵离子变成氨的程度",
+   "cor-le-chatelier": "说明移走产物能拉动平衡"
+  }
+ },
+ "meth-volatilization-apps": {
+  "ask": "每种元素的蒸馏条件都不一样，要怎么记？",
+  "w": "先看它能变成哪种共价小分子，再看这种分子怕什么：氯化物怕水解就用浓盐酸，氟化硅和硼酸酯怕水就加浓硫酸，砷和铬要先调好价态。",
+  "by": {
+   "prop-volatility-separation": "给出变成分子并不断移走的原则",
+   "meth-ammonium-nitrogen": "提供蒸氨和吸收滴定的做法",
+   "mod-hydrogen-bond": "解释硼酸为何要先变成酯"
+  }
+ }
+}

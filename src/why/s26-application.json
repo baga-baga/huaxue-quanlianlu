@@ -1,0 +1,15 @@
+{
+ "meth-condition-choice": {
+  "ask": "怎么不直接挑转化率最高的那组条件？",
+  "w": "平衡转化率只管最多能转化多少，不管多久做到；放热反应低温转化率高却太慢，所以靠催化剂在较低温度下提速，再按成本定压力和配比。",
+  "by": {
+   "cor-le-chatelier": "把有利于转化的条件汇总起来",
+   "prop-shift-conc": "说明过量和移走产物为何有利",
+   "prop-shift-pressure": "由气体分子数变化定压力方向",
+   "prop-shift-temp": "由吸热放热定温度方向",
+   "thm-vant-hoff": "说明放热反应升温 $\\Ks$ 变小",
+   "emp-arrhenius": "说明升温为何加快反应",
+   "prop-catalyst": "提高速率而不改变 $\\Ks$"
+  }
+ }
+}

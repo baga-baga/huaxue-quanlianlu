@@ -1,0 +1,135 @@
+{
+ "def-light-regions": {
+  "ask": "一个测颜色的方法，为什么先得讲波长？",
+  "w": "“蓝”“绿”没法代进公式，波长可以。知道波长就知道每个光子的能量 $hc/\\lambda$，也就能判断分子接不接得住它。",
+  "by": {
+   "bor-photon": "由波长算出光子的能量",
+   "emp-complementary-color": "把各段波长和颜色对上号"
+  }
+ },
+ "prop-selective-absorption": {
+  "ask": "明明吸收的是绿光，溶液怎么成了紫红色？",
+  "w": "分子的能级是分立的，只有能量恰好等于能级差的光子才会被收走；白光缺了绿光这一段，剩下的合在一起进了眼睛，就是紫红色。",
+  "by": {
+   "bor-photon": "给出每个光子带的能量",
+   "bor-wavefunction": "说明电子的能级是分立的",
+   "emp-complementary-color": "查出缺掉一段后看到的颜色"
+  }
+ },
+ "def-absorbance": {
+  "ask": "透光率已经够直观了，何必再取一次对数？",
+  "w": "透光率随浓度按指数下降，画出来是弯的；取负对数以后得到的吸光度与浓度成正比，几种物质的贡献还能直接相加。",
+  "by": {
+   "def-light-regions": "规定入射光是单色光"
+  }
+ },
+ "mod-thin-layer": {
+  "ask": "凭什么说每一薄层吸收的比例都一样？",
+  "w": "每个吸光粒子像一块固定大小的小挡板，薄层里挡板遮住的面积占几成，进来的光子就被拦下几成，这和进来多少光子无关。",
+  "by": {
+   "bor-photon": "把光强看成光子的数目",
+   "def-conc": "算出薄层里有多少个粒子"
+  }
+ },
+ "thm-lambert-beer": {
+  "ask": "一层层地吸收，怎么就变成了一个简单的乘法？",
+  "w": "每层留下同样比例的光，走过许多层就是这个比例连乘，光强按指数衰减；取对数把连乘变成相加，$A$ 便与厚度和浓度成正比。",
+  "by": {
+   "mod-thin-layer": "给出每一薄层吸收的比例",
+   "def-absorbance": "把光强之比换成吸光度"
+  },
+  "yr": 1852,
+  "who": "比尔"
+ },
+ "def-molar-absorptivity": {
+  "ask": "为什么要给 $\\varepsilon$ 单独起名，还要画成曲线？",
+  "w": "从 $A$ 里除去厚度和浓度，剩下的 $\\varepsilon$ 只反映这种分子在这个波长下多会拦光；它随波长起伏，画成曲线就能认物质、选波长、比灵敏度。",
+  "by": {
+   "thm-lambert-beer": "定义出比例系数 ε",
+   "prop-selective-absorption": "说明 ε 为什么随波长变"
+  }
+ },
+ "prop-beer-deviation": {
+  "ask": "说好的直线，浓度一大怎么就弯了？",
+  "w": "直线要求光是单色的、粒子互不干扰、溶液清亮，浓度还得是吸光粒子自己的；破了哪一条，比例系数或有效浓度就不再守规矩，线就弯。",
+  "by": {
+   "thm-lambert-beer": "提供作比较的那条直线",
+   "mod-thin-layer": "列出直线成立的几条假定",
+   "def-k-standard": "算出平衡怎样改变吸光粒子的份额"
+  }
+ },
+ "def-spectrophotometer": {
+  "ask": "五个部件少一个行不行？",
+  "w": "公式要单色光，就得有光源和单色器；要固定的厚度，就得有吸收池；要比较两个光强，就得有检测器和显示系统。",
+  "by": {
+   "thm-lambert-beer": "规定要测哪几个量",
+   "prop-beer-deviation": "说明光不单色的后果"
+  }
+ },
+ "meth-color-reaction": {
+  "ask": "离子本来就在溶液里，为什么还要先让它变色？",
+  "w": "许多离子的 $\\varepsilon$ 只有几十，浓度低时读数几乎是零；让它定量地变成 $\\varepsilon$ 上万的有色配合物，同样多的离子就能读出清楚的吸光度。",
+  "by": {
+   "def-molar-absorptivity": "衡量产物够不够灵敏",
+   "def-k-standard": "说明显色剂过量才转化完全",
+   "def-ka": "说明酸度怎样影响显色剂浓度",
+   "thm-lambert-beer": "说明干扰离子的吸收会叠加"
+  }
+ },
+ "meth-measurement-conditions": {
+  "ask": "拿蒸馏水调零不就行了，还挑什么参比？",
+  "w": "各种吸光成分的吸光度会加在一起，参比里装着除待测产物以外的全部吸光成分，用它调零，多出来的那份才正好被扣光。",
+  "by": {
+   "def-molar-absorptivity": "指出峰顶处灵敏度最高",
+   "prop-beer-deviation": "说明峰顶处偏离最小",
+   "thm-lambert-beer": "保证背景吸收可以直接相减"
+  }
+ },
+ "form-photometric-error": {
+  "ask": "同一台仪器读数，为什么中间准、两头不准？",
+  "w": "溶液太稀，$A$ 本身很小，一点误差就占去一大截；溶液太浓，透过的光太少，取对数后误差被放大；两种毛病折中，最好的位置在 $A=0.434$。",
+  "by": {
+   "thm-lambert-beer": "把浓度误差换成吸光度误差",
+   "def-absorbance": "把吸光度和透光率连起来",
+   "prop-propagation-systematic": "给出对数和乘除的误差规则"
+  }
+ },
+ "meth-calibration-curve": {
+  "ask": "手册上查个 $\\varepsilon$ 直接算，不是更省事吗？",
+  "w": "$\\varepsilon$ 会随仪器带宽和显色条件变，查来的未必适合手上这台仪器；用标准溶液在同样条件下量出斜率，这些影响对试液同样存在，就抵消了。",
+  "by": {
+   "thm-lambert-beer": "保证吸光度对浓度是直线",
+   "prop-beer-deviation": "说明为什么不能外推",
+   "form-photometric-error": "定下合适的吸光度范围",
+   "meth-measurement-conditions": "保证扣掉的背景相同"
+  }
+ },
+ "meth-differential": {
+  "ask": "换一份参比，准确度怎么就上去了？",
+  "w": "把本来很暗的标准溶液当作满刻度，标尺被拉长许多倍，试液与它的微小差别就读得清楚；读数误差只落在差值上，摊到总浓度上就很小。",
+  "by": {
+   "form-photometric-error": "算出差值部分的相对误差",
+   "thm-lambert-beer": "把相对吸光度换成浓度差"
+  }
+ },
+ "meth-multicomponent": {
+  "ask": "两种颜色混在一起，不分离怎么分得清各有多少？",
+  "w": "每个波长下的总吸光度都是两份贡献之和，而两种物质在不同波长下的吸光本领不同，测两个波长就得到两个独立的方程，正好解两个未知数。",
+  "by": {
+   "thm-lambert-beer": "保证两份吸光度可以相加",
+   "def-molar-absorptivity": "提供两个波长下不同的系数"
+  }
+ },
+ "meth-phenanthroline-iron": {
+  "ask": "三种试剂都要加，先后有什么讲究？",
+  "w": "只有 $\\ch{Fe^{2+}}$ 的配合物是橙红色，所以先还原；pH 一到 5，$\\ch{Fe^{3+}}$ 就水解，所以缓冲溶液后加；再用试剂空白扣掉杂质铁，读数就只代表试液里的铁。",
+  "by": {
+   "meth-color-reaction": "提出对显色剂、酸度、时间的要求",
+   "meth-measurement-conditions": "定下 510 nm 和试剂空白",
+   "meth-calibration-curve": "把吸光度换成浓度",
+   "def-stability-constant": "算出每个 pH 下有多少铁显色",
+   "def-ka": "说明酸怎样占住邻二氮菲",
+   "thm-ksp-rule": "说明先调 pH 铁会沉淀"
+  }
+ }
+}

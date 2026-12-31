@@ -1,0 +1,382 @@
+@section s83-bonding | line 8 | num 8.3 | title 配合物的化学键：杂化、磁性和颜色 | short 8.3 化学键理论 | toc
+
+@intro
+### 这一节在全图里的位置
+
+第 3 章的 [[def-coordinate-bond]] 和 [[mod-hybridization]] 合起来就是配合物的价键理论，它解释配合物的空间构型，并用磁矩区分内轨型和外轨型。
+
+价键理论说不出颜色，也预言不了内轨还是外轨。晶体场理论把配体当成负电荷，看它们怎样把五个 d 轨道的能量拉开，由此得到分裂能、高低自旋和稳定化能，颜色和磁性一并有了解释。
+
+@chain mod-vb-complex def-inner-outer meth-magnetic-judge mod-crystal-field prop-octahedral-splitting form-cfse thm-high-low-spin prop-complex-color
+
+**本节你会拿到**
+
+<ul>
+<li>配位数、杂化类型和空间构型的对应表。</li>
+<li>由测得的磁矩数出未成对电子，判断内轨型还是外轨型。</li>
+<li>八面体场中 d 轨道为什么分成 $e_g$ 和 $t_{2g}$，分裂能 $\Delta_{\mathrm o}$ 和成对能 $P$ 怎样决定高自旋还是低自旋，晶体场稳定化能怎么算；四面体场的分裂为什么次序相反、数值又小。</li>
+<li>配合物的颜色：吸收的光子能量等于 $\Delta_{\mathrm o}$，看到的是互补色。</li>
+</ul>
+@/intro
+
+## 8.3.1 价键理论 {#s83-vb}
+
+@node mod-vb-complex | mod | core | 配合物的价键理论 | deps: def-coordination-compound def-coordination-number def-coordinate-bond mod-hybridization prop-sp-types
+@note 中心离子用能量相近的空轨道杂化，每个杂化轨道接受一个配位原子的孤对电子，形成 σ 配位键；杂化类型决定空间构型：sp 直线形，sp³ 四面体，dsp² 平面正方形，sp³d² 和 d²sp³ 八面体。
+@motive
+[[def-coordination-compound|配离子]]的[[def-coordination-number|配位数]]相同，形状可以不同：$\ch{[Zn(NH_3)_4]^{2+}}$ 是四面体，$\ch{[Ni(CN)_4]^{2-}}$ 却是平面正方形。[[mod-hybridization|杂化轨道]]在第 3 章解释了分子的形状，同样的思路可以用到中心离子上。
+@stmt
+<ul>
+<li>中心离子提供能量相近的空轨道（$ns$、$np$，以及 $nd$ 或 $(n-1)d$），它们先杂化成一组等同的杂化轨道。</li>
+<li>每个杂化轨道接受一个配位原子的孤对电子，形成一个 σ [[def-coordinate-bond|配位键]]。杂化轨道的数目等于配位数。</li>
+<li>杂化轨道的空间取向决定配离子的构型：</li>
+</ul>
+
+<div class="tbl"><table>
+<tr><th>配位数</th><th>杂化类型</th><th>空间构型</th><th>例子</th></tr>
+<tr><td>2</td><td>sp</td><td>直线形</td><td>$\ch{[Ag(NH_3)_2]^+}$、$\ch{[Ag(CN)_2]^-}$</td></tr>
+<tr><td>3</td><td>sp²</td><td>平面三角形</td><td>$\ch{[HgI_3]^-}$</td></tr>
+<tr><td>4</td><td>sp³</td><td>正四面体</td><td>$\ch{[Zn(NH_3)_4]^{2+}}$、$\ch{[NiCl_4]^{2-}}$</td></tr>
+<tr><td>4</td><td>dsp²</td><td>平面正方形</td><td>$\ch{[Ni(CN)_4]^{2-}}$、$\ch{[PtCl_4]^{2-}}$</td></tr>
+<tr><td>5</td><td>dsp³</td><td>三角双锥</td><td>$\ch{Fe(CO)_5}$</td></tr>
+<tr><td>6</td><td>sp³d²</td><td>正八面体</td><td>$\ch{[FeF_6]^{3-}}$、$\ch{[CoF_6]^{3-}}$</td></tr>
+<tr><td>6</td><td>d²sp³</td><td>正八面体</td><td>$\ch{[Fe(CN)_6]^{3-}}$、$\ch{[Co(NH_3)_6]^{3+}}$</td></tr>
+</table></div>
+
+d 轨道符号写在前面（dsp²、d²sp³）表示用的是 $(n-1)d$ 轨道，写在后面（sp³d²）表示用的是 $nd$ 轨道。
+@basis
+这是鲍林在 20 世纪 30 年代把杂化轨道理论推广到配合物上得到的模型。sp 和 sp³ 的夹角在 [[prop-sp-types]] 里由 s 成分算出过；dsp² 给出平面正方形、d²sp³ 和 sp³d² 给出八面体，是同类轨道组合的数学结果，这里只列结论。
+
+它直观地解释了构型和磁性，局限见 [[meth-magnetic-judge]] 的备注。
+@role
+[[def-inner-outer]] 按用的是哪一层 d 轨道给配合物分类。
+@end
+
+@node def-inner-outer | def | main | 内轨型和外轨型配合物 | deps: mod-vb-complex meth-electron-configuration
+@note 中心离子用外层 nd 轨道杂化（sp³d²）的叫外轨型配合物，d 电子排布与自由离子相同；用内层 (n−1)d 轨道杂化（d²sp³、dsp²）的叫内轨型，往往要把 d 电子挤到一起配对，未成对电子减少。
+@motive
+$\ch{Fe^{3+}}$ 与 $\ch{F^-}$、与 $\ch{CN^-}$ 都形成八面体配离子，按 [[mod-vb-complex]] 可以是 sp³d²，也可以是 d²sp³。两种杂化对 d 电子的安排不同，需要分开命名。
+@stmt
+<ul>
+<li><b>外轨型配合物</b>：中心离子用最外层的 $ns$、$np$、$nd$ 轨道杂化。$(n-1)d$ 上的电子保持自由离子的排布。</li>
+<li><b>内轨型配合物</b>：中心离子用次外层的 $(n-1)d$ 轨道与 $ns$、$np$ 一起杂化。为了空出 $(n-1)d$ 轨道，原有的 d 电子往往要挤进剩下的轨道里配对。</li>
+</ul>
+
+以六配位的 $\ch{Fe^{3+}}$（[[meth-electron-configuration|电子排布]] $[\mathrm{Ar}]3d^5$）和四配位的 $\ch{Ni^{2+}}$（$[\mathrm{Ar}]3d^8$）为例：
+
+<div class="tbl"><table>
+<tr><th>配离子</th><th>五个 3d 轨道</th><th>参加杂化的轨道</th><th>类型</th><th>未成对电子</th></tr>
+<tr><td>$\ch{[FeF_6]^{3-}}$</td><td class="nw">↑　↑　↑　↑　↑</td><td>4s、三个 4p、两个 4d（sp³d²）</td><td>外轨型</td><td>5</td></tr>
+<tr><td>$\ch{[Fe(CN)_6]^{3-}}$</td><td class="nw">↑↓　↑↓　↑　□　□</td><td>两个空出的 3d、4s、三个 4p（d²sp³）</td><td>内轨型</td><td>1</td></tr>
+<tr><td>$\ch{[NiCl_4]^{2-}}$</td><td class="nw">↑↓　↑↓　↑↓　↑　↑</td><td>4s、三个 4p（sp³）</td><td>外轨型，四面体</td><td>2</td></tr>
+<tr><td>$\ch{[Ni(CN)_4]^{2-}}$</td><td class="nw">↑↓　↑↓　↑↓　↑↓　□</td><td>一个空出的 3d、4s、两个 4p（dsp²）</td><td>内轨型，平面正方形</td><td>0</td></tr>
+</table></div>
+
+内轨型要不要配对，取决于 d 电子有几个。d²sp³ 占去两个 $(n-1)d$ 轨道，d 电子只剩三个轨道可住：$d^1$ 到 $d^3$ 的离子（如 $\ch{Cr^{3+}}$）本来就有至少两个空的 $(n-1)d$ 轨道，六配位时不用配对就是内轨型；$d^4$ 以上才必须配对。$d^{10}$ 的离子（$\ch{Zn^{2+}}$、$\ch{Ag^+}$）没有空的 $(n-1)d$ 轨道，只能是外轨型。
+@remark
+用能量较低的 $(n-1)d$ 轨道成键，键一般更牢，同一中心离子的内轨型配合物通常比外轨型的稳定，具体要看实测的[[def-stability-constant|稳定常数]]。配位原子电负性大（F、O）时，孤对电子被它自己抓得紧，对中心离子的 d 电子挤压小，多形成外轨型；配位原子电负性小（$\ch{CN^-}$、CO 中的 C）时，孤对电子容易给出，把 d 电子逼去配对，多形成内轨型；$\ch{NH_3}$、$\ch{Cl^-}$ 两种情况都有。这只是经验，判断要靠下一张卡的磁矩。
+@role
+[[meth-magnetic-judge]] 用磁矩区分两类。
+@end
+
+@node bor-magnetic-moment | bor | main | 磁矩与未成对电子数 | deps: bor-quantum-numbers
+@note 有未成对电子的物质是顺磁性的，会被磁场吸引；磁矩近似为 μ = √(n(n+2)) μB，n 是未成对电子数，μB 是玻尔磁子。电子全部成对的物质是反磁性的。
+@motive
+[[def-inner-outer|内轨型和外轨型]]的差别落在未成对电子的个数上。电子看不见，要有一个能在实验室里测、又能换算成未成对电子数的量。
+@stmt
+电子自旋使每个电子都像一个小磁体。成对的两个电子自旋相反，磁性抵消；未成对的电子使物质具有**顺磁性**，在磁场中被吸引。没有未成对电子的物质是**反磁性**的，在磁场中受到微弱的排斥。
+
+有 $n$ 个未成对电子时，物质的磁矩近似为
+$$\mu=\sqrt{n(n+2)}\ \mu_{\mathrm B},\qquad \mu_{\mathrm B}=9.274\times10^{-24}\unit{J\cdot T^{-1}}.$$
+$\mu_{\mathrm B}$ 叫玻尔磁子。几个值：
+
+<div class="tbl"><table>
+<tr><th>$n$</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>$\mu/\mu_{\mathrm B}$</th><td>0</td><td>1.73</td><td>2.83</td><td>3.87</td><td>4.90</td><td>5.92</td></tr>
+</table></div>
+@basis
+公式是量子力学的结论。$n$ 个自旋平行的未成对电子的总自旋量子数 $S=n/2$（自旋量子数见 [[bor-quantum-numbers]]），自旋磁矩为 $2\sqrt{S(S+1)}\,\mu_{\mathrm B}$，代入 $S=n/2$ 就是上式。
+
+磁矩用磁天平测。公式没有计入电子绕核运动的磁矩，第四周期过渡金属配合物里这部分大多被配体的电场压掉，实测值一般比公式值大零点几个 $\mu_{\mathrm B}$，个别情形（如八面体的高自旋 $\ch{Co^{2+}}$）能大出一个 $\mu_{\mathrm B}$ 左右。相邻两个 $n$ 的公式值也只差一个 $\mu_{\mathrm B}$ 左右，所以由磁矩取 $n$ 时光看“离谁近”不够，还要用一条限制：成对的电子总是偶数个，$n$ 必与 d 电子总数奇偶相同。
+@role
+[[meth-magnetic-judge]] 由它数未成对电子；第 3 章 [[emp-hund]] 的依据里提到的磁性测量也是这个量。
+@end
+
+@node meth-magnetic-judge | meth | main | 用磁矩判断内轨型和外轨型 | deps: bor-magnetic-moment def-inner-outer meth-electron-configuration emp-hund
+@note 写出中心离子的 d 电子数和自由离子的未成对电子数 n₀，由实测磁矩求出配合物的未成对电子数 n（与 d 电子数同奇偶）。六配位的 d⁴～d⁷：n = n₀ 是外轨型，n < n₀ 是内轨型；四配位的 d⁸：n = 2 是 sp³ 四面体，n = 0 是 dsp² 平面正方形。d¹～d³ 和 d⁸～d¹⁰ 的六配位用磁矩分不出来，由 d 电子数直接定。
+@motive
+[[def-inner-outer]] 的两种排布，差别在未成对电子的个数；[[bor-magnetic-moment]] 能从实验数出这个个数。两者一接，就是判断方法。
+@stmt
+<ol>
+<li>按 [[meth-electron-configuration]] 写出中心离子的 d 电子数，按 [[emp-hund]] 数出自由离子的未成对电子数 $n_0$。</li>
+<li>由实测磁矩求 $n$。把 $\mu=\sqrt{n(n+2)}\,\mu_{\mathrm B}$ 反过来解，得 $n=\sqrt{1+(\mu/\mu_{\mathrm B})^2}-1$，再取整数。取整时 $n$ 必须与 d 电子数奇偶相同。</li>
+<li>六配位、$d^4$ 到 $d^7$：$n=n_0$ 说明 d 电子没有被挤压，是外轨型（sp³d²）；$n<n_0$ 说明 d 电子被迫配对，是内轨型（d²sp³）。四配位、$d^8$：$n=2$ 是 sp³ 四面体，$n=0$ 是 dsp² 平面正方形。</li>
+<li>磁矩分不出来的情形由 d 电子数直接定。六配位的 $d^1$ 到 $d^3$ 不必配对就有两个空的 $(n-1)d$ 轨道，是内轨型，$n=n_0$。六配位的 $d^8$、$d^9$、$d^{10}$ 腾不出两个空的 $(n-1)d$ 轨道，是外轨型。</li>
+</ol>
+
+<div class="tbl"><table>
+<tr><th>配离子</th><th>d 电子</th><th>$n_0$</th><th>实测 $\mu/\mu_{\mathrm B}$</th><th>$n$</th><th>结论</th></tr>
+<tr><td>$\ch{[FeF_6]^{3-}}$</td><td>$3d^5$</td><td>5</td><td>5.90</td><td>5</td><td>外轨型，sp³d²，八面体</td></tr>
+<tr><td>$\ch{[Fe(CN)_6]^{3-}}$</td><td>$3d^5$</td><td>5</td><td>约 2.3</td><td>1</td><td>内轨型，d²sp³，八面体</td></tr>
+<tr><td>$\ch{[Fe(CN)_6]^{4-}}$</td><td>$3d^6$</td><td>4</td><td>0</td><td>0</td><td>内轨型，d²sp³，八面体</td></tr>
+<tr><td>$\ch{[Co(NH_3)_6]^{3+}}$</td><td>$3d^6$</td><td>4</td><td>0</td><td>0</td><td>内轨型，d²sp³，八面体</td></tr>
+<tr><td>$\ch{[Ni(CN)_4]^{2-}}$</td><td>$3d^8$</td><td>2</td><td>0</td><td>0</td><td>内轨型，dsp²，平面正方形</td></tr>
+<tr><td>$\ch{[Cr(NH_3)_6]^{3+}}$</td><td>$3d^3$</td><td>3</td><td>约 3.8</td><td>3</td><td>内轨型，d²sp³（原有两个空的 3d 轨道，不必配对）</td></tr>
+</table></div>
+@proof
+:: 外轨型不动 $(n-1)d$ 上的电子，它们照 [[emp-hund]] 分占轨道，未成对电子数与自由离子相同。内轨型的 d²sp³ 占去两个 $(n-1)d$ 轨道，d 电子只剩三个轨道，不配对最多住 3 个（[[def-inner-outer]]）。d 电子有 4 个或更多时必须配对，$n<n_0$；只有 1 到 3 个时不必配对，$n=n_0$，所以这几种离子用磁矩分不出内外轨。$d^7$ 的 7 个电子在三个轨道里放不下，价键理论只好假设多出的 1 个被挤到外层轨道，这样的内轨型很容易失去这个电子。dsp² 占去一个 $(n-1)d$ 轨道，$d^8$ 的 8 个电子正好填满剩下的四个，$n=0$。
+
+:: 未成对电子数可由磁矩数出（[[bor-magnetic-moment]]）。所以比较 $n$ 与 $n_0$ 就能区分两类。 ∎
+@remark
+$\ch{[Fe(CN)_6]^{3-}}$ 实测约 $2.3\,\mu_{\mathrm B}$，代入反解式得 $n\approx1.5$。单看数值，2.3 离 $n=2$ 的 2.83 和离 $n=1$ 的 1.73 差不多远。但 $\ch{Fe^{3+}}$ 有 5 个 d 电子，$n$ 只能是 1、3、5，其中最近的是 1。比 1.73 多出的部分来自电子轨道运动的贡献，这个离子里它没有被完全压掉。
+
+价键理论的局限也在这里：它要等测出磁矩才知道内轨还是外轨；它不讲激发态，说不出颜色；$d^9$ 的 $\ch{[Cu(NH_3)_4]^{2+}}$ 是平面正方形，按 dsp² 就得把一个 3d 电子激发到 4p 上，这个电子应当很容易失去，可是铜(II)的氨配合物很稳定，并不容易被氧化。
+@role
+它的判断结果将与 [[thm-high-low-spin]] 对照：对 $d^4$ 到 $d^7$ 的八面体配合物，外轨型对应高自旋，内轨型对应低自旋。
+@end
+
+## 8.3.2 晶体场理论 {#s83-cft}
+
+@node mod-crystal-field | mod | core | 晶体场理论 | deps: def-coordination-compound bor-coulomb def-electron-cloud
+@note 把中心离子与配体之间的作用看成纯静电作用，配体看成负的点电荷或偶极；配体的电场使五个 d 轨道的能量升高的程度不同，原来简并的 d 轨道分裂成几组。
+@motive
+价键理论只看配体给出的电子对（局限见 [[meth-magnetic-judge]] 的备注）。换个角度：[[def-coordination-compound|配离子]]中心的 d 电子被配体包围，配体带负电或负端朝里，d 电子受它们排斥，而五个 d 轨道伸展方向不同，受到的排斥不会一样。
+@stmt
+<ul>
+<li>中心离子与配体之间只有静电作用。阴离子配体看作负的点电荷，中性配体看作负端指向中心离子的偶极，不考虑共价成键。</li>
+<li>配体形成的电场叫<b>晶体场</b>。它使中心离子 d 电子的能量升高；由于五个 d 轨道的伸展方向不同（[[def-electron-cloud]]），升高的程度不同，原来能量相同的 d 轨道分裂成几组，这叫<b>能级分裂</b>。</li>
+<li>分裂前后 d 轨道的平均能量不变：把同样多的负电荷均匀地铺在一个球壳上（球形场），d 轨道升高到某个能量 $E_{\mathrm s}$；真实配体排布下各组轨道的能量有高有低，按轨道数加权的平均值仍是 $E_{\mathrm s}$。这叫<b>重心不变</b>。</li>
+</ul>
+@basis
+贝特和范弗莱克在 1929 至 1932 年间为解释离子晶体的光谱和磁性提出。静电排斥的大小用 [[bor-coulomb]] 估计：电子云离负电荷越近，排斥能越大。
+
+重心不变来自一个量子力学结论：五个 d 轨道的电子云加在一起是球对称的。所以五个轨道各放一个电子时，总排斥能与把配体电荷铺成球壳时相同，分裂只是把能量在各组之间重新分配。
+
+模型忽略了配位键的共价成分，考虑共价作用的改进版叫配体场理论。
+@role
+[[prop-octahedral-splitting]] 用它算八面体场的分裂。
+@end
+
+@node prop-octahedral-splitting | prop | core | 八面体场中 d 轨道分裂为 e_g 和 t_2g | deps: mod-crystal-field def-electron-cloud bor-coulomb
+@note 六个配体沿 ±x、±y、±z 接近中心离子，dz² 和 dx²−y² 正对配体，能量升高，叫 e_g；dxy、dxz、dyz 指向配体之间，能量降低，叫 t_2g。两组之差为分裂能 Δo，E(e_g) = +0.6Δo，E(t_2g) = −0.4Δo。
+@motive
+最常见的配位数是 6，构型是八面体。先算这种情况下五个 d 轨道怎样分组。
+@stmt
+把六个配体放在坐标轴上，到中心离子的距离相等。五个 d 轨道分成两组：
+
+<ul>
+<li>$d_{z^2}$ 和 $d_{x^2-y^2}$：能量升高，记作 $e_g$（两个轨道）。</li>
+<li>$d_{xy}$、$d_{xz}$、$d_{yz}$：能量降低，记作 $t_{2g}$（三个轨道）。</li>
+</ul>
+
+两组能量之差叫八面体场的**分裂能**，记作 $\Delta_{\mathrm o}$。以球形场中 d 轨道的能量 $E_{\mathrm s}$ 为零点，
+$$E(e_g)=+0.6\,\Delta_{\mathrm o},\qquad E(t_{2g})=-0.4\,\Delta_{\mathrm o}.$$
+有的书令 $\Delta_{\mathrm o}=10\,Dq$，两组能量写作 $+6\,Dq$ 和 $-4\,Dq$。
+@proof
+:: 按 [[def-electron-cloud]]，$d_{x^2-y^2}$ 的四个瓣沿 $x$、$y$ 轴伸展，$d_{z^2}$ 的两个大瓣沿 $z$ 轴，它们正对着坐标轴上的配体；$d_{xy}$、$d_{xz}$、$d_{yz}$ 的瓣夹在两条坐标轴之间，避开了配体。
+
+:: 电子离配体的负电荷越近，静电排斥越大（[[bor-coulomb]]）。所以 $e_g$ 组的能量高于 $t_{2g}$ 组。$t_{2g}$ 的三个轨道可以通过把八面体绕坐标轴转 $90{}^\circ$ 互相变换，能量必然相同；$d_{z^2}$ 与 $d_{x^2-y^2}$ 形状不同，能量也相同，这是八面体对称性的结论，这里不证。
+
+:: 设 $e_g$ 的能量为 $x$、$t_{2g}$ 的为 $y$。由 [[mod-crystal-field]] 的重心不变，$2x+3y=0$；由分裂能的定义，$x-y=\Delta_{\mathrm o}$。解得 $x=0.6\Delta_{\mathrm o}$，$y=-0.4\Delta_{\mathrm o}$。 ∎
+@remark
+$\Delta_{\mathrm o}$ 由配合物的吸收光谱测得（[[prop-complex-color]]），常用波数 $\mathrm{cm^{-1}}$ 作单位，$1\unit{cm^{-1}}$ 相当于每摩尔 $11.96\unit{J}$。它的大小与配体（[[emp-spectrochemical-series]]）和中心离子都有关，一般在 $10000$ 到 $40000\unit{cm^{-1}}$ 之间，即 $120$ 到 $480\unit{kJ\cdot mol^{-1}}$，与化学键的能量同一量级。
+
+四面体场的分裂次序相反、数值也小，见 [[prop-tetrahedral-splitting]]。
+@role
+[[form-cfse]] 用这两个能量给每种电子排布记账。
+@end
+
+@node def-pairing-energy | def | main | 电子成对能 P | deps: emp-hund bor-coulomb
+@note 把第二个电子放进已有一个电子的轨道，比放进另一个空的简并轨道多付出的能量叫成对能 P。它主要由中心离子决定。
+@motive
+[[prop-octahedral-splitting|分裂]]以后，$t_{2g}$ 放了三个电子，第四个电子要么进高处的 $e_g$，多付 $\Delta_{\mathrm o}$；要么挤进 $t_{2g}$ 配对，多付另一笔代价，这笔代价要另起一个名字。
+@stmt
+两个电子占据同一轨道（自旋相反）时的能量，比它们分占两个能量相同的轨道（自旋平行）时高出的部分，叫**电子成对能**，记作 $P$。
+
+几个中心离子的成对能约为：$\ch{Fe^{2+}}$ $17600\unit{cm^{-1}}$，$\ch{Co^{3+}}$ $21000\unit{cm^{-1}}$，$\ch{Mn^{2+}}$ $25500\unit{cm^{-1}}$，$\ch{Fe^{3+}}$ $30000\unit{cm^{-1}}$。
+@remark
+$P$ 有两个来源：同一轨道里两个电子离得近，[[bor-coulomb|静电排斥]]大；[[emp-hund]] 说的自旋平行更有利，配对失去了这份好处。两项主要取决于中心离子，$3d^5$ 的 $\ch{Mn^{2+}}$、$\ch{Fe^{3+}}$ 最大。表中是常见教材里的约数，只用来和 $\Delta_{\mathrm o}$ 比大小。
+@role
+[[form-cfse]] 和 [[thm-high-low-spin]] 用它与 $\Delta_{\mathrm o}$ 比较。
+@end
+
+@node form-cfse | form | main | 晶体场稳定化能 CFSE | deps: prop-octahedral-splitting def-pairing-energy
+@note CFSE = (−0.4 n_t + 0.6 n_e)Δo + (m − m₀)P，n_t、n_e 是 t_2g 和 e_g 上的电子数，m、m₀ 是配合物和自由离子中的电子对数。它是 d 电子在分裂后比在球形场中多降低的能量。
+@motive
+d 电子有了两组能量不同的轨道和一笔配对的代价，每种排布的总能量就可以一项一项加出来。这个账既用来判断高低自旋，也用来比较配合物的稳定性。
+@stmt
+八面体场中，$t_{2g}$ 上有 $n_t$ 个电子、$e_g$ 上有 $n_e$ 个电子时，d 电子的能量比在球形场中降低的部分叫**晶体场稳定化能**：
+$$\mathrm{CFSE}=(-0.4\,n_t+0.6\,n_e)\,\Delta_{\mathrm o}+(m-m_0)\,P,$$
+$m$ 是配合物中 d 电子的对数，$m_0$ 是同一离子在球形场（按洪特规则排）中的对数。CFSE 为负值表示能量降低，越负越稳定。
+
+<div class="tbl"><table>
+<tr><th>d 电子数</th><th>高自旋排布</th><th>CFSE</th><th>低自旋排布</th><th>CFSE</th></tr>
+<tr><td>1、2、3</td><td>$t_{2g}^{1,2,3}$</td><td>$-0.4,-0.8,-1.2\,\Delta_{\mathrm o}$</td><td colspan="2">只有一种排法</td></tr>
+<tr><td>4</td><td>$t_{2g}^3e_g^1$</td><td>$-0.6\,\Delta_{\mathrm o}$</td><td>$t_{2g}^4$</td><td>$-1.6\,\Delta_{\mathrm o}+P$</td></tr>
+<tr><td>5</td><td>$t_{2g}^3e_g^2$</td><td>$0$</td><td>$t_{2g}^5$</td><td>$-2.0\,\Delta_{\mathrm o}+2P$</td></tr>
+<tr><td>6</td><td>$t_{2g}^4e_g^2$</td><td>$-0.4\,\Delta_{\mathrm o}$</td><td>$t_{2g}^6$</td><td>$-2.4\,\Delta_{\mathrm o}+2P$</td></tr>
+<tr><td>7</td><td>$t_{2g}^5e_g^2$</td><td>$-0.8\,\Delta_{\mathrm o}$</td><td>$t_{2g}^6e_g^1$</td><td>$-1.8\,\Delta_{\mathrm o}+P$</td></tr>
+<tr><td>8、9、10</td><td>$t_{2g}^6e_g^{2,3,4}$</td><td>$-1.2,-0.6,0\,\Delta_{\mathrm o}$</td><td colspan="2">只有一种排法</td></tr>
+</table></div>
+@proof
+:: 以球形场中 d 轨道的能量为零点，由 [[prop-octahedral-splitting]]，每个 $t_{2g}$ 电子的能量是 $-0.4\Delta_{\mathrm o}$，每个 $e_g$ 电子是 $+0.6\Delta_{\mathrm o}$，合计 $(-0.4n_t+0.6n_e)\Delta_{\mathrm o}$。
+
+:: 球形场中五个轨道能量相同，电子按洪特规则排，对数为 $m_0$。配合物中每多出一对，多付一份 [[def-pairing-energy|成对能]] $P$，共 $(m-m_0)P$。两项相加即得。
+
+:: 表中数对：例如 $d^6$，自由离子 $\uparrow\downarrow\ \uparrow\ \uparrow\ \uparrow\ \uparrow$ 有一对，$m_0=1$。高自旋 $t_{2g}^4e_g^2$ 也是一对，CFSE $=(-1.6+1.2)\Delta_{\mathrm o}=-0.4\Delta_{\mathrm o}$；低自旋 $t_{2g}^6$ 有三对，CFSE $=-2.4\Delta_{\mathrm o}+2P$。 ∎
+@remark
+$d^0$、高自旋 $d^5$ 和 $d^{10}$ 的 CFSE 为零。$\ch{[Co(NH_3)_6]^{3+}}$（$\Delta_{\mathrm o}\approx23000$，$P\approx21000\unit{cm^{-1}}$）取低自旋时 CFSE $=-2.4\times23000+2\times21000=-13200\unit{cm^{-1}}$（约 $-158\unit{kJ\cdot mol^{-1}}$），取高自旋只有 $-9200\unit{cm^{-1}}$。
+@role
+[[thm-high-low-spin]] 比较两种排布的 CFSE。
+@end
+
+@node thm-high-low-spin | thm | core | 高自旋与低自旋：比较 Δo 和 P | deps: form-cfse def-ground-state
+@note 八面体配合物中，d⁴ 到 d⁷ 的离子有两种排布：Δo < P 时电子先分占 e_g，是高自旋；Δo > P 时先填满 t_2g，是低自旋。其余 d 电子数只有一种排布。
+@motive
+[[form-cfse]] 的表里，$d^4$ 到 $d^7$ 各有两种排布。实际取哪一种，要看哪一种能量低。
+@stmt
+八面体配合物中，
+
+<ul>
+<li>$\Delta_{\mathrm o}<P$：取<b>高自旋</b>排布，未成对电子数与自由离子相同；</li>
+<li>$\Delta_{\mathrm o}>P$：取<b>低自旋</b>排布，未成对电子数比自由离子少。</li>
+</ul>
+
+$d^1$ 到 $d^3$、$d^8$ 到 $d^{10}$ 只有一种排布，无所谓高低自旋。
+
+<div class="tbl"><table>
+<tr><th>配离子</th><th>d 电子</th><th>$\Delta_{\mathrm o}/\mathrm{cm^{-1}}$</th><th>$P/\mathrm{cm^{-1}}$</th><th>结果</th><th>未成对电子</th></tr>
+<tr><td>$\ch{[Fe(H_2O)_6]^{3+}}$</td><td>$d^5$</td><td>约 13700</td><td>约 30000</td><td>高自旋</td><td>5</td></tr>
+<tr><td>$\ch{[Fe(CN)_6]^{3-}}$</td><td>$d^5$</td><td>约 35000</td><td>约 30000</td><td>低自旋</td><td>1</td></tr>
+<tr><td>$\ch{[Fe(H_2O)_6]^{2+}}$</td><td>$d^6$</td><td>约 10400</td><td>约 17600</td><td>高自旋</td><td>4</td></tr>
+<tr><td>$\ch{[Fe(CN)_6]^{4-}}$</td><td>$d^6$</td><td>约 33000</td><td>约 17600</td><td>低自旋</td><td>0</td></tr>
+<tr><td>$\ch{[CoF_6]^{3-}}$</td><td>$d^6$</td><td>约 13000</td><td>约 21000</td><td>高自旋</td><td>4</td></tr>
+<tr><td>$\ch{[Co(NH_3)_6]^{3+}}$</td><td>$d^6$</td><td>约 23000</td><td>约 21000</td><td>低自旋</td><td>0</td></tr>
+</table></div>
+@proof
+:: 体系取能量最低的排布（[[def-ground-state]]）。两种排布的能量差就是 CFSE 之差，由 [[form-cfse]] 的表：
+
+$$\begin{aligned}d^4:&\ (-1.6\Delta_{\mathrm o}+P)-(-0.6\Delta_{\mathrm o})=-(\Delta_{\mathrm o}-P)\\ d^5:&\ (-2.0\Delta_{\mathrm o}+2P)-0=-2(\Delta_{\mathrm o}-P)\\ d^6:&\ (-2.4\Delta_{\mathrm o}+2P)-(-0.4\Delta_{\mathrm o})=-2(\Delta_{\mathrm o}-P)\\ d^7:&\ (-1.8\Delta_{\mathrm o}+P)-(-0.8\Delta_{\mathrm o})=-(\Delta_{\mathrm o}-P)\end{aligned}$$
+
+:: 四种情况的差都是 $(\Delta_{\mathrm o}-P)$ 的负倍数。$\Delta_{\mathrm o}>P$ 时差为负，低自旋能量低；$\Delta_{\mathrm o}<P$ 时差为正，高自旋能量低。 ∎
+@remark
+对 $d^4$ 到 $d^7$，高自旋对应外轨型，低自旋对应内轨型（[[meth-magnetic-judge]]），晶体场理论不等测磁矩就预言了结果。这里用的 $P$ 是自由离子的值，配合物里的成对能要小一些，$\Delta_{\mathrm o}$ 与 $P$ 很接近时这个判据不可靠。第五、六周期的过渡金属 $\Delta_{\mathrm o}$ 大、$P$ 小，八面体配合物几乎都是低自旋。
+@role
+[[emp-spectrochemical-series]] 告诉你哪些配体让 $\Delta_{\mathrm o}$ 大。
+@end
+
+@example 例 1
+$\ch{[Fe(H_2O)_6]^{2+}}$ 和 $\ch{[Fe(CN)_6]^{4-}}$ 的分裂能约为 $10400\unit{cm^{-1}}$ 和 $33000\unit{cm^{-1}}$，$\ch{Fe^{2+}}$ 的成对能约为 $17600\unit{cm^{-1}}$。分别判断它们是高自旋还是低自旋，求未成对电子数、磁矩和晶体场稳定化能（换算成 $\mathrm{kJ\cdot mol^{-1}}$）。
+@solve
+**怎么想到的**　$\ch{Fe^{2+}}$ 是 $3d^6$，落在有两种排布的范围里。先比 $\Delta_{\mathrm o}$ 和 $P$ 定排布，再数电子、查 CFSE 公式。
+
+**解**　$\ch{[Fe(H_2O)_6]^{2+}}$：$\Delta_{\mathrm o}<P$，高自旋 $t_{2g}^4e_g^2$，未成对电子 4 个，$\mu=\sqrt{24}=4.90\,\mu_{\mathrm B}$。
+$$\mathrm{CFSE}=-0.4\times10400=-4160\unit{cm^{-1}}\approx-4160\times11.96\unit{J\cdot mol^{-1}}=-49.8\unit{kJ\cdot mol^{-1}}.$$
+
+$\ch{[Fe(CN)_6]^{4-}}$：$\Delta_{\mathrm o}>P$，低自旋 $t_{2g}^6$，没有未成对电子，$\mu=0$，反磁性。
+$$\mathrm{CFSE}=-2.4\times33000+2\times17600=-44000\unit{cm^{-1}}\approx-526\unit{kJ\cdot mol^{-1}}.$$
+
+**回头看**　两个结论都与磁矩实验一致：$\ch{[Fe(CN)_6]^{4-}}$ 实测反磁性（[[meth-magnetic-judge]] 的表）；铁(II)的高自旋八面体配合物实测磁矩一般在 5.1 到 5.5 $\mu_{\mathrm B}$，$d^6$ 的 $n$ 只能取偶数，是 4。低自旋的 $\ch{[Fe(CN)_6]^{4-}}$ 稳定化能大得多，这是常规方法查不出其中 $\ch{Fe^{2+}}$ 的原因之一。
+@/example
+
+<div class="widget" data-w="c8-cfse" data-title="八面体场里的 d 电子：高自旋还是低自旋" data-caption="选 d 电子数，拖动 Δo/P。左边红色一列是高自旋排布，右边蓝色一列是低自旋排布，能量较低、被采用的那一列加了绿色底框，虚线是球形场中 d 轨道的能量；读数给出两种排布的 CFSE、未成对电子数和磁矩。d 电子数为 1～3、8～10 时只有一种排布，只画一列。d⁴ 到 d⁷ 在 Δo/P = 1 处换边。"></div>
+
+@node emp-spectrochemical-series | emp | main | 光谱化学序列 | deps: prop-octahedral-splitting
+@note 同一中心离子，分裂能随配体按 I⁻ < Br⁻ < Cl⁻ < F⁻ < OH⁻ < C₂O₄²⁻ < H₂O < NH₃ < en < NO₂⁻ < CN⁻ < CO 增大。同一配体，中心离子电荷越高、所在周期越靠下，分裂能越大。
+@motive
+[[thm-high-low-spin]] 把高低自旋归结为 $\Delta_{\mathrm o}$ 与 $P$ 的比较。$P$ 基本由中心离子定，要预言结果，还得知道换一个配体 $\Delta_{\mathrm o}$ 怎么变。
+@stmt
+对同一中心离子，[[prop-octahedral-splitting|分裂能]]随配体按下列顺序增大：
+$$\ch{I^-}<\ch{Br^-}<\ch{Cl^-}<\ch{F^-}<\ch{OH^-}<\ch{C_2O_4^{2-}}<\ch{H_2O}<\ch{NH_3}<\text{en}<\ch{NO_2^-}<\ch{CN^-}<\ch{CO}.$$
+这个顺序叫**光谱化学序列**。排在 $\ch{H_2O}$ 之前的叫弱场配体，多生成高自旋配合物；排在 $\ch{NH_3}$ 之后的叫强场配体，多生成低自旋配合物；水和氨居中，结果视中心离子而定。
+
+对同一配体，中心离子的电荷越高，$\Delta_{\mathrm o}$ 越大，三价离子一般明显大于同种元素的二价离子；同族元素从第四周期到第五、六周期，$\Delta_{\mathrm o}$ 依次增大。
+@basis
+这是从大量配合物的吸收光谱中总结出来的经验顺序，相邻配体的先后各来源略有出入。它不能从纯静电模型推出：按 [[mod-crystal-field]]，带电的 $\ch{F^-}$ 应当比中性的水分子场强，中性的 CO 应当很弱，事实都相反。$\ch{CN^-}$ 和 CO 场强很大，要用共价 π 作用解释，超出了本书的范围。
+@role
+[[prop-complex-color]] 用它解释换配体时颜色的变化。
+@end
+
+@node prop-tetrahedral-splitting | prop | main | 四面体场中 d 轨道分裂为 e 和 t_2 | deps: mod-crystal-field prop-octahedral-splitting def-electron-cloud bor-coulomb def-pairing-energy thm-high-low-spin
+@note 四面体场的分裂次序与八面体场相反：dxy、dxz、dyz（t_2）能量高，dz²、dx²−y²（e）能量低，E(t_2) = +0.4Δt，E(e) = −0.6Δt。Δt 只有同样条件下 Δo 的约 4/9，通常小于成对能，四面体配合物几乎都是高自旋。
+@motive
+配位数为 4 的 $\ch{[Zn(NH_3)_4]^{2+}}$、$\ch{[NiCl_4]^{2-}}$ 是四面体。四个配体不在坐标轴上，[[prop-octahedral-splitting]] 的结果不能照搬，要重新看哪一组 d 轨道离配体近。
+@stmt
+把中心离子放在一个立方体的中心，坐标轴穿过六个面的中心，四个配体放在互不相邻的四个顶点上，它们正好围成正四面体。五个 d 轨道分成两组：
+
+<ul>
+<li>$d_{xy}$、$d_{xz}$、$d_{yz}$：能量升高，记作 $t_2$（三个轨道）。</li>
+<li>$d_{z^2}$ 和 $d_{x^2-y^2}$：能量降低，记作 $e$（两个轨道）。</li>
+</ul>
+
+两组能量之差叫四面体场的分裂能 $\Delta_{\mathrm t}$。以球形场中 d 轨道的能量为零点，
+$$E(t_2)=+0.4\,\Delta_{\mathrm t},\qquad E(e)=-0.6\,\Delta_{\mathrm t}.$$
+中心离子、配体和距离都相同时，$\Delta_{\mathrm t}\approx\frac49\Delta_{\mathrm o}$。它通常小于成对能 $P$，四面体配合物几乎都是高自旋，电子先分占五个轨道再配对。四面体没有对称中心，轨道符号不带下标 $g$。
+@proof
+:: $e$ 组两个轨道的瓣沿坐标轴伸展，指向立方体的面心；$t_2$ 组三个轨道的瓣夹在两条坐标轴之间，指向棱的中点（[[def-electron-cloud]]）。配体在顶点。从中心看，顶点方向与最近的棱中点方向夹 $35.3{}^\circ$（余弦为 $\sqrt{2/3}$），与最近的面心方向夹 $54.7{}^\circ$（余弦为 $1/\sqrt3$）。$t_2$ 的电子离配体更近，排斥更大（[[bor-coulomb]]），能量更高，次序与[[prop-octahedral-splitting|八面体场]]相反。
+
+:: 设 $e$ 的能量为 $x$、$t_2$ 的为 $y$。由 [[mod-crystal-field]] 的重心不变，$2x+3y=0$；由分裂能的定义，$y-x=\Delta_{\mathrm t}$。解得 $y=+0.4\Delta_{\mathrm t}$，$x=-0.6\Delta_{\mathrm t}$。
+
+:: 两组轨道都没有正对配体，配体又只有 4 个，分裂比八面体场小。点电荷模型算出 $\Delta_{\mathrm t}=\frac49\Delta_{\mathrm o}$，这里只引用结果。电子多上一级只付 $\Delta_{\mathrm t}$，配对要付 $P$，比较的办法与 [[thm-high-low-spin]] 相同。那里表中最大的 $\Delta_{\mathrm o}$ 约 $35000\unit{cm^{-1}}$，折成 $\Delta_{\mathrm t}$ 约 $15600\unit{cm^{-1}}$，仍小于各离子的[[def-pairing-energy|成对能]]（$17600$ 到 $30000\unit{cm^{-1}}$），所以取高自旋。 ∎
+@remark
+$\ch{[NiCl_4]^{2-}}$ 是 $d^8$，排布 $e^4t_2^4$，未成对电子 2 个，与价键理论 sp³ 的结果一致，稳定化能为 $(-0.6\times4+0.4\times4)\Delta_{\mathrm t}=-0.8\Delta_{\mathrm t}$。$\ch{[CoCl_4]^{2-}}$ 是 $d^7$，排布 $e^4t_2^3$，未成对电子 3 个，稳定化能为 $-1.2\Delta_{\mathrm t}$。$d^0$、高自旋 $d^5$ 和 $d^{10}$ 在两种场里稳定化能都是零，这些离子取四面体不吃亏，$\ch{Zn^{2+}}$ 的四面体配合物就很常见。
+@role
+它补齐配位数为 4 的情形，与 [[form-cfse]] 合起来可以比较同一离子取八面体还是四面体更有利。
+@end
+
+## 8.3.3 配合物的颜色 {#s83-color}
+
+@node emp-complementary-color | emp | main | 光的颜色与互补色 | deps: bor-photon
+@note 白光是波长约 400～760 nm 的各色光的混合。物质吸收了白光中某一段波长的光，我们看到的是剩下的光的颜色，即被吸收的光的互补色。
+@motive
+配合物的颜色是吸收光造成的。要从“吸收了什么”推到“看到什么”，需要一张光的颜色对照表。
+@stmt
+可见光都不吸收的物质无色或呈白色，全部吸收则呈黑色。只吸收某一段波长时，呈现的是被吸收的光的**互补色**：
+
+<div class="tbl"><table>
+<tr><th>吸收的波长/nm</th><th>400～450</th><th>450～480</th><th>480～490</th><th>490～500</th><th>500～560</th><th>560～580</th><th>580～600</th><th>600～650</th><th>650～760</th></tr>
+<tr><th>吸收的光</th><td>紫</td><td>蓝</td><td>绿蓝</td><td>蓝绿</td><td>绿</td><td>黄绿</td><td>黄</td><td>橙</td><td>红</td></tr>
+<tr><th>看到的颜色</th><td>黄绿</td><td>黄</td><td>橙</td><td>红</td><td>紫红</td><td>紫</td><td>蓝</td><td>绿蓝</td><td>蓝绿</td></tr>
+</table></div>
+@basis
+两种颜色的光按适当强度混合成白光，就互为补色。表来自颜色视觉的实验，各段边界是约定的近似值。波长越短，光子能量越大（[[bor-photon]]）。
+@role
+[[prop-complex-color]] 用它把吸收波长翻译成颜色；第 9 章分光光度法也要用这张表。
+@end
+
+@node prop-complex-color | prop | main | 配合物的颜色来自 d–d 跃迁 | deps: prop-octahedral-splitting bor-photon emp-complementary-color
+@note t_2g 上的电子吸收能量等于 Δo 的光子跃迁到 e_g，吸收波长 λ = hc/Δo；配合物呈被吸收光的互补色。d⁰ 和 d¹⁰ 离子没有这种跃迁，配合物通常无色。
+@motive
+$\ch{[Cu(H_2O)_4]^{2+}}$ 浅蓝，加氨后变成深蓝的 $\ch{[Cu(NH_3)_4]^{2+}}$；$\ch{Zn^{2+}}$ 的配合物却几乎都无色。[[prop-octahedral-splitting]] 在 d 轨道之间拉开的间隙能解释这些现象。
+@stmt
+八面体配合物中，若 $t_{2g}$ 上有电子、$e_g$ 上有空位，一个 $t_{2g}$ 电子可以吸收一个能量等于 $\Delta_{\mathrm o}$ 的光子跃迁到 $e_g$，这叫 **d–d 跃迁**。被吸收的光的波长和波数为
+$$\lambda=\frac{hc}{\Delta_{\mathrm o}}\ (\Delta_{\mathrm o}\ \text{按一个离子计}),\qquad \tilde\nu=\frac1\lambda=\Delta_{\mathrm o}\ (\Delta_{\mathrm o}\ \text{以}\ \mathrm{cm^{-1}}\ \text{为单位}).$$
+$\Delta_{\mathrm o}$ 落在约 $13000$ 到 $25000\unit{cm^{-1}}$ 时，吸收在可见区，配合物呈现被吸收光的互补色。$\Delta_{\mathrm o}$ 越大，吸收的波长越短。
+
+$d^0$（如 $\ch{Sc^{3+}}$、$\ch{Ti^{4+}}$）没有可以跃迁的电子，$d^{10}$（如 $\ch{Zn^{2+}}$、$\ch{Ag^+}$、$\ch{Cu^+}$）的 $e_g$ 没有空位，都不发生 d–d 跃迁，它们的配合物一般无色。
+@proof
+:: 由 [[prop-octahedral-splitting]]，$t_{2g}$ 和 $e_g$ 的能量差为 $\Delta_{\mathrm o}$。电子从 $t_{2g}$ 跳到 $e_g$，吸收的能量必须正好是 $\Delta_{\mathrm o}$，由 [[bor-photon]]，$hc/\lambda=\Delta_{\mathrm o}$。
+
+:: 跃迁需要起点上有电子、终点上有空位，$d^0$ 和 $d^{10}$ 都不满足。
+
+:: 被吸收的光从白光里去掉，剩下的光的颜色由 [[emp-complementary-color]] 给出。 ∎
+@remark
+$\ch{[Ti(H_2O)_6]^{3+}}$ 是 $3d^1$，只有一种跃迁，最适合拿来验算。它的吸收峰在 $\tilde\nu=20300\unit{cm^{-1}}$，即
+$$\lambda=\frac{1}{20300\unit{cm^{-1}}}=4.93\times10^{-5}\unit{cm}=493\unit{nm},$$
+$$\Delta_{\mathrm o}=hc\tilde\nu N_{\mathrm A}=6.626\times10^{-34}\times2.998\times10^{10}\times20300\times6.022\times10^{23}\unit{J\cdot mol^{-1}}=243\unit{kJ\cdot mol^{-1}}.$$
+这个吸收带很宽，覆盖蓝绿到绿的一段，透过的是红光和紫光，溶液呈紫红色，与互补色表一致。
+
+水合铜离子的吸收峰在约 $800\unit{nm}$，已经落在可见区外的近红外，只有吸收带的短波一侧伸进红光和橙光区，所以是浅蓝色。换成场更强的氨（[[emp-spectrochemical-series]]），分裂能增大，吸收峰移到约 $600\unit{nm}$ 的橙光区，整个吸收带进入可见区，颜色变成深蓝。
+
+$\lambda=hc/\Delta_{\mathrm o}$ 只对 $d^1$ 严格成立；d 电子多于一个时，电子之间还有排斥，吸收带不止一条，这里只取最简单的图像。d–d 跃迁的吸收一般较弱。高自旋 $d^5$ 的离子（如 $\ch{[Mn(H_2O)_6]^{2+}}$）跃迁时必须同时翻转一个电子的自旋，吸收更弱，溶液只有极浅的粉红色。$\ch{MnO_4^-}$ 中的锰是 $d^0$，没有 d–d 跃迁，它的深紫色来自电子从氧向锰的转移，是另一种机理，吸收也强得多。
+@role
+第 9 章分光光度法测定金属离子时，常先把它变成有色配合物，原理就在这里。
+@end
+
+@summary
+## 本节小结
+
+价键理论从配体给出的电子对出发：空轨道杂化，杂化类型决定构型，内轨还是外轨要靠磁矩判断。晶体场理论从 d 电子出发：配体的负电荷把正对它们的 $e_g$ 推高、把 $t_{2g}$ 压低，间隙 $\Delta_{\mathrm o}$ 与成对能 $P$ 比大小决定高低自旋，同一个间隙吸收光子，带来颜色。四面体场的分裂次序相反，间隙只有八面体场的约 $4/9$，几乎总是高自旋。对 $d^4$ 到 $d^7$ 的八面体配合物，外轨型对应高自旋，内轨型对应低自旋。
+
+下一节回到平衡：配离子解离多少，怎样被酸、沉淀剂和氧化还原反应拆开。
+@/summary

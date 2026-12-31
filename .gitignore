@@ -1,0 +1,7 @@
+node_modules/
+srcpack/
+backup/
+dev/shots/
+shots/
+__pycache__/
+.DS_Store

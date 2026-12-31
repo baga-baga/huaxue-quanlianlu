@@ -1,0 +1,96 @@
+{
+ "def-partition-coefficient-chrom": {
+  "ask": "分离得好坏，怎么先谈起平衡常数？",
+  "w": "组分在两相间不停进出，浓度很稀时两相浓度之比在一定温度下是常数。用这个比值记下它偏向哪一相，就能预言谁走得慢。",
+  "by": {
+   "def-k-standard": "分配平衡的常数就是 $K$",
+   "def-conc": "给出两相中的 $c_s$ 和 $c_m$",
+   "def-phase": "分清固定相与流动相"
+  }
+ },
+ "def-retention": {
+  "ask": "为什么要把死时间扣掉？",
+  "w": "任何组分都得花 $t_{\\mathrm M}$ 随流动相走完柱子，这段时间人人一样。扣掉它，剩下的才是组分在固定相里停留的时间，才能反映分配的差别。",
+  "by": {
+   "def-partition-coefficient-chrom": "$K=0$ 的组分给出死时间"
+  }
+ },
+ "prop-retention-k": {
+  "ask": "凭什么在固定相里待得多就走得慢？",
+  "w": "分子只有在流动相里才前进，这样的时间只占 $1/(1+k)$，平均速度就降到流动相的 $1/(1+k)$，走完同一根柱子的时间便是 $t_{\\mathrm M}$ 的 $1+k$ 倍。",
+  "by": {
+   "def-retention": "提供死时间和保留时间",
+   "def-partition-coefficient-chrom": "由 $K$ 算出两相的量之比"
+  }
+ },
+ "mod-plate-theory": {
+  "ask": "柱子里没有塔板，这个模型凭什么能用？",
+  "w": "把柱子看成 $n$ 段，每段停留时间互相独立，标准偏差等于平均值；累加后平均值变 $n$ 倍，标准偏差变 $\\sqrt n$ 倍，所以 $\\sigma/t_{\\mathrm R}=1/\\sqrt n$，正态峰形也与实测相符。",
+  "by": {
+   "prop-retention-k": "给出峰中心的位置",
+   "bor-normal-distribution": "许多独立部分之和呈正态",
+   "bor-variance-addition": "各段停留时间的方差相加"
+  },
+  "yr": 1941,
+  "who": "马丁和辛格"
+ },
+ "form-plate-number": {
+  "ask": "5.54 和 16 这两个数是哪来的？",
+  "w": "塔板数等于 $(t_{\\mathrm R}/\\sigma)^2$，而正态峰的半峰宽是 $2.355\\sigma$，峰底宽是 $4\\sigma$，把 $\\sigma$ 换成量得出的峰宽，平方后就多出 $5.54$ 和 $16$。",
+  "by": {
+   "mod-plate-theory": "给出 $n=(t_{\\mathrm R}/\\sigma)^2$",
+   "bor-normal-distribution": "由峰形算出半高和切线宽",
+   "prop-retention-k": "把有效塔板数用 $k$ 表示"
+  }
+ },
+ "form-resolution": {
+  "ask": "只看两个峰顶离多远还不够吗？",
+  "w": "峰顶离得远而峰很胖，照样会重叠；用峰顶距离除以平均峰底宽，就是拿峰宽当尺子量间距，比值到 $1.5$ 时每个峰只有约 $0.1\\%$ 越界。",
+  "by": {
+   "form-plate-number": "由塔板数定出峰底宽",
+   "prop-retention-k": "由分配系数定出峰间距",
+   "bor-normal-distribution": "算出越过中点的面积"
+  }
+ },
+ "mod-van-deemter": {
+  "ask": "流速太慢和太快，峰怎么都会变宽？",
+  "w": "走得慢，分子有更多时间沿柱扩散；走得快，两相间来不及达到平衡。再加上填料间路径长短不一，三种独立的展宽方差相加，就成了三项之和。",
+  "by": {
+   "form-plate-number": "把峰宽换算成塔板高度",
+   "mod-plate-theory": "留下峰宽随流速变化的问题",
+   "bor-variance-addition": "独立的展宽可以逐项相加"
+  },
+  "yr": 1956,
+  "who": "范第姆特"
+ },
+ "form-optimal-velocity": {
+  "ask": "最佳流速为什么恰好让两项相等？",
+  "w": "$B/u$ 与 $Cu$ 的乘积恒等于 $BC$，乘积一定的两个正数在相等时和最小，令 $B/u=Cu$ 就得到 $u=\\sqrt{B/C}$，这时塔板高度最低。",
+  "by": {
+   "mod-van-deemter": "给出塔板高度随流速的式子"
+  }
+ },
+ "def-gas-chromatograph": {
+  "ask": "检测器为什么要备好几种？",
+  "w": "每种检测器只认一种性质：热导看导热能力，几乎什么都测但不灵；氢火焰看含碳有机物生成的离子；电子捕获看俘获电子的本领。待测物不同，就得换。",
+  "by": {
+   "def-partition-coefficient-chrom": "说明柱子靠什么把组分分开",
+   "def-retention": "说明信号画成的色谱图"
+  }
+ },
+ "emp-peak-area-response": {
+  "ask": "峰一样大，质量怎么会不一样？",
+  "w": "信号对时间累加得到峰面积，在线性范围内与质量成正比；可不同物质的导热能力和生成离子的多少不同，比例系数各异，要用实验测定的校正因子折算。",
+  "by": {
+   "def-gas-chromatograph": "决定各物质响应的大小",
+   "form-plate-number": "由半峰宽算出峰面积"
+  }
+ },
+ "meth-chrom-quantitation": {
+  "ask": "进样量说不准，为什么还能算出含量？",
+  "w": "归一化法和内标法都取同一次进样里的峰面积之比，进多进少时各峰同比例变化，在比值里消掉；外标法没有这个比值，所以进样量必须准确。",
+  "by": {
+   "emp-peak-area-response": "把峰面积折算成质量"
+  }
+ }
+}

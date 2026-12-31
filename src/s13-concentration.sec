@@ -1,0 +1,208 @@
+@section s13-concentration | line 1 | num 1.3 | title 浓度：同一杯溶液的四种说法 | short 1.3 溶液的浓度
+
+@intro
+### 这一节在全图里的位置
+
+从这一节起对象换成溶液。讨论溶液的第一件事是说清楚“有多浓”。浓度有好几种表示法，原因是不同的问题关心的东西不一样：量体积取溶液时关心每升里有多少摩尔，温度会变的实验需要一个不受温度影响的量，蒸气压的规律只认粒子的个数之比，试剂瓶的标签写的又是质量之比。
+
+课本这一节有三小节。第一小节讲物质的量和摩尔，已经写在地基站 [[def-amount]] 里；后两小节讲物质的量浓度和质量摩尔浓度。摩尔分数课本没有单列条目，但分压定律和拉乌尔定律都在用；质量分数出现在本章习题里。这里四种表示法各立一张卡，质量浓度附在物质的量浓度那张卡里，最后两张卡讲换算和稀释。换算这一块，课本这一节只写了稀的水溶液里 $c_{\mathrm B}\approx b_{\mathrm B}$，其余几个换算式和稀释公式是这里补的，做第 1 章习题 10 那样先求质量分数、再换成物质的量浓度的题要用。
+
+@chain def-amount def-conc def-molality def-mole-fraction def-mass-fraction form-conc-convert form-dilution
+
+**本节你会拿到**
+
+<ul>
+<li>物质的量浓度 $c$、质量摩尔浓度 $b$、摩尔分数 $x$、质量分数 $w$ 的定义，以及各自的分母是什么。</li>
+<li>每一种表示法是为哪一类问题准备的。</li>
+<li>四种浓度互相换算的统一办法，和“稀的水溶液里 $c$ 与 $b$ 数值相近”这句话的来历。</li>
+<li>哪几种浓度随温度变，以及稀释和配制溶液时怎样算用量。</li>
+</ul>
+@/intro
+
+## 1.3.2 物质的量浓度 {#s13-conc}
+
+@node def-conc | def | main | 物质的量浓度 | deps: def-amount
+@note c = n/V，单位 mol·L⁻¹，V 是溶液的体积而不是溶剂的体积。
+@motive
+溶液里的反应发生在溶质粒子之间。量取溶液时你量的是体积，所以需要一个量告诉你“每升溶液里有多少摩尔溶质”，量出体积就等于数出了粒子。
+@stmt
+溶质 B 的**物质的量浓度**是 B 的[[def-amount|物质的量]]除以溶液的体积：
+$$c_{\mathrm B}=\frac{n_{\mathrm B}}{V},$$
+简称浓度，常用单位 $\unit{mol\cdot L^{-1}}$，也写成 $\unit{mol\cdot dm^{-3}}$。$1\unit{dm^3}$ 就是 $1\unit{L}$，两个单位相等。
+
+配溶液时要称多少溶质，把 $n_{\mathrm B}=m_{\mathrm B}/M_{\mathrm B}$ 代进去就知道：
+$$m_{\mathrm B}=c_{\mathrm B}\,V\,M_{\mathrm B}.$$
+比如配 $250\unit{mL}$ $0.100\unit{mol\cdot L^{-1}}$ 的碳酸钠溶液，要称 $0.100\times0.250\times105.99=2.65\unit{g}$ 无水碳酸钠。
+
+分母仍是溶液体积、分子换成溶质质量，得到**质量浓度**：
+$$\rho_{\mathrm B}=\frac{m_{\mathrm B}}{V}=c_{\mathrm B}M_{\mathrm B},$$
+常用单位 $\unit{g\cdot L^{-1}}$。生理盐水每升含 $9.0\unit{g}$ 氯化钠，合 $c=9.0/58.44=0.154\unit{mol\cdot L^{-1}}$。
+@remark
+分母是溶液的总体积。把 $1\unit{mol}$ 氯化钠溶进 $1\unit{L}$ 水里，得到的溶液体积不等于 $1\unit{L}$，浓度也就不是 $1\unit{mol\cdot L^{-1}}$；正确的配法是把溶质溶解后加水定容到 $1\unit{L}$。
+
+和物质的量一样，浓度也要指明基本单元。$c(\ch{H_2SO_4})=0.1\unit{mol\cdot L^{-1}}$ 的溶液，写成 $c(\tfrac12\ch{H_2SO_4})$ 就是 $0.2\unit{mol\cdot L^{-1}}$。
+
+质量浓度 $\rho_{\mathrm B}$ 和溶液的密度 $\rho$ 符号相近，分子不同：前者是溶质的质量，后者是整份溶液的质量。
+
+$c$ 和 $\rho_{\mathrm B}$ 有一个共同的弱点：液体受热膨胀，同一瓶溶液温度升高后体积变大，数值变小。下一张卡换一种不受温度影响的表示法。
+@role
+[[prop-extent-indep]] 后面的滴定例题用 $n=cV$ 把体积换成物质的量；[[law-equilibrium-constant]] 和 [[def-rate]] 里出现的浓度都是它。本章的 [[law-vant-hoff-osmotic]] 用的也是它。
+@end
+
+## 1.3.3 质量摩尔浓度 {#s13-molality}
+
+@node def-molality | def | main | 质量摩尔浓度 | deps: def-amount
+@note b = 溶质的物质的量 ÷ 溶剂的质量，单位 mol·kg⁻¹。分母是溶剂，靠称量确定，不随温度变。
+@motive
+下一节要测溶液的沸点和凝固点，实验过程中温度一直在变。水从 $20\,{}^\circ\mathrm{C}$ 加热到 $100\,{}^\circ\mathrm{C}$，体积膨胀约 $4\%$，用体积定义的浓度跟着变了 $4\%$。这类实验需要一个完全由称量决定的浓度，质量不随温度变。
+@stmt
+溶质 B 的**质量摩尔浓度**是 B 的[[def-amount|物质的量]]除以溶剂 A 的质量：
+$$b_{\mathrm B}=\frac{n_{\mathrm B}}{m_{\mathrm A}},$$
+单位 $\unit{mol\cdot kg^{-1}}$。
+@remark
+分母是溶剂的质量，不是溶液的质量。把 $0.1\unit{mol}$ 蔗糖溶进 $1\unit{kg}$ 水，$b=0.1\unit{mol\cdot kg^{-1}}$，溶液的总质量是 $1.034\unit{kg}$。
+
+配这种溶液只用天平，不用容量瓶。和 $c$ 一样，用 $b$ 时也要指明基本单元。
+@role
+[[cor-vapor-lowering]] 和 [[form-bp-fp-shift]] 里的浓度都是它。
+@end
+
+## 摩尔分数与质量分数 {#s13-fractions}
+
+@node def-mole-fraction | def | main | 摩尔分数 | deps: def-amount
+@note x(B) = B 的物质的量 ÷ 所有组分的物质的量之和。没有单位，各组分的摩尔分数加起来等于 1。
+@motive
+有些规律只关心某种粒子占全部粒子的几分之几。混合气体里某组分的分压占总压的份额是这样，溶液表面有多大比例是溶剂分子也是这样。这时最合适的量是粒子个数之比。
+@stmt
+混合物中组分 B 的**摩尔分数**是 B 的[[def-amount|物质的量]]占全部组分物质的量之和的份额：
+$$x_{\mathrm B}=\frac{n_{\mathrm B}}{\sum n}.$$
+它是两个物质的量之比，没有单位。所有组分的摩尔分数之和等于 $1$。只有溶剂 A 和溶质 B 两种组分时，
+$$x_{\mathrm A}+x_{\mathrm B}=1 .$$
+@remark
+物质的量正比于粒子个数，所以摩尔分数就是“个数分数”。它不涉及体积，不随温度和压力变化。
+@role
+[[law-dalton]] 的 $p_{\mathrm B}=x_{\mathrm B}\,p$ 用的是它，[[law-raoult]] 里溶剂的蒸气压与 $x_{\mathrm A}$ 成正比。
+@end
+
+@node def-mass-fraction | def | main | 质量分数
+@note w(B) = B 的质量 ÷ 溶液的总质量。没有单位，常写成百分数。
+@motive
+试剂瓶标签上写的“浓硫酸 98%”“浓盐酸 37%”是质量之比。它只需要称量就能确定，不用知道溶质是什么分子，所以商品试剂和分析结果习惯用它。
+@stmt
+溶液中溶质 B 的**质量分数**是 B 的质量占溶液总质量的份额：
+$$w_{\mathrm B}=\frac{m_{\mathrm B}}{m(\text{溶液})}.$$
+它没有单位，可以写成小数，也可以写成百分数。质量不随温度变，所以 $w$ 和 $b$、$x$ 一样与温度无关。
+@remark
+质量分数不含物质的量，单靠它不能直接算反应的计量关系，要先换算成 $c$ 或 $b$。换算成 $c$ 时还需要溶液的密度，换算成 $b$ 时不需要，见下一张卡。
+@role
+[[form-conc-convert]] 的出发点。第 4 章以后报告“试样中某组分的含量”时，用的也是质量分数。
+@end
+
+@box tease 小毒舌
+四种浓度，四个分母。丢分最多的地方是把 $b$ 的分母写成溶液的质量。稀溶液里两者差得少，你侥幸对了；换成浓硫酸，能差出五十倍。
+@/box
+
+## 浓度之间的换算 {#s13-convert}
+
+@node form-conc-convert | form | main | 几种浓度之间的换算 | deps: def-conc def-molality def-mole-fraction def-mass-fraction def-amount
+@note 取定一份溶液，把溶质、溶剂的质量和物质的量都列出来，四种浓度就能互相换算。稀的水溶液里 c 和 b 的数值几乎相等。
+@motive
+标签给的是质量分数和密度，滴定计算要的是 $c$；依数性的公式要 $b$，拉乌尔定律要 $x$。同一杯溶液，得能在这几种说法之间来回换。
+@stmt
+设溶剂为 A、溶质为 B，溶液的密度为 $\rho$。
+
+<ul>
+<li>由质量分数求物质的量浓度：$c_{\mathrm B}=\dfrac{1000\,\rho\,w_{\mathrm B}}{M_{\mathrm B}}$，其中 $\rho$ 以 $\unit{g\cdot mL^{-1}}$、$M_{\mathrm B}$ 以 $\unit{g\cdot mol^{-1}}$ 为单位，$c_{\mathrm B}$ 以 $\unit{mol\cdot L^{-1}}$ 为单位。</li>
+<li>由质量分数求质量摩尔浓度：$b_{\mathrm B}=\dfrac{w_{\mathrm B}}{(1-w_{\mathrm B})\,M_{\mathrm B}}$，$M_{\mathrm B}$ 以 $\unit{kg\cdot mol^{-1}}$ 为单位。</li>
+<li>由质量摩尔浓度求摩尔分数：$x_{\mathrm B}=\dfrac{b_{\mathrm B}M_{\mathrm A}}{1+b_{\mathrm B}M_{\mathrm A}}$，$M_{\mathrm A}$ 以 $\unit{kg\cdot mol^{-1}}$ 为单位。稀溶液中 $x_{\mathrm B}\approx b_{\mathrm B}M_{\mathrm A}$。</li>
+<li>由质量摩尔浓度求物质的量浓度：$c_{\mathrm B}=\dfrac{\rho\,b_{\mathrm B}}{1+b_{\mathrm B}M_{\mathrm B}}$，$\rho$ 以 $\unit{kg\cdot L^{-1}}$、$M_{\mathrm B}$ 以 $\unit{kg\cdot mol^{-1}}$ 为单位。稀的水溶液中 $c_{\mathrm B}$ 与 $b_{\mathrm B}$ 的数值近似相等。</li>
+</ul>
+
+$c$ 按体积算，$w$、$b$、$x$ 按质量算，在两边之间换算都要用到溶液的密度；$w$、$b$、$x$ 三者互换不需要密度。
+@idea
+这些式子不用背。每次都做同一件事：取一份方便的溶液，要么 $1\unit{L}$ 溶液，要么含 $1\unit{kg}$ 溶剂的溶液，把里面溶质和溶剂各有多少克、多少摩尔写出来，再按定义相除。
+@proof
+:: **第一式。**取 $1\unit{L}$ 溶液，质量是 $1000\rho$ 克。由 [[def-mass-fraction]]，其中溶质 $1000\rho\,w_{\mathrm B}$ 克，由 [[def-amount]] 合 $1000\rho\,w_{\mathrm B}/M_{\mathrm B}$ 摩尔。这些溶质在 $1\unit{L}$ 溶液里，按 [[def-conc]] 这个数就是 $c_{\mathrm B}$。
+
+:: **第二式。**取质量为 $m$ 的溶液。溶质 $w_{\mathrm B}m$，合 $w_{\mathrm B}m/M_{\mathrm B}$ 摩尔；溶剂 $(1-w_{\mathrm B})m$。按 [[def-molality]] 相除，$m$ 消掉，就是第二式。
+
+:: **第三式。**取含 $1\unit{kg}$ 溶剂的溶液。溶质的物质的量在数值上等于 $b_{\mathrm B}$，溶剂是 $1/M_{\mathrm A}$ 摩尔。按 [[def-mole-fraction]]，
+$$x_{\mathrm B}=\frac{b_{\mathrm B}}{b_{\mathrm B}+1/M_{\mathrm A}}=\frac{b_{\mathrm B}M_{\mathrm A}}{1+b_{\mathrm B}M_{\mathrm A}}.$$
+水的 $M_{\mathrm A}=0.018\,02\unit{kg\cdot mol^{-1}}$。$b_{\mathrm B}=0.2\unit{mol\cdot kg^{-1}}$ 时 $b_{\mathrm B}M_{\mathrm A}=0.0036$，把分母当成 $1$ 只带来 $0.4\%$ 的误差，所以稀溶液里 $x_{\mathrm B}\approx b_{\mathrm B}M_{\mathrm A}$。
+
+:: **第四式。**仍取含 $1\unit{kg}$ 溶剂的溶液。溶质的质量是 $b_{\mathrm B}M_{\mathrm B}$ 千克，溶液总质量 $1+b_{\mathrm B}M_{\mathrm B}$ 千克，体积 $(1+b_{\mathrm B}M_{\mathrm B})/\rho$ 升。按 [[def-conc]]，
+$$c_{\mathrm B}=\frac{b_{\mathrm B}}{(1+b_{\mathrm B}M_{\mathrm B})/\rho}=\frac{\rho\,b_{\mathrm B}}{1+b_{\mathrm B}M_{\mathrm B}}.$$
+稀的水溶液密度接近 $1\unit{kg\cdot L^{-1}}$，$b_{\mathrm B}M_{\mathrm B}$ 又远小于 $1$，所以 $c_{\mathrm B}$ 和 $b_{\mathrm B}$ 的数值近似相等。∎
+@remark
+“$c\approx b$”有两个前提：溶剂是水，溶液够稀。课本给的界线是 $b<0.1\unit{mol\cdot kg^{-1}}$。$b=0.1\unit{mol\cdot kg^{-1}}$ 时，第四式的分母对氯化钠是 $1.006$，对蔗糖是 $1.034$，溶质的摩尔质量越大，$c$ 和 $b$ 差得越多。换成苯做溶剂就不成立，苯的密度约 $0.88\unit{kg\cdot L^{-1}}$，再稀的溶液 $c$ 也只有 $b$ 的 $0.88$ 倍。
+@role
+[[cor-vapor-lowering]] 用第三式把拉乌尔定律里的摩尔分数换成质量摩尔浓度。[[law-vant-hoff-osmotic]] 的例题用第四式的近似。
+@end
+
+@example 补充例题 1（书外补充）
+市售浓硫酸的质量分数是 $98\%$，密度是 $1.84\unit{g\cdot mL^{-1}}$。求它的物质的量浓度、质量摩尔浓度和硫酸的摩尔分数。$M(\ch{H_2SO_4})=98.08\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　三问对应三种分母。求 $c$ 取 $1\unit{L}$ 溶液，求 $b$ 和 $x$ 取 $100\unit{g}$ 溶液最方便，因为 $98\%$ 直接告诉你里面有 $98\unit{g}$ 硫酸和 $2\unit{g}$ 水。
+
+**解**　$1\unit{L}$ 浓硫酸的质量是 $1840\unit{g}$，其中硫酸 $1840\times0.98=1803\unit{g}$，所以
+$$\begin{aligned}c(\ch{H_2SO_4})&=\frac{1803}{98.08}\unit{mol\cdot L^{-1}}\\[8pt]&=18.4\unit{mol\cdot L^{-1}}.\end{aligned}$$
+
+$100\unit{g}$ 浓硫酸里有硫酸 $98/98.08=0.999\unit{mol}$，有水 $2\unit{g}$，合 $2/18.02=0.111\unit{mol}$。于是
+$$\begin{aligned}b(\ch{H_2SO_4})&=\frac{0.999\unit{mol}}{0.002\unit{kg}}\\[8pt]&=5.0\times10^{2}\unit{mol\cdot kg^{-1}},\\[8pt]x(\ch{H_2SO_4})&=\frac{0.999}{0.999+0.111}=0.90 .\end{aligned}$$
+
+**回头看**　$c$ 是 $18.4$，$b$ 是 $500$，两个数差了二十多倍，“$c\approx b$”在这里完全不成立。原因是浓硫酸里水少得可怜，$1\unit{kg}$ 水要配上 $49\unit{kg}$ 硫酸。按摩尔分数看，每十个分子里有九个是硫酸，这时把水叫作“溶剂”已经很勉强了。
+@/example
+
+## 稀释与配制 {#s13-dilution}
+
+@node form-dilution | form | main | 稀释与配制：c₁V₁ = c₂V₂ | deps: def-conc form-conc-convert
+@note 加溶剂稀释时溶质的物质的量不变，c₁V₁ = c₂V₂。浓试剂只标质量分数和密度时，先用 c = 1000ρw/M 求出它的浓度。
+@motive
+买来的盐酸、硫酸、氨水都是浓的，实验要用的往往是零点几摩尔每升的稀溶液。动手之前要算清楚取多少毫升浓的。
+@stmt
+往溶液里只加溶剂，溶质的物质的量不变。设稀释前浓度为 $c_1$、体积为 $V_1$，稀释后为 $c_2$、$V_2$，则
+$$c_1V_1=c_2V_2 .$$
+两边的体积用同一种单位即可。
+
+几种常用浓试剂的质量分数 $w$、密度和浓度大致如下，各厂各批略有出入，以标签为准。密度 $\rho$ 的单位是 $\unit{g\cdot mL^{-1}}$，$c$ 的单位是 $\unit{mol\cdot L^{-1}}$，氨水按 $\ch{NH_3}$ 计。
+
+<div class="tbl"><table>
+<tr><th>试剂</th><th>$w$</th><th>$\rho$</th><th>$c$</th></tr>
+<tr><td>浓盐酸</td><td>$37\%$</td><td>1.19</td><td>约 12</td></tr>
+<tr><td>浓硝酸</td><td>$68\%$</td><td>1.40</td><td>约 15</td></tr>
+<tr><td>浓硫酸</td><td>$98\%$</td><td>1.84</td><td>约 18</td></tr>
+<tr><td>浓氨水</td><td>$28\%$</td><td>0.90</td><td>约 15</td></tr>
+</table></div>
+@idea
+稀释前后各写一次 $n=cV$，两次的 $n$ 相同。
+@proof
+:: 由 [[def-conc]]，稀释前溶质的物质的量是 $c_1V_1$，稀释后是 $c_2V_2$。加进去的只有溶剂，溶质的物质的量不变，所以 $c_1V_1=c_2V_2$。
+
+:: 浓试剂的 $c_1$ 由 [[form-conc-convert]] 的第一式得到。以浓盐酸为例，$c_1=1000\times1.19\times0.37/36.46=12.1\unit{mol\cdot L^{-1}}$；表里另外三个数同样算出，依次是 $15.1$、$18.4$、$14.8$。∎
+@remark
+$V_2$ 是稀释后溶液的体积，不等于 $V_1$ 加上所加水的体积，液体混合后体积一般不能直接相加。所以操作上是“加水到刻度”，不去量加了多少水。
+
+稀释浓硫酸放出大量的热，要把酸沿器壁慢慢倒进水里并不断搅拌，不能把水往酸里倒。由固体配溶液的用量见 [[def-conc]]。
+@role
+后面各章配制酸、碱和各种试剂溶液，用量都这样算。
+@end
+
+@example 补充例题 2（书外补充）
+用补充例题 1 的浓硫酸配制 $500\unit{mL}$ $1.0\unit{mol\cdot L^{-1}}$ 的稀硫酸，要取多少毫升浓硫酸？
+@solve
+**怎么想到的**　稀释前后硫酸的物质的量相等，浓硫酸的浓度上一题已算出。
+
+**解**　由 [[form-dilution]]，
+$$V_1=\frac{c_2V_2}{c_1}=\frac{1.0\times500}{18.4}\unit{mL}=27\unit{mL}.$$
+把它慢慢倒进约 $400\unit{mL}$ 水里，冷却后加水到 $500\unit{mL}$。
+
+**回头看**　体积两边都用毫升，不必换成升。水的用量不能按 $500-27=473\unit{mL}$ 去量，浓硫酸和水混合后总体积会缩小。
+@/example
+
+@summary
+## 小结
+
+四张定义卡对应四个分母：[[def-conc]] 除以溶液体积，[[def-molality]] 除以溶剂质量，[[def-mole-fraction]] 除以全部组分的物质的量，[[def-mass-fraction]] 除以溶液质量。[[form-conc-convert]] 说明换算只有一招，取定一份溶液把各项列出来；[[form-dilution]] 用溶质的物质的量不变来算稀释。$c$ 和质量浓度的分母是体积，随温度变；$b$、$x$、$w$ 不随温度变。
+
+下一节讲稀溶液的四个性质，蒸气压用 $x$，沸点和凝固点用 $b$，渗透压用 $c$，三种浓度各有各的位置。
+@/summary

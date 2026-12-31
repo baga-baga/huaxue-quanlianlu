@@ -1,0 +1,20 @@
+[
+{"id":"cat345-later-NH42S-MnS","sec":"s112","quote":"把 pH 控制在 9 左右，加热，加 (NH₄)₂S…硫化物全部沉淀完全：MnS 肉色，ZnS 白色，FeS、CoS、NiS 黑色","steps":[["MnSO4",1],["NH4Cl",2],["NH3",1],["NH42S",2]],"expect":[{"step":3,"ppt":"MnS","says":"肉色","pH":[8.5,9.6]}]},
+{"id":"cat345-later-NH42S-ZnS","sec":"s112","quote":"把 pH 控制在 9 左右，加热，加 (NH₄)₂S…硫化物全部沉淀完全：MnS 肉色，ZnS 白色，FeS、CoS、NiS 黑色","steps":[["ZnSO4",1],["NH4Cl",2],["NH3",1],["NH42S",2]],"expect":[{"step":3,"ppt":"ZnS","says":"白色","pH":[8.5,9.6]}]},
+{"id":"cat345-later-NH42S-FeS","sec":"s112","quote":"把 pH 控制在 9 左右，加热，加 (NH₄)₂S…硫化物全部沉淀完全：MnS 肉色，ZnS 白色，FeS、CoS、NiS 黑色","steps":[["FeSO4",1],["NH4Cl",2],["NH3",1],["NH42S",2]],"expect":[{"step":3,"ppt":"FeS","says":"黑色","pH":[8.5,9.6]}]},
+{"id":"cat345-later-NH42S-CoS","sec":"s112","quote":"把 pH 控制在 9 左右，加热，加 (NH₄)₂S…硫化物全部沉淀完全：MnS 肉色，ZnS 白色，FeS、CoS、NiS 黑色","steps":[["CoCl2",1],["NH4Cl",2],["NH3",1],["NH42S",2]],"expect":[{"step":3,"ppt":"CoS","says":"黑色","pH":[8.5,9.6]}]},
+{"id":"cat345-later-NH42S-NiS","sec":"s112","quote":"把 pH 控制在 9 左右，加热，加 (NH₄)₂S…硫化物全部沉淀完全：MnS 肉色，ZnS 白色，FeS、CoS、NiS 黑色","steps":[["NiSO4",1],["NH4Cl",2],["NH3",1],["NH42S",2]],"expect":[{"step":3,"ppt":"NiS","says":"黑色","pH":[8.5,9.6]}]},
+{"id":"cat345-later-NH42S-Al","sec":"s112","quote":"Al³⁺、Cr³⁺ 在水溶液里没有稳定的硫化物，以白色的 Al(OH)₃ 和灰绿色的 Cr(OH)₃ 沉淀","steps":[["AlCl3",1],["NH42S",3]],"expect":[{"step":1,"ppt":"AlOH3","says":"白色"}]},
+{"id":"cat345-later-NH42S-Cr","sec":"s112","quote":"Al³⁺、Cr³⁺ 在水溶液里没有稳定的硫化物，以白色的 Al(OH)₃ 和灰绿色的 Cr(OH)₃ 沉淀","steps":[["CrCl3",1],["NH42S",3]],"expect":[{"step":1,"ppt":"CrOH3","says":"灰绿"}]},
+{"id":"cat345-later-NH42S-Fe3","sec":"s112","quote":"若 Fe³⁺ 直接遇到 (NH₄)₂S，得到的黑色沉淀通常写作 Fe₂S₃","steps":[["NH42S",3],["FeCl3",1]],"expect":[{"step":1,"ppt":"Fe2S3","says":"黑色"}]},
+{"id":"cat345-later-NH42S-Mg","sec":"s112","quote":"Mg²⁺ 靠适量铵盐留在溶液里","steps":[["MgCl2",1],["NH4Cl",4],["NH3",1],["NH42S",2]],"expect":[{"step":3,"noppt":true}]},
+{"id":"cat345-later-TAA-acid","sec":"s112","quote":"它在热的酸性溶液里水解放出 H₂S","steps":[["CuSO4",1],["HCl",1],["H2O",4],["TAA",1],["H2O",0.1,{"temp":80}]],"expect":[{"step":3,"noppt":true},{"step":4,"ppt":"CuS","says":"黑色"}],"note":"冷的时候不该有沉淀，加热才有"},
+{"id":"cat345-later-TAA-ammonia","sec":"s112","quote":"在氨性溶液里水解给出 HS⁻","steps":[["ZnSO4",1],["NH4Cl",4],["NH3",1],["TAA",1,{"temp":80}]],"expect":[{"step":3,"ppt":"ZnS","says":"白色"}]},
+{"id":"cat345-later-Sr-g4","sec":"s112","quote":"白色的 CaCO₃、SrCO₃、BaCO₃ 沉淀完全","steps":[["SrCl2",1],["NH4Cl",4],["NH3",1],["H2O",3],["NH42CO3",1,{"temp":65}]],"expect":[{"step":4,"ppt":"SrCO3","says":"白色","nogas":true}]},
+{"id":"cat345-later-Sr-HAc-K2CrO4","sec":"s112","quote":"沉淀溶于 HAc，在 HAc–NaAc 中加 K₂CrO₄…黄色 BaCrO₄ 沉淀，Sr²⁺、Ca²⁺ 留在溶液里","steps":[["SrCl2",1],["NH42CO3",0.5],["HAc",3],["NaAc",2],["K2CrO4",0.5]],"expect":[{"step":1,"ppt":"SrCO3"},{"step":2,"noppt":true},{"step":4,"noppt":true}]},
+{"id":"cat345-later-Sr-SO4","sec":"s112","quote":"沉淀白色的 BaSO₄、SrSO₄、CaSO₄","steps":[["SrCl2",1],["H2SO4",1]],"expect":[{"step":1,"ppt":"SrSO4","says":"白色","eq":"Sr^{2+} + SO_4^{2-} = SrSO_4"}]},
+{"id":"cat345-later-Zn-HgSCN","sec":"s112","quote":"中性或弱酸性溶液中加 (NH₄)₂[Hg(SCN)₄]…白色结晶沉淀","steps":[["ZnSO4",1],["HgSCN4",1]],"expect":[{"step":1,"ppt":"ZnHgSCN","says":"白色","eq":"Zn^{2+} + [Hg(SCN)_4]^{2-} = Zn[Hg(SCN)_4]"}]},
+{"id":"cat345-later-Al-aluminon","sec":"s112","quote":"缓冲的弱酸性溶液中加铝试剂，微热…红色絮状沉淀","steps":[["AlCl3",0.5],["HAc",0.5],["NaAc",1],["Alr",0.5,{"temp":60}]],"expect":[{"step":3,"says":"红色的?絮状"}],"note":"架上没有 NH₄Ac，用 NaAc 代替"},
+{"id":"cat345-later-Al-aluminon-blank","sec":"s112","quote":"缓冲的弱酸性溶液中加铝试剂，微热…红色絮状沉淀","steps":[["H2O",0.5],["HAc",0.5],["NaAc",1],["Alr",0.5,{"temp":60}]],"expect":[{"step":3,"noppt":true}],"note":"空白：没有 Al³⁺ 不该有沉淀"},
+{"id":"cat345-later-Co-NH4SCN","sec":"s112","quote":"加浓 NH₄SCN 和丙酮（或戊醇）…显蓝色","steps":[["CoCl2",1],["NH4SCN",2],["Ace",2]],"expect":[{"step":2,"colour":"蓝","noppt":true,"eq":"Co^{2+} + 4SCN^- = [Co(SCN)_4]^{2-}"}]}
+]

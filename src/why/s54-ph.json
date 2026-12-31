@@ -1,0 +1,84 @@
+{
+ "bor-electroneutrality": {
+  "ask": "溶液里那么多离子，正负电荷凭什么一定相等？",
+  "w": "配溶液用的物质都不带电，电荷又不会凭空产生或消失；哪怕多出 $10^{-10}\\unit{mol}$ 的正离子，烧杯的电势也要到百万伏，实际见不到。",
+  "by": {
+   "def-analytical-conc": "式中每一项都用平衡浓度"
+  }
+ },
+ "meth-proton-balance": {
+  "ask": "为什么得质子的产物总和等于失质子的产物总和？",
+  "w": "每次酸碱反应都是一个质子从甲转给乙，有一个粒子多一个，就有另一个粒子少一个，所以以起始物质为零点，多出的总数和少掉的总数始终相等。",
+  "by": {
+   "prop-material-balance": "消去零水准和旁观离子的浓度",
+   "bor-electroneutrality": "提供消元用的那条总等式",
+   "def-bronsted": "酸碱反应就是质子转移"
+  }
+ },
+ "form-ph-strong-acid": {
+  "ask": "强酸的 pH 不就是 $-\\lg c$，根号从哪来的？",
+  "w": "$\\ch{H^+}$ 除了酸给的 $c$，还有水给的一份 $K_{\\mathrm w}/[\\ch{H^+}]$，把两份加起来就是一个二次方程；$c$ 不小于 $10^{-6}$ 时水那份不到 1%，才退回 $[\\ch{H^+}]=c$。",
+  "by": {
+   "meth-proton-balance": "写出酸和水两个来源的和",
+   "def-kw": "把 $[\\ch{OH^-}]$ 换成 $[\\ch{H^+}]$ 的函数",
+   "def-ph": "把算出的浓度换成 pH"
+  }
+ },
+ "thm-weak-acid-exact": {
+  "ask": "根号里为什么是 $K_{\\mathrm a}[\\ch{HA}]$ 加上 $K_{\\mathrm w}$？",
+  "w": "$\\ch{H^+}$ 一份来自酸，等于 $K_{\\mathrm a}[\\ch{HA}]/[\\ch{H^+}]$，一份来自水，等于 $K_{\\mathrm w}/[\\ch{H^+}]$；两份相加再乘 $[\\ch{H^+}]$，就是 $[\\ch{H^+}]^2$。",
+  "by": {
+   "meth-proton-balance": "说明氢离子等于两份之和",
+   "def-ka": "算出酸给的那一份",
+   "def-kw": "算出水给的那一份",
+   "form-distribution-fraction": "把 $[\\ch{HA}]$ 换成 $c$ 和 $[\\ch{H^+}]$"
+  }
+ },
+ "form-ph-weak-acid-approx": {
+  "ask": "20 和 500 这两个数是谁定的？",
+  "w": "约定丢掉的量不超过留下的 5%：水那项占 $1/20$ 就得到 20；$c/K_{\\mathrm a}=500$ 时解离度约 4.5%，就得到 500。开方后误差减半，$[\\ch{H^+}]$ 只差约 2.5%。",
+  "by": {
+   "thm-weak-acid-exact": "提供什么都没丢的式子供比较"
+  }
+ },
+ "form-ph-weak-acid": {
+  "ask": "弱酸的 $[\\ch{H^+}]$ 为什么是开方，不和浓度成正比？",
+  "w": "酸每解离一次，同时生成一个 $\\ch{H^+}$ 和一个 $\\ch{A^-}$，两者浓度相等，乘积等于 $K_{\\mathrm a}$ 乘剩下的酸，而剩下的酸约等于 $c$，所以 $[\\ch{H^+}]^2=cK_{\\mathrm a}$。",
+  "by": {
+   "form-ph-weak-acid-approx": "给出丢掉两项的条件和误差",
+   "def-ph": "把浓度换成 pH",
+   "thm-conjugate-pair": "由 $K_{\\mathrm a}$ 求共轭碱的 $K_{\\mathrm b}$"
+  }
+ },
+ "form-ph-polyprotic": {
+  "ask": "明明能给两个质子，为什么只算第一个？",
+  "w": "第二步产物与第一步产物之比是 $K_{\\mathrm a2}/[\\ch{H^+}]$，第一步放出的 $\\ch{H^+}$ 通常比 $K_{\\mathrm a2}$ 大几个数量级，这个比值就小到可以丢掉。",
+  "by": {
+   "meth-proton-balance": "列出两步解离各自的贡献",
+   "prop-stepwise-ka": "用 $K_{\\mathrm a2}$ 表示第二步的产物",
+   "form-ph-weak-acid": "丢掉第二步后直接套用"
+  }
+ },
+ "form-ph-amphoteric": {
+  "ask": "酸式盐溶液的 pH 里，浓度怎么不见了？",
+  "w": "$\\ch{HA^-}$ 给质子和得质子的产物都与 $c$ 成正比，质子条件式要求这两份基本相等，$c$ 在两边约掉，只剩下 $[\\ch{H^+}]^2=K_{\\mathrm a1}K_{\\mathrm a2}$。",
+  "by": {
+   "meth-proton-balance": "让得质子和失质子的产物相等",
+   "prop-stepwise-ka": "把两种产物都用 $[\\ch{HA^-}]$ 表示",
+   "def-kw": "算出水失质子的那一项",
+   "form-distribution-polyprotic": "保证 $[\\ch{HA^-}]$ 约等于 $c$"
+  }
+ },
+ "form-ph-mixed-acid": {
+  "ask": "两种酸混在一起，为什么强的那个说了算？",
+  "w": "总的 $\\ch{H^+}$ 是各种酸贡献之和，强的那份本来就大，它放出的 $\\ch{H^+}$ 又把弱的那种酸的解离压下去，弱的贡献就小到可以忽略。",
+  "by": {
+   "meth-proton-balance": "把各种酸的贡献加在一起",
+   "form-ph-weak-acid": "单一弱酸的最简式，这里加一项",
+   "prop-common-ion-acid": "说明弱酸的解离被压低",
+   "form-distribution-fraction": "算出弱酸解离了多少",
+   "def-ka": "把酸根浓度换成 $K_{\\mathrm a}$ 的式子",
+   "def-kw": "算出水的那一项，再判断可略"
+  }
+ }
+}

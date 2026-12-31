@@ -1,0 +1,55 @@
+{
+ "def-stability-constant": {
+  "ask": "配离子的牢固程度，为什么用一个平衡常数来表示？",
+  "w": "配离子在水中生成和解离同时进行，温度一定时 $[\\mathrm{ML}_n]/([\\mathrm M][\\mathrm L]^n)$ 不随配料多少改变；拿它当尺子，配体数相同时，数值越大，剩下的金属离子越少。",
+  "by": {
+   "def-coordination-compound": "指明内界只微弱地解离",
+   "def-k-standard": "提供平衡常数的写法"
+  }
+ },
+ "form-complex-distribution": {
+  "ask": "各级占多少，怎么只看游离配体，不看金属有多少？",
+  "w": "每一级配离子的浓度都是 $[\\mathrm M]$ 乘上 $\\beta_i[\\mathrm L]^i$，求它占总量的比例时，分子分母里的 $[\\mathrm M]$ 约掉，只剩常数和 $[\\mathrm L]$。",
+  "by": {
+   "def-stability-constant": "把各级浓度写成 $\\beta_i[\\mathrm M][\\mathrm L]^i$",
+   "thm-multi-eq": "把逐级常数乘成累积常数",
+   "prop-material-balance": "把各级相加得到金属总浓度"
+  }
+ },
+ "meth-complex-equilibrium-calc": {
+  "ask": "好几级平衡同时存在，凭什么敢只算最高一级？",
+  "w": "次高级与最高级的浓度比是 $1/(K_n[\\mathrm L])$，游离配体多到使它远小于 1 时，金属几乎全在最高级，其余各级加起来也影响不了结果。",
+  "by": {
+   "def-stability-constant": "由配离子浓度反求游离金属",
+   "form-complex-distribution": "算出次高级占多少，用来检验"
+  }
+ },
+ "prop-complex-acid-effect": {
+  "ask": "加的是酸，配离子怎么会散架？",
+  "w": "配体用来抓金属的孤对电子也能接质子，酸把游离配体变成 $\\mathrm{HL}$，配离子就继续解离来补充，$n$ 个配体各接一个质子，所以常数里 $K_{\\mathrm a}$ 是 $n$ 次方。",
+  "by": {
+   "def-stability-constant": "配离子解离的常数是 $1/\\beta_n$",
+   "thm-multi-eq": "把解离与质子化的常数相乘",
+   "def-ka": "配体接质子的常数是 $1/K_{\\mathrm a}$"
+  }
+ },
+ "prop-complex-precipitation": {
+  "ask": "沉淀和配离子抢同一个金属离子，谁赢由什么定？",
+  "w": "沉淀先放出金属离子，配体再把它收走，两步相加时金属离子消去，常数相乘得 $K_{\\mathrm{sp}}\\beta_n$；它大，配体占上风，它小，沉淀剂占上风。",
+  "by": {
+   "def-stability-constant": "配体收走金属离子的常数",
+   "def-ksp": "沉淀放出金属离子的常数",
+   "thm-multi-eq": "两步相加时常数相乘"
+  }
+ },
+ "prop-complex-redox": {
+  "ask": "银离子配上氨以后，电势为什么会往下掉？",
+  "w": "配离子的还原等于先解离、再由金属离子得电子，多加了解离这一步，总的平衡常数缩小到原来的 $1/\\beta_n$，换成电势就低了 $(0.0592\\unit{V}/z)\\lg\\beta_n$。",
+  "by": {
+   "def-stability-constant": "配离子解离的常数是 $1/\\beta_n$",
+   "thm-multi-eq": "把还原与解离的常数相乘",
+   "form-redox-k": "在平衡常数与电势之间换算",
+   "def-electrode-potential": "规定配离子电对的电势指什么"
+  }
+ }
+}

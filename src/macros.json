@@ -1,0 +1,23 @@
+{
+  "\\d": "\\mathrm{d}",
+  "\\e": "\\mathrm{e}",
+  "\\ch": "\\mathrm{#1}",
+  "\\unit": "\\,\\mathrm{#1}",
+  "\\st": "^{\\ominus}",
+  "\\rH": "\\Delta_{\\mathrm r}H_{\\mathrm m}",
+  "\\rHs": "\\Delta_{\\mathrm r}H_{\\mathrm m}^{\\ominus}",
+  "\\rS": "\\Delta_{\\mathrm r}S_{\\mathrm m}",
+  "\\rSs": "\\Delta_{\\mathrm r}S_{\\mathrm m}^{\\ominus}",
+  "\\rG": "\\Delta_{\\mathrm r}G_{\\mathrm m}",
+  "\\rGs": "\\Delta_{\\mathrm r}G_{\\mathrm m}^{\\ominus}",
+  "\\fHs": "\\Delta_{\\mathrm f}H_{\\mathrm m}^{\\ominus}",
+  "\\fGs": "\\Delta_{\\mathrm f}G_{\\mathrm m}^{\\ominus}",
+  "\\cHs": "\\Delta_{\\mathrm c}H_{\\mathrm m}^{\\ominus}",
+  "\\Sms": "S_{\\mathrm m}^{\\ominus}",
+  "\\Ks": "K^{\\ominus}",
+  "\\ps": "p^{\\ominus}",
+  "\\cs": "c^{\\ominus}",
+  "\\Ea": "E_{\\mathrm a}",
+  "\\nuB": "\\nu_{\\mathrm B}",
+  "\\ph": "\\varphi"
+}

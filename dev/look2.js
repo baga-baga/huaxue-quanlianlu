@@ -1,0 +1,1 @@
+const {open}=require('./lib.js');const [X,view,dark,out,wait]=process.argv.slice(2);(async()=>{const r=await open('file://'+__dirname+'/../design/'+X+'/index.html#'+view,{w:390,h:844,dark:dark==='1',touch:true,dpr:2});await r.p.waitForTimeout(+(wait||1500));await r.p.screenshot({path:out});await r.b.close();})();

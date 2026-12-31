@@ -1,0 +1,334 @@
+@section s64-analysis | line 6 | num 6.4 | title 沉淀滴定法和重量分析法 | short 6.4 沉淀滴定与重量分析 | toc
+
+@intro
+### 这一节在全图里的位置
+
+前三节讲的是沉淀反应的道理，这一节讲它在定量分析里的两种用法。一种是滴定：用硝酸银标准溶液把氯离子恰好沉淀完，由消耗的体积算含量。另一种是称重：把被测组分变成沉淀，洗净、烘干，直接称质量。
+
+滴定这一半的思路和第 5 章的酸碱滴定完全平行：先算滴定曲线，找到突跃，再让指示剂在突跃范围内变色。新的内容只有一点：指示终点靠的是第二种沉淀、有色配离子或沉淀表面的吸附。
+
+@chain def-argentometry form-precip-titration-curve meth-mohr meth-volhard def-gravimetry form-gravimetric-factor meth-precipitation-conditions
+
+**本节你会拿到**
+
+<ul>
+<li>沉淀滴定曲线的算法，突跃大小由什么决定。</li>
+<li>莫尔法、佛尔哈德法、法扬司法各自怎样指示终点，为什么各有各的酸度条件。</li>
+<li>重量分析对沉淀的要求、换算因数、沉淀沾污的来源、得到好沉淀的条件。</li>
+</ul>
+@/intro
+
+## 6.4.1 沉淀滴定法和滴定曲线 {#s64-curve}
+
+@node def-argentometry | def | main | 沉淀滴定法与银量法 | deps: def-titration thm-ksp-rule
+@note 以沉淀反应为基础的滴定分析法叫沉淀滴定法。实用的主要是生成难溶银盐的反应，叫银量法，按指示剂分为莫尔法、佛尔哈德法、法扬司法。
+@motive
+沉淀反应很多，能用于[[def-titration|滴定]]的很少。许多沉淀生成得慢，容易过饱和，组成不固定，或者找不到合适的指示剂。
+@stmt
+以沉淀反应为基础的滴定分析法叫**沉淀滴定法**。用于滴定的沉淀反应要满足：沉淀的溶解度小、组成恒定；反应迅速，按确定的计量关系进行；有合适的方法指示终点。
+
+符合这些要求、应用最广的是生成难溶银盐的反应
+$$\ch{Ag^+ + X^-}=\ch{AgX\downarrow}\qquad(\mathrm X=\ch{Cl},\ \ch{Br},\ \ch{I},\ \ch{SCN}),$$
+以这类反应为基础的方法叫**银量法**。按指示终点的方式，银量法分为莫尔法、佛尔哈德法和法扬司法。
+@role
+滴定过程中每一刻溶液里都有沉淀，$[\ch{Ag^+}]$ 和 $[\ch{X^-}]$ 始终受 [[thm-ksp-rule]] 约束。[[form-precip-titration-curve]] 由此算出滴定曲线。
+@end
+
+@node form-precip-titration-curve | form | core | 沉淀滴定曲线和突跃 | deps: def-argentometry def-ksp def-titration-jump form-titration-stoich prop-common-ion
+@note 用 AgNO₃ 滴定 Cl⁻：计量点前 [Ag⁺] = Ksp/[Cl⁻]余，计量点 pAg = ½pKsp，计量点后 [Ag⁺] 等于过量的浓度。突跃随浓度增大、随 Ksp 减小而增大。
+@motive
+酸碱滴定看 pH 随滴定剂体积的变化，[[def-argentometry|银量法]]看的是 $\mathrm{pAg}=-\lg[\ch{Ag^+}]$。同样要知道[[def-titration-jump|突跃]]在哪里、有多大，才谈得上选指示剂。
+@stmt
+用浓度为 $c$ 的硝酸银溶液滴定体积 $V_0$、浓度 $c_0$ 的氯化钠溶液，加入的体积为 $V$。令
+$$D=\frac{c_0V_0-cV}{V_0+V},$$
+它是按计量关系算出的、还没被滴定的 $\ch{Cl^-}$ 浓度，计量点后为负。则在整个滴定过程中
+$$[\ch{Cl^-}]-[\ch{Ag^+}]=D,\qquad [\ch{Ag^+}][\ch{Cl^-}]=K_{\mathrm{sp}},\qquad [\ch{Ag^+}]=\frac{-D+\sqrt{D^2+4K_{\mathrm{sp}}}}{2}.$$
+三个阶段各有简化式：
+
+<div class="tbl"><table>
+<tr><th>阶段</th><th>条件</th><th>简化式</th></tr>
+<tr><td>计量点前</td><td>$D\gg\sqrt{K_{\mathrm{sp}}}$</td><td>$[\ch{Cl^-}]\approx D$，$[\ch{Ag^+}]=K_{\mathrm{sp}}/D$</td></tr>
+<tr><td>计量点</td><td>$D=0$</td><td>$[\ch{Ag^+}]=[\ch{Cl^-}]=\sqrt{K_{\mathrm{sp}}}$，$\mathrm{pAg}=\frac12\mathrm pK_{\mathrm{sp}}$</td></tr>
+<tr><td>计量点后</td><td>$-D\gg\sqrt{K_{\mathrm{sp}}}$</td><td>$[\ch{Ag^+}]\approx-D$</td></tr>
+</table></div>
+@proof
+:: 沉淀反应 $\ch{Ag^+ + Cl^-}=\ch{AgCl\downarrow}$ 按 1∶1 进行（[[form-titration-stoich]]），每沉淀一个 $\ch{Ag^+}$ 就带走一个 $\ch{Cl^-}$。所以留在溶液里的两种离子浓度之差，等于加入的两种离子总浓度之差：$[\ch{Cl^-}]-[\ch{Ag^+}]=D$。
+
+:: 溶液里有氯化银固体（第一滴硝酸银下去就有了），$[\ch{Ag^+}][\ch{Cl^-}]=K_{\mathrm{sp}}$（[[def-ksp]]）。把 $[\ch{Cl^-}]=[\ch{Ag^+}]+D$ 代入，得 $[\ch{Ag^+}]^2+D[\ch{Ag^+}]-K_{\mathrm{sp}}=0$，取正根。
+
+:: 计量点前，剩余的 $\ch{Cl^-}$ 是氯化银的共同离子，氯化银自己溶下来的那一点可以忽略（[[prop-common-ion]]），$[\ch{Cl^-}]\approx D$。计量点后，过量的 $\ch{Ag^+}$ 是共同离子，$[\ch{Ag^+}]\approx-D$。计量点时 $D=0$，两种离子都只来自氯化银的溶解。 ∎
+@remark
+用 $0.1000\unit{mol\cdot L^{-1}}$ 硝酸银滴定 $20.00\unit{mL}$ $0.1000\unit{mol\cdot L^{-1}}$ 氯化钠，$\mathrm pK_{\mathrm{sp}}=9.75$：
+
+<div class="tbl"><table>
+<tr><th>$V/\mathrm{mL}$</th><th>10.00</th><th>18.00</th><th>19.80</th><th>19.98</th><th>20.00</th><th>20.02</th><th>20.20</th><th>22.00</th></tr>
+<tr><td>pAg</td><td>8.27</td><td>7.47</td><td>6.45</td><td>5.48</td><td>4.88</td><td>4.27</td><td>3.30</td><td>2.32</td></tr>
+</table></div>
+
+计量点前后各 0.1%（19.98 到 20.02 mL）之间，pAg 从 5.48 降到 4.27，这 1.2 个单位就是突跃。这两点已经很靠近计量点，简化式给出的是 5.45 和 4.30，稍有偏差，表里用的是精确式。
+
+突跃的大小取决于两个因素。**浓度**：两种溶液都是 $1\unit{mol\cdot L^{-1}}$ 时突跃为 3.15 个单位，都是 $0.01\unit{mol\cdot L^{-1}}$ 时只剩 0.16 个单位，已经没法准确滴定。**溶度积**：同为 $0.1\unit{mol\cdot L^{-1}}$，滴定 $\ch{Br^-}$ 的突跃是 3.7 个单位，滴定 $\ch{I^-}$ 是 7.5 个单位。沉淀越难溶，反应越完全，突跃越大，这和酸碱滴定里酸越强突跃越大是同一个道理。
+
+两种溶液的浓度都是 $c_0$、简化式还能用时，突跃的两端是 $\mathrm pK_{\mathrm{sp}}-3.30+\lg c_0$ 和 $3.30-\lg c_0$，大小为 $\mathrm pK_{\mathrm{sp}}-6.60+2\lg c_0$。浓度每增大到 10 倍，突跃加 2 个单位；$K_{\mathrm{sp}}$ 每减小到十分之一，突跃加 1 个单位。这个式子算出的值在 1 上下或更小时，简化式已经不准，要回到精确式。改看 $\mathrm{pCl}$ 也一样：$\mathrm{pAg}+\mathrm{pCl}=\mathrm pK_{\mathrm{sp}}$，曲线上下翻转，突跃的大小不变。
+@role
+[[meth-mohr]] 要让指示剂在 5.48 到 4.27 之间变色。
+@end
+
+<div class="widget" data-w="c6-titration-curve" data-title="沉淀滴定曲线：AgNO₃ 滴定 20.00 mL 卤离子溶液" data-caption="横轴是加入硝酸银溶液的体积，滴定剂和被滴定溶液浓度相同。阴影是计量点前后 0.1% 之间的突跃。换卤离子、换浓度，看突跃怎样伸缩。橙色虚线是莫尔法中铬酸银开始出现的位置。"></div>
+
+## 6.4.2 指示终点的三种方法 {#s64-methods}
+
+@node meth-mohr | meth | core | 莫尔法：铬酸钾作指示剂 | deps: meth-fractional-precipitation form-precip-titration-curve thm-precipitate-conversion form-acid-effect-solubility
+@note 在 pH 6.5～10.5 的溶液中以 K₂CrO₄ 为指示剂，用 AgNO₃ 直接滴定 Cl⁻ 或 Br⁻，砖红色 Ag₂CrO₄ 出现即为终点。指示剂浓度约 5×10⁻³ mol·L⁻¹。
+@motive
+例 10 算过：$\ch{Cl^-}$ 和 $\ch{CrO_4^{2-}}$ 共存时，氯化银先沉淀，砖红色的铬酸银要等氯离子差不多沉淀完才出现。让它恰好在计量点附近出现，它就成了指示剂。
+@stmt
+**做法**　在中性或弱碱性溶液中加入铬酸钾，用硝酸银标准溶液滴定 $\ch{Cl^-}$（或 $\ch{Br^-}$），到出现砖红色沉淀且摇动后不消失为终点。
+
+**条件**
+
+<ul>
+<li>指示剂用量：终点时 $[\ch{CrO_4^{2-}}]$ 约为 $5\times10^{-3}\unit{mol\cdot L^{-1}}$。</li>
+<li>酸度：pH 在 6.5 到 10.5 之间；有铵盐存在时上限降到 7.2。</li>
+<li>滴定时要剧烈摇动。</li>
+</ul>
+@proof
+:: **指示剂用量。** 按 [[meth-fractional-precipitation]]，铬酸银在 $[\ch{Ag^+}]=\sqrt{K_{\mathrm{sp}}(\ch{Ag_2CrO_4})/[\ch{CrO_4^{2-}}]}$ 时开始出现。计量点的 $[\ch{Ag^+}]=\sqrt{K_{\mathrm{sp}}(\ch{AgCl})}=1.33\times10^{-5}$（[[form-precip-titration-curve]]）。要它恰好在计量点出现，需要
+$$[\ch{CrO_4^{2-}}]=\frac{1.12\times10^{-12}}{1.77\times10^{-10}}=6.3\times10^{-3}\unit{mol\cdot L^{-1}}.$$
+铬酸根本身是黄色的，太浓了会妨碍观察砖红色，实际用得稍低，约 $5\times10^{-3}$。此时铬酸银在 $[\ch{Ag^+}]=\sqrt{1.12\times10^{-12}/(5\times10^{-3})}=1.5\times10^{-5}$ 即 $\mathrm{pAg}=4.82$ 时出现，落在突跃 5.48 到 4.27 之内。
+
+:: **酸度下限。** $\ch{CrO_4^{2-}}$ 是弱酸根，$\ch{HCrO_4^-}$ 的 $K_{\mathrm a}=3.2\times10^{-7}$。pH 低于 6.5 时有一半以上的铬酸根结合了质子，$[\ch{CrO_4^{2-}}]$ 下降（酸性再强还会转化成 $\ch{Cr_2O_7^{2-}}$），铬酸银推迟出现甚至不出现。这是 [[form-acid-effect-solubility]] 说的酸效应。
+
+:: **酸度上限。** pH 高于 10.5 时 $\ch{Ag^+}$ 生成棕黑色的 $\ch{Ag_2O}$ 沉淀。有铵盐时，pH 一高就产生 $\ch{NH_3}$，它与 $\ch{Ag^+}$ 生成配离子，使两种沉淀的溶解度都增大。
+
+:: **摇动。** 滴落处 $\ch{Ag^+}$ 局部过浓，会提前生成铬酸银。摇动后它转化为氯化银，$\ch{Ag_2CrO_4 + 2Cl^-}\rightleftharpoons\ch{2AgCl + CrO_4^{2-}}$ 的 $\Ks=3.6\times10^{7}$（[[thm-precipitate-conversion]]）。摇动还能把氯化银表面吸附的 $\ch{Cl^-}$ 释放出来，避免终点提前。 ∎
+@remark
+**终点误差有多大。** 指示剂浓度为 $5\times10^{-3}$ 时，终点的 $[\ch{Ag^+}]=1.50\times10^{-5}$，$[\ch{Cl^-}]=K_{\mathrm{sp}}/[\ch{Ag^+}]=1.18\times10^{-5}$，硝酸银过量 $3.1\times10^{-6}\unit{mol\cdot L^{-1}}$。$0.1\unit{mol\cdot L^{-1}}$ 的滴定到终点时氯化物的总浓度是 $0.050$，相对误差只有 $+0.006\%$。实际的误差比这大：要生成肉眼看得见的铬酸银，还得多滴一点硝酸银，这部分过量带来的误差在万分之几。溶液稀十倍，误差就大十倍，所以滴定稀溶液要做指示剂空白校正。
+
+**适用范围。** 莫尔法适合直接滴定 $\ch{Cl^-}$ 和 $\ch{Br^-}$。碘化银和硫氰酸银强烈吸附 $\ch{I^-}$、$\ch{SCN^-}$，摇动也放不出来，终点提前而且不清楚，不能用。它也不能倒过来用氯化钠滴定 $\ch{Ag^+}$：指示剂一加进去就先生成铬酸银，滴定时它转化为氯化银很慢。测 $\ch{Ag^+}$ 要返滴定，先加准确过量的氯化钠，再用硝酸银滴回来。
+
+干扰有三类：与 $\ch{Ag^+}$ 生成沉淀的阴离子，如 $\ch{PO_4^{3-}}$、$\ch{S^{2-}}$、$\ch{CO_3^{2-}}$、$\ch{C_2O_4^{2-}}$；与 $\ch{CrO_4^{2-}}$ 生成沉淀的 $\ch{Ba^{2+}}$、$\ch{Pb^{2+}}$；在中性溶液里水解的 $\ch{Fe^{3+}}$、$\ch{Al^{3+}}$ 和妨碍看颜色的有色离子。
+@role
+它是分步沉淀在滴定分析里最直接的应用。酸性溶液里它用不了，那里要换 [[meth-volhard]]。
+@end
+
+@node meth-volhard | meth | main | 佛尔哈德法：铁铵矾作指示剂 | deps: def-argentometry def-titration-modes thm-precipitate-conversion form-hydroxide-ph
+@note 在硝酸酸性溶液中以铁铵矾为指示剂，用 NH₄SCN 标准溶液滴定 Ag⁺，稍过量的 SCN⁻ 与 Fe³⁺ 生成红色配离子指示终点。测卤离子用返滴定。
+@motive
+许多试样本身是酸性的，或者含有在中性溶液里会与 $\ch{Ag^+}$ 沉淀的磷酸根、碳酸根，莫尔法用不上。需要一种能在酸性溶液里指示终点的[[def-argentometry|银量法]]。
+@stmt
+**直接滴定法测 $\ch{Ag^+}$**　在硝酸酸性溶液中，以铁铵矾 $\ch{NH_4Fe(SO_4)_2}$ 为指示剂，用硫氰酸铵标准溶液滴定：
+$$\ch{Ag^+ + SCN^-}=\ch{AgSCN\downarrow}(\text{白色}),\qquad \ch{Fe^{3+} + SCN^-}=\ch{[FeSCN]^{2+}}(\text{红色}).$$
+$\ch{Ag^+}$ 沉淀完全后，稍过量的 $\ch{SCN^-}$ 使溶液呈浅红色，即为终点。终点时 $\ch{Fe^{3+}}$ 的浓度通常约 $0.015\unit{mol\cdot L^{-1}}$。硫氰酸银强烈吸附 $\ch{Ag^+}$，滴定中要用力摇动，否则红色出现得过早。
+
+**返滴定法测卤离子**　先加入准确过量的硝酸银标准溶液，把卤离子沉淀完，再用硫氰酸铵标准溶液滴定剩余的 $\ch{Ag^+}$（返滴定见 [[def-titration-modes]]）：
+$$n(\ch{X^-})=c(\ch{AgNO_3})V(\ch{AgNO_3})-c(\ch{NH_4SCN})V(\ch{NH_4SCN}).$$
+
+测 $\ch{Cl^-}$ 时要防止氯化银转化，办法有三个：返滴定前把氯化银滤去（先煮沸使它凝聚，洗涤液并入滤液）；加入硝基苯一类有机溶剂，摇动后把氯化银包裹起来；提高终点时 $\ch{Fe^{3+}}$ 的浓度。测 $\ch{Br^-}$、$\ch{I^-}$ 不需要这些措施。
+@proof
+:: **为什么要强酸性。** 按 [[form-hydroxide-ph]]，$0.01\unit{mol\cdot L^{-1}}$ 的 $\ch{Fe^{3+}}$ 在 pH 1.8 左右就开始生成氢氧化铁，指示剂会失效，所以酸度要保持在 $0.1\sim1\unit{mol\cdot L^{-1}}$。酸性带来的好处是磷酸根、碳酸根、铬酸根这些弱酸根都不与 $\ch{Ag^+}$ 沉淀，干扰少。
+
+:: **为什么氯化银要保护。** 返滴定到终点时溶液里有稍过量的 $\ch{SCN^-}$。按 [[thm-precipitate-conversion]]，$\ch{AgCl(s) + SCN^-}\rightleftharpoons\ch{AgSCN(s) + Cl^-}$ 的 $\Ks=172$，大于 1，氯化银会转化成硫氰酸银，把 $\ch{SCN^-}$ 消耗掉，红色褪去，只好继续滴。多耗的硫氰酸铵被算作剩余的 $\ch{Ag^+}$，氯的测定结果偏低。
+
+:: 三个办法是两条思路。滤去和包裹，是不让氯化银接触 $\ch{SCN^-}$。转化要到 $[\ch{Cl^-}]/[\ch{SCN^-}]=172$ 才停，提高 $\ch{Fe^{3+}}$ 的浓度（到 $0.2\unit{mol\cdot L^{-1}}$ 左右），红色在 $[\ch{SCN^-}]$ 更低时就显出来，被转化掉的氯化银随之减少。
+
+:: 同样算法，溴化银、碘化银转化为硫氰酸银的 $\Ks$ 是 $0.52$ 和 $8.3\times10^{-5}$，小于 1，终点时那一点过量的 $\ch{SCN^-}$ 不足以推动转化，不必保护。 ∎
+@remark
+@example 例 13
+称取含氯试样 $0.2500\unit{g}$，溶解后加入 $0.1000\unit{mol\cdot L^{-1}}$ 硝酸银标准溶液 $30.00\unit{mL}$，过量的硝酸银用 $0.1050\unit{mol\cdot L^{-1}}$ 硫氰酸铵标准溶液返滴定，用去 $8.25\unit{mL}$。求试样中氯的质量分数。$M(\ch{Cl})=35.45\unit{g\cdot mol^{-1}}$。
+@solve
+**解**
+$$n(\ch{Cl^-})=0.1000\times30.00\times10^{-3}-0.1050\times8.25\times10^{-3}=2.134\times10^{-3}\unit{mol},$$
+$$w(\ch{Cl})=\frac{2.134\times10^{-3}\times35.45}{0.2500}=30.26\%.$$
+@/example
+
+测 $\ch{I^-}$ 时，指示剂要在加入过量硝酸银之后再加，否则 $\ch{Fe^{3+}}$ 会把 $\ch{I^-}$ 氧化成 $\ch{I_2}$。强氧化剂、氮的低价氧化物、铜盐和汞盐都与 $\ch{SCN^-}$ 作用，要预先除去。
+@role
+银量法里唯一能在强酸性溶液中进行的方法。
+@end
+
+@node emp-precipitate-adsorption | emp | local | 沉淀表面的吸附规律 | deps: def-colloid
+@note 沉淀表面优先吸附溶液里过量的构晶离子而带电，再吸引带相反电荷的离子。
+@motive
+氯化银这样的沉淀颗粒很细，表面积很大。表面上的离子只有一侧被晶格里的邻居拉住，另一侧还有余力去抓溶液里的离子。抓谁是有规律的，这条规律同时解释了吸附指示剂和沉淀的沾污。
+@stmt
+沉淀表面优先吸附溶液中过量的**构晶离子**，即构成沉淀晶格的离子。吸附以后颗粒带电，再把溶液里带相反电荷的离子吸引到周围。
+@basis
+这是实验事实。用硝酸银滴定氯离子：计量点前 $\ch{Cl^-}$ 过量，氯化银颗粒吸附 $\ch{Cl^-}$ 带负电；计量点后 $\ch{Ag^+}$ 过量，颗粒吸附 $\ch{Ag^+}$ 带正电。第 1 章讲的[[def-colloid|胶粒]]带电也是这样来的。构晶离子能补进晶格，所以最容易被吸附。
+@role
+[[meth-fajans]] 利用它指示终点；[[meth-precipitation-conditions]] 要对付它带来的杂质。
+@end
+
+@node meth-fajans | meth | local | 法扬司法：吸附指示剂 | deps: def-argentometry emp-precipitate-adsorption def-ka
+@note 吸附指示剂是有机弱酸，它的阴离子被带正电的沉淀颗粒吸附后变色。计量点一过，沉淀由带负电变为带正电，颜色突变。
+@motive
+[[emp-precipitate-adsorption]] 说沉淀颗粒的电荷在计量点前后正好相反。找一种带色的离子，让它只被其中一种电荷的颗粒吸附，吸附后颜色又不同，[[def-argentometry|银量法]]就有了第三种指示剂。
+@stmt
+以荧光黄（一种有机弱酸，记作 $\mathrm{HFl}$）为指示剂，用硝酸银滴定 $\ch{Cl^-}$。计量点前溶液呈 $\mathrm{Fl^-}$ 的黄绿色；计量点后，沉淀表面变成粉红色，即为终点。
+
+<div class="tbl"><table>
+<tr><th>指示剂</th><th>$\mathrm pK_{\mathrm a}$ 约</th><th>适用 pH</th><th>可滴定</th></tr>
+<tr><td>荧光黄</td><td>7</td><td>7～10</td><td>$\ch{Cl^-}$、$\ch{Br^-}$、$\ch{I^-}$、$\ch{SCN^-}$</td></tr>
+<tr><td>二氯荧光黄</td><td>4</td><td>4～10</td><td>同上</td></tr>
+<tr><td>曙红</td><td>2</td><td>2～10</td><td>$\ch{Br^-}$、$\ch{I^-}$、$\ch{SCN^-}$，不能测 $\ch{Cl^-}$</td></tr>
+</table></div>
+
+**条件**　让沉淀保持胶体状态，常加入糊精；pH 要使指示剂以阴离子存在，又不超过 10；沉淀对指示剂的吸附要比对被测离子的吸附略弱；避免强光；溶液不能太稀。
+@proof
+:: 计量点前颗粒吸附 $\ch{Cl^-}$ 带负电，排斥 $\mathrm{Fl^-}$，指示剂留在溶液里。计量点后颗粒吸附 $\ch{Ag^+}$ 带正电，把 $\mathrm{Fl^-}$ 吸到表面，$\mathrm{Fl^-}$ 的结构受到影响，颜色改变。
+
+:: 变色发生在沉淀表面，表面积越大越敏锐，所以不能让沉淀凝聚。
+
+:: 荧光黄的[[def-ka|解离常数]] $K_{\mathrm a}$ 约为 $10^{-7}$，pH 低于 7 时主要以分子 $\mathrm{HFl}$ 存在，不被吸附。二氯荧光黄和曙红的酸性更强，下限降到 pH 4 和 2。上限都是 10，再高 $\ch{Ag^+}$ 就生成 $\ch{Ag_2O}$。
+
+:: 卤化银对各种离子的吸附能力依次是 $\ch{I^-}>\ch{SCN^-}>\ch{Br^-}>$ 曙红 $>\ch{Cl^-}>$ 荧光黄。指示剂必须排在被测离子的后面，否则计量点之前它就把被测离子从表面挤走，提前变色。曙红排在 $\ch{Cl^-}$ 前面，所以不能用它测 $\ch{Cl^-}$。排得太靠后也不行，过了计量点还吸附不上，变色推迟。
+
+:: 卤化银见光分解，析出的银使沉淀变成灰黑色，盖住指示剂的颜色。溶液太稀则沉淀太少，颜色看不清，用荧光黄测 $\ch{Cl^-}$ 时浓度不宜低于 $0.005\unit{mol\cdot L^{-1}}$。 ∎
+@role
+三种方法里它对操作条件的要求最细。
+@end
+
+## 6.4.3 重量分析法 {#s64-gravimetry}
+
+@node def-gravimetry | def | main | 重量分析法：沉淀形式和称量形式 | deps: def-complete-precipitation prop-common-ion
+@note 把被测组分转化为沉淀（沉淀形式），经过滤、洗涤、烘干或灼烧变成组成固定的物质（称量形式），称量后计算含量。
+@motive
+滴定分析要靠标准溶液，而标准溶液的浓度自己也是测出来的。重量分析只用天平，不需要标准溶液作参照，准确度高，常用来校核别的方法。代价是慢。
+@stmt
+**重量分析法**（沉淀法）：加入沉淀剂使被测组分生成沉淀，这时的化学组成叫**沉淀形式**；沉淀经过滤、洗涤、烘干或灼烧后用于称量，这时的化学组成叫**称量形式**。两者可以相同，也可以不同：
+
+<div class="tbl"><table>
+<tr><th>被测组分</th><th>沉淀形式</th><th>称量形式</th></tr>
+<tr><td>$\ch{SO_4^{2-}}$ 或 $\ch{Ba^{2+}}$</td><td>$\ch{BaSO_4}$</td><td>$\ch{BaSO_4}$</td></tr>
+<tr><td>$\ch{Fe^{3+}}$</td><td>$\ch{Fe(OH)_3}\cdot x\ch{H_2O}$</td><td>$\ch{Fe_2O_3}$</td></tr>
+<tr><td>$\ch{Mg^{2+}}$</td><td>$\ch{MgNH_4PO_4\cdot6H_2O}$</td><td>$\ch{Mg_2P_2O_7}$</td></tr>
+</table></div>
+
+对沉淀形式的要求：溶解度小，溶解损失不超过 $0.2\unit{mg}$；容易过滤和洗涤；纯净；容易转化为称量形式。对称量形式的要求：组成与化学式完全相符；性质稳定，不吸水、不与空气作用；摩尔质量尽可能大，这样同样多的被测组分得到的称量形式质量大，称量的相对误差小。
+@remark
+“溶解损失不超过 $0.2\unit{mg}$”比 [[def-complete-precipitation]] 的约定严得多。硫酸钡在 $200\unit{mL}$ 纯水里溶解 $1.04\times10^{-5}\times0.200\times233.4=0.49\unit{mg}$，已经超标；让 $\ch{SO_4^{2-}}$ 过量到 $0.010\unit{mol\cdot L^{-1}}$，损失降到 $5\times10^{-4}\unit{mg}$。重量分析离不开[[prop-common-ion|同离子效应]]。
+@role
+[[form-gravimetric-factor]] 讲怎样由称量形式的质量算含量，[[meth-precipitation-conditions]] 讲怎样得到合乎要求的沉淀。
+@end
+
+@node form-gravimetric-factor | form | main | 换算因数 | deps: def-gravimetry law-mass-conservation def-amount
+@note 被测组分的质量 = 称量形式的质量 × 换算因数 F，F = a·M(被测组分) / [b·M(称量形式)]，系数 a、b 使分子分母中所含被测元素的原子数相等。
+@motive
+称出来的是 $\ch{Fe_2O_3}$，要报告的是 $\ch{Fe}$ 或 $\ch{Fe_3O_4}$ 的含量。两者之间差一个固定的比例，先算好它，以后每次只做一步乘法。
+@stmt
+$$w(\text{被测组分})=\frac{m(\text{称量形式})\times F}{m(\text{试样})},\qquad F=\frac{a\,M(\text{被测组分})}{b\,M(\text{称量形式})}.$$
+$F$ 叫**换算因数**。系数 $a$、$b$ 的取法：使分子、分母里所含被测元素的原子个数相等。
+
+<div class="tbl"><table>
+<tr><th>被测组分</th><th>称量形式</th><th>$F$</th><th>数值</th></tr>
+<tr><td>$\ch{Fe}$</td><td>$\ch{Fe_2O_3}$</td><td>$2M(\ch{Fe})/M(\ch{Fe_2O_3})$</td><td>0.6994</td></tr>
+<tr><td>$\ch{Fe_3O_4}$</td><td>$\ch{Fe_2O_3}$</td><td>$2M(\ch{Fe_3O_4})/3M(\ch{Fe_2O_3})$</td><td>0.9666</td></tr>
+<tr><td>$\ch{Cl}$</td><td>$\ch{AgCl}$</td><td>$M(\ch{Cl})/M(\ch{AgCl})$</td><td>0.2474</td></tr>
+<tr><td>$\ch{S}$</td><td>$\ch{BaSO_4}$</td><td>$M(\ch{S})/M(\ch{BaSO_4})$</td><td>0.1374</td></tr>
+<tr><td>$\ch{P_2O_5}$</td><td>$\ch{Mg_2P_2O_7}$</td><td>$M(\ch{P_2O_5})/M(\ch{Mg_2P_2O_7})$</td><td>0.6378</td></tr>
+</table></div>
+
+$F$ 要四位有效数字，摩尔质量就得取五位：表中用的是 $M(\ch{Fe})=55.845$、$M(\ch{Fe_2O_3})=159.69$、$M(\ch{Cl})=35.453$、$M(\ch{AgCl})=143.32$。若只取 $55.85$ 和 $35.45$，前后两个因数会算成 $0.6995$ 和 $0.2473$，末位差 1。
+@proof
+:: 从试样到称量形式，被测元素的原子一个不多一个不少（[[law-mass-conservation]]），这是[[def-gravimetry|重量分析]]能成立的前提。设 $a$ 个被测组分的化学式单元与 $b$ 个称量形式的化学式单元含有相同数目的被测元素原子，则 $n(\text{被测组分}):n(\text{称量形式})=a:b$。
+
+:: 由 [[def-amount]]，$m=nM$，所以
+$$m(\text{被测组分})=\frac ab\,n(\text{称量形式})\,M(\text{被测组分})=m(\text{称量形式})\cdot\frac{a\,M(\text{被测组分})}{b\,M(\text{称量形式})}.$$
+除以试样质量就是质量分数。 ∎
+@remark
+@example 例 14
+称取铁矿石试样 $0.4820\unit{g}$，溶解后把铁沉淀为氢氧化铁，灼烧后得到 $\ch{Fe_2O_3}$ $0.2618\unit{g}$。分别以 $\ch{Fe}$ 和 $\ch{Fe_3O_4}$ 表示试样中铁的质量分数。
+@solve
+**解**　以 $\ch{Fe}$ 表示，一个 $\ch{Fe_2O_3}$ 含两个铁原子，$a=2$，$b=1$：
+$$w(\ch{Fe})=\frac{0.2618\times0.6994}{0.4820}=37.99\%.$$
+以 $\ch{Fe_3O_4}$ 表示，两个 $\ch{Fe_3O_4}$ 和三个 $\ch{Fe_2O_3}$ 都含六个铁原子，$a=2$，$b=3$：
+$$w(\ch{Fe_3O_4})=\frac{0.2618\times0.9666}{0.4820}=52.50\%.$$
+
+**回头看**　配系数时只看被测元素。氧原子的个数在两边并不相等，也不需要相等，灼烧时氧可以来自空气。
+@/example
+@role
+重量分析的全部计算就是这一个式子。
+@end
+
+@node emp-von-weimarn | emp | main | 沉淀颗粒大小与相对过饱和度 | deps: def-solubility-equilibrium
+@note 沉淀生成瞬间的相对过饱和度 (Q − s)/s 越大，生成的晶核越多，颗粒越细。
+@motive
+硫酸钡是一粒粒的晶体，氢氧化铁是一团絮状物。“容易过滤、纯净”这两条要求能不能达到，先要知道沉淀的颗粒大小由什么决定。
+@stmt
+沉淀开始生成时的分散度（颗粒的细碎程度）与溶液的**相对过饱和度**成正比：
+$$\text{分散度}=K\cdot\frac{Q-s}{s}.$$
+$Q$ 是加入沉淀剂的瞬间沉淀物质的浓度，$s$ 是沉淀在[[def-solubility-equilibrium|溶解平衡]]时的溶解度，$K$ 是与沉淀性质、温度等有关的常数。相对过饱和度小，得到颗粒大的**晶形沉淀**；相对过饱和度大，得到颗粒极细、结构疏松的**无定形沉淀**。
+@basis
+这是冯·韦曼（von Weimarn）由实验总结出的经验式。可以这样理解：溶液过饱和得越厉害，同时冒出来的晶核越多，后续的离子分摊到每个核上的就越少，颗粒长不大。过饱和度小时晶核少，离子有时间在已有的晶核上按晶格排列整齐。
+
+氢氧化铁的溶解度极小，稍加一点碱 $(Q-s)/s$ 就是天文数字，所以它总是无定形的。硫酸钡的 $s=1.04\times10^{-5}$，在 $Q=0.01$ 的溶液里相对过饱和度约为一千，再稀一些、热一些，就能得到好的晶体。
+@role
+[[meth-precipitation-conditions]] 里的每一条操作，都是在调这个比值。
+@end
+
+@node emp-coprecipitation | emp | main | 共沉淀和后沉淀 | deps: emp-precipitate-adsorption emp-von-weimarn
+@note 沉淀析出时把可溶的杂质带下来叫共沉淀，分表面吸附、混晶、包藏三种；沉淀放置时别的组分在它表面慢慢析出叫后沉淀。
+@motive
+[[def-gravimetry]] 要求沉淀纯净。用硫酸沉淀钡，溶液里的钠盐、铁盐按溶度积都不该沉淀，称出来的硫酸钡却常常不准。杂质是从哪条路混进去的，决定了用什么办法把它赶出来。
+@stmt
+<div class="tbl"><table>
+<tr><th>类型</th><th>杂质在哪里</th><th>例子</th><th>减免办法</th></tr>
+<tr><td>表面吸附</td><td>沉淀表面</td><td>$\ch{BaSO_4}$ 吸附过量的 $\ch{Ba^{2+}}$，再带上 $\ch{NO_3^-}$</td><td>洗涤；加热；降低杂质离子的浓度</td></tr>
+<tr><td>混晶</td><td>占据晶格的位置</td><td>$\ch{Pb^{2+}}$ 进入 $\ch{BaSO_4}$，$\ch{Br^-}$ 进入 $\ch{AgCl}$</td><td>洗涤、陈化都无效，要预先分离</td></tr>
+<tr><td>包藏（吸留）</td><td>晶粒内部</td><td>沉淀长得太快，表面的杂质被新沉淀盖住</td><td>洗涤无效；陈化，或溶解后再沉淀</td></tr>
+<tr><td>后沉淀</td><td>沉淀表面，放置后才出现</td><td>$\ch{CaC_2O_4}$ 表面慢慢析出 $\ch{MgC_2O_4}$</td><td>缩短放置时间，不陈化</td></tr>
+</table></div>
+
+前三种合称**共沉淀**：沉淀析出的同时，本来可溶的杂质被一起带下。**后沉淀**发生在沉淀析出之后，放得越久杂质越多；共沉淀的量与放置时间关系不大。
+@basis
+这是实验归纳。表面吸附的机理是 [[emp-precipitate-adsorption]]：第一层是过量的构晶离子，第二层的异号离子里，优先被吸引的是能与构晶离子生成溶解度小的化合物的、电荷高的、浓度大的。吸附放热，所以加热能减少它。混晶要求杂质离子与构晶离子电荷相同、半径相近。包藏来自沉淀生成过快，按 [[emp-von-weimarn]]，相对过饱和度小就不容易发生。后沉淀的原因是沉淀表面吸附了沉淀剂离子，表面附近沉淀剂偏浓，原来过饱和而不析出的组分就在这里析出。
+@role
+[[meth-precipitation-conditions]] 里的洗涤、陈化、再沉淀，对付的就是这四种沾污。
+@end
+
+@node meth-precipitation-conditions | meth | main | 得到合格沉淀的条件 | deps: emp-von-weimarn emp-precipitate-adsorption emp-coprecipitation prop-common-ion def-colloid
+@note 晶形沉淀：稀、热、慢、搅、陈。无定形沉淀：浓、热、快，加电解质，不陈化。
+@motive
+重量分析要的沉淀，一要颗粒大、好过滤，二要干净。按沉淀的类型，做法正好相反。
+@stmt
+**晶形沉淀**（如 $\ch{BaSO_4}$）：在较稀的热溶液中，边搅拌边慢慢滴加稀的沉淀剂；沉淀完毕后与母液一起放置一段时间（陈化），再过滤。
+
+**无定形沉淀**（如 $\ch{Fe(OH)_3}\cdot x\ch{H_2O}$）：在较浓的热溶液中较快地加入沉淀剂，同时加入适量电解质；沉淀完毕后立即加热水稀释，趁热过滤，不陈化。
+
+两类沉淀都用含共同离子或易挥发电解质的溶液洗涤，少量多次。杂质多时，把沉淀滤出、溶解，再沉淀一次。
+@proof
+:: **晶形沉淀。** 目标是减小 [[emp-von-weimarn]] 里的 $(Q-s)/s$。溶液稀，$Q$ 小；加热，$s$ 增大；慢加并搅拌，避免局部 $Q$ 过大。陈化时小晶粒的溶解度比大晶粒略大，小的溶解、大的长大，晶粒内部包藏的杂质也随之释放出来。混晶靠陈化除不掉，有后沉淀时则不能陈化（[[emp-coprecipitation]]）。溶解度较大的沉淀，要冷却后再过滤。
+
+:: **无定形沉淀。** 它的 $s$ 太小，怎么做也成不了晶体，目标改为让它紧密、少吸附。浓、热、有电解质，都促使胶粒凝聚（[[def-colloid]]），得到含水少、体积小的沉淀；加热还能减少表面吸附（[[emp-precipitate-adsorption]]）。无定形沉淀放久了会粘结，吸附的杂质更难洗掉，所以不陈化；过滤前稀释，是为了让吸附的杂质回到溶液里。
+
+:: **洗涤。** 用纯水洗有两个害处：沉淀溶解损失，无定形沉淀还会重新分散成胶体而穿过滤纸。洗涤液里有共同离子可以减少溶解（[[prop-common-ion]]），有电解质可以防止胶溶；选易挥发的电解质，烘干或灼烧时能除去。 ∎
+@remark
+还有一种做法叫均匀沉淀法：让沉淀剂在溶液内部通过一个慢反应均匀地产生，例如往含 $\ch{Ca^{2+}}$ 和草酸的酸性溶液里加尿素并加热，尿素慢慢水解，
+$$\ch{CO(NH_2)_2 + H_2O}=\ch{CO_2\uparrow + 2NH_3},$$
+溶液各处的 pH 一起缓缓升高，草酸钙均匀地析出。这样 $Q$ 始终只比 $s$ 高一点，得到的沉淀颗粒大而纯净。
+@role
+重量分析操作规程里各项要求的来由。
+@end
+
+@box tease 小毒舌
+背下“稀热慢搅陈”，见到氢氧化铁也照做，得到的是一烧杯怎么也滤不动的胶冻。口诀是给晶形沉淀用的，动手之前先看沉淀是哪一类。
+@/box
+
+## 随机练手 {#s64-drill}
+
+<div class="widget" data-w="c6-drill-analysis" data-title="练手：沉淀滴定和重量分析的计算" data-caption="换算因数、重量分析结果、莫尔法直接滴定、佛尔哈德法返滴定，四类题轮着出。"></div>
+
+@summary
+## 本节小结
+
+<div class="tbl"><table>
+<tr><th>方法</th><th>指示剂</th><th>酸度</th><th>终点靠什么</th><th>直接测定</th></tr>
+<tr><td>[[meth-mohr]]</td><td>$\ch{K_2CrO_4}$</td><td>pH 6.5～10.5，有铵盐时 6.5～7.2</td><td>分步沉淀，生成砖红色 $\ch{Ag_2CrO_4}$</td><td>$\ch{Cl^-}$、$\ch{Br^-}$</td></tr>
+<tr><td>[[meth-volhard]]</td><td>铁铵矾</td><td>$0.1\sim1\unit{mol\cdot L^{-1}}$ 硝酸</td><td>生成红色 $\ch{[FeSCN]^{2+}}$</td><td>$\ch{Ag^+}$；返滴定测卤离子</td></tr>
+<tr><td>[[meth-fajans]]</td><td>吸附指示剂</td><td>随指示剂而定</td><td>沉淀表面电荷反转，吸附后变色</td><td>卤离子、$\ch{SCN^-}$</td></tr>
+</table></div>
+
+重量分析的线索是另一条：[[def-gravimetry]] 提要求，[[emp-von-weimarn]] 说明颗粒大小由相对过饱和度决定，[[emp-coprecipitation]] 说明杂质怎样混入，[[meth-precipitation-conditions]] 据此定操作，[[form-gravimetric-factor]] 算结果。
+
+这一章从头到尾只有一个平衡常数 $K_{\mathrm{sp}}$ 和一条规则 [[thm-ksp-rule]]，其余都是把它们和别的平衡拼在一起。后面的氧化还原平衡和配位平衡还是这个路子。
+@/summary

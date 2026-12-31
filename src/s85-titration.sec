@@ -1,0 +1,537 @@
+@section s85-titration | line 8 | num 8.5 | title 配位滴定法：EDTA、酸效应和条件稳定常数 | short 8.5 配位滴定 | toc
+
+@intro
+### 这一节在全图里的位置
+
+配位滴定是第四种滴定，框架和第 5 章的酸碱滴定一样：滴定曲线、[[def-titration-jump|突跃]]、指示剂、准确滴定判据。新东西是滴定剂 EDTA 本身是六元酸，pH 决定它有多少能去抓金属离子。用第 5 章的 [[form-distribution-polyprotic]] 算出酸效应系数，从稳定常数里扣掉，得到条件稳定常数 $K'$，往后的判据、最低 pH、指示剂、选择性都写成 $K'$ 的式子。
+
+@chain def-edta form-alpha-y-h def-conditional-stability form-edta-titration-curve thm-edta-criterion meth-min-ph prop-metal-indicator meth-water-hardness meth-edta-modes
+
+**本节你会拿到**
+
+<ul>
+<li>EDTA 的结构、六级解离和它的配合物为什么是 1∶1。</li>
+<li>酸效应系数 $\alpha_{\mathrm{Y(H)}}$ 和条件稳定常数 $\lg K'=\lg K-\lg\alpha_{\mathrm{Y(H)}}-\lg\alpha_{\mathrm M}$。</li>
+<li>滴定曲线的四个阶段，准确滴定判据 $\lg(cK')\ge6$ 的完整推导，最低 pH 和酸效应曲线。</li>
+<li>金属指示剂的变色点、封闭和僵化，提高选择性的办法，水的硬度测定。</li>
+<li>铝、银、磷酸根这些不能直接滴定的，怎样用返滴定、置换滴定和间接滴定测出来。</li>
+</ul>
+@/intro
+
+## 8.5.1 EDTA 及其配合物 {#s85-edta}
+
+@node def-edta | def | core | EDTA：乙二胺四乙酸 | deps: def-ligand def-ka prop-stepwise-ka
+@note EDTA 是乙二胺四乙酸 H₄Y，常用其二钠盐 Na₂H₂Y·2H₂O。在强酸中它是六元酸 H₆Y²⁺，pKa₁～pKa₆ = 0.90、1.60、2.00、2.67、6.16、10.26，有七种型体；直接与金属离子配位的是 Y⁴⁻。
+@motive
+用氨水滴定 $\ch{Cu^{2+}}$ 行不通。[[form-complex-distribution]] 的表说明，加氨的过程中几种铜氨配离子同时存在，既没有确定的计量比，也没有突跃。滴定需要一种一步就结合、比例固定、常数又很大的配位剂。多齿的氨羧配位剂满足这个要求，最常用的是 EDTA。
+@stmt
+乙二胺四乙酸的结构是 $\ch{(HOOCCH_2)_2N}\!-\!\allowbreak\ch{CH_2CH_2}\!-\!\allowbreak\ch{N(CH_2COOH)_2}$，记作 $\ch{H_4Y}$。它有两个氨基氮和四个羧基氧，共六个配位原子（[[def-ligand]]）。
+
+$\ch{H_4Y}$ 难溶于水，滴定用它的二钠盐 $\ch{Na_2H_2Y\cdot2H_2O}$，室温下每 $100\unit{mL}$ 水约溶 $11\unit{g}$，浓度约 $0.3\unit{mol\cdot L^{-1}}$，溶液 pH 约 4.4。
+
+在强酸中两个氨基氮再各接受一个质子，成为 $\ch{H_6Y^{2+}}$，相当于六元酸，分六步解离（[[prop-stepwise-ka]]），各级常数（[[def-ka]]）取
+
+<div class="tbl"><table>
+<tr><th></th><th>$K_{\mathrm a1}$</th><th>$K_{\mathrm a2}$</th><th>$K_{\mathrm a3}$</th><th>$K_{\mathrm a4}$</th><th>$K_{\mathrm a5}$</th><th>$K_{\mathrm a6}$</th></tr>
+<tr><td>$\mathrm pK_{\mathrm a}$</td><td>0.90</td><td>1.60</td><td>2.00</td><td>2.67</td><td>6.16</td><td>10.26</td></tr>
+</table></div>
+
+溶液中共有 $\ch{H_6Y^{2+}}$、$\ch{H_5Y^+}$、$\ch{H_4Y}$、$\ch{H_3Y^-}$、$\ch{H_2Y^{2-}}$、$\ch{HY^{3-}}$、$\ch{Y^{4-}}$ 七种型体。六个配位原子全部空着、能直接与金属离子配位的只有 $\ch{Y^{4-}}$。
+@remark
+前四个 $\mathrm pK_{\mathrm a}$ 小，是四个羧基给出的质子；后两个大得多，是两个质子化的氨基氮 $\ch{-NH^+}$ 给出的，它们和铵离子 $\ch{NH_4^+}$（$\mathrm pK_{\mathrm a}=9.25$）是同一类弱酸。$\ch{Y^{4-}}$ 只在 pH 大于 10.26 时才是主要型体，pH 在 3 到 6 之间主要是 $\ch{H_2Y^{2-}}$。
+
+二钠盐溶液是两性物质 $\ch{H_2Y^{2-}}$ 的溶液，按 [[form-ph-amphoteric]]，$\mathrm{pH}\approx(\mathrm pK_{\mathrm a4}+\mathrm pK_{\mathrm a5})/2=(2.67+6.16)/2=4.42$，与上面说的 4.4 一致。
+@role
+[[prop-edta-complex]] 讲它的配合物，[[form-alpha-y-h]] 处理它的酸效应。
+@end
+
+@node prop-edta-complex | prop | main | EDTA 配合物的特点 | deps: def-edta def-coordination-number prop-chelate-effect
+@note 与绝大多数金属离子按 1∶1 结合，不论离子的电荷；形成含五个五元环的螯合物，稳定常数大，连 Ca²⁺、Mg²⁺ 也能定量结合；配合物易溶于水；无色金属离子的配合物无色。
+@motive
+[[def-edta]] 选它的理由是一步结合、比例固定、常数大。这三点要从它的结构说清楚，并给出稳定常数的数据。
+@stmt
+<ul>
+<li><b>1∶1。</b>不论金属离子是 $+1$、$+2$、$+3$ 还是 $+4$ 价，一般都生成 MY 型配合物，例如 $\ch{CaY^{2-}}$、$\ch{AlY^-}$、$\ch{ThY}$。计量关系简单。</li>
+<li><b>稳定。</b>一个 $\ch{Y^{4-}}$ 形成五个五元螯合环，稳定常数 $K_{\mathrm{MY}}$ 很大。</li>
+<li><b>易溶。</b>配合物多带电荷，易溶于水，大多数反应速率快。</li>
+<li><b>颜色。</b>无色金属离子的配合物无色；有色离子的配合物颜色更深，如 $\ch{CuY^{2-}}$ 深蓝，滴定时浓度要稀一些。</li>
+</ul>
+
+常见金属离子的 $\lg K_{\mathrm{MY}}$（$25{}^\circ\mathrm C$，离子强度 0.1），全章只用这一套：
+
+<div class="tbl"><table>
+<tr><th>离子</th><td>$\ch{Mg^{2+}}$</td><td>$\ch{Ca^{2+}}$</td><td>$\ch{Mn^{2+}}$</td><td>$\ch{Fe^{2+}}$</td><td>$\ch{Al^{3+}}$</td><td>$\ch{Cd^{2+}}$</td><td>$\ch{Zn^{2+}}$</td></tr>
+<tr><th>$\lg K_{\mathrm{MY}}$</th><td>8.70</td><td>10.69</td><td>13.87</td><td>14.32</td><td>16.3</td><td>16.46</td><td>16.50</td></tr>
+<tr><th>离子</th><td>$\ch{Pb^{2+}}$</td><td>$\ch{Ni^{2+}}$</td><td>$\ch{Cu^{2+}}$</td><td>$\ch{Hg^{2+}}$</td><td>$\ch{Fe^{3+}}$</td><td>$\ch{Bi^{3+}}$</td><td></td></tr>
+<tr><th>$\lg K_{\mathrm{MY}}$</th><td>18.04</td><td>18.62</td><td>18.80</td><td>21.7</td><td>25.1</td><td>27.94</td><td></td></tr>
+</table></div>
+@proof
+:: 常见金属离子的[[def-coordination-number|配位数]]是 4 或 6。$\ch{Y^{4-}}$ 一个分子就带着六个配位原子，一个金属离子的配位位置基本被一个 EDTA 占满，第二个 EDTA 插不进去，所以是 1∶1。
+
+:: 六个配位原子绕金属离子一圈，相邻两个配位原子之间隔两个原子，形成五个五元环。按 [[prop-chelate-effect]]，一个配体顶替多个水分子，熵增很大，所以 $K_{\mathrm{MY}}$ 大。 ∎
+@remark
+表中的规律可以从静电去理解：同一元素价态高的配合物更稳定（$\ch{Fe^{3+}}$ 的 25.1 对 $\ch{Fe^{2+}}$ 的 14.32）；碱土金属离子电荷低，又是 8 电子构型，与氮、氧配位原子之间以静电作用为主，常数最小。即使这样，$\ch{Ca^{2+}}$、$\ch{Mg^{2+}}$ 的 $\lg K$ 仍有 10.69 和 8.70，靠的是螯合效应；它们与氨这样的单齿配体几乎不配位。
+@role
+[[def-conditional-stability]] 从这张表的 $\lg K_{\mathrm{MY}}$ 出发。
+@end
+
+## 8.5.2 副反应系数和条件稳定常数 {#s85-alpha}
+
+@node def-side-reaction | def | main | 主反应、副反应与副反应系数 | deps: def-edta def-stability-constant
+@note 滴定中 M + Y ⇌ MY 是主反应，Y 与 H⁺、M 与 OH⁻ 或辅助配体的反应是副反应。没进入 MY 的 Y 总浓度 [Y′] 与 [Y] 之比是 αY，没进入 MY 的 M 总浓度 [M′] 与 [M] 之比是 αM。
+@motive
+[[def-stability-constant|稳定常数]] $K_{\mathrm{MY}}$ 的表达式里是游离的 $[\ch{Y^{4-}}]$ 和 $[\mathrm M]$。可是在 pH 5 的溶液里，没有和金属结合的 [[def-edta|EDTA]] 绝大部分以 $\ch{H_2Y^{2-}}$ 存在；在氨缓冲液里，金属离子又被氨结合掉一部分。需要把这些被别的反应拿走的部分统一记账。
+@stmt
+滴定中金属离子与 EDTA 生成 MY 的反应叫**主反应**（电荷略去）。M 和 Y 与溶液中其他组分的反应叫**副反应**：
+
+<ul>
+<li>Y 与 $\ch{H^+}$ 结合成 HY、$\ch{H_2Y}$、……，叫<b>酸效应</b>；Y 与共存金属离子 N 结合，叫共存离子效应。</li>
+<li>M 与 $\ch{OH^-}$ 结合，叫水解效应；M 与缓冲剂或掩蔽剂等辅助配体 L 结合，叫<b>辅助配位效应</b>。</li>
+</ul>
+
+记 $[\mathrm Y']$ 为没有与 M 结合的 EDTA 各种型体的总浓度，$[\mathrm M']$ 为没有进入 MY 的金属的总浓度。定义**副反应系数**
+$$\alpha_{\mathrm Y}=\frac{[\mathrm Y']}{[\mathrm Y]},\qquad \alpha_{\mathrm M}=\frac{[\mathrm M']}{[\mathrm M]}.$$
+$\alpha\ge1$，$\alpha=1$ 表示没有副反应。$\alpha$ 越大，游离的 Y 或 M 在总量里占的比例越小。
+@remark
+Y 同时有几种副反应时，$[\mathrm Y']=[\mathrm Y]+\sum[\ch{H}_i\mathrm Y]+[\mathrm{NY}]$，两边除以 $[\mathrm Y]$ 得 $\alpha_{\mathrm Y}=\alpha_{\mathrm{Y(H)}}+\alpha_{\mathrm{Y(N)}}-1$，其中 $\alpha_{\mathrm{Y(N)}}=1+K_{\mathrm{NY}}[\mathrm N]$。实际计算中往往一项远大于另一项，取大的那项即可。$\alpha_{\mathrm M}$ 同理。
+@role
+[[form-alpha-y-h]] 和 [[form-alpha-m]] 分别计算 $\alpha_{\mathrm Y}$ 和 $\alpha_{\mathrm M}$。
+@end
+
+@node form-alpha-y-h | form | core | EDTA 的酸效应系数 αY(H) | deps: def-side-reaction def-edta form-distribution-polyprotic
+@note αY(H) = 1/δ(Y⁴⁻) = 1 + [H⁺]/Ka6 + [H⁺]²/(Ka6Ka5) + … + [H⁺]⁶/(Ka6Ka5…Ka1)，只取决于 pH。pH 越低，αY(H) 越大；pH ≥ 12 时 αY(H) ≈ 1。
+@motive
+[[def-side-reaction]] 里最常见、在每一次配位滴定里都存在的副反应是 EDTA 的酸效应。它的大小只跟 pH 有关，可以一次算好列成表。
+@stmt
+只考虑酸效应时，
+$$\alpha_{\mathrm{Y(H)}}=\frac{[\mathrm Y']}{[\mathrm Y]}=\frac{1}{\delta(\ch{Y^{4-}})}=1+\frac{[\ch{H^+}]}{K_{\mathrm a6}}+\frac{[\ch{H^+}]^2}{K_{\mathrm a6}K_{\mathrm a5}}+\cdots+\frac{[\ch{H^+}]^6}{K_{\mathrm a6}K_{\mathrm a5}\cdots K_{\mathrm a1}}.$$
+用 [[def-edta]] 的六个 $\mathrm pK_{\mathrm a}$ 算出的数值：
+
+<div class="tbl"><table>
+<tr><th>pH</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+<tr><th>$\lg\alpha_{\mathrm{Y(H)}}$</th><td>23.64</td><td>18.01</td><td>13.51</td><td>10.60</td><td>8.44</td><td>6.45</td><td>4.65</td></tr>
+<tr><th>pH</th><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+<tr><th>$\lg\alpha_{\mathrm{Y(H)}}$</th><td>3.32</td><td>2.27</td><td>1.28</td><td>0.45</td><td>0.07</td><td>0.01</td><td>0.00</td></tr>
+</table></div>
+@proof
+:: 没有与 M 结合的 EDTA 就是七种型体之和：$[\mathrm Y']=[\ch{Y}]+[\ch{HY}]+\cdots+[\ch{H_6Y}]$（电荷略去），这正是 EDTA 作为六元酸的分析浓度。
+
+:: 由 [[form-distribution-polyprotic]] 的推法，每种型体都用 $[\ch{Y}]$ 表示：$[\ch{HY}]=[\ch{Y}][\ch{H^+}]/K_{\mathrm a6}$，$[\ch{H_2Y}]=[\ch{HY}][\ch{H^+}]/K_{\mathrm a5}=[\ch{Y}][\ch{H^+}]^2/(K_{\mathrm a6}K_{\mathrm a5})$，依此类推到 $[\ch{H_6Y}]$。
+
+:: 相加后除以 $[\ch{Y}]$ 即得。它等于 $\ch{Y^{4-}}$ 分布系数（也叫分布分数）的倒数，所以只取决于 pH，与 EDTA 的总浓度无关。 ∎
+@remark
+pH 10 时 $\alpha_{\mathrm{Y(H)}}=10^{0.45}=2.8$，游离的 $\ch{Y^{4-}}$ 占未配位 EDTA 的 35%；pH 5 时只占 $10^{-6.45}$。
+
+它是 [[prop-complex-acid-effect]] 在一个六元酸配体上的定量写法。
+@role
+[[def-conditional-stability]] 把它从 $\lg K_{\mathrm{MY}}$ 里扣掉。
+@end
+
+@node form-alpha-m | form | local | 金属离子的副反应系数 αM | deps: def-side-reaction form-complex-distribution
+@note 金属离子与辅助配体 L 逐级配位时，αM(L) = 1 + β₁[L] + β₂[L]² + … + βₙ[L]ⁿ；同时水解时 αM = αM(L) + αM(OH) − 1。
+@motive
+在 pH 10 的氨缓冲液里滴定 $\ch{Cu^{2+}}$ 或 $\ch{Zn^{2+}}$，氨会和金属离子配位，游离金属离子所占的比例要能算。
+@stmt
+金属离子 M 与辅助配体 L 形成 $\mathrm{ML},\dots,\mathrm{ML}_n$ 时，
+$$\alpha_{\mathrm{M(L)}}=\frac{[\mathrm M']}{[\mathrm M]}=1+\beta_1[\mathrm L]+\beta_2[\mathrm L]^2+\cdots+\beta_n[\mathrm L]^n .$$
+M 同时水解时，同样写出 $\alpha_{\mathrm{M(OH)}}$，总的 $\alpha_{\mathrm M}=\alpha_{\mathrm{M(L)}}+\alpha_{\mathrm{M(OH)}}-1$。
+@proof
+:: 没有进入 MY 的金属是 $\mathrm M,\mathrm{ML},\dots,\mathrm{ML}_n$ 之和。按 [[form-complex-distribution]]，这个和除以 $[\mathrm M]$ 就是 $1/\delta_0=\sum_{i=0}^n\beta_i[\mathrm L]^i$，这就是 [[def-side-reaction]] 定义的 $\alpha_{\mathrm M}$。
+
+:: 两种副反应并存时，$[\mathrm M']$ 中的 $[\mathrm M]$ 只计一次，所以总系数是两者之和减 1。 ∎
+@remark
+游离氨 $0.10\unit{mol\cdot L^{-1}}$ 时，用 [[def-stability-constant]] 表中铜氨配离子的数据，$\alpha_{\mathrm{Cu(NH_3)}}=1+10^{3.31}+10^{5.98}+10^{8.02}+10^{9.32}=2.2\times10^{9}$，$\lg\alpha=9.34$。这时铜的水解影响小得多，可以不计。
+@role
+[[def-conditional-stability]] 把它和 $\alpha_{\mathrm{Y(H)}}$ 一起扣掉。
+@end
+
+@node def-conditional-stability | def | core | 条件稳定常数 K′ | deps: def-side-reaction form-alpha-y-h def-stability-constant
+@note 以 [M′]、[Y′] 代替 [M]、[Y] 写出的平衡常数 K′MY = [MY]/([M′][Y′]) = KMY/(αM·αY)，即 lgK′ = lgK − lgαM − lgαY。只考虑酸效应时 lgK′ = lgK − lgαY(H)。条件一定时它是常数。
+@motive
+$K_{\mathrm{MY}}$ 联系的是游离的 $\ch{Y^{4-}}$ 与游离的 M，滴定时关心的却是加进去的 EDTA 有多少真正结合了 M。把副反应系数并进常数，就得到描述实际反应程度的常数。这和第 7 章 [[def-conditional-potential]] 的思路相同。
+@stmt
+定义**条件稳定常数**
+$$K'_{\mathrm{MY}}=\frac{[\mathrm{MY}]}{[\mathrm M'][\mathrm Y']}.$$
+把 $[\mathrm M']=\alpha_{\mathrm M}[\mathrm M]$、$[\mathrm Y']=\alpha_{\mathrm Y}[\mathrm Y]$（[[def-side-reaction]]）代入，并用 $K_{\mathrm{MY}}=[\mathrm{MY}]/([\mathrm M][\mathrm Y])$（[[def-stability-constant]]），得
+$$K'_{\mathrm{MY}}=\frac{K_{\mathrm{MY}}}{\alpha_{\mathrm M}\,\alpha_{\mathrm Y}},\qquad \lg K'_{\mathrm{MY}}=\lg K_{\mathrm{MY}}-\lg\alpha_{\mathrm M}-\lg\alpha_{\mathrm Y}.$$
+没有辅助配体、金属离子也不水解时，只剩酸效应（[[form-alpha-y-h]]）：
+$$\lg K'_{\mathrm{MY}}=\lg K_{\mathrm{MY}}-\lg\alpha_{\mathrm{Y(H)}}.$$
+pH、辅助配体浓度等条件一定时，$K'$ 是常数；条件变了，$K'$ 跟着变。
+@remark
+$K'$ 越大，在该条件下 MY 生成得越完全。在 pH 10、游离氨 $0.10\unit{mol\cdot L^{-1}}$ 的溶液里，$\lg K'_{\mathrm{CuY}}=18.80-0.45-9.34=9.01$（$\lg\alpha_{\mathrm{Cu(NH_3)}}$ 见 [[form-alpha-m]]），比 $\lg K$ 小了将近十个单位，仍足够大。
+
+@added
+这里没有计入产物 MY 自己的副反应。酸度很高时 MY 会再结合一个 $\ch{H^+}$ 成 MHY，碱性很强时会结合 $\ch{OH^-}$ 成 M(OH)Y，两者都使产物一方增多，$K'$ 略大于上式。这类酸式、碱式配合物大多不稳定，一般计算不计，上式给出的是偏保守的 $K'$。
+@/added
+@role
+往后的滴定曲线、判据、最低 pH、选择性，都用 $K'$ 来写。
+@end
+
+@example 例 1
+求 pH 5.0 时 $\lg K'_{\mathrm{ZnY}}$ 和 $\lg K'_{\mathrm{MgY}}$（只考虑酸效应）。
+@solve
+**怎么想到的**　先由六个 $\mathrm pK_{\mathrm a}$ 逐项算 $\alpha_{\mathrm{Y(H)}}$，再从两个 $\lg K$ 里扣掉。
+
+**解**　$[\ch{H^+}]=10^{-5.0}$。各项依次为
+$$\frac{[\ch{H^+}]}{K_{\mathrm a6}}=10^{5.26}=1.82\times10^{5},\qquad \frac{[\ch{H^+}]^2}{K_{\mathrm a6}K_{\mathrm a5}}=10^{6.42}=2.63\times10^{6},\qquad \frac{[\ch{H^+}]^3}{K_{\mathrm a6}K_{\mathrm a5}K_{\mathrm a4}}=10^{4.09}=1.23\times10^{4},$$
+第四项 $10^{1.09}=12$，第五、六项小于 $0.01$。
+$$\alpha_{\mathrm{Y(H)}}=1+1.82\times10^{5}+2.63\times10^{6}+1.23\times10^{4}+12=2.83\times10^{6},\qquad \lg\alpha_{\mathrm{Y(H)}}=6.45 .$$
+$$\lg K'_{\mathrm{ZnY}}=16.50-6.45=10.05,\qquad \lg K'_{\mathrm{MgY}}=8.70-6.45=2.25 .$$
+
+**回头看**　最大的一项对应 $\ch{H_2Y^{2-}}$，它占未配位 EDTA 的 93%，与 [[def-edta]] 备注里说的 pH 3 到 6 以 $\ch{H_2Y^{2-}}$ 为主一致。pH 5 时 $\ch{Zn^{2+}}$ 仍能与 EDTA 定量反应，$\ch{Mg^{2+}}$ 却远不能反应完全（两者总浓度都是 $0.010\unit{mol\cdot L^{-1}}$ 时只有约一半成为 $\ch{MgY^{2-}}$），这是用酸度提高选择性的根据（[[meth-selective-titration]]）。
+@/example
+
+<div class="widget" data-w="c8-drill-alpha" data-title="练手：酸效应系数与条件稳定常数" data-caption="由 EDTA 的六个 pKa 算 lgαY(H)，求 lgK′，或判断能否准确滴定。pH 和 lg 值的答案允许 ±0.02 的出入。"></div>
+
+## 8.5.3 滴定曲线和准确滴定的条件 {#s85-curve}
+
+@node form-edta-titration-curve | form | core | 配位滴定曲线：pM′ 的四个阶段 | deps: def-conditional-stability def-titration-jump form-titration-stoich prop-material-balance
+@note 计量点前 [M′] ≈ 剩余金属浓度；计量点 pM′ = (lgK′ + pc_sp)/2；计量点后 [M′] = [MY]/(K′[Y′])。±0.1% 处 pM′ 约为 pc_sp + 3 和 lgK′ − 3，突跃下端由浓度定，上端由 K′ 定。
+@motive
+酸碱滴定看 pH，配位滴定看 $\mathrm{pM}'=-\lg[\mathrm M']$。要知道[[def-titration-jump|突跃]]在哪里、多大，才谈得上选指示剂和判断能否准确滴定。
+@stmt
+用浓度为 $c$ 的 EDTA 滴定体积 $V_0$、浓度 $c_0$ 的金属离子，加入体积为 $V$。记 $c_{\mathrm M}=c_0V_0/(V_0+V)$，$c_{\mathrm Y}=cV/(V_0+V)$，在整个滴定中
+$$K'[\mathrm M']^2+\bigl[K'(c_{\mathrm Y}-c_{\mathrm M})+1\bigr][\mathrm M']-c_{\mathrm M}=0 .$$
+各阶段的简化式（$c_{\mathrm{sp}}$ 为计量点时金属的总浓度，等浓度滴定时 $c_{\mathrm{sp}}=c_0/2$）：滴定前 $[\mathrm M']=c_0$；计量点前 $[\mathrm M']\approx c_{\mathrm M}-c_{\mathrm Y}$，即未被滴定的金属；计量点
+$$[\mathrm M']=[\mathrm Y']=\sqrt{c_{\mathrm{sp}}/K'},\qquad \mathrm{pM}'_{\mathrm{sp}}=\tfrac12(\lg K'+\mathrm pc_{\mathrm{sp}});$$
+计量点后 $[\mathrm M']=[\mathrm{MY}]/(K'[\mathrm Y'])\approx c_{\mathrm M}/[K'(c_{\mathrm Y}-c_{\mathrm M})]$。
+
+计量点前后各 0.1% 处，$\mathrm{pM}'\approx\mathrm pc_{\mathrm{sp}}+3$ 和 $\mathrm{pM}'\approx\lg K'-3$。
+@proof
+:: 反应按 1∶1 进行（[[form-titration-stoich]]）。两个[[prop-material-balance|物料平衡]]：$c_{\mathrm M}=[\mathrm{MY}]+[\mathrm M']$，$c_{\mathrm Y}=[\mathrm{MY}]+[\mathrm Y']$。由此 $[\mathrm{MY}]=c_{\mathrm M}-[\mathrm M']$，$[\mathrm Y']=c_{\mathrm Y}-c_{\mathrm M}+[\mathrm M']$，代入 [[def-conditional-stability]] 的 $K'=[\mathrm{MY}]/([\mathrm M'][\mathrm Y'])$，整理得上面的二次方程。
+
+:: 计量点前 $K'$ 很大，加入的 Y 几乎全变成 MY，$[\mathrm M']\approx c_{\mathrm M}-c_{\mathrm Y}$。计量点 $c_{\mathrm Y}=c_{\mathrm M}=c_{\mathrm{sp}}$，$[\mathrm M']=[\mathrm Y']$，又 $[\mathrm{MY}]\approx c_{\mathrm{sp}}$，所以 $[\mathrm M']^2=c_{\mathrm{sp}}/K'$。计量点后过量的 Y 抑制 MY 解离，$[\mathrm Y']\approx c_{\mathrm Y}-c_{\mathrm M}$，$[\mathrm{MY}]\approx c_{\mathrm M}$。
+
+:: 滴定了 99.9% 时剩下的金属是 $0.001c_{\mathrm{sp}}$（体积变化可略），$\mathrm{pM}'=\mathrm pc_{\mathrm{sp}}+3$。过量 0.1% 时 $[\mathrm Y']=0.001c_{\mathrm{sp}}$，$[\mathrm M']=c_{\mathrm{sp}}/(K'\times0.001c_{\mathrm{sp}})$，$\mathrm{pM}'=\lg K'-3$。 ∎
+@remark
+在 pH 10 用 $0.02000\unit{mol\cdot L^{-1}}$ EDTA 滴定 $20.00\unit{mL}$ $0.02000\unit{mol\cdot L^{-1}}$ $\ch{Ca^{2+}}$：$\lg K'_{\mathrm{CaY}}=10.69-0.45=10.24$，$c_{\mathrm{sp}}=0.01000$，按精确式算得
+
+<div class="tbl"><table>
+<tr><th>$V/\mathrm{mL}$</th><td>0</td><td>10.00</td><td>18.00</td><td>19.80</td><td>19.98</td><td>20.00</td><td>20.02</td><td>20.20</td><td>22.00</td><td>40.00</td></tr>
+<tr><th>pCa</th><td>1.70</td><td>2.18</td><td>2.98</td><td>4.00</td><td>5.00</td><td>6.12</td><td>7.24</td><td>8.24</td><td>9.24</td><td>10.24</td></tr>
+</table></div>
+
+四个阶段各取一个点，用简化式手算：
+
+<ul>
+<li>滴定前：$[\ch{Ca^{2+}}]=0.02000$，$\mathrm{pCa}=1.70$。</li>
+<li>计量点前，$V=19.98\unit{mL}$：剩下的钙是 $0.02000\times(20.00-19.98)/(20.00+19.98)=1.0\times10^{-5}$，$\mathrm{pCa}=5.00$。</li>
+<li>计量点，$V=20.00\unit{mL}$：$\mathrm{pCa}=\tfrac12(10.24+2.00)=6.12$。</li>
+<li>计量点后，$V=20.02\unit{mL}$：过量的 EDTA 是 $0.02000\times0.02/40.02=1.0\times10^{-5}$，$[\ch{CaY^{2-}}]=0.01000$，$[\ch{Ca^{2+}}]=0.01000/(10^{10.24}\times1.0\times10^{-5})=10^{-7.24}$，$\mathrm{pCa}=7.24$。</li>
+</ul>
+
+突跃从 5.00 到 7.24。两端的简化式恰好给出 $\mathrm pc_{\mathrm{sp}}+3=5.00$ 与 $\lg K'-3=7.24$，计量点 6.12 在正中。突跃的宽度约为 $(\lg K'-3)-(\mathrm pc_{\mathrm{sp}}+3)=\lg(c_{\mathrm{sp}}K')-6$：浓度增大十倍，下端下移一个单位；$K'$ 增大十倍，上端上移一个单位。
+
+$\lg(c_{\mathrm{sp}}K')$ 接近 6 时简化式失效。用精确式算，$\lg(c_{\mathrm{sp}}K')=6$ 时 ±0.1% 之间的突跃只剩 0.42 个 pM 单位，等于 5 时只剩 0.14。
+@role
+[[thm-edta-criterion]] 把“突跃够不够大”变成一个判据。
+@end
+
+<div class="widget" data-w="c8-edta-curve" data-title="EDTA 滴定曲线：突跃随 lgK′ 和浓度伸缩" data-caption="拖动 pH、lgK 和金属离子浓度。蓝色曲线是 pM 随滴定百分数的变化，橙色竖带是 ±0.1% 的范围，红色线段标出这个范围内 pM 的跳跃。读数给出 lgαY(H)、lgK′、lg(c_sp·K′) 和突跃大小；lg(c_sp·K′) 降到 6 附近，突跃缩到零点几个单位。"></div>
+
+@node thm-edta-criterion | thm | core | 准确滴定判据 lg(c_sp·K′) ≥ 6 | deps: form-edta-titration-curve def-titration def-conditional-stability | added
+@note 终点误差 Et = (10^ΔpM′ − 10^−ΔpM′)/√(c_sp·K′)，ΔpM′ 是终点与计量点的 pM′ 之差。约定目测终点有 ±0.2 pM 的不确定，要求 |Et| ≤ 0.1%，推出 lg(c_sp·K′) ≥ 6；c_sp = 0.010 mol·L⁻¹ 时即 lgK′ ≥ 8。
+@motive
+[[form-edta-titration-curve]] 说明 $c_{\mathrm{sp}}K'$ 越小突跃越窄。窄到什么程度就不能准确滴定，要靠两个约定来定：允许多大的误差，终点可能偏离计量点多远。
+@stmt
+设终点与计量点的 $\mathrm{pM}'$ 之差为 $\Delta\mathrm{pM}'=\mathrm{pM}'_{\mathrm{ep}}-\mathrm{pM}'_{\mathrm{sp}}$，则终点误差
+$$E_{\mathrm t}=\frac{10^{\Delta\mathrm{pM}'}-10^{-\Delta\mathrm{pM}'}}{\sqrt{c_{\mathrm{sp}}K'_{\mathrm{MY}}}}\times100\% .$$
+约定 $|\Delta\mathrm{pM}'|=0.2$、$|E_{\mathrm t}|\le0.1\%$，得**准确滴定判据**
+$$\lg(c_{\mathrm{sp}}K'_{\mathrm{MY}})\ge6 .$$
+@idea
+误差就是终点时多余的 $[\mathrm Y']$ 与没滴到的 $[\mathrm M']$ 之差。计量点附近 $[\mathrm M'][\mathrm Y']$ 是常数，知道 $[\mathrm M']$ 偏了多少，就知道 $[\mathrm Y']$ 偏了多少。
+@proof
+:: 按 [[def-titration]]，$E_{\mathrm t}=(\text{终点时加入的 Y}-\text{金属总量})/\text{金属总量}$。同在终点的溶液里，可以用浓度代替物质的量。由物料平衡 $c_{\mathrm Y}=[\mathrm{MY}]+[\mathrm Y']$、$c_{\mathrm M}=[\mathrm{MY}]+[\mathrm M']$，
+$$E_{\mathrm t}=\frac{[\mathrm Y']_{\mathrm{ep}}-[\mathrm M']_{\mathrm{ep}}}{c_{\mathrm M,\mathrm{ep}}}\approx\frac{[\mathrm Y']_{\mathrm{ep}}-[\mathrm M']_{\mathrm{ep}}}{c_{\mathrm{sp}}}.$$
+
+:: 计量点附近 $[\mathrm{MY}]\approx c_{\mathrm{sp}}$，由 [[def-conditional-stability]]，$[\mathrm M'][\mathrm Y']=c_{\mathrm{sp}}/K'$ 在终点和计量点都成立。计量点时 $[\mathrm M']_{\mathrm{sp}}=[\mathrm Y']_{\mathrm{sp}}=\sqrt{c_{\mathrm{sp}}/K'}$（[[form-edta-titration-curve]]）。
+
+:: 终点时 $[\mathrm M']_{\mathrm{ep}}=[\mathrm M']_{\mathrm{sp}}\cdot10^{-\Delta\mathrm{pM}'}$，于是 $[\mathrm Y']_{\mathrm{ep}}=\dfrac{c_{\mathrm{sp}}/K'}{[\mathrm M']_{\mathrm{ep}}}=[\mathrm Y']_{\mathrm{sp}}\cdot10^{\Delta\mathrm{pM}'}$。
+
+:: 代入第一步：$E_{\mathrm t}=\dfrac{\sqrt{c_{\mathrm{sp}}/K'}\,(10^{\Delta\mathrm{pM}'}-10^{-\Delta\mathrm{pM}'})}{c_{\mathrm{sp}}}=\dfrac{10^{\Delta\mathrm{pM}'}-10^{-\Delta\mathrm{pM}'}}{\sqrt{c_{\mathrm{sp}}K'}}$。这是林邦误差公式。
+
+:: 两个约定：滴定分析通常要求终点误差不超过 0.1%；目测指示剂变色，终点与计量点的 $\mathrm{pM}'$ 之差约有 $\pm0.2$ 的不确定。代入，$10^{0.2}-10^{-0.2}=0.954$，
+$$\sqrt{c_{\mathrm{sp}}K'}\ge\frac{0.954}{0.001}=954,\qquad c_{\mathrm{sp}}K'\ge9.1\times10^{5},\qquad \lg(c_{\mathrm{sp}}K')\ge5.96\approx6 .$$
+∎
+@remark
+它和滴定曲线说的是同一件事：$\lg(c_{\mathrm{sp}}K')=6$ 时，±0.1% 之间的突跃正好约 $\pm0.21$ 个 pM 单位（[[form-edta-titration-curve]] 的备注），刚够容纳目测的 $\pm0.2$。
+
+$\pm0.2$ 这个约定的意思是：即使指示剂的变色点与计量点完全重合，人眼判断颜色何时转变仍有 0.2 到 0.5 个 pM 单位的出入，判据取了其中较严的 0.2。所以判据是必要条件。指示剂的变色点如果离计量点很远，$K'$ 再大也有误差，[[prop-metal-indicator]] 后面的例 2 就有这样的情形。
+
+推导里有两处近似：终点时 $[\mathrm{MY}]\approx c_{\mathrm{sp}}$，$c_{\mathrm M,\mathrm{ep}}\approx c_{\mathrm{sp}}$。两处的相对偏差都与 $E_{\mathrm t}$ 同量级，只有千分之一。不作近似、直接由物料平衡计算，$\lg(c_{\mathrm{sp}}K')=6$、$\Delta\mathrm{pM}'=\pm0.2$ 时 $E_{\mathrm t}=+0.0954\%$ 和 $-0.0953\%$，公式给出的是 $\pm0.0954\%$。
+
+两个约定改了，界线跟着改。允许误差放宽到 0.3%，同样的算法给出 $\lg(c_{\mathrm{sp}}K')\ge5$，混合离子的分别滴定常用这个标准（[[meth-selective-titration]]）。常用浓度 $c_{\mathrm{sp}}=0.010\unit{mol\cdot L^{-1}}$ 时判据成为 $\lg K'\ge8$。它和酸碱滴定的 $cK_{\mathrm a}\ge10^{-8}$ 来历相同。
+@role
+[[meth-min-ph]] 由它定出每种金属离子的最低 pH，[[prop-metal-indicator]] 用误差公式检验指示剂。
+@end
+
+@node meth-min-ph | meth | main | 最低 pH、酸效应曲线和适宜酸度范围 | deps: thm-edta-criterion form-alpha-y-h def-conditional-stability thm-ksp-rule
+@note 只考虑酸效应、c_sp = 0.010 mol·L⁻¹ 时，要求 lgαY(H) ≤ lgKMY − 8，查表得到的 pH 是滴定该离子的最低 pH；以 lgKMY 对最低 pH 作图就是酸效应曲线。最高 pH 由金属离子水解（氢氧化物开始沉淀）决定。
+@motive
+pH 越低 $\alpha_{\mathrm{Y(H)}}$ 越大，$K'$ 越小。每种金属离子都有一个 pH 下限；pH 也不能一味升高，金属离子会水解。
+@stmt
+<ol>
+<li><b>最低 pH（最高酸度）</b>：由 [[thm-edta-criterion]]，$c_{\mathrm{sp}}=0.010\unit{mol\cdot L^{-1}}$ 时要求 $\lg K'\ge8$。只考虑酸效应，即 $\lg\alpha_{\mathrm{Y(H)}}\le\lg K_{\mathrm{MY}}-8$。由 [[form-alpha-y-h]] 反查出对应的 pH。</li>
+<li><b>酸效应曲线</b>：以各金属离子的 $\lg K_{\mathrm{MY}}$ 为横坐标、最低 pH 为纵坐标作图，叫酸效应曲线（林邦曲线）。</li>
+<li><b>最高 pH（最低酸度）</b>：金属离子开始生成氢氧化物沉淀的 pH。按 [[thm-ksp-rule]]，$[\ch{OH^-}]^n c_{\mathrm M}=K_{\mathrm{sp}}$ 时开始沉淀，由此估算。</li>
+<li>两者之间是<b>适宜酸度范围</b>。滴定反应 $\ch{M^{2+} + H_2Y^{2-}}\to\ch{MY^{2-} + 2H^+}$ 不断放出 $\ch{H^+}$，所以要用缓冲溶液把 pH 稳在范围内。</li>
+</ol>
+
+由 [[def-edta]] 的 $\mathrm pK_{\mathrm a}$ 和 [[prop-edta-complex]] 的 $\lg K_{\mathrm{MY}}$ 算出的最低 pH：
+
+<div class="tbl"><table>
+<tr><th>离子</th><td>$\ch{Mg^{2+}}$</td><td>$\ch{Ca^{2+}}$</td><td>$\ch{Mn^{2+}}$</td><td>$\ch{Fe^{2+}}$</td><td>$\ch{Al^{3+}}$</td><td>$\ch{Zn^{2+}}$</td><td>$\ch{Pb^{2+}}$</td><td>$\ch{Cu^{2+}}$</td><td>$\ch{Hg^{2+}}$</td><td>$\ch{Fe^{3+}}$</td><td>$\ch{Bi^{3+}}$</td></tr>
+<tr><th>最低 pH</th><td>9.7</td><td>7.6</td><td>5.3</td><td>5.1</td><td>4.1</td><td>4.0</td><td>3.2</td><td>2.9</td><td>2.0</td><td>1.2</td><td>0.6</td></tr>
+</table></div>
+@proof
+:: 第 1 步：只考虑酸效应时 $\lg K'=\lg K_{\mathrm{MY}}-\lg\alpha_{\mathrm{Y(H)}}$（[[def-conditional-stability]]），代入 $\lg K'\ge8$ 移项即得。$\alpha_{\mathrm{Y(H)}}$ 随 pH 单调变化，所以对应一个确定的 pH 下限。
+
+:: 第 3 步：$\mathrm M(\mathrm{OH})_n$ 的沉淀条件是离子积达到 $K_{\mathrm{sp}}$（[[thm-ksp-rule]]），滴定开始时游离金属浓度最大，以它估算。 ∎
+@remark
+以 $0.010\unit{mol\cdot L^{-1}}$ $\ch{Fe^{3+}}$ 为例：最低 pH 是 1.2；按 [[def-ksp]] 表中 $K_{\mathrm{sp}}(\ch{Fe(OH)_3})=2.79\times10^{-39}$，开始沉淀时 $[\ch{OH^-}]=(2.79\times10^{-39}/0.010)^{1/3}=6.5\times10^{-13}$，pH 1.8。适宜范围只有 1.2 到 1.8 左右，实际在 pH 1.5 到 2 附近滴定。氢氧化物的溶度积各手册差别很大，这个上限只能当估计。
+
+表中每个数的反查方法以 $\ch{Zn^{2+}}$ 为例：要求 $\lg\alpha_{\mathrm{Y(H)}}\le16.50-8=8.50$。[[form-alpha-y-h]] 的表里 pH 3 是 10.60，pH 4 是 8.44，界线在略低于 pH 4 的地方，精确求解得 3.97。这张表只对 $c_{\mathrm{sp}}=0.010\unit{mol\cdot L^{-1}}$、只有酸效应的情形成立；浓度每降低十倍，允许的 $\lg\alpha_{\mathrm{Y(H)}}$ 少一个单位，最低 pH 相应升高。
+
+实际选 pH 时还要照顾指示剂和干扰离子，往往比表中的下限高一些，例如 $\ch{Zn^{2+}}$ 常在 pH 5 到 6 滴定。
+@role
+[[meth-selective-titration]] 用这张表安排混合离子的滴定顺序。
+@end
+
+<div class="widget" data-w="c8-alpha-y" data-title="酸效应曲线：lgαY(H) 随 pH 的变化与最低 pH" data-caption="蓝色曲线由 EDTA 的六个 pKa 精确算出。选一种金属离子，红色水平线是 lgKMY − 8 + lg(c_sp/0.010)，它与蓝线的交点（红点）就是最低 pH；灰点是其他常见离子的最低 pH。拖动 pH 看此时 Y⁴⁻ 占多少、lgK′ 是多少。"></div>
+
+## 8.5.4 金属指示剂 {#s85-indicator}
+
+@node def-metal-indicator | def | main | 金属指示剂 | deps: def-titration def-acid-base-indicator def-stability-constant
+@note 金属指示剂是能与金属离子生成有色配合物的有机染料，游离态与配合态颜色不同。滴定前它与少量 M 结合显 MIn 的颜色，计量点附近 EDTA 夺走 MIn 中的 M，溶液变成游离 In 的颜色。
+@motive
+酸碱滴定用颜色随 $[\ch{H^+}]$ 变化的染料指示终点（[[def-acid-base-indicator]]）。配位滴定需要颜色随 $[\mathrm M]$ 变化的染料。
+@stmt
+**金属指示剂**（In）本身是一种配位剂，它与金属离子生成的配合物 MIn 与游离的 In 颜色明显不同。指示终点的过程（电荷略去）：
+
+<ul>
+<li>滴定前加入少量指示剂，部分 M 生成 MIn，溶液显 MIn 的颜色；</li>
+<li>滴入的 EDTA 先与游离的 M 反应；</li>
+<li>计量点附近游离的 M 几乎耗尽，EDTA 夺取 MIn 中的 M：$\mathrm{MIn}+\mathrm Y\to\mathrm{MY}+\mathrm{In}$，溶液转为游离 In 的颜色，这就是[[def-titration|滴定终点]]。</li>
+</ul>
+
+金属指示剂应满足：在滴定的 pH 下 In 与 MIn 颜色明显不同；MIn 的[[def-stability-constant|稳定常数]]足够大，又比 MY 的小得多，EDTA 才夺得走；显色反应快、可逆，MIn 易溶于水。
+
+<div class="tbl"><table>
+<tr><th>指示剂</th><th>使用的 pH</th><th>In 的颜色</th><th>MIn 的颜色</th><th>直接滴定的离子</th></tr>
+<tr><td>铬黑 T<br>（EBT）</td><td>8～10</td><td>蓝</td><td>酒红</td><td>$\ch{Mg^{2+}}$、$\ch{Zn^{2+}}$、$\ch{Pb^{2+}}$，水的总硬度</td></tr>
+<tr><td>钙指示剂</td><td>12～13</td><td>纯蓝</td><td>酒红</td><td>$\ch{Ca^{2+}}$</td></tr>
+<tr><td>二甲酚橙<br>（XO）</td><td>小于 6</td><td>亮黄</td><td>紫红</td><td>$\ch{Bi^{3+}}$<span style="white-space:nowrap">（pH 1～2）</span>、$\ch{Pb^{2+}}$、$\ch{Zn^{2+}}$<span style="white-space:nowrap">（pH 5～6）</span></td></tr>
+</table></div>
+@remark
+金属指示剂同时也是弱酸，颜色还随 pH 变，所以有使用的 pH 范围。铬黑 T 的 $\mathrm pK_{\mathrm a2}=6.3$、$\mathrm pK_{\mathrm a3}=11.6$：pH 低于 6.3 时主要是红色的 $\ch{H_2In^-}$，6.3 到 11.6 是蓝色的 $\ch{HIn^{2-}}$，高于 11.6 是橙色的 $\ch{In^{3-}}$。MIn 是酒红色，只有在中间那一段，游离指示剂的蓝色才能和它分辨开。
+@role
+[[prop-metal-indicator]] 算它的变色点。
+@end
+
+@node prop-metal-indicator | prop | main | 金属指示剂的变色点、封闭和僵化 | deps: def-metal-indicator emp-eye-ratio def-conditional-stability
+@note 变色点 pM_ep = lgK′(MIn)，K′(MIn) = K(MIn)/αIn(H)，变色范围约 pM_ep ± 1；它应尽量靠近 pM_sp。MIn 比 MY 还稳定或交换太慢时终点不变色，叫封闭；MIn 难溶或成胶体使终点拖长，叫僵化。
+@motive
+[[def-metal-indicator|金属指示剂]]在哪个 pM 变色，要算出来才能和计量点比较；有时终点根本不出现，也要知道原因。
+@stmt
+(1) 指示剂与金属离子的条件稳定常数 $K'_{\mathrm{MIn}}=[\mathrm{MIn}]/([\mathrm M][\mathrm{In}'])=K_{\mathrm{MIn}}/\alpha_{\mathrm{In(H)}}$，$[\mathrm{In}']$ 是未与 M 结合的指示剂各型体之和。当 $[\mathrm{MIn}]=[\mathrm{In}']$ 时溶液呈中间色，这一点叫指示剂的**变色点**：
+$$\mathrm{pM}_{\mathrm{ep}}=\lg K'_{\mathrm{MIn}} .$$
+变色范围约为 $\mathrm{pM}_{\mathrm{ep}}\pm1$。选指示剂时要让 $\mathrm{pM}_{\mathrm{ep}}$ 尽量接近 $\mathrm{pM}_{\mathrm{sp}}$。
+
+(2) **封闭**：有的金属离子与指示剂生成的配合物比它与 EDTA 的还稳定，或者交换极慢，到了计量点 EDTA 夺不走它，终点不变色。例如 $\ch{Fe^{3+}}$、$\ch{Al^{3+}}$、$\ch{Cu^{2+}}$、$\ch{Ni^{2+}}$、$\ch{Co^{2+}}$ 会封闭铬黑 T。办法是加掩蔽剂（[[meth-selective-titration]]）。
+
+(3) **僵化**：MIn 溶解度小或成为胶体，与 EDTA 的交换缓慢，终点拖长、变色不敏锐。办法是加热或加入少量与水互溶的有机溶剂。
+@proof
+:: (1) 指示剂也可能有酸效应，用 $\alpha_{\mathrm{In(H)}}$ 修正的写法与 [[def-conditional-stability]] 相同。由定义，$\dfrac{[\mathrm{MIn}]}{[\mathrm{In}']}=K'_{\mathrm{MIn}}[\mathrm M]$，比值为 1 时 $\mathrm{pM}=\lg K'_{\mathrm{MIn}}$。
+
+:: 比值从 10 变到 1/10 时人眼看到颜色从一种完全变成另一种（[[emp-eye-ratio]]），对应 pM 变化 $\pm1$。
+
+:: (2)(3) 终点颜色来自 $\mathrm{MIn}+\mathrm Y\to\mathrm{MY}+\mathrm{In}$。这个反应的平衡常数是 $K'_{\mathrm{MY}}/K'_{\mathrm{MIn}}$，MIn 比 MY 还稳定时它小于 1，反应不进行；反应本身很慢时，平衡来不及达到。 ∎
+@remark
+被封闭的如果是待测离子自己，可以改用返滴定，$\ch{Al^{3+}}$ 就是这样处理的（[[meth-edta-modes]]）；如果是共存的少量杂质离子，用掩蔽剂。
+
+铬黑 T 和钙指示剂都是偶氮染料，在水溶液里容易被氧化或聚合而失效，这叫指示剂的氧化变质。它们通常与干燥的 NaCl 按 1∶100 研细混匀，做成固体指示剂，用时取一小撮。
+@role
+[[meth-water-hardness]] 用它解释为什么测总硬度时终点要靠镁。
+@end
+
+@example 例 2
+pH 10.0 时用 $0.02000\unit{mol\cdot L^{-1}}$ EDTA 滴定 $0.02000\unit{mol\cdot L^{-1}}$ $\ch{Mg^{2+}}$，铬黑 T 作指示剂。已知 $\lg K_{\mathrm{MgIn}}=7.0$，$\lg K_{\mathrm{CaIn}}=5.4$，铬黑 T 的 $\mathrm pK_{\mathrm a2}=6.3$、$\mathrm pK_{\mathrm a3}=11.6$。求终点误差。若换成同浓度的 $\ch{Ca^{2+}}$，误差又是多少？
+@solve
+**怎么想到的**　先算指示剂的变色点 $\mathrm{pMg}_{\mathrm{ep}}$，再算计量点 $\mathrm{pMg}_{\mathrm{sp}}$，两者之差代入林邦误差公式（[[thm-edta-criterion]]）。
+
+**解**　铬黑 T 的游离型体与 Mg 结合的是 $\ch{In^{3-}}$，pH 10.0 时
+$$\alpha_{\mathrm{In(H)}}=1+\frac{[\ch{H^+}]}{K_{\mathrm a3}}+\frac{[\ch{H^+}]^2}{K_{\mathrm a3}K_{\mathrm a2}}=1+10^{1.6}+10^{-2.1}=40.8,\qquad \lg\alpha_{\mathrm{In(H)}}=1.61 .$$
+$$\mathrm{pMg}_{\mathrm{ep}}=\lg K'_{\mathrm{MgIn}}=7.0-1.61=5.39 .$$
+$\lg K'_{\mathrm{MgY}}=8.70-0.45=8.25$，$c_{\mathrm{sp}}=0.01000$，$\mathrm{pMg}_{\mathrm{sp}}=\tfrac12(8.25+2.00)=5.125$。$\Delta\mathrm{pMg}=5.39-5.125=0.265$，
+$$E_{\mathrm t}=\frac{10^{0.265}-10^{-0.265}}{\sqrt{10^{-2.00}\times10^{8.25}}}=\frac{1.84-0.54}{1334}=+0.097\%\approx+0.1\% .$$
+换成 $\ch{Ca^{2+}}$：$\mathrm{pCa}_{\mathrm{ep}}=5.4-1.61=3.79$，$\mathrm{pCa}_{\mathrm{sp}}=\tfrac12(10.24+2.00)=6.12$，$\Delta\mathrm{pCa}=-2.33$。这时 $10^{\Delta\mathrm{pCa}}$ 一项可以略去，
+$$E_{\mathrm t}=\frac{10^{-2.33}-10^{2.33}}{\sqrt{10^{-2.00}\times10^{10.24}}}=-\frac{214}{1.32\times10^{4}}=-1.6\% .$$
+
+**回头看**　铬黑 T 与 $\ch{Ca^{2+}}$ 结合太弱，变色点比计量点早两个多 pCa 单位。单独测钙要换钙指示剂，测总硬度时让镁来管终点。
+@/example
+
+## 8.5.5 提高选择性和应用 {#s85-application}
+
+@node meth-selective-titration | meth | main | 提高配位滴定的选择性：控制酸度与掩蔽 | deps: thm-edta-criterion def-side-reaction def-conditional-stability meth-min-ph | added
+@note 两种离子 M、N 共存时，允许误差 0.3%，若 Δlg(cK) = lg(c_M·K_MY) − lg(c_N·K_NY) ≥ 5，可控制酸度分别滴定；否则用掩蔽剂（配位、沉淀、氧化还原）降低游离 N 的浓度。
+@motive
+EDTA 几乎和所有金属离子都结合。样品里有好几种金属离子时，要设法让它只和要测的离子反应。
+@stmt
+**控制酸度。** 设 M、N 在 M 的计量点时的分析浓度为 $c_{\mathrm M}$、$c_{\mathrm N}$，$K_{\mathrm{MY}}>K_{\mathrm{NY}}$。两者被滴定剂同样地稀释，所以差值 $\Delta\lg(cK)$ 用起始浓度算也是同一个数。允许误差 $\pm0.3\%$、$\Delta\mathrm{pM}'=\pm0.2$ 时，能在 N 存在下准确滴定 M 的条件是
+$$\Delta\lg(cK)=\lg(c_{\mathrm M}K_{\mathrm{MY}})-\lg(c_{\mathrm N}K_{\mathrm{NY}})\ge5 .$$
+满足时，在高于 M 的[[meth-min-ph|最低 pH]] 处先滴 M，再调 pH 滴 N。酸效应仍占主导的 pH 下，按 $\alpha_{\mathrm{Y(H)}}$ 算 $K'$ 检验。
+
+**掩蔽。** $\Delta\lg(cK)$ 不够时，加入掩蔽剂降低游离 N 的浓度：
+
+<ul>
+<li><b>配位掩蔽</b>：三乙醇胺掩蔽 $\ch{Fe^{3+}}$、$\ch{Al^{3+}}$；$\ch{NH_4F}$ 掩蔽 $\ch{Al^{3+}}$；碱性溶液中 KCN 掩蔽 $\ch{Cu^{2+}}$、$\ch{Zn^{2+}}$、$\ch{Ni^{2+}}$、$\ch{Co^{2+}}$、$\ch{Cd^{2+}}$、$\ch{Hg^{2+}}$（KCN 剧毒，只能在碱性溶液中用，酸化会放出 HCN）。</li>
+<li><b>沉淀掩蔽</b>：pH 12 以上 $\ch{Mg^{2+}}$ 生成 $\ch{Mg(OH)_2}$ 沉淀，可在镁存在下滴定钙。</li>
+<li><b>氧化还原掩蔽</b>：用抗坏血酸或盐酸羟胺把 $\ch{Fe^{3+}}$（$\lg K=25.1$）还原成 $\ch{Fe^{2+}}$（$\lg K=14.32$），pH 1 左右滴定 $\ch{Bi^{3+}}$ 时铁就不干扰了。</li>
+</ul>
+@proof
+:: 滴定 M 时 N 还没有被滴定，$[\mathrm N]\approx c_{\mathrm N}$。若 Y 的副反应以 N 为主，按 [[def-side-reaction]]，$\alpha_{\mathrm Y}\approx\alpha_{\mathrm{Y(N)}}\approx K_{\mathrm{NY}}c_{\mathrm N}$。
+
+:: 由 [[def-conditional-stability]]，$K'_{\mathrm{MY}}=K_{\mathrm{MY}}/(K_{\mathrm{NY}}c_{\mathrm N})$，所以 $\lg(c_{\mathrm M}K'_{\mathrm{MY}})=\lg(c_{\mathrm M}K_{\mathrm{MY}})-\lg(c_{\mathrm N}K_{\mathrm{NY}})=\Delta\lg(cK)$。
+
+:: 把 [[thm-edta-criterion]] 的误差公式用于 $|E_{\mathrm t}|\le0.3\%$、$|\Delta\mathrm{pM}'|=0.2$：$\sqrt{cK'}\ge0.954/0.003=318$，$\lg(cK')\ge5.0$。所以要求 $\Delta\lg(cK)\ge5$。
+
+:: 酸效应也存在时 $\alpha_{\mathrm Y}=\alpha_{\mathrm{Y(H)}}+\alpha_{\mathrm{Y(N)}}-1$，取两项中大的那项。$\alpha_{\mathrm{Y(H)}}\le\alpha_{\mathrm{Y(N)}}$ 时 $K'_{\mathrm{MY}}$ 就是上面的值，再升高 pH 也不会更大；$\alpha_{\mathrm{Y(H)}}$ 大时按它算。掩蔽剂把 $[\mathrm N]$ 降低，$\alpha_{\mathrm{Y(N)}}$ 随之减小，效果相当于增大了 $\Delta\lg(cK)$。 ∎
+@remark
+$\ch{Bi^{3+}}$ 和 $\ch{Pb^{2+}}$ 都是 $0.010\unit{mol\cdot L^{-1}}$：$\Delta\lg(cK)=27.94-18.04=9.9\ge5$。pH 1.0 时 $\lg\alpha_{\mathrm{Y(H)}}=18.01$，大于 $\lg\alpha_{\mathrm{Y(Pb)}}=18.04-2.00=16.04$，此时 $\lg K'_{\mathrm{BiY}}=27.94-18.01=9.93$，等浓度滴定时 $c_{\mathrm{sp}}=0.0050$，$\lg(c_{\mathrm{sp}}K')=7.6$，可以准确滴定；$\lg K'_{\mathrm{PbY}}=0.03$，铅几乎不反应。以二甲酚橙为指示剂在 pH 1 滴定铋，再用六亚甲基四胺把 pH 调到 5 到 6 滴定铅。
+
+把被掩蔽的离子放出来叫解蔽，例如往 $\ch{[Zn(CN)_4]^{2-}}$ 中加甲醛，$\ch{Zn^{2+}}$ 重新释放。
+@role
+[[meth-water-hardness]] 中掩蔽铁、铝和测钙时沉淀镁，都是这里的办法。
+@end
+
+@node meth-water-hardness | meth | main | 水的硬度测定 | deps: form-titration-stoich prop-metal-indicator meth-min-ph def-ksp
+@note 总硬度：pH 10 氨缓冲液、铬黑 T，EDTA 滴定至酒红变纯蓝，测的是 Ca²⁺ + Mg²⁺。钙硬度：pH 12～13，Mg 沉淀为 Mg(OH)₂，钙指示剂。硬度常以 mmol·L⁻¹、mg·L⁻¹ CaCO₃ 或德国度（1° = 10 mg CaO·L⁻¹）表示。
+@motive
+水中的钙、镁离子使肥皂失效、锅炉结垢，含量叫水的硬度，是供水的常规指标，也是配位滴定最典型的应用。
+@stmt
+**总硬度。** 取水样 $V_{\text{水}}$，加 $\ch{NH_3\!-\!NH_4Cl}$ 缓冲溶液调至 pH 10，加铬黑 T（有铁、铝时先加三乙醇胺掩蔽），用 EDTA 标准溶液滴定，溶液由酒红色变为纯蓝色为终点。由 1∶1 的[[form-titration-stoich|计量关系]]，
+$$c(\ch{Ca^{2+}}+\ch{Mg^{2+}})=\frac{c(\mathrm{EDTA})\,V(\mathrm{EDTA})}{V_{\text{水}}}.$$
+
+**钙硬度。** 另取同样水样，用 NaOH 调至 pH 12～13，$\ch{Mg^{2+}}$ 生成 $\ch{Mg(OH)_2}$ 沉淀，加钙指示剂，滴定至由酒红变纯蓝。镁硬度等于总硬度减钙硬度。
+
+**表示方法。** 以 $\mathrm{mmol\cdot L^{-1}}$ 表示；或把钙镁总量折合成 $\ch{CaCO_3}$ 的 $\mathrm{mg\cdot L^{-1}}$；或用德国度，$1{}^\circ$ 相当于每升水含 $10\unit{mg}$ CaO。后两种都只是把钙镁的总物质的量换一种物质来称重，水里并不真的含这么多 $\ch{CaCO_3}$ 或 CaO。换算关系由摩尔质量 $M(\ch{CaCO_3})=100.09$、$M(\mathrm{CaO})=56.08$ 得到：
+$$1\unit{mmol\cdot L^{-1}}=100.1\unit{mg\cdot L^{-1}}\ (\ch{CaCO_3})=5.61{}^\circ,\qquad 1{}^\circ=0.178\unit{mmol\cdot L^{-1}}=17.8\unit{mg\cdot L^{-1}}\ (\ch{CaCO_3}).$$
+@proof
+:: **为什么是 pH 10。** 镁的[[meth-min-ph|最低 pH]] 是 9.7，钙是 7.6，pH 10 时两者都能准确滴定；铬黑 T 在这个 pH 是蓝色，与酒红色的 MIn 对比明显（[[def-metal-indicator]]）。
+
+:: **为什么终点由镁决定。** $\lg K_{\mathrm{CaY}}=10.69$ 大于 $\lg K_{\mathrm{MgY}}=8.70$，EDTA 先与钙反应，镁最后被滴定。铬黑 T 与镁的结合（$\lg K=7.0$）比与钙的（5.4）强，滴定过程中指示剂一直以 MgIn 形式存在，计量点附近 EDTA 夺走最后的镁，溶液变蓝。按 [[prop-metal-indicator]] 后面的例 2，镁的终点误差约 0.1%，而直接用铬黑 T 指示钙会提前约 1.6%。实际水样比例 2 稀得多，误差要大一些。按后面例 3 的数据，终点时钙镁总浓度约 $1.2\times10^{-3}$，其中镁 $3.5\times10^{-4}$；指示剂在 $\mathrm{pMg}=5.39$ 变色，没滴到的镁是 $4.1\times10^{-6}$，过量的 EDTA 是 $[\mathrm{MgY}]/(K'[\ch{Mg^{2+}}])=4.8\times10^{-7}$，终点误差 $(4.8\times10^{-7}-4.1\times10^{-6})/(1.2\times10^{-3})\approx-0.3\%$，对水质分析够用。
+
+:: **为什么 pH 12 能分开钙镁。** $[\ch{OH^-}]=0.010$ 时，由 [[def-ksp]] 的 $K_{\mathrm{sp}}(\ch{Mg(OH)_2})=5.61\times10^{-12}$，溶液中的 $[\ch{Mg^{2+}}]\le5.61\times10^{-12}/(0.010)^2=5.6\times10^{-8}\unit{mol\cdot L^{-1}}$，镁基本沉淀完全；此时 $\alpha_{\mathrm{Y(H)}}\approx1$，钙能准确滴定。 ∎
+@remark
+水样中如果几乎不含镁，终点会不敏锐，可以预先在缓冲溶液里加少量 Mg–EDTA。加进去的 $\ch{MgY^{2-}}$ 里镁和 EDTA 正好 1∶1，不改变消耗的 EDTA 体积。
+
+按德国度，习惯上 $8{}^\circ$ 以下算软水，$8{}^\circ$ 到 $16{}^\circ$ 算中等硬水，$16{}^\circ$ 以上算硬水。我国生活饮用水标准规定总硬度以 $\ch{CaCO_3}$ 计不超过 $450\unit{mg\cdot L^{-1}}$，折合 $4.50\unit{mmol\cdot L^{-1}}$，约 $25{}^\circ$。
+
+硬度用的是直接滴定。$\ch{Al^{3+}}$、$\ch{Ag^+}$、$\ch{PO_4^{3-}}$ 这类不能直接滴定的，见 [[meth-edta-modes]]。EDTA 本身常用 ZnO 或 $\ch{CaCO_3}$ 作[[def-standard-solution|基准物质]]标定。
+@role
+第 11 章的鉴定反应里，掩蔽和配位平衡还会再出现。
+@end
+
+@example 例 3
+取水样 $100.0\unit{mL}$，在 pH 10 以铬黑 T 为指示剂，用 $0.01000\unit{mol\cdot L^{-1}}$ EDTA 滴定，消耗 $14.20\unit{mL}$；另取 $100.0\unit{mL}$ 水样调至 pH 12，以钙指示剂为指示剂，消耗 $10.15\unit{mL}$。求总硬度（分别以 $\mathrm{mmol\cdot L^{-1}}$、$\ch{CaCO_3}$ 的 $\mathrm{mg\cdot L^{-1}}$ 和德国度表示）以及水中钙、镁的质量浓度。
+@solve
+**怎么想到的**　两次滴定都是 1∶1。第一次是钙加镁，第二次只有钙，相减得镁。
+
+**解**　总硬度：
+$$c=\frac{0.01000\times14.20}{100.0}=1.420\times10^{-3}\unit{mol\cdot L^{-1}}=1.420\unit{mmol\cdot L^{-1}}.$$
+折合 $\ch{CaCO_3}$（$M=100.09$）：$1.420\times100.09=142.1\unit{mg\cdot L^{-1}}$。折合 CaO（$M=56.08$）：$1.420\times56.08=79.6\unit{mg\cdot L^{-1}}$，即 $7.96{}^\circ$。
+
+钙：$c(\ch{Ca^{2+}})=0.01000\times10.15/100.0=1.015\unit{mmol\cdot L^{-1}}$，$\rho(\ch{Ca})=1.015\times40.08=40.68\unit{mg\cdot L^{-1}}$。
+
+镁：$c(\ch{Mg^{2+}})=1.420-1.015=0.405\unit{mmol\cdot L^{-1}}$，$\rho(\ch{Mg})=0.405\times24.31=9.85\unit{mg\cdot L^{-1}}$。
+
+**回头看**　镁的结果由两个体积相减得到，两次读数的误差都算在它头上，相对误差比钙大。
+@/example
+
+## 8.5.6 配位滴定的方式 {#s85-modes}
+
+@node meth-edta-modes | meth | main | 配位滴定的四种方式：直接、返、置换、间接 | deps: def-titration-modes meth-titration-calc prop-edta-complex def-stability-constant def-conditional-stability thm-edta-criterion meth-min-ph prop-metal-indicator thm-multi-eq
+@note 直接滴定要四条同时满足：lg(c_sp·K′) ≥ 6，配位快，指示剂不被封闭，金属在该 pH 不水解。Al³⁺ 用返滴定：过量 EDTA 在 pH 3.5 煮沸，放冷后用 Zn²⁺ 回滴。Ag⁺ 先置换出 Ni²⁺ 再滴；AlY⁻ 加 F⁻ 放出 EDTA 再滴；PO₄³⁻、SO₄²⁻ 用间接滴定。
+@motive
+$\lg K_{\mathrm{AlY}}=16.3$，和锌的 16.50 差不多，按 [[thm-edta-criterion]] 铝应当好滴。真拿 EDTA 去滴 $\ch{Al^{3+}}$，终点却定不下来。判据只管反应到了平衡够不够完全，不管反应快不快、指示剂变不变色、金属离子会不会先水解。银离子和磷酸根又各有各的麻烦。第 4 章的[[def-titration-modes|四种滴定方式]]在配位滴定里全都用得上。
+@stmt
+**直接滴定。** 下面四条同时满足，就用 EDTA 直接滴：
+
+<ol>
+<li>反应够完全，即 $\lg(c_{\mathrm{sp}}K')\ge6$（[[thm-edta-criterion|推导]]）；</li>
+<li>配位反应快；</li>
+<li>有变色敏锐、不被[[prop-metal-indicator|封闭]]的指示剂；</li>
+<li>在滴定的 pH 下，金属离子不水解、不沉淀。</li>
+</ol>
+
+$\ch{Bi^{3+}}$、$\ch{Pb^{2+}}$、$\ch{Zn^{2+}}$、$\ch{Ca^{2+}}$、$\ch{Mg^{2+}}$ 都能直接滴。
+
+**返滴定。** 第 2、3、4 条里有做不到的，就先加过量的 EDTA 标准溶液，让待测离子配完，再用另一种金属离子的标准溶液滴定剩下的 EDTA。测 $\ch{Al^{3+}}$ 时，在 pH 约 3.5 加过量 EDTA，煮沸几分钟，放冷，用六亚甲基四胺调到 pH 5～6，加二甲酚橙，用 $\ch{Zn^{2+}}$ 标准溶液滴到溶液由黄色变为紫红色：
+$$\begin{aligned}n(\ch{Al^{3+}})&=c(\mathrm Y)V(\mathrm Y)\\&\quad-c(\ch{Zn^{2+}})V(\ch{Zn^{2+}}).\end{aligned}$$
+
+**置换滴定。** 待测离子与 EDTA 结合太弱，第 1 条不满足；或者溶液里有好几种离子，只想测其中一种。这两种情况先置换，再滴定。
+
+<ul>
+<li><b>换出另一种金属离子。</b>$\lg K_{\mathrm{AgY}}$ 只有 7.32，银不能直接滴。往含 $\ch{Ag^+}$ 的试液里加过量的 $\ch{[Ni(CN)_4]^{2-}}$，
+$$\begin{aligned}&\ch{2Ag^+ + [Ni(CN)_4]^{2-}}\\&\quad\rightleftharpoons\ch{2[Ag(CN)_2]^- + Ni^{2+}},\end{aligned}$$
+再在 pH 10 的氨性缓冲溶液里以紫脲酸铵为指示剂，用 EDTA 滴定放出的 $\ch{Ni^{2+}}$，$n(\ch{Ag^+})=2n(\ch{Ni^{2+}})=2c(\mathrm Y)V(\mathrm Y)$。</li>
+<li><b>换出 EDTA。</b>铝和铁、锌、铅同时存在时，先加过量 EDTA 煮沸，让它们全部配位，放冷，照返滴定那样调到 pH 5～6、加二甲酚橙，用 $\ch{Zn^{2+}}$ 把剩下的 EDTA 滴完，这一次的体积 $V_1$ 不用来算铝。再加 $\ch{NH_4F}$ 煮沸，
+$$\ch{AlY^- + 6F^-}\rightleftharpoons\ch{[AlF_6]^{3-} + Y^{4-}},$$
+只有与铝结合的那份 EDTA 被放出来。放冷后接着用 $\ch{Zn^{2+}}$ 滴，用去 $V_2$，$n(\ch{Al^{3+}})=c(\ch{Zn^{2+}})V_2$。</li>
+</ul>
+
+**间接滴定。** $\ch{PO_4^{3-}}$、$\ch{SO_4^{2-}}$ 这类阴离子不与 EDTA 反应，先把它们变成含金属离子的沉淀，改测金属离子。
+
+<ul>
+<li>$\ch{PO_4^{3-}}$：沉淀为 $\ch{MgNH_4PO_4\cdot6H_2O}$，过滤、洗净，用盐酸溶解，先加过量 EDTA，再调到 pH 10，以铬黑 T 为指示剂，用 $\ch{Mg^{2+}}$ 标准溶液滴定剩下的 EDTA。沉淀里磷和镁是 1∶1，$n(\ch{PO_4^{3-}})=c(\mathrm Y)V(\mathrm Y)-c(\ch{Mg^{2+}})V(\ch{Mg^{2+}})$。</li>
+<li>$\ch{SO_4^{2-}}$：加过量而且已知量的 $\ch{BaCl_2}$、$\ch{MgCl_2}$ 混合液，沉淀出 $\ch{BaSO_4}$，在 pH 10 以铬黑 T 为指示剂，用 EDTA 滴定剩下的 $\ch{Ba^{2+}}$ 和全部 $\ch{Mg^{2+}}$。加入的总量减去滴出的量，等于 $\ch{SO_4^{2-}}$ 的量。试液里原来就有的钙、镁要另滴一份，把它们的量加进总量里。</li>
+</ul>
+@proof
+:: **铝为什么不能直接滴。** 按 [[meth-min-ph]]，$0.010\unit{mol\cdot L^{-1}}$ $\ch{Al^{3+}}$ 的最低 pH 是 4.1。取 $K_{\mathrm{sp}}(\ch{Al(OH)_3})=1.3\times10^{-33}$，$[\ch{OH^-}]$ 到 $(1.3\times10^{-33}/0.010)^{1/3}=5.1\times10^{-11}$，也就是 pH 3.7，就开始生成氢氧化铝。下限比上限还高，没有一个 pH 能用。$\ch{Al^{3+}}$ 周围的水分子本来就换得慢，水解以后几个铝又会连成一串，与 EDTA 配位就更慢；$\ch{Al^{3+}}$ 又封闭二甲酚橙和铬黑 T（封闭的来历见 [[prop-metal-indicator]]）。第 2、3、4 条都不满足。
+
+:: **为什么在 pH 3.5 煮沸，EDTA 为什么要过量。** pH 3.5 时铝还没有开始沉淀，可是 $\lg\alpha_{\mathrm{Y(H)}}=9.48$，由 [[def-conditional-stability]]，$\lg K'_{\mathrm{AlY}}=16.3-9.48=6.82$。浓度取例 4 的数，溶液按 $100\unit{mL}$ 计。EDTA 若与铝等量，各 $0.007\unit{mol\cdot L^{-1}}$，没配上的铝和没配上的 EDTA 一样多，都是 $\sqrt{c/K'_{\mathrm{AlY}}}$，占铝的 $1/\sqrt{cK'_{\mathrm{AlY}}}=1/\sqrt{0.007\times10^{6.82}}$，约 0.5%。例 4 里回滴用去 $12.00\unit{mL}$，多加的 EDTA 有 $0.02000\times12.00/100=2.4\times10^{-3}\unit{mol\cdot L^{-1}}$，$[\ch{Al^{3+}}]/[\ch{AlY^-}]=1/(10^{6.82}\times2.4\times10^{-3})=6.3\times10^{-5}$，没配上的不到万分之一。最低 pH 是按等量反应定的，EDTA 过量以后可以低于它。煮沸是为了加快反应。
+
+:: **为什么用 $\ch{Zn^{2+}}$ 回滴，为什么先放冷。** pH 5.0 时 $\lg K'_{\mathrm{ZnY}}=10.05$（例 1），反应快，二甲酚橙变色清楚；金属锌和 ZnO 是[[def-standard-solution|基准物质]]，浓度定得准。$K_{\mathrm{ZnY}}$ 比 $K_{\mathrm{AlY}}$ 还略大一点，只看常数，$\ch{Zn^{2+}}$ 能把一部分铝从 $\ch{AlY^-}$ 里换下来；可是 $\ch{AlY^-}$ 生成得慢，拆开也慢，冷溶液在滴定的几分钟里来不及换。趁热滴会多耗 $\ch{Zn^{2+}}$，算出来的铝偏低。
+
+:: **银的置换够不够完全。** pH 10 时 $\lg K'_{\mathrm{AgY}}=7.32-0.45=6.87$，$c_{\mathrm{sp}}=0.010\unit{mol\cdot L^{-1}}$ 时 $\lg(c_{\mathrm{sp}}K')=4.87$，不到 6。置换反应等于生成两个 $\ch{[Ag(CN)_2]^-}$ 减去生成一个 $\ch{[Ni(CN)_4]^{2-}}$，由 [[thm-multi-eq]] 和两者的[[def-stability-constant|稳定常数]]（$\lg\beta_2=21.1$，$\lg\beta_4$ 约 31），$\lg\Ks\approx2\times21.1-31\approx11$，反应几乎进行到底。镍的 $\lg K_{\mathrm{NiY}}=18.62$，与 EDTA 也是 1∶1（[[prop-edta-complex]]），能准确滴定。
+
+:: **$\ch{F^-}$ 为什么只放出铝的那份 EDTA。** $\ch{[AlF_6]^{3-}}$ 的 $\lg\beta_6=19.84$，$\lg\Ks=19.84-16.3=3.5$。pH 5.0 时放出来的 $\ch{Y^{4-}}$ 马上结合质子，$\lg\alpha_{\mathrm{Y(H)}}=6.45$，反应又被拉过去 $10^{6.45}$ 倍。游离 $\ch{F^-}$ 为 $0.1\unit{mol\cdot L^{-1}}$、放出的 EDTA 为 $0.007\unit{mol\cdot L^{-1}}$ 时，变成 $\ch{[AlF_6]^{3-}}$ 的铝与留在 $\ch{AlY^-}$ 里的铝之比是
+$$\frac{10^{3.5}\times0.1^6\times10^{6.45}}{0.007}\approx10^{6}.$$
+铁换不动：$\ch{[FeF_5]^{2-}}$ 的 $\lg\beta_5=15.77$，比 $\lg K_{\mathrm{FeY}}=25.1$ 小 9.3。在同样的条件下算，这个比是 $10^{-9.3}\times0.1^5\times10^{6.45}/0.007$，约 $2\times10^{-6}$。锌、铅与 $\ch{F^-}$ 结合得更弱。
+
+:: **磷酸根为什么先加 EDTA 再调碱。** $\ch{MgNH_4PO_4}$ 本来就是在氨性溶液里沉淀出来的。盐酸溶解以后如果直接调回 pH 10，$\ch{Mg^{2+}}$、$\ch{NH_4^+}$、$\ch{PO_4^{3-}}$ 又会沉淀回去。先让过量的 EDTA 把 $\ch{Mg^{2+}}$ 配住，再调 pH，就不会了。
+
+:: **计量关系。** EDTA 与这些金属离子都是 1∶1，各步按 [[meth-titration-calc]] 接起来：返滴定是总量减剩余量，置换滴定和间接滴定是把各步的比例连乘。 ∎
+@remark
+$\ch{Ti^{4+}}$、$\ch{Sn^{4+}}$、$\ch{Zr^{4+}}$ 的 EDTA 配合物遇到 $\ch{F^-}$ 也会放出 EDTA，试样里有它们时，铝的结果偏高。
+
+测 $\ch{SO_4^{2-}}$ 时，剩下的 $\ch{Ba^{2+}}$ 其实够不上直接滴定的第 1 条：$\lg K_{\mathrm{BaY}}=7.86$，pH 10、$c_{\mathrm{sp}}=0.010\unit{mol\cdot L^{-1}}$ 时 $\lg(c_{\mathrm{sp}}K')=7.86-0.45-2.00=5.4$。铬黑 T 与钡结合又很弱，单独滴钡看不清终点。混合液里加镁，是让铬黑 T 有镁可以结合，由镁指示终点。终点时还有百分之几的钡没有滴到，所以硫酸根的结果会偏高百分之几，加的钡比硫酸根多得越多，偏得越厉害。
+
+返滴定得到的是所有配了 EDTA 的离子的总量，加 $\ch{F^-}$ 以后得到的是铝单独的量。例 4 用同一份试样把两个数都算了出来。
+@role
+[[meth-water-hardness]] 是直接滴定的例子，这一站补上另外三种方式。
+@end
+
+@example 例 4
+称取含铝和少量铁、锌的试样 $0.2500\unit{g}$，溶解后加入 $0.02000\unit{mol\cdot L^{-1}}$ EDTA $50.00\unit{mL}$，在 pH 3.5 煮沸，放冷后调到 pH 5～6，加二甲酚橙，用 $0.02000\unit{mol\cdot L^{-1}}$ $\ch{Zn^{2+}}$ 标准溶液滴定到终点，用去 $V_1=12.00\unit{mL}$。再加 $\ch{NH_4F}$ 煮沸，放冷后继续用这份 $\ch{Zn^{2+}}$ 溶液滴定到终点，又用去 $V_2=35.50\unit{mL}$。求试样中铝的质量分数。如果只做第一次滴定，把结果全当成铝，会算出多少？
+@solve
+**怎么想到的**　$\ch{F^-}$ 只放出与铝结合的 EDTA，铝的量直接看 $V_2$。第一次滴定给出的是配掉的 EDTA 总量，里面有铝，也有铁和锌。
+
+**解**　$n(\ch{Al})=0.02000\times35.50=0.7100\unit{mmol}$，
+$$\begin{aligned}w(\ch{Al})&=\frac{0.7100\times10^{-3}\times26.98}{0.2500}\\&=7.66\% .\end{aligned}$$
+只做第一次滴定：配掉的 EDTA 是 $0.02000\times(50.00-12.00)=0.7600\unit{mmol}$，全当成铝，
+$$w=\frac{0.7600\times10^{-3}\times26.98}{0.2500}=8.20\% ,$$
+比 7.66% 偏高 7%。多出来的 $0.7600-0.7100=0.0500\unit{mmol}$ 是铁和锌。
+
+**回头看**　算铝只用到 $V_2$ 和 $\ch{Zn^{2+}}$ 的浓度，EDTA 加了多少、浓度准不准，都不进算式。第一次的终点却必须滴准，$V_2$ 从那里开始数，滴过了头，多出来的 $\ch{Zn^{2+}}$ 会先占掉一部分放出的 EDTA，铝就偏低。加 $\ch{NH_4F}$ 煮沸以后，溶液由紫红色变回黄色，说明 EDTA 放出来了。
+@/example
+
+<div class="widget" data-w="c8-drill-hardness" data-title="练手：配位滴定的计算" data-caption="总硬度、钙镁硬度、直接滴定求含量和返滴定。答案允许 2% 的出入。"></div>
+
+@summary
+## 本节小结
+
+配位滴定的计算围着条件稳定常数转：$\lg K'=\lg K_{\mathrm{MY}}-\lg\alpha_{\mathrm{Y(H)}}-\lg\alpha_{\mathrm M}$。$\alpha_{\mathrm{Y(H)}}$ 就是 EDTA 作为六元酸的分布系数的倒数，只看 pH。有了 $K'$，滴定曲线的突跃两端是 $\mathrm pc_{\mathrm{sp}}+3$ 和 $\lg K'-3$；由林邦误差公式和两个约定（误差 0.1%，目测 $\pm0.2$ pM）推出 $\lg(c_{\mathrm{sp}}K')\ge6$；反过来求出每种离子的最低 pH，画成酸效应曲线。指示剂的变色点是 $\lg K'_{\mathrm{MIn}}$，它要靠近计量点；共存离子用控制酸度（$\Delta\lg(cK)\ge5$）或掩蔽处理。反应慢、结合弱或者根本不与 EDTA 反应的，改用返滴定、置换滴定和间接滴定（[[meth-edta-modes]]）。
+
+到这里，第 5 到第 8 章的四类平衡和四种滴定走完了。它们共用同一个出发点 $\Ks$，判据都来自“突跃要宽过目测的不确定”。
+@/summary

@@ -1,0 +1,12 @@
+/* node tools/tabs-test.js   同一个浏览器里开两个标签页，轮流写，看提问记录、答题记录、学过的站有没有被对方盖掉。 */
+const { open } = require('../dev/lib.js'), B = 'http://127.0.0.1:8800/'; let bad = 0; const say = (ok, t, x) => { if (!ok) bad++; console.log((ok ? 'ok   ' : 'BAD  ') + t + (ok ? '' : '   ' + x)); };
+const stub = `window.claude={use:async n=>async(p,o)=>{const t='【答案】B\\n\\n这是假回答。';if(o&&o.onText){for(let i=1;i<=t.length;i+=4){o.onText(t.slice(0,i));await new Promise(r=>setTimeout(r,10));}}return {text:t,truncated:false};},hot:{ready:f=>f({}),snapshot(){}}};`;
+(async () => {
+  const x = await open(B + '#ask', { w: 390, h: 844, stub }), a = x.p, b = await x.ctx.newPage(); const errs = x.errs; b.on('pageerror', e => errs.push('b ' + e.message)); await b.addInitScript(stub); await b.goto(B + '#ask', { waitUntil: 'load' }); await b.waitForTimeout(900);
+  const put = (p, t) => p.evaluate(t => App.ask({ text: t, send: true }), t), ids = p => p.evaluate(() => JSON.parse(localStorage.getItem('hx-asks') || '[]').map(x => (x.turns[0].show || x.turns[0].c).slice(0, 12)));
+  await put(a, '甲一问了什么'); await a.waitForTimeout(1500); await put(b, '乙一问了什么'); await b.waitForTimeout(1500); await put(a, '甲二问了什么'); await a.waitForTimeout(1500); let r = await ids(a); say(r.length === 3, `轮流各问，三页都在：${r.join('、')}`, r.length + ' 页 ' + r.join('、'));
+  await put(b, '乙二问了什么'); await b.waitForTimeout(1500); r = await ids(b); say(r.length === 4, '再问一句，四页都在', r.join('、'));
+  await b.evaluate(() => App.go('asks')); await b.waitForTimeout(700); const n = await b.locator('[data-a="del"]').count(); say(n === 4, `乙的目录里有 ${n} 页`, n); if (n) { await b.locator('[data-a="del"]').first().click(); await b.waitForTimeout(500); } await put(a, '甲三问了什么'); await a.waitForTimeout(1500); r = await ids(a); say(r.length === 4 && !r.includes('乙二问了什么'), '乙删掉的一页没有被甲写回来', r.join('、'));
+  await a.evaluate(() => { App.learn.log('s61-q01', 0, true); }); await b.evaluate(() => { App.learn.log('s61-q02', 0, false); App.mark('def-ksp', true); }); await a.evaluate(() => { App.mark('def-solubility', true); App.learn.log('s61-q03', 1, true); }); const L = await a.evaluate(() => [JSON.parse(localStorage.getItem('hx-log')).map(x => x[0]), JSON.parse(localStorage.getItem('hx-done'))]);
+  say(L[0].length === 3 && L[1].length === 2, `答题记录 ${L[0].length} 条，学过的站 ${L[1].length} 个`, JSON.stringify(L)); say(!errs.length, '没有报错', errs[0]); await x.b.close(); console.log(bad + ' 处不对'); process.exit(bad ? 1 : 0);
+})();

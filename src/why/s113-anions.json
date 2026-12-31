@@ -1,0 +1,82 @@
+{
+ "prop-anion-features": {
+  "ask": "阳离子要分组，阴离子怎么就不用？",
+  "w": "试液一酸化，弱酸根就挥发或分解，$\\ch{NO_2^-}$ 又与还原性离子互相消耗，能同时留在一份溶液里的阴离子本来就少，干扰也就少。",
+  "by": {
+   "def-systematic-analysis": "说清分组流程为什么而设",
+   "def-ka": "酸根结合质子的倾向由 Ka 定",
+   "thm-multi-eq": "两步质子化合并，算出总的 K",
+   "thm-redox-direction": "判断哪两种阴离子会互相反应",
+   "prop-potential-acidity": "说明为什么在碱性溶液里能共存",
+   "prop-redox-slow": "解释硝酸根为何是例外"
+  }
+ },
+ "meth-anion-test-solution": {
+  "ask": "试样里有铜、钡、银，或者根本不溶于水，怎样检验它的阴离子？",
+  "w": "用过量碳酸钠溶液煮，金属离子成为碳酸盐、氢氧化物留在沉淀里，阴离子转进碱性的清液。转得多不多，看两种沉淀溶度积之比；碳酸根是外加的，要另取原样检。",
+  "by": {
+   "prop-anion-features": "阴离子遇酸会挥发、分解，要保持碱性",
+   "thm-precipitate-conversion": "转化的平衡常数等于溶度积之比",
+   "thm-multi-eq": "两个溶解平衡相减得到转化反应",
+   "thm-ksp-rule": "算清液里还剩多少金属离子"
+  }
+ },
+ "meth-anion-acid-test": {
+  "ask": "加一点酸，凭什么能认出好几种离子？",
+  "w": "这几种弱酸根几乎全部结合 $\\ch{H^+}$，生成的弱酸又挥发或分解，放出的 $\\ch{CO_2}$、$\\ch{SO_2}$、$\\ch{H_2S}$、$\\ch{NO_2}$ 各有各的气味、颜色和反应，见气体就能追到离子。",
+  "by": {
+   "prop-anion-features": "指出哪些酸根遇酸会挥发或分解",
+   "def-disproportionation": "解释硫代硫酸和亚硝酸怎样分解",
+   "thm-ksp-rule": "说明微量气体也能让试剂出沉淀"
+  }
+ },
+ "meth-anion-precipitation-test": {
+  "ask": "同样是白色沉淀，加酸后为什么有的溶有的不溶？",
+  "w": "碳酸根、磷酸根被 $\\ch{H^+}$ 抢走后浓度降到极低，沉淀跟着溶解；$\\ch{Cl^-}$ 不结合 $\\ch{H^+}$；$\\ch{HSO_4^-}$ 酸性较强，$\\ch{SO_4^{2-}}$ 降得有限，$\\ch{BaSO_4}$ 仍难溶。",
+  "by": {
+   "prop-anion-features": "定下先排除、再逐个鉴定的策略",
+   "form-acid-effect-solubility": "算出酸中硫酸钡只多溶十倍",
+   "thm-acid-dissolution": "算出碳酸钡溶于酸的 K 很大",
+   "def-ksp": "卤化银只受游离离子浓度约束"
+  }
+ },
+ "meth-anion-redox-test": {
+  "ask": "三种试剂怎么就能把还原性分出档次？",
+  "w": "每种试剂的电对电势是一道门槛：$\\ch{KMnO_4}$ 的 $1.51\\unit{V}$ 很高，六种还原性离子都能使它褪色；$\\ch{I_2}$ 只有 $0.5355\\unit{V}$，只有很强的还原剂才能还原它。",
+  "by": {
+   "prop-anion-features": "列出哪些阴离子有氧化性或还原性",
+   "thm-redox-direction": "比较电势高低，定反应方向",
+   "prop-redox-slow": "硝酸根电势够高却不显蓝色"
+  }
+ },
+ "prop-anion-tests-precip": {
+  "ask": "一种离子一个试剂不就行了，为什么条件这么多？",
+  "w": "同一试剂常与几种离子起相似的反应，所以要靠酸度、预先除去干扰和再加一步验证来区分，例如 $\\ch{SO_4^{2-}}$ 先酸化，$\\ch{Cl^-}$ 的沉淀要先溶于氨水再重现。",
+  "by": {
+   "meth-anion-acid-test": "提供各种气体的检验方法",
+   "meth-anion-precipitation-test": "提供钡盐、银盐溶不溶于酸的依据",
+   "meth-improve-selectivity": "给出控制酸度和除干扰的思路",
+   "prop-complex-effect-solubility": "解释氯化银溶于氨水而碘化银不溶",
+   "def-ka": "决定显色和沉淀该在什么酸度下做"
+  }
+ },
+ "prop-anion-tests-redox": {
+  "ask": "溴离子和碘离子都会被氯水氧化，怎么分得开？",
+  "w": "$\\ch{I^-}$ 更容易给出电子，只要它还在，生成的溴就会去氧化它，所以碘的紫红色总是先出现。$\\ch{NO_2^-}$、$\\ch{NO_3^-}$ 则靠氧化性检出，酸度要给够。",
+  "by": {
+   "meth-anion-redox-test": "给出亚硝酸根使碘化钾变蓝的反应",
+   "thm-redox-direction": "由电势排出碘先、溴后的次序",
+   "prop-potential-acidity": "说明检硝酸根为何必须用强酸"
+  }
+ },
+ "meth-halide-mixture": {
+  "ask": "三种卤化银混成一团，从哪里下手拆？",
+  "w": "三者溶度积相差悬殊，氨浓度低时只有 $\\ch{AgCl}$ 溶得出来，先把它分走；剩下的用锌还原掉银，放出 $\\ch{Br^-}$、$\\ch{I^-}$，再按被氧化的先后用氯水检出。",
+  "by": {
+   "prop-anion-tests-precip": "氯化银溶于氨、酸化重现的方法",
+   "prop-anion-tests-redox": "用氯水依次检出碘和溴",
+   "prop-complex-effect-solubility": "算出三种卤化银在氨中溶多少",
+   "thm-redox-direction": "说明锌能把卤化银里的银还原"
+  }
+ }
+}

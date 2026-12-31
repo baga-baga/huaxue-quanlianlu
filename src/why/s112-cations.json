@@ -1,0 +1,96 @@
+{
+ "prop-cation-reagents": {
+  "ask": "加几滴碱或氨水就能排除一大批离子，凭的是什么？",
+  "w": "有没有沉淀看离子积和溶度积；过量时溶不溶，看阳离子能不能再和 $\\ch{OH^-}$ 或 $\\ch{NH_3}$ 结合成配离子；硫化物的颜色看极化。几条规律就能把十几种离子分成几类。",
+  "by": {
+   "thm-ksp-rule": "离子积超过溶度积才有沉淀",
+   "prop-amphoteric-hydroxide": "两性的氢氧化物溶于过量 NaOH",
+   "prop-ammine-complexes": "能成稳定氨配离子的溶于过量氨水",
+   "prop-sulfide-colors": "给出各种硫化物的颜色",
+   "prop-carbon-silicon": "与碳酸钠得正盐、碱式盐或氢氧化物",
+   "mod-ion-polarization": "极化越强，硫化物颜色越深"
+  }
+ },
+ "def-h2s-system": {
+  "ask": "凭什么先盐酸、再硫化氢，次序不能换？",
+  "w": "后一种组试剂会把前面各组的离子一起沉淀，所以先用只沉淀少数离子的 $\\ch{Cl^-}$，再用酸度压低的 $\\ch{S^{2-}}$，最后放开 $\\ch{S^{2-}}$ 和 $\\ch{CO_3^{2-}}$，每步才只切下一小堆。",
+  "by": {
+   "def-systematic-analysis": "给出先分组再组内鉴定的总思路"
+  }
+ },
+ "prop-hcl-group": {
+  "ask": "铅怎么会在两组里都出现？",
+  "w": "$\\ch{PbCl_2}$ 的溶度积较大，$[\\ch{Cl^-}]$ 为 0.30 时还有约 $1.9\\times10^{-4}$ 的 $\\ch{Pb^{2+}}$ 没沉下来，它随溶液进入第二组，遇 $\\ch{H_2S}$ 成更难溶的 $\\ch{PbS}$ 沉淀。",
+  "by": {
+   "def-h2s-system": "规定第一步加稀盐酸",
+   "prop-common-ion": "算出过量氯离子下的残留浓度",
+   "prop-complex-effect-solubility": "说明盐酸太浓沉淀会配位溶解"
+  }
+ },
+ "prop-h2s-group": {
+  "ask": "盐酸浓度为什么偏偏定在 0.3？",
+  "w": "$[\\ch{S^{2-}}]$ 与 $[\\ch{H^+}]^2$ 成反比，0.3 的酸把它压到约 $10^{-19}$，溶度积在 $10^{-24}$ 以下的 $\\ch{CdS}$ 等仍沉淀完全，$10^{-21}$ 以上的沉不下来；准确位置由实验定。",
+  "by": {
+   "def-h2s-system": "指出第二组在稀盐酸中通硫化氢",
+   "form-sulfide-acidity": "由酸度算出硫离子浓度",
+   "thm-ksp-rule": "判断哪些硫化物不沉淀",
+   "def-complete-precipitation": "给出沉淀完全的残留界限"
+  }
+ },
+ "prop-ammonia-buffer-groups": {
+  "ask": "加氨水就够碱了，何必再加氯化铵？",
+  "w": "只加氨水 pH 会到 11 左右，$\\ch{Mg(OH)_2}$ 会沉淀，$\\ch{Al(OH)_3}$ 会部分溶解；配上铵盐把 pH 卡在 9 附近，$[\\ch{S^{2-}}]$、$[\\ch{CO_3^{2-}}]$ 已足够大，镁却还沉不下来。",
+  "by": {
+   "def-h2s-system": "规定第三、四组的组试剂",
+   "form-ph-buffer": "算出氨与铵盐溶液的 pH",
+   "form-distribution-polyprotic": "算出硫离子和碳酸根的份额",
+   "form-hydroxide-ph": "算出氢氧化镁开始沉淀的 pH",
+   "thm-ksp-rule": "判断碳酸镁等是否越过门槛"
+  }
+ },
+ "meth-group-separation": {
+  "ask": "一堆沉淀混在一起，怎么只溶掉其中几种？",
+  "w": "同组沉淀的酸碱性、配位能力和溶度积仍有差别，挑一种试剂只把其中几种的离子浓度降到 $Q\\lt K_{\\mathrm{sp}}$，这几种就溶解，其余留在固体里。",
+  "by": {
+   "def-h2s-system": "先给出要拆开的各组沉淀",
+   "prop-hcl-group": "提供第一组用热水和氨水的拆法",
+   "cor-dissolution-ways": "列出使沉淀溶解的三条途径",
+   "prop-complex-effect-solubility": "解释硫化汞、氢氧化锌的配位溶解",
+   "form-acid-effect-solubility": "解释醋酸中只沉淀铬酸钡"
+  }
+ },
+ "meth-two-acid-two-base": {
+  "ask": "不用硫化氢，光靠酸和碱也能分开？",
+  "w": "氯化物和硫酸盐只有少数难溶，先切下两组；其余离子再看氢氧化物能否溶于过量氨水、能否溶于过量 $\\ch{NaOH}$，两种本领不同就分到不同的组。",
+  "by": {
+   "def-systematic-analysis": "给出按组试剂依次分组的框架",
+   "prop-hcl-group": "第一组直接沿用盐酸组",
+   "prop-ammonia-buffer-groups": "说明有铵盐时镁不沉淀",
+   "thm-ksp-rule": "算出各硫酸盐的残留浓度",
+   "prop-complex-effect-solubility": "解释铜锌等溶于过量氨水"
+  }
+ },
+ "prop-cation-tests": {
+  "ask": "鉴定条件一大堆，非得死记吗？",
+  "w": "每个条件都在护着一个平衡：酸度要让试剂或金属离子保持能反应的形式，掩蔽和分离要挡住会显同样颜色的离子，记住反应式就能推出该酸还是该碱。",
+  "by": {
+   "meth-improve-selectivity": "提供控制酸度、掩蔽、分离三种手段",
+   "def-ka": "算出铵离子在强碱中放氨的程度",
+   "prop-complex-effect-solubility": "解释氯化银溶于氨水又重现",
+   "form-acid-effect-solubility": "解释弱酸根沉淀对酸度的要求",
+   "def-stability-constant": "比较掩蔽剂与显色剂谁配得更稳"
+  }
+ },
+ "prop-cadmium-mercury-tests": {
+  "ask": "硫化铜把硫化镉的黄色盖住了，怎么认出镉？汞又靠什么现象？",
+  "w": "加氰化钾后铜被配得极牢，游离浓度低到生不成硫化物，镉配得松，照样出黄色沉淀。汞被氯化亚锡分两步还原，沉淀先白后黑，别的离子没有这个次序。",
+  "by": {
+   "meth-improve-selectivity": "掩蔽：让干扰离子不出来捣乱",
+   "def-stability-constant": "由 $\\beta_4$ 算游离的铜、镉离子浓度",
+   "thm-ksp-rule": "$\\ch{Cu_2S}$ 够不到溶度积，$\\ch{CdS}$ 远超",
+   "prop-sulfide-colors": "$\\ch{CdS}$ 黄色，$\\ch{CuS}$、$\\ch{HgS}$ 黑色",
+   "thm-redox-direction": "两步的电势都高于锡的电对",
+   "form-redox-k": "第一步的平衡常数大十二个数量级"
+  }
+ }
+}

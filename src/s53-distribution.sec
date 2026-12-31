@@ -1,0 +1,220 @@
+@section s53-distribution | line 5 | num 5.3 | title 分布系数：酸度定下来以后，各种型体各占多少 | short 5.3 型体分布 | toc
+
+@intro
+### 这一节在全图里的位置
+
+醋酸溶在水里有两种存在形式，$\ch{HAc}$ 和 $\ch{Ac^-}$；磷酸有四种。它们各占多少，取决于溶液的酸度。这一节回答一个具体的问题：pH 给定以后，每种型体占总量的几分之几。
+
+答案只需要两样东西：上一节的 [[def-ka]]，和一条再朴素不过的守恒关系 [[prop-material-balance]]。结果 [[form-distribution-fraction]] 是后面三节的公共零件，算 pH、算缓冲容量、算滴定误差都要把它拿出来用。
+
+@chain def-ka def-analytical-conc prop-material-balance form-distribution-fraction form-distribution-polyprotic prop-distribution-curve
+
+**本节你会拿到**
+
+<ul>
+<li>分析浓度和平衡浓度的区别。</li>
+<li>物料平衡：各型体加起来等于放进去的总量。</li>
+<li>一元酸、多元酸的分布系数公式，它们只跟 pH 和解离常数有关。</li>
+<li>分布曲线怎么读：交点在 $\mathrm{pH}=\mathrm pK_{\mathrm a}$。</li>
+</ul>
+@/intro
+
+## 5.3.1 两种浓度和一条守恒 {#s53-balance}
+
+@node def-analytical-conc | def | main | 分析浓度、平衡浓度与型体 | deps: def-conc def-ka
+@note 分析浓度 c 是配溶液时按总量算的浓度；平衡浓度 [X] 是平衡时某一种型体实际的浓度。同一种物质在溶液里的各种存在形式叫它的型体。
+@motive
+瓶子上写着“$0.10\unit{mol\cdot L^{-1}}$ 醋酸”，可是 [[form-dilution-law]] 算过，这瓶溶液里 $[\ch{H^+}]$ 只有 $1.3\times10^{-3}$，以 $\ch{HAc}$ 分子存在的醋酸是 $0.0987$。三个数说的是三件事，需要三个名字，否则后面的式子没法写。
+@stmt
+<ul>
+<li><b>型体</b>：一种物质在溶液中的各种存在形式。醋酸有 $\ch{HAc}$ 和 $\ch{Ac^-}$ 两种型体，它们相差一个质子。</li>
+<li><b>分析浓度</b>（总浓度）$c$：按溶质的总量计算的[[def-conc|浓度]]，不管它在溶液里变成了什么型体。瓶签上写的就是它。</li>
+<li><b>平衡浓度</b> $[\mathrm X]$：达到平衡时，型体 X 实际的浓度。[[def-ka]] 的表达式里用的是它。</li>
+</ul>
+
+溶液的<b>酸度</b>指 $[\ch{H^+}]$，常用 pH 表示。<b>酸的浓度</b>指酸的分析浓度。两者不是一回事。
+@remark
+$0.10\unit{mol\cdot L^{-1}}$ 的盐酸和 $0.10\unit{mol\cdot L^{-1}}$ 的醋酸，酸的浓度相同，酸度相差七十多倍（pH 分别是 1.00 和 2.88）。可是用氢氧化钠去中和，两者消耗的碱一样多，因为中和反应会把没解离的醋酸分子也一个个拉出来反应掉。酸度决定此刻溶液有多酸，酸的浓度决定它总共能提供多少质子。
+@role
+下一张卡 [[prop-material-balance]] 把这两种浓度用一个等式连起来。
+@end
+
+@node prop-material-balance | prop | main | 物料平衡 | deps: def-analytical-conc law-mass-conservation
+@note 某种组分的分析浓度，等于含有这种组分的各型体的平衡浓度之和。例如醋酸溶液：c = [HAc] + [Ac⁻]。
+@motive
+$K_{\mathrm a}$ 只给出各型体浓度之间的比例关系，一个方程解不出两个未知数。还缺一个条件。放进溶液的醋酸不会凭空消失，这就是那个条件。
+@stmt
+平衡状态下，某种组分的[[def-analytical-conc|分析浓度]]等于含有该组分的各型体的平衡浓度之和。这个等式叫<b>物料平衡</b>。
+
+<ul>
+<li>浓度为 $c$ 的 $\ch{HAc}$ 溶液：$c=[\ch{HAc}]+[\ch{Ac^-}]$。</li>
+<li>浓度为 $c$ 的 $\ch{H_3PO_4}$ 溶液：$c=[\ch{H_3PO_4}]+[\ch{H_2PO_4^-}]+[\ch{HPO_4^{2-}}]+[\ch{PO_4^{3-}}]$。</li>
+<li>浓度为 $c$ 的 $\ch{Na_2CO_3}$ 溶液：$[\ch{Na^+}]=2c$，$c=[\ch{H_2CO_3}]+[\ch{HCO_3^-}]+[\ch{CO_3^{2-}}]$。</li>
+</ul>
+@proof
+:: 酸碱反应只传递质子。醋酸根这个原子团在反应中既不生成也不消失，只是有时带着一个质子（$\ch{HAc}$），有时不带（$\ch{Ac^-}$）。这是 [[law-mass-conservation]] 在这里的意思：原子的种类和数目不变。
+
+:: 所以放进溶液的醋酸根总量，等于两种型体中醋酸根的量之和。两边同除以溶液体积，就是 $c=[\ch{HAc}]+[\ch{Ac^-}]$。其他例子同理，只是型体多几种。 ∎
+@remark
+物料平衡对任何组分都可以写。强电解质完全解离，写出来最简单，比如上面的 $[\ch{Na^+}]=2c$。
+
+混合溶液要对每种组分分别写。$\ch{HAc}$ 与 $\ch{NaAc}$ 的混合溶液，醋酸根的总量来自两种溶质：$c(\ch{HAc})+c(\ch{NaAc})=[\ch{HAc}]+[\ch{Ac^-}]$。
+@role
+它和 [[bor-electroneutrality]] 是处理一切酸碱平衡问题的两条守恒关系。下一张卡先用它得到分布系数。
+@end
+
+## 5.3.2 分布系数 {#s53-fraction}
+
+@node form-distribution-fraction | form | core | 一元弱酸的分布系数 | deps: prop-material-balance def-ka
+@note δ(HA) = [H⁺]/([H⁺]+Ka)，δ(A⁻) = Ka/([H⁺]+Ka)。分布系数只取决于 pH 和 Ka，与总浓度无关；两者之和为 1。
+@motive
+往醋酸溶液里加酸或加碱，$\ch{HAc}$ 和 $\ch{Ac^-}$ 的比例会跟着变。如果事先知道溶液的 pH，能不能直接说出这两种型体各占多少，而不必每次都列平衡表？
+@stmt
+某种型体的平衡浓度占分析浓度的分数叫这种型体的<b>分布系数</b>（也叫分布分数），记作 $\delta$。对一元弱酸 $\ch{HA}$：
+$$\delta(\ch{HA})=\frac{[\ch{HA}]}{c}=\frac{[\ch{H^+}]}{[\ch{H^+}]+K_{\mathrm a}},\qquad \delta(\ch{A^-})=\frac{[\ch{A^-}]}{c}=\frac{K_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}.$$
+显然 $\delta(\ch{HA})+\delta(\ch{A^-})=1$。知道了分布系数，各型体的平衡浓度就是 $[\ch{HA}]=c\,\delta(\ch{HA})$，$[\ch{A^-}]=c\,\delta(\ch{A^-})$。
+@idea
+两个未知数 $[\ch{HA}]$、$[\ch{A^-}]$，两个方程：$K_{\mathrm a}$ 的表达式和物料平衡。用前一个把 $[\ch{A^-}]$ 换成 $[\ch{HA}]$，代进后一个。
+@proof
+:: 由 [[def-ka]]，$[\ch{A^-}]=\dfrac{K_{\mathrm a}[\ch{HA}]}{[\ch{H^+}]}$。
+
+:: 代入 [[prop-material-balance]] 的 $c=[\ch{HA}]+[\ch{A^-}]$：
+$$c=[\ch{HA}]\left(1+\frac{K_{\mathrm a}}{[\ch{H^+}]}\right)=[\ch{HA}]\cdot\frac{[\ch{H^+}]+K_{\mathrm a}}{[\ch{H^+}]}.$$
+
+:: 所以 $\delta(\ch{HA})=\dfrac{[\ch{HA}]}{c}=\dfrac{[\ch{H^+}]}{[\ch{H^+}]+K_{\mathrm a}}$，而 $\delta(\ch{A^-})=1-\delta(\ch{HA})=\dfrac{K_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}$。 ∎
+@remark
+公式里没有 $c$。只要 pH 定了，无论溶液浓还是稀，两种型体的比例都一样。两个 $\delta$ 相除更直观：
+$$\frac{[\ch{A^-}]}{[\ch{HA}]}=\frac{K_{\mathrm a}}{[\ch{H^+}]}=10^{\,\mathrm{pH}-\mathrm pK_{\mathrm a}}.$$
+pH 比 $\mathrm pK_{\mathrm a}$ 高 1，碱型是酸型的 10 倍；高 2，是 100 倍。
+
+这里的 pH 是溶液实际的 pH，不管它是怎么来的。醋酸自己解离出来的、外加盐酸调出来的、缓冲溶液控制的，都一样代。公式不负责告诉你 pH 是多少，那是下一节的事。
+
+弱碱不需要另一套公式。氨水里的两种型体 $\ch{NH_4^+}$ 和 $\ch{NH_3}$ 是一对共轭酸碱，把 $\ch{NH_4^+}$ 当作 $\ch{HA}$、用 $K_{\mathrm a}(\ch{NH_4^+})$ 代上面的式子就行。
+@role
+[[thm-weak-acid-exact]] 用它把质子条件式变成只含 $[\ch{H^+}]$ 的方程，[[form-buffer-capacity]] 用它算缓冲容量，[[form-endpoint-error-acid]] 用它算终点时还剩多少酸没被滴定。第 6 章的酸效应、第 8 章 EDTA 的酸效应系数都是它的变形。
+@end
+
+@example 例 2
+某 $\ch{HAc}$–$\ch{NaAc}$ 溶液中醋酸的总浓度为 $0.10\unit{mol\cdot L^{-1}}$，测得 pH 为 $5.00$。求 $\ch{HAc}$ 和 $\ch{Ac^-}$ 的分布系数和平衡浓度。
+@solve
+**怎么想到的**　pH 已知，直接代 [[form-distribution-fraction]]，不需要列平衡表。
+
+**解**　$[\ch{H^+}]=1.0\times10^{-5}$，$K_{\mathrm a}=1.76\times10^{-5}$。
+$$\delta(\ch{HAc})=\frac{1.0\times10^{-5}}{1.0\times10^{-5}+1.76\times10^{-5}}=0.36,\qquad \delta(\ch{Ac^-})=1-0.36=0.64.$$
+$$[\ch{HAc}]=0.10\times0.36=0.036\unit{mol\cdot L^{-1}},\qquad [\ch{Ac^-}]=0.10\times0.64=0.064\unit{mol\cdot L^{-1}}.$$
+
+**回头看**　pH 5.00 比 $\mathrm pK_{\mathrm a}=4.75$ 高 0.25，碱型应该比酸型多，比值是 $10^{0.25}=1.8$。$0.064/0.036=1.8$，对得上。
+@/example
+
+@node form-distribution-polyprotic | form | main | 多元酸的分布系数 | deps: form-distribution-fraction prop-stepwise-ka
+@note 二元酸 H₂A 三种型体的分布系数，分母同为 [H⁺]² + Ka1[H⁺] + Ka1Ka2，分子依次是这三项。n 元酸依此类推。
+@motive
+碳酸有 $\ch{H_2CO_3}$、$\ch{HCO_3^-}$、$\ch{CO_3^{2-}}$ 三种型体。血液的 pH 是 7.40，其中碳酸主要以哪种型体存在？做法和一元酸完全一样，只是多一个方程。
+@stmt
+二元酸 $\ch{H_2A}$，各型体的分布系数按含质子的个数记作 $\delta_2$、$\delta_1$、$\delta_0$：
+$$\delta_2=\frac{[\ch{H_2A}]}{c}=\frac{[\ch{H^+}]^2}{D},\qquad \delta_1=\frac{[\ch{HA^-}]}{c}=\frac{K_{\mathrm a1}[\ch{H^+}]}{D},\qquad \delta_0=\frac{[\ch{A^{2-}}]}{c}=\frac{K_{\mathrm a1}K_{\mathrm a2}}{D},$$
+$$D=[\ch{H^+}]^2+K_{\mathrm a1}[\ch{H^+}]+K_{\mathrm a1}K_{\mathrm a2}.$$
+
+三元酸 $\ch{H_3A}$ 有四种型体，分母是四项：
+$$D=[\ch{H^+}]^3+K_{\mathrm a1}[\ch{H^+}]^2+K_{\mathrm a1}K_{\mathrm a2}[\ch{H^+}]+K_{\mathrm a1}K_{\mathrm a2}K_{\mathrm a3},$$
+四种型体 $\ch{H_3A}$、$\ch{H_2A^-}$、$\ch{HA^{2-}}$、$\ch{A^{3-}}$ 的分布系数 $\delta_3$、$\delta_2$、$\delta_1$、$\delta_0$ 依次是这四项除以 $D$。
+
+无论几元酸，各分子加起来正好是分母，所以全部型体的分布系数之和等于 1。
+@proof
+:: 用 [[prop-stepwise-ka]] 的两个常数，把另外两种型体都用 $[\ch{H_2A}]$ 表示：
+$$[\ch{HA^-}]=\frac{K_{\mathrm a1}[\ch{H_2A}]}{[\ch{H^+}]},\qquad [\ch{A^{2-}}]=\frac{K_{\mathrm a2}[\ch{HA^-}]}{[\ch{H^+}]}=\frac{K_{\mathrm a1}K_{\mathrm a2}[\ch{H_2A}]}{[\ch{H^+}]^2}.$$
+
+:: 物料平衡 $c=[\ch{H_2A}]+[\ch{HA^-}]+[\ch{A^{2-}}]$，代入上式并通分：
+$$c=[\ch{H_2A}]\cdot\frac{[\ch{H^+}]^2+K_{\mathrm a1}[\ch{H^+}]+K_{\mathrm a1}K_{\mathrm a2}}{[\ch{H^+}]^2}=[\ch{H_2A}]\cdot\frac{D}{[\ch{H^+}]^2}.$$
+
+:: 所以 $\delta_2=[\ch{H^+}]^2/D$。再由第一步的两个式子，$\delta_1=\delta_2\cdot K_{\mathrm a1}/[\ch{H^+}]=K_{\mathrm a1}[\ch{H^+}]/D$，$\delta_0=\delta_2\cdot K_{\mathrm a1}K_{\mathrm a2}/[\ch{H^+}]^2=K_{\mathrm a1}K_{\mathrm a2}/D$。这和 [[form-distribution-fraction]] 的推法是同一个。
+
+:: 三元酸多一步同样的代换：$[\ch{H_2A^-}]=K_{\mathrm a1}[\ch{H_3A}]/[\ch{H^+}]$，$[\ch{HA^{2-}}]=K_{\mathrm a1}K_{\mathrm a2}[\ch{H_3A}]/[\ch{H^+}]^2$，$[\ch{A^{3-}}]=K_{\mathrm a1}K_{\mathrm a2}K_{\mathrm a3}[\ch{H_3A}]/[\ch{H^+}]^3$。四项相加等于 $c$，通分后 $c=[\ch{H_3A}]\cdot D/[\ch{H^+}]^3$，$D$ 就是所写的四项之和。于是 $\delta_3=[\ch{H^+}]^3/D$，其余三个依次乘上 $K_{\mathrm a1}/[\ch{H^+}]$、$K_{\mathrm a2}/[\ch{H^+}]$、$K_{\mathrm a3}/[\ch{H^+}]$ 得到。 ∎
+@remark
+记法：分母从 $[\ch{H^+}]^n$ 开始，每往后一项，把一个 $[\ch{H^+}]$ 换成下一级的 $K_{\mathrm a}$。第几项做分子，就是丢了几个质子的那种型体。
+
+相邻两种型体的比值仍然只跟那一级的常数有关：$[\ch{HA^-}]/[\ch{H_2A}]=K_{\mathrm a1}/[\ch{H^+}]$，$[\ch{A^{2-}}]/[\ch{HA^-}]=K_{\mathrm a2}/[\ch{H^+}]$。
+
+拿磷酸试一次四项的式子。pH 为 $7.40$ 时，$D$ 的四项依次是 $6.3\times10^{-23}$、$1.19\times10^{-17}$、$1.87\times10^{-17}$、$1.0\times10^{-22}$，中间两项比两头大五个数量级。所以 $\delta(\ch{H_2PO_4^-})=0.39$，$\delta(\ch{HPO_4^{2-}})=0.61$，$\ch{H_3PO_4}$ 和 $\ch{PO_4^{3-}}$ 都只占百万分之几。
+@role
+[[prop-distribution-curve]] 用它画曲线，[[form-ph-amphoteric]] 和 [[thm-stepwise-acid-titration]] 用它判断中间型体最多能占到多少。
+@end
+
+@example 例 3
+人体血液的 pH 为 $7.40$。求其中碳酸的三种型体各占多少。
+@solve
+**怎么想到的**　二元酸、pH 已知，代 [[form-distribution-polyprotic]]。先把分母的三项分别算出来，谁大谁小一目了然。
+
+**解**　$[\ch{H^+}]=10^{-7.40}=3.98\times10^{-8}$，$K_{\mathrm a1}=4.30\times10^{-7}$，$K_{\mathrm a2}=5.61\times10^{-11}$。
+$$[\ch{H^+}]^2=1.58\times10^{-15},\qquad K_{\mathrm a1}[\ch{H^+}]=1.71\times10^{-14},\qquad K_{\mathrm a1}K_{\mathrm a2}=2.41\times10^{-17}.$$
+$$D=1.58\times10^{-15}+1.71\times10^{-14}+2.41\times10^{-17}=1.87\times10^{-14}.$$
+$$\delta(\ch{H_2CO_3})=\frac{1.58\times10^{-15}}{1.87\times10^{-14}}=0.085,\quad \delta(\ch{HCO_3^-})=\frac{1.71\times10^{-14}}{1.87\times10^{-14}}=0.914,\quad \delta(\ch{CO_3^{2-}})=\frac{2.41\times10^{-17}}{1.87\times10^{-14}}=0.0013.$$
+
+**回头看**　三个数加起来是 1.000。血液里的碳酸 91% 是 $\ch{HCO_3^-}$，另有 8.5% 的 $\ch{H_2CO_3}$，$\ch{CO_3^{2-}}$ 几乎没有。这也合理：7.40 落在 $\mathrm pK_{\mathrm a1}=6.37$ 和 $\mathrm pK_{\mathrm a2}=10.25$ 之间，离前者近。
+
+这里用的是 $298\unit{K}$、稀溶液的常数。体温和血浆的离子强度下，碳酸的表观 $\mathrm pK_{\mathrm a1}$ 约为 $6.1$，按它算 $\ch{HCO_3^-}$ 约占 $95\%$。数字有出入，“绝大部分是 $\ch{HCO_3^-}$”这个结论不变。
+@/example
+
+## 5.3.3 分布曲线 {#s53-curve}
+
+<div class="widget" data-w="c5-distribution" data-title="分布曲线：各型体所占的比例随 pH 的变化" data-caption="每条曲线是一种型体的分布系数，颜色与图例对应。竖的虚线标出各级 pKa。拖动 pH 滑块，读出这一酸度下各型体所占的比例；换一种酸，看交点怎样跟着 pKa 走。"></div>
+
+@node prop-distribution-curve | prop | main | 分布曲线的三条规律 | deps: form-distribution-fraction form-distribution-polyprotic def-ph
+@note 相邻两种型体的曲线在 pH = pKa 处相交，一元酸各占一半，多元酸各占略少于一半；pH 低于 pKa 时酸型为主，高于 pKa 时碱型为主；多元酸的中间型体在 pH = (pKa1+pKa2)/2 处最多，最大值为 1/(1+2√(Ka2/Ka1))。
+@motive
+把分布系数对 [[def-ph|pH]] 画成曲线，就是上面那张图。公式算得出任何一点，但做题和设计实验时更常用的是几条一眼能看出的规律：哪个 pH 区间哪种型体当家，交点在哪儿，中间型体最多能有多少。
+@stmt
+(1) <b>交点。</b>相差一个质子的两种型体，它们的分布曲线在 $\mathrm{pH}=\mathrm pK_{\mathrm a}$ 处相交，这时两者浓度相等。$K_{\mathrm a}$ 取联系这两种型体的那一级常数。一元酸在交点处两种型体各占 $\tfrac12$；二元酸在交点处还有少量第三种型体，相交的两种各占 $\dfrac{1}{2+K_{\mathrm a2}/K_{\mathrm a1}}$，略小于 $\tfrac12$。
+
+(2) <b>优势区。</b>$\mathrm{pH}<\mathrm pK_{\mathrm a}$ 时含质子多的型体占优，$\mathrm{pH}>\mathrm pK_{\mathrm a}$ 时含质子少的型体占优。pH 每偏离 $\mathrm pK_{\mathrm a}$ 一个单位，两者的比值变 10 倍。
+
+(3) <b>中间型体的峰。</b>二元酸的 $\ch{HA^-}$ 在 $\mathrm{pH}=\tfrac12(\mathrm pK_{\mathrm a1}+\mathrm pK_{\mathrm a2})$ 处分布系数最大，最大值
+$$\delta_{1,\max}=\frac{1}{1+2\sqrt{K_{\mathrm a2}/K_{\mathrm a1}}}.$$
+@proof
+:: **(1)(2)** 由 [[form-distribution-fraction]] 的备注，$[\ch{A^-}]/[\ch{HA}]=K_{\mathrm a}/[\ch{H^+}]=10^{\,\mathrm{pH}-\mathrm pK_{\mathrm a}}$。$\mathrm{pH}=\mathrm pK_{\mathrm a}$ 时比值为 1；pH 小于 $\mathrm pK_{\mathrm a}$ 时比值小于 1，酸型多；反之碱型多；pH 每变 1，比值变 10 倍。对多元酸，相邻型体的比值同样是 $K_{\mathrm{a}i}/[\ch{H^+}]$（[[form-distribution-polyprotic]] 的备注），结论相同。二元酸在 $[\ch{H^+}]=K_{\mathrm a1}$ 处，$D=K_{\mathrm a1}^2+K_{\mathrm a1}^2+K_{\mathrm a1}K_{\mathrm a2}$，所以 $\delta_2=\delta_1=K_{\mathrm a1}^2/D=1/(2+K_{\mathrm a2}/K_{\mathrm a1})$；在 $[\ch{H^+}]=K_{\mathrm a2}$ 处同样算得 $\delta_1=\delta_0=1/(2+K_{\mathrm a2}/K_{\mathrm a1})$。
+
+:: **(3)** 把 $\delta_1=K_{\mathrm a1}[\ch{H^+}]/D$ 的分子分母同除以 $K_{\mathrm a1}[\ch{H^+}]$：
+$$\delta_1=\frac{1}{\dfrac{[\ch{H^+}]}{K_{\mathrm a1}}+1+\dfrac{K_{\mathrm a2}}{[\ch{H^+}]}}.$$
+
+:: 分母里两个随 $[\ch{H^+}]$ 变的项都是正数，乘积 $\dfrac{[\ch{H^+}]}{K_{\mathrm a1}}\cdot\dfrac{K_{\mathrm a2}}{[\ch{H^+}]}=\dfrac{K_{\mathrm a2}}{K_{\mathrm a1}}$ 是定值。两个正数乘积一定时，它们相等的时候和最小，最小值是乘积开方的两倍。
+
+:: 两项相等即 $[\ch{H^+}]^2=K_{\mathrm a1}K_{\mathrm a2}$，取负对数得 $\mathrm{pH}=\tfrac12(\mathrm pK_{\mathrm a1}+\mathrm pK_{\mathrm a2})$。这时分母最小，为 $1+2\sqrt{K_{\mathrm a2}/K_{\mathrm a1}}$，所以 $\delta_1$ 最大，值如所述。 ∎
+@remark
+用到的不等式是 $a+b\ge2\sqrt{ab}$，它来自 $(\sqrt a-\sqrt b)^2\ge0$。
+
+把几种酸的峰值算出来：
+
+<div class="tbl"><table>
+<tr><th>中间型体</th><th>相邻两级常数之比</th><th>峰所在的 pH</th><th>$\delta_{\max}$</th></tr>
+<tr><td>$\ch{H_2PO_4^-}$</td><td>$1.2\times10^{5}$</td><td>4.66</td><td>0.994</td></tr>
+<tr><td>$\ch{HPO_4^{2-}}$</td><td>$2.8\times10^{5}$</td><td>9.93</td><td>0.996</td></tr>
+<tr><td>$\ch{HCO_3^-}$</td><td>$7.7\times10^{3}$</td><td>8.31</td><td>0.978</td></tr>
+<tr><td>$\ch{HC_2O_4^-}$</td><td>$9.2\times10^{2}$</td><td>2.71</td><td>0.938</td></tr>
+<tr><td>假想的二元酸</td><td>$20$</td><td></td><td>0.69</td></tr>
+</table></div>
+
+磷酸是三元酸，它的两种中间型体各用夹着它的两级常数代公式（$\ch{H_2PO_4^-}$ 用 $K_{\mathrm a1}$、$K_{\mathrm a2}$，$\ch{HPO_4^{2-}}$ 用 $K_{\mathrm a2}$、$K_{\mathrm a3}$）。这样做忽略了离得最远的那种型体，它在峰的位置占不到十亿分之一，用四项的式子核对，$\delta_{\max}$ 没有可察觉的变化。交点的高度也可以顺手算出：草酸两个交点处相交的型体各占 $0.4997$，碳酸和磷酸的更接近 $0.5$，图上看不出差别。
+
+两级常数相差越大，中间型体能占的比例越接近 1。相差十万倍时，可以在某个 pH 把酸几乎全部停在中间型体上；只差 20 倍时，中间型体最多占七成，剩下三成一半还没解离第一步，一半已经解离了第二步。这个差别到 [[thm-stepwise-acid-titration]] 会变成“能不能分步滴定”的判据。
+
+规律 (2) 很实用。问“pH 多少时醋酸有 99% 以 $\ch{Ac^-}$ 存在”，就是问比值何时到 100，答案是 $\mathrm{pH}=\mathrm pK_{\mathrm a}+2=6.75$。
+@role
+[[prop-buffer-range]] 和 [[prop-indicator-ph-range]] 的“$\mathrm pK_{\mathrm a}\pm1$”都是规律 (2) 取比值 10 和 1/10 的结果。
+@end
+
+## 随机练手 {#s53-drill}
+
+<div class="widget" data-w="c5-drill-distribution" data-title="练手：分布系数和型体浓度" data-caption="三类题轮着出：由 pH 求一元酸某型体的平衡浓度，二元酸中间型体的分布系数，以及要让某种型体占到指定比例需要的 pH。"></div>
+
+@summary
+## 本节小结
+
+<ul>
+<li>[[def-analytical-conc]]：分析浓度是总量，平衡浓度是某一种型体实际的量。</li>
+<li>[[prop-material-balance]]：各型体的平衡浓度加起来等于分析浓度。</li>
+<li>[[form-distribution-fraction]]：$\delta(\ch{HA})=\dfrac{[\ch{H^+}]}{[\ch{H^+}]+K_{\mathrm a}}$，只跟 pH 和 $K_{\mathrm a}$ 有关。多元酸见 [[form-distribution-polyprotic]]。各型体的分布系数加起来等于 1。</li>
+<li>[[prop-distribution-curve]]：交点在 $\mathrm{pH}=\mathrm pK_{\mathrm a}$；pH 每偏离 1，相邻型体的比值变 10 倍。</li>
+</ul>
+
+这一节的 pH 都是给定的。下一节反过来：溶液配好了，pH 是多少。
+@/summary

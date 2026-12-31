@@ -1,0 +1,44 @@
+{
+ "prop-common-ion": {
+  "ask": "多加点沉淀剂，沉淀凭什么溶得更少？",
+  "w": "两种离子浓度的乘积被溶度积限死，外加的共同离子把其中一项抬高，另一项就只能降低，而另一项正是由沉淀溶下来的，所以溶解度变小。",
+  "by": {
+   "def-ksp": "把两种离子的浓度锁在一起",
+   "form-ksp-solubility": "提供纯水中的溶解度作比较",
+   "thm-ksp-rule": "说明离子积超标就析出沉淀",
+   "cor-le-chatelier": "从平衡移动看方向一致"
+  }
+ },
+ "emp-salt-effect-solubility": {
+  "ask": "不相干的盐也能让沉淀多溶一点？",
+  "w": "实验测得如此，加入 $0.01\\unit{mol\\cdot L^{-1}}$ 的盐，$\\ch{AgCl}$ 约多溶一成；离子多了互相牵制，活度系数减小，活度积不变，浓度就得大一些才够。",
+  "by": {
+   "def-ksp": "严格写法是活度的乘积"
+  }
+ },
+ "form-acid-effect-solubility": {
+  "ask": "加酸以后，根号里为什么要除以 $\\delta$？",
+  "w": "溶下来的酸根总量是 $s$，被 $\\ch{H^+}$ 拉走一部分后只剩 $\\delta s$ 是游离的，溶度积只认游离离子，所以 $K_{\\mathrm{sp}}=s\\cdot\\delta s$，解出 $s$ 时要除以 $\\delta$。",
+  "by": {
+   "def-ksp": "规定只算游离离子的浓度",
+   "form-distribution-fraction": "给出一元弱酸根的游离比例",
+   "form-distribution-polyprotic": "给出二元弱酸根的游离比例",
+   "def-ka": "决定酸根结合质子的强弱"
+  }
+ },
+ "prop-complex-effect-solubility": {
+  "ask": "氨水没碰 $\\ch{Cl^-}$，$\\ch{AgCl}$ 怎么就溶了？",
+  "w": "$\\ch{NH_3}$ 把 $\\ch{Ag^+}$ 收进配离子，游离的 $[\\ch{Ag^+}]$ 降低，固体就继续溶；溶解和配位两个方程式相加，总反应的常数等于溶度积乘稳定常数。",
+  "by": {
+   "def-ksp": "提供溶解那一步的常数",
+   "thm-multi-eq": "方程式相加时常数相乘"
+  }
+ },
+ "prop-redox-effect-solubility": {
+  "ask": "盐酸溶不了的 $\\ch{CuS}$，硝酸凭什么行？",
+  "w": "盐酸只能靠 $\\ch{H^+}$ 结合 $\\ch{S^{2-}}$，硝酸还能把 $\\ch{S^{2-}}$ 氧化成单质硫，使 $[\\ch{S^{2-}}]$ 降得更低，离子积一直小于溶度积，固体就一直溶。",
+  "by": {
+   "thm-ksp-rule": "离子积小于溶度积时固体溶解"
+  }
+ }
+}

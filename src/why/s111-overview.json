@@ -1,0 +1,53 @@
+{
+ "def-identification-reaction": {
+  "ask": "凭什么一个反应就能替离子作证？",
+  "w": "离子本身看不见，只能看它留下的痕迹。规定反应要快、完全、现象明显、灵敏、专一，是为了让这个痕迹看得到，又不会认错主人。",
+  "by": {
+   "def-analysis-classes": "定性分析只问有没有"
+  }
+ },
+ "prop-identification-conditions": {
+  "ask": "照着步骤做，为什么酸度、温度都不能改？",
+  "w": "现象出现的前提是离子积超过溶度积、反应够快。酸度改变酸根浓度，温度和溶剂改变溶解度，配位剂抢走离子，动哪一条都可能跌破门槛。",
+  "by": {
+   "def-identification-reaction": "定出要看到什么现象",
+   "thm-ksp-rule": "给出沉淀出现的门槛",
+   "form-acid-effect-solubility": "算出酸度怎样增大溶解度",
+   "prop-complex-effect-solubility": "解释过量试剂使沉淀溶解",
+   "emp-arrhenius": "说明慢反应为何要加热"
+  }
+ },
+ "def-sensitivity": {
+  "ask": "一个灵敏度，为什么要报两个数？",
+  "w": "检出限量说的是至少要有多少离子，最低浓度说的是离子最稀能到什么程度。少了哪一个，都不知道该取多少试液，两者靠取样体积换算。",
+  "by": {
+   "def-identification-reaction": "灵敏度是对它的评价"
+  }
+ },
+ "meth-improve-selectivity": {
+  "ask": "同一种试剂，怎么让干扰离子不吭声？",
+  "w": "干扰反应也要离子浓度够大才显出沉淀或颜色。控制酸度压低弱酸根，掩蔽和分离压低干扰离子，它就显不出来，待检离子的反应照常进行。",
+  "by": {
+   "def-identification-reaction": "选择性是对它的要求",
+   "thm-ksp-rule": "判断干扰沉淀出不出现",
+   "form-sulfide-acidity": "算出酸度怎样控制硫离子",
+   "def-stability-constant": "算出掩蔽后还剩多少离子"
+  }
+ },
+ "meth-blank-control": {
+  "ask": "已经看到现象了，为什么还要拿蒸馏水再做一遍？",
+  "w": "现象可能来自试剂里的杂质，没现象也可能是试剂失效。空白里只剩试剂这一种来源，对照里离子必定存在，两种误判就各有一个办法查出来。",
+  "by": {
+   "def-identification-reaction": "给出要核实的有无结论",
+   "def-sensitivity": "规定对照溶液的含量下限"
+  }
+ },
+ "def-systematic-analysis": {
+  "ask": "能一种一种单独查，何必还要分组？",
+  "w": "离子少时单独查最快。离子一多，互相干扰的情形多到没法逐个掩蔽，先用组试剂切成几小组，每组里剩下的干扰就少到能处理了。",
+  "by": {
+   "meth-improve-selectivity": "把分离这一条做成流程",
+   "meth-fractional-precipitation": "让各组按先后次序沉淀"
+  }
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "bor-normal-distribution": {
+  "ask": "误差的大小凭什么能套一条固定的曲线？",
+  "w": "一次测定的误差是许多互不相干的微小波动之和，这样的和总趋于正态分布，上百次测定的直方图也与它相符；它只管随机误差。",
+  "by": {
+   "def-systematic-random": "两条统计规律与曲线形状对应",
+   "def-standard-deviation": "提供衡量胖瘦的尺度"
+  }
+ },
+ "thm-mean-sd": {
+  "ask": "多测几次取平均，为什么是按根号变准？",
+  "w": "取平均时各次的偏高偏低互相抵消一部分：$n$ 个方差相加再除以 $n^2$，平均值的方差是单次的 $1/n$，开方就得到根号。",
+  "by": {
+   "bor-variance-addition": "独立测定的方差可以直接相加",
+   "bor-normal-distribution": "给出单次测定的中心和波动"
+  }
+ },
+ "prop-n-minus-one": {
+  "ask": "明明有 n 个数据，为什么偏要除以 n − 1？",
+  "w": "偏差是对着数据自己的平均值算的，比对着 $\\mu$ 算要小，少掉的平均正好是一份 $\\sigma^2$，所以只该按 $n-1$ 份来分。",
+  "by": {
+   "thm-mean-sd": "算出平均值自己的波动占一份方差",
+   "def-standard-deviation": "提出分母取 n − 1 的定义",
+   "def-deviation": "偏差之和为零，使交叉项消失"
+  }
+ },
+ "bor-t-distribution": {
+  "ask": "已经有正态分布了，何必再来一个 t 分布？",
+  "w": "只测几次就只有 $s$ 没有 $\\sigma$，而 $s$ 有时碰巧偏小，会把比值撑大，尾巴因此变厚，再用 1.96 就保不住 95% 的把握。",
+  "by": {
+   "thm-mean-sd": "给出平均值波动的大小作分母",
+   "bor-normal-distribution": "要求总体服从正态分布",
+   "def-standard-deviation": "用 s 顶替未知的 σ"
+  },
+  "yr": 1908,
+  "who": "戈塞特"
+ },
+ "thm-confidence-interval": {
+  "ask": "真值不知道，怎么敢说它在哪个范围里？",
+  "w": "平均值离 $\\mu$ 不超过 $ts/\\sqrt n$ 的概率是 $P$，距离是相互的，所以以平均值为中心、以它为半宽的区间也有 $P$ 的把握包住 $\\mu$。",
+  "by": {
+   "bor-t-distribution": "给出与置信度对应的 t 值",
+   "thm-mean-sd": "给出平均值的标准偏差"
+  }
+ },
+ "meth-4d": {
+  "ask": "为什么偏偏拿 4 倍平均偏差当门槛？",
+  "w": "正态分布里平均偏差约是 $0.80\\sigma$，4 倍略大于 $3\\sigma$，而正常数据超出 $3\\sigma$ 的只有千分之三；数据少时 $\\bar d$ 不准，所以只能粗判。",
+  "by": {
+   "bor-normal-distribution": "给出超过 3σ 的机会只有 0.3%",
+   "def-deviation": "提供容易算的平均偏差"
+  }
+ },
+ "meth-q-test": {
+  "ask": "舍掉一个数据，怎样才不算挑数据？",
+  "w": "先假定它也是正常数据，算出这么大的空隙纯属碰巧的机会；$Q$ 超过 90% 表值时机会不到 10%，才有理由舍去，错舍的风险也说得清。",
+  "by": {
+   "bor-normal-distribution": "算出纯属碰巧时 Q 的临界值",
+   "def-deviation": "用极差作分母消去单位"
+  }
+ },
+ "meth-grubbs-test": {
+  "ask": "有了 Q 检验，G 检验又好在哪里？",
+  "w": "$Q$ 只看可疑值、邻居和另一端三个数，$G$ 用 $\\bar x$ 和 $s$ 去量偏离，每个数据都参加了判断，信息用得足，结论更可靠。",
+  "by": {
+   "bor-normal-distribution": "算出 G 的临界值",
+   "def-standard-deviation": "作衡量偏离远近的单位",
+   "meth-q-test": "提供先假定正常再否定的思路"
+  }
+ },
+ "meth-t-test": {
+  "ask": "差了一点点，怎么知道是手抖还是方法有毛病？",
+  "w": "随机误差能让平均值偏多远，由 $s/\\sqrt n$ 和 t 分布定出上限，实际差别超过这个上限，手抖就很难解释，只好归给系统误差。",
+  "by": {
+   "thm-confidence-interval": "标准值在区间外就等于差异显著",
+   "bor-t-distribution": "给出判断用的临界值",
+   "bor-variance-addition": "算两个平均值之差的方差",
+   "def-systematic-random": "差别只能归到这两类误差"
+  }
+ },
+ "meth-f-test": {
+  "ask": "比精密度，为什么要把两个方差相除？",
+  "w": "两组若同样精密，两个 $s^2$ 都在估计同一个 $\\sigma^2$，相除后未知的 $\\sigma$ 消掉，比值该在 1 附近，偏大到少见的程度就说明不一样精密。",
+  "by": {
+   "prop-n-minus-one": "保证两个 s² 都是 σ² 的合理估计",
+   "bor-normal-distribution": "算出方差之比的临界值"
+  }
+ },
+ "meth-data-report": {
+  "ask": "先查可疑值，还是先算平均值？",
+  "w": "先查。平均值和标准偏差要用到每一个数据，不该留的值会拉偏 $\\bar x$、撑大 $s$，置信区间也跟着变宽。舍完再算，算出来的才是要报告的数。",
+  "by": {
+   "meth-q-test": "决定离群值的去留",
+   "meth-grubbs-test": "用平均值和 s 再判一次去留",
+   "thm-confidence-interval": "由 x̄、s、n 给出 μ 的范围",
+   "def-standard-deviation": "说明数据散得多开"
+  }
+ }
+}

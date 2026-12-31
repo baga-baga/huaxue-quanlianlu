@@ -1,0 +1,29 @@
+{
+ "prop-lanthanide-contraction": {
+  "ask": "电子越加越多，离子怎么反而越来越小？",
+  "w": "新增的电子躲进内侧的 $4f$，挡不住同时增加的核电荷，外层电子每一步都多受一点吸引，十四步累积起来，就把多一个电子层撑大的那部分抵掉了。",
+  "by": {
+   "mod-shielding": "说明屏蔽不足则核吸引增强",
+   "emp-slater": "估出每步漏过约 0.15 个电荷",
+   "prop-radius-trend": "同族向下半径本来应当增大",
+   "emp-ionic-potential": "解释氢氧化物碱性为何减弱"
+  }
+ },
+ "prop-lanthanide-oxidation-states": {
+  "ask": "镧系十几个元素，为什么几乎都停在 +3 价？",
+  "w": "$6s^2$ 和一个 $5d$ 或 $4f$ 电子较易失去，余下的 $4f$ 电子能量低，再拿一个代价很大；少数元素能变价，多半因为那样能达到或接近 $4f$ 全空、半满、全满。",
+  "by": {
+   "emp-hund": "指出全空、半满、全满较稳定",
+   "def-ionization-energy": "比较逐级失电子的代价"
+  }
+ },
+ "law-lanthanide-ions": {
+  "ask": "颜色淡、磁矩怪、又难分，根子在哪里？",
+  "w": "这些都是实验事实，都与 $4f$ 电子埋在 $5s^25p^6$ 里面有关：配体几乎影响不到它，颜色和磁矩便各有特点，外层却彼此一样，化学上难以区分。",
+  "by": {
+   "prop-lanthanide-contraction": "半径逐个略减，分离才有依据",
+   "prop-lanthanide-oxidation-states": "变价后性质拉开，便于分离",
+   "emp-ionic-potential": "离子势增大，配合物更稳定"
+  }
+ }
+}

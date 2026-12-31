@@ -1,0 +1,15 @@
+{
+  "name": "huaxue-quanlianlu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "无机及分析化学全链路：能随便倒试剂的实验台，加全书十二章的推导和题库",
+  "scripts": {
+    "build": "node tools/build.js",
+    "dev": "node dev/live.js 8800",
+    "test": "node tools/qcheck.js && node tools/chem/selfcheck.js && bash tools/chem/t.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0",
+    "katex": "0.16.11"
+  }
+}

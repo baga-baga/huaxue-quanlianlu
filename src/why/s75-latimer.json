@@ -1,0 +1,20 @@
+{
+ "meth-latimer": {
+  "ask": "两步接成一步，电势为什么不能直接相加？",
+  "w": "能相加的是 $\\rGs$。每个电对都和标准氢电极组成电池，$\\rGs=-nF\\ph\\st$，所以每一步的电势要先乘上自己的电子数才能加；加完再除以总电子数换回电势，结果就成了按电子数的加权平均。",
+  "by": {
+   "def-electrode-potential": "让每个半反应都对应一个电池",
+   "thm-nernst-cell": "把电势和 ΔG° 互相换算",
+   "prop-state-function-path": "一步走和分步走的 ΔG° 相同"
+  }
+ },
+ "thm-disproportionation": {
+  "ask": "只比左右两个数，怎么就知道它会不会歧化？",
+  "w": "歧化时一部分 B 当氧化剂变成 C，用右边的电势；另一部分当还原剂变成 A，用左边的电势。右减左就是这个反应的 $E\\st$，大于零便自发。",
+  "by": {
+   "meth-latimer": "提供左右两边电对的电势",
+   "thm-redox-direction": "标准态下 E° 大于零就自发",
+   "def-disproportionation": "同一物种既当氧化剂又当还原剂"
+  }
+ }
+}

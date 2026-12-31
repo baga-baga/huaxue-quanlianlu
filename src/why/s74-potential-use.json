@@ -1,0 +1,72 @@
+{
+ "meth-cell-emf": {
+  "ask": "浓度、分压都不是标准值，电动势从哪下手？",
+  "w": "电动势是两个电极电势之差，每个电极的电势只由它自己那边的溶液决定。所以拆开来各用一次能斯特方程，各用各的 $n$，最后右边减左边，不用先配平总反应。",
+  "by": {
+   "def-galvanic-cell": "从符号读出左负右正和两个电对",
+   "form-nernst-298": "把 φ° 换成实际浓度下的 φ",
+   "prop-electrode-potential-rules": "两边的电子数不用先配成相等",
+   "def-electrode-potential": "电动势等于正极减负极"
+  }
+ },
+ "thm-redox-direction": {
+  "ask": "反应就在烧杯里做，凭什么看电动势定方向？",
+  "w": "$\\rG=-nFE$，$E$ 为正就是 $\\rG$ 为负。$\\rG$ 只由当时的组成、温度和压力决定，放在电池里还是烧杯里都一样，所以 $E$ 的符号总能指出方向。",
+  "by": {
+   "thm-nernst-cell": "把 E 的符号换成 ΔG 的符号",
+   "thm-gibbs-criterion": "ΔG 小于零时正向自发",
+   "def-electrode-potential": "电动势等于正极减负极"
+  }
+ },
+ "cor-oxidant-strength": {
+  "ask": "表上电势高，怎么就等于抢电子厉害？",
+  "w": "任取两个电对，用高的减低的，$E$ 为正，对应的反应正是高电势的氧化型去氧化低电势的还原型；电势越高，能被它氧化的对手就越多。",
+  "by": {
+   "thm-redox-direction": "E 大于零的方向才自发",
+   "def-electrode-potential": "给每个电对标上可比较的数"
+  }
+ },
+ "prop-acidity-direction": {
+  "ask": "加点酸加点碱，反应怎么就掉头了？",
+  "w": "砷电对的半反应消耗 $\\ch{H^+}$，pH 每升 1，电势降 $0.0592\\unit{V}$；碘电对不含 $\\ch{H^+}$，电势不动。两者的标准值只差 $0.0245\\unit{V}$，pH 稍一升高，高低就换了位。",
+  "by": {
+   "thm-redox-direction": "两个电势谁高决定反应方向",
+   "prop-potential-acidity": "算出砷电对随 pH 下降多少"
+  }
+ },
+ "meth-select-oxidant": {
+  "ask": "只想氧化碘离子，怎样不动溴离子？",
+  "w": "氧化剂只能氧化电势比它低的电对。挑一个高过 $\\ch{I_2/I^-}$、低过 $\\ch{Br_2/Br^-}$ 的，就只够氧化 $\\ch{I^-}$；半反应里有 $\\ch{H^+}$ 的试剂，要按实际酸度算出电势再比。",
+  "by": {
+   "cor-oxidant-strength": "电势高的氧化型氧化电势低的还原型",
+   "prop-potential-acidity": "算出试剂在实际 pH 下的电势"
+  }
+ },
+ "prop-redox-order": {
+  "ask": "氯水遇到溴离子和碘离子，为什么先出碘？",
+  "w": "就算先生成了一点溴，它的电势比碘高，会把剩下的 $\\ch{I^-}$ 氧化成碘，自己变回 $\\ch{Br^-}$。等 $\\ch{I^-}$ 少到两个电对的电势相等，溴才留得住。",
+  "by": {
+   "thm-redox-direction": "两个反应的电动势都为正，都能进行",
+   "cor-oxidant-strength": "生成的溴会去氧化碘离子",
+   "form-nernst-298": "算出电势相等时还剩多少"
+  }
+ },
+ "form-redox-k": {
+  "ask": "一个电压，怎么能算出反应走多远？",
+  "w": "标准吉布斯函数变有两种写法，$-nFE\\st$ 和 $-RT\\ln\\Ks$。两式相等，约去负号就得到 $\\ln\\Ks=nFE\\st/(RT)$，量出电压等于量出平衡常数的对数。",
+  "by": {
+   "thm-nernst-cell": "把 ΔG° 写成 −nFE°",
+   "thm-k-gibbs": "把 ΔG° 写成 −RT lnK°"
+  }
+ },
+ "meth-ksp-from-cell": {
+  "ask": "AgCl 溶解又不变价，怎么能用电池来测？",
+  "w": "挑两个电极，让电极反应相减后恰好剩下 $\\ch{AgCl}$ 的溶解，外电路仍有电子通过，$\\Ks$ 与 $E\\st$ 的关系照样成立；极小的常数取对数后只是几百毫伏，很好测。",
+  "by": {
+   "form-redox-k": "把测得的电压换成平衡常数",
+   "thm-nernst-cell": "只要求有电子过外电路，不要求变价",
+   "prop-potential-precipitate": "给出沉淀电对与离子电对的电势差",
+   "def-ksp": "认出这个平衡常数就是溶度积"
+  }
+ }
+}

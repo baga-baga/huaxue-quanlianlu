@@ -1,0 +1,3 @@
+[{"id":"demo-1","sec":"s112","quote":"AgCl 溶于氨水，加硝酸又析出","steps":[["AgNO3",3],["NaCl",3],["NH3",5],["HNO3",8]],"expect":[{"step":1,"ppt":"AgCl","says":"白色","eq":"Ag^+ + Cl^- = AgCl"},{"step":2,"noppt":true,"eq":"AgCl + 2NH_3 = [Ag(NH_3)_2]^+ + Cl^-"},{"step":3,"ppt":"AgCl","eq":"[Ag(NH_3)_2]^+ + Cl^- + 2H^+ = AgCl↓ + 2NH_4^+"}]},
+{"id":"demo-2","sec":"s112","quote":"Al(OH)3 溶于过量碱","steps":[["AlCl3",3],["NaOH",3],["NH4Cl",5]],"expect":[{"step":1,"passing":"AlOH3","noppt":true,"pH":[13,14.5]},{"step":2,"ppt":"AlOH3"}]},
+{"id":"demo-3","sec":"s113","quote":"氯水把 Br- 氧化成 Br2，四氯化碳层显橙黄","steps":[["KBr",3],["CCl4",2],["Cl2",3]],"expect":[{"org":["橙","黄"],"eq":"Cl_2 + 2 Br^- = 2 Cl^- + Br_2"}]}]

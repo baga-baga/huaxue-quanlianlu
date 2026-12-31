@@ -1,0 +1,463 @@
+@section s77-titration | line 7 | num 7.7 | title 氧化还原滴定法：用电势的突变找终点 | short 7.7 氧化还原滴定法 | toc
+
+@intro
+### 这一节在全图里的位置
+
+酸碱滴定跟踪的是 pH，氧化还原滴定跟踪的是电势。滴定剂一滴一滴加进去，溶液的电势起初变得很慢，到化学计量点附近突然跳一大截。曲线的每一点都由能斯特方程算出，突跃有多大由两个电对的条件电极电势（下文简称条件电势）决定。
+
+后半节讲三种常用的方法：高锰酸钾法、重铬酸钾法和碘量法。它们的操作条件看上去是一堆要背的规定，其实每一条都能在前面几节找到来历。
+
+@chain def-conditional-potential prop-redox-feasibility meth-redox-titration-curve form-equivalence-potential prop-redox-jump prop-redox-indicator-range meth-permanganate meth-iodometry
+
+**本节你会拿到**
+
+<ul>
+<li>两个电对的条件电势差多少，滴定才能准确进行。</li>
+<li>滴定曲线三段的算法，化学计量点电势的公式，突跃范围。</li>
+<li>三类指示剂，以及氧化还原指示剂的选择原则。</li>
+<li>高锰酸钾法、重铬酸钾法、碘量法的条件和计算。</li>
+</ul>
+@/intro
+
+## 7.7.1 滴定能不能进行 {#s77-feasible}
+
+@node prop-redox-feasibility | prop | main | 氧化还原滴定能准确进行的条件 | deps: form-redox-k def-conditional-potential def-titration
+@note 要求计量点时反应完全程度不低于 99.9%，则条件平衡常数须满足 lgK′ ≥ 3(n₁+n₂)，两电对的条件电势之差须满足 φ₁°′ − φ₂°′ ≥ 0.0592 × 3(n₁+n₂)/(n₁n₂) V；两个电对各转移 1 个电子时是 lgK′ ≥ 6，电势差约 0.36 V。
+@motive
+[[def-titration]] 要求滴定反应定量、完全。对氧化还原反应，“完全”可以换算成对电势差的要求。
+@stmt
+设滴定反应为
+$$n_2\,\mathrm{Ox_1}+n_1\,\mathrm{Red_2}=n_2\,\mathrm{Red_1}+n_1\,\mathrm{Ox_2},$$
+电对 1 的半反应转移 $n_1$ 个电子，电对 2 转移 $n_2$ 个电子。若要求化学计量点时反应的完全程度不低于 $99.9\%$，反应的条件平衡常数 $K'$（用各形态的总浓度写出的平衡常数）和两个电对的[[def-conditional-potential|条件电极电势]]须满足
+$$\lg K'\ge3(n_1+n_2),\qquad \ph^{\ominus\prime}_1-\ph^{\ominus\prime}_2\ \ge\ 0.0592\unit{V}\times\frac{3(n_1+n_2)}{n_1n_2}.$$
+
+<div class="tbl"><table>
+<tr><th>$n_1$，$n_2$</th><th>$1$，$1$</th><th>$1$，$2$</th><th>$2$，$2$</th><th>$5$，$1$</th></tr>
+<tr><td>$\lg K'$ 至少</td><td>$6$</td><td>$9$</td><td>$12$</td><td>$18$</td></tr>
+<tr><td>电势差至少 / V</td><td>$0.36$</td><td>$0.27$</td><td>$0.18$</td><td>$0.21$</td></tr>
+</table></div>
+
+$n_1=n_2=2$ 时方程式的系数可以约成 $1$，约简后是 $\lg K'\ge6$、转移 $2$ 个电子，电势差的要求仍是 $0.18\unit{V}$。
+@proof
+:: 完全程度不低于 $99.9\%$，意思是计量点时每种生成物与对应的剩余反应物之比不小于 $10^3$：$c(\mathrm{Red_1})/c(\mathrm{Ox_1})\ge10^3$，$c(\mathrm{Ox_2})/c(\mathrm{Red_2})\ge10^3$。
+
+:: 这个反应的条件平衡常数是
+$$K'=\Bigl[\frac{c(\mathrm{Red_1})}{c(\mathrm{Ox_1})}\Bigr]^{n_2}\Bigl[\frac{c(\mathrm{Ox_2})}{c(\mathrm{Red_2})}\Bigr]^{n_1}\ \ge\ 10^{3n_2}\times10^{3n_1},$$
+所以 $\lg K'\ge3(n_1+n_2)$。
+
+:: 按所写的方程式，反应转移 $n_1n_2$ 个电子。由 [[form-redox-k]]（用条件电势），$\lg K'=n_1n_2\,(\ph^{\ominus\prime}_1-\ph^{\ominus\prime}_2)/0.0592$。代入上一步的不等式，整理即得。 ∎
+@remark
+上面的数只保证反应本身够完全。$n_1=n_2=1$、电势差恰为 $0.36\unit{V}$ 时，按 [[prop-redox-jump]] 算出的突跃宽度几乎为零，指示剂无从选起。所以实际工作中一般要求两电对的条件电势相差 $0.4\unit{V}$ 以上，差得越多突跃越宽。电势差够大只说明反应能进行完全。它还必须够快、没有副反应、有办法指示终点，7.6 节讲的就是“够快”这一条。
+@role
+它是选择滴定剂的第一道筛子。
+@end
+
+## 7.7.2 滴定曲线 {#s77-curve}
+
+@node meth-redox-titration-curve | meth | core | 氧化还原滴定曲线的计算 | deps: form-nernst-298 def-conditional-potential thm-redox-direction def-titration-jump
+@note 滴定中每加一滴都重新达到平衡，两个电对的电势相等。计量点前用被滴定物的电对算，计量点后用滴定剂的电对算，计量点用专门的公式。
+@motive
+以一个具体的滴定为例：在 $1\unit{mol\cdot L^{-1}}$ 硫酸中，用 $0.1000\unit{mol\cdot L^{-1}}$ 的 $\ch{Ce^{4+}}$ 溶液滴定 $20.00\unit{mL}$ $0.1000\unit{mol\cdot L^{-1}}$ 的 $\ch{Fe^{2+}}$ 溶液。反应是 $\ch{Ce^{4+} + Fe^{2+}}=\ch{Ce^{3+} + Fe^{3+}}$，条件电势 $\ph^{\ominus\prime}(\ch{Ce^{4+}/Ce^{3+}})=1.44\unit{V}$，$\ph^{\ominus\prime}(\ch{Fe^{3+}/Fe^{2+}})=0.68\unit{V}$。溶液里同时有两个电对，电势该用哪个算？
+@stmt
+记 $a$ 为滴定分数，即已加入的滴定剂占恰好反应完所需量的比例。
+
+<ul>
+<li><b>计量点前（$0<a<1$）。</b>加入的 $\ch{Ce^{4+}}$ 几乎全部反应，$\ch{Fe^{3+}}$ 与 $\ch{Fe^{2+}}$ 的浓度比是 $a/(1-a)$。用铁电对计算：
+$$\ph=0.68+0.0592\lg\frac{a}{1-a}.$$</li>
+<li><b>计量点（$a=1$）。</b>两种反应物都只剩极少量，哪个电对的浓度比都不能直接写出，用下一张卡 [[form-equivalence-potential]] 的公式。</li>
+<li><b>计量点后（$a>1$）。</b>$\ch{Fe^{2+}}$ 几乎全部反应，过量的 $\ch{Ce^{4+}}$ 与生成的 $\ch{Ce^{3+}}$ 的浓度比是 $a-1$。用铈电对计算：
+$$\ph=1.44+0.0592\lg(a-1).$$</li>
+</ul>
+
+换成别的滴定，只要两个电对的半反应里氧化型和还原型的系数相同（这样的电对叫**对称电对**），写法不变：滴定剂的电对转移 $n_1$ 个电子、条件电势为 $\ph^{\ominus\prime}_1$，被滴定物的电对转移 $n_2$ 个电子、条件电势为 $\ph^{\ominus\prime}_2$，则
+$$\ph=\ph^{\ominus\prime}_2+\frac{0.0592}{n_2}\lg\frac{a}{1-a}\ (a<1),\qquad \ph=\ph^{\ominus\prime}_1+\frac{0.0592}{n_1}\lg(a-1)\ (a>1).$$
+
+<div class="tbl"><table>
+<tr><th>加入 $\ch{Ce^{4+}}$ / mL</th><th>$2.00$</th><th>$10.00$</th><th>$18.00$</th><th>$19.80$</th><th>$19.98$</th><th>$20.00$</th><th>$20.02$</th><th>$20.20$</th><th>$22.00$</th><th>$40.00$</th></tr>
+<tr><td>滴定分数 $a$</td><td>$0.100$</td><td>$0.500$</td><td>$0.900$</td><td>$0.990$</td><td>$0.999$</td><td>$1.000$</td><td>$1.001$</td><td>$1.010$</td><td>$1.100$</td><td>$2.000$</td></tr>
+<tr><td>$\ph$ / V</td><td>$0.62$</td><td>$0.68$</td><td>$0.74$</td><td>$0.80$</td><td>$0.86$</td><td>$1.06$</td><td>$1.26$</td><td>$1.32$</td><td>$1.38$</td><td>$1.44$</td></tr>
+</table></div>
+@proof
+:: 滴定反应很快，每加一滴滴定剂，溶液都重新达到平衡。由 [[thm-redox-direction]]，平衡时 $\ph_+-\ph_-=0$，两个电对的电势相等。所以溶液只有一个电势，用哪个电对算都应该得到同一个值。
+
+:: 选哪个电对，看谁的浓度比写得出来。计量点前，$\ch{Ce^{4+}}$ 的平衡浓度极小且未知，而铁电对两种形态的量由加入的滴定剂直接决定，所以用铁电对。计量点后情况反过来。电势由 [[form-nernst-298]] 和[[def-conditional-potential|条件电势]]计算。
+
+:: 同一溶液里两种形态的体积相同，浓度比等于物质的量之比，所以式子里只出现 $a$，不出现体积和浓度。滴定分数是按反应的计量比算的，$a$ 的意思是被滴定物有 $a$ 这么大的份额已被氧化，所以两个电对的电子数不同时，浓度比 $a/(1-a)$ 和 $a-1$ 的写法不变，变的只是对数前的系数 $0.0592/n$。 ∎
+@remark
+$a=0.5$ 时 $\ph$ 等于被滴定电对的条件电势，$a=2$ 时 $\ph$ 等于滴定剂电对的条件电势，这两点是曲线前后两段的中心。
+
+从 $19.98\unit{mL}$ 到 $20.02\unit{mL}$，也就是一滴滴定剂的工夫，电势从 $0.86\unit{V}$ 跳到 $1.26\unit{V}$。这一段就是[[def-titration-jump|滴定突跃]]。
+
+滴定开始前（$a=0$）的电势算不出来：溶液里总有一点被空气氧化生成的 $\ch{Fe^{3+}}$，但它的量不知道。
+
+这样算出的曲线对 $\ch{Ce^{4+}/Ce^{3+}}$、$\ch{Fe^{3+}/Fe^{2+}}$ 这类电极反应快、电势服从能斯特方程的电对（可逆电对）与实测相符。$\ch{MnO_4^-/Mn^{2+}}$、$\ch{Cr_2O_7^{2-}/Cr^{3+}}$ 的电极反应分好几步，实测电势与能斯特方程的计算值有出入，用它们作滴定剂时，计量点以后那一段的计算只能当作估计。
+@role
+酸碱滴定曲线的纵坐标是 pH，这里换成了电势，其余的读法完全相同。
+@end
+
+@node form-equivalence-potential | form | core | 化学计量点的电势 | deps: meth-redox-titration-curve form-nernst-298
+@note 两个电对都是对称电对（半反应中氧化型与还原型的系数相同）时，φ(计量点) = (n₁φ₁°′ + n₂φ₂°′)/(n₁ + n₂)，与浓度无关；不对称电对的计量点电势还要加一个浓度项。
+@motive
+[[meth-redox-titration-curve]] 留下了计量点这一个点。这时两个电对的浓度比都不知道，但它们之间有关系，可以把未知量消掉。
+@stmt
+滴定反应为 $n_2\,\mathrm{Ox_1}+n_1\,\mathrm{Red_2}=n_2\,\mathrm{Red_1}+n_1\,\mathrm{Ox_2}$，两个电对都是对称电对（半反应里氧化型和还原型的系数都是 $1$），半反应里若有 $\ch{H^+}$，它的浓度已收在条件电势里。化学计量点的电势为
+$$\ph_{\mathrm{sp}}=\frac{n_1\ph^{\ominus\prime}_1+n_2\ph^{\ominus\prime}_2}{n_1+n_2}.$$
+@proof
+:: 计量点时两个电对的电势都等于 $\ph_{\mathrm{sp}}$。由 [[form-nernst-298]]：
+$$\ph_{\mathrm{sp}}=\ph^{\ominus\prime}_1+\frac{0.0592}{n_1}\lg\frac{c(\mathrm{Ox_1})}{c(\mathrm{Red_1})},\qquad \ph_{\mathrm{sp}}=\ph^{\ominus\prime}_2+\frac{0.0592}{n_2}\lg\frac{c(\mathrm{Ox_2})}{c(\mathrm{Red_2})}.$$
+
+:: 第一式乘 $n_1$，第二式乘 $n_2$，相加：
+$$(n_1+n_2)\ph_{\mathrm{sp}}=n_1\ph^{\ominus\prime}_1+n_2\ph^{\ominus\prime}_2+0.0592\lg\frac{c(\mathrm{Ox_1})\,c(\mathrm{Ox_2})}{c(\mathrm{Red_1})\,c(\mathrm{Red_2})}.$$
+
+:: 计量点时加入的 $\mathrm{Ox_1}$ 与原有的 $\mathrm{Red_2}$ 恰好按 $n_2:n_1$ 的比例，反应又按同一比例消耗它们，所以剩下的也是这个比例：$c(\mathrm{Ox_1})/c(\mathrm{Red_2})=n_2/n_1$。生成物按方程式的系数生成：$c(\mathrm{Red_1})/c(\mathrm{Ox_2})=n_2/n_1$。两式相除，对数里的分式等于 $1$，对数项为零。两边除以 $n_1+n_2$ 即得。 ∎
+@remark
+铈滴定铁：$\ph_{\mathrm{sp}}=(1.44+0.68)/2=1.06\unit{V}$。
+
+公式是按电子数的加权平均，和 [[meth-latimer]] 的式子长得一样，来历却不同：那里靠 $\rGs$ 相加，这里靠计量点的浓度关系。$n_1\ne n_2$ 时，计量点偏向电子数多的那个电对。高锰酸钾滴定 $\ch{Fe^{2+}}$（$c(\ch{H^+})=1\unit{mol\cdot L^{-1}}$，$\ph^{\ominus\prime}(\ch{MnO_4^-/Mn^{2+}})$ 取 $1\unit{mol\cdot L^{-1}}$ 高氯酸中的 $1.45\unit{V}$，铁电对取 $0.68\unit{V}$）：$\ph_{\mathrm{sp}}=(5\times1.45+0.68)/6=1.32\unit{V}$，离上端很近。
+
+半反应里氧化型与还原型系数不同的电对叫不对称电对，例如 $\ch{Cr_2O_7^{2-}/Cr^{3+}}$ 和 $\ch{I_2/I^-}$。这时对数项消不掉，计量点电势与浓度有关，不能套这个式子。
+
+@added
+以 $\ch{Cr_2O_7^{2-} + 6Fe^{2+} + 14H^+}=\ch{2Cr^{3+} + 6Fe^{3+} + 7H_2O}$ 为例，照证明的三步再走一遍（$\ch{H^+}$ 收在条件电势里）。铬电对的能斯特方程乘 $6$，与铁电对的相加：
+$$7\ph_{\mathrm{sp}}=6\ph^{\ominus\prime}_1+\ph^{\ominus\prime}_2+0.0592\lg\frac{c(\ch{Cr_2O_7^{2-}})\,c(\ch{Fe^{3+}})}{c^2(\ch{Cr^{3+}})\,c(\ch{Fe^{2+}})}.$$
+计量点时剩余的反应物符合计量比，$c(\ch{Fe^{2+}})=6c(\ch{Cr_2O_7^{2-}})$；生成物也符合计量比，$c(\ch{Fe^{3+}})=3c(\ch{Cr^{3+}})$。代入后对数里剩下 $1/[2c(\ch{Cr^{3+}})]$：
+$$\ph_{\mathrm{sp}}=\frac{6\ph^{\ominus\prime}_1+\ph^{\ominus\prime}_2}{7}+\frac{0.0592}{7}\lg\frac{1}{2c(\ch{Cr^{3+}})}.$$
+多出来的一项就是浓度项。$c(\ch{Cr^{3+}})=0.0167\unit{mol\cdot L^{-1}}$ 时它等于 $+0.012\unit{V}$，溶液每稀释 $10$ 倍再升高 $0.0592/7=0.008\unit{V}$。
+@/added
+@role
+它给出曲线上最重要的一个点，选指示剂时要对着它选。
+@end
+
+@node prop-redox-jump | prop | main | 滴定突跃的范围 | deps: meth-redox-titration-curve def-titration-jump
+@note 滴定分数从 0.999 到 1.001，电势从 φ₂°′ + 3×0.0592/n₂ 跳到 φ₁°′ − 3×0.0592/n₁。对称电对的突跃大小由两电对的条件电势差和电子数决定，与浓度无关。
+@motive
+[[def-titration-jump|突跃]]范围是选指示剂的依据，需要一个直接能用的表达式。
+@stmt
+滴定剂的电对为 1，被滴定物的电对为 2，两个都是对称电对。滴定分数从 $0.999$ 到 $1.001$ 的电势范围是
+$$\ph^{\ominus\prime}_2+\frac{3\times0.0592\unit{V}}{n_2}\hspace{1em}\text{到}\quad \ph^{\ominus\prime}_1-\frac{3\times0.0592\unit{V}}{n_1}.$$
+@proof
+:: $a=0.999$ 时，按 [[meth-redox-titration-curve]] 用被滴定物的电对，浓度比为 $999\approx10^3$，$\ph=\ph^{\ominus\prime}_2+(0.0592/n_2)\times3$。
+
+:: $a=1.001$ 时用滴定剂的电对，浓度比为 $10^{-3}$，$\ph=\ph^{\ominus\prime}_1-(0.0592/n_1)\times3$。 ∎
+@remark
+铈滴定铁：$0.68+0.18=0.86\unit{V}$ 到 $1.44-0.18=1.26\unit{V}$，与上面的表一致。高锰酸钾滴定铁（$1.45\unit{V}$，$n_1=5$）：下端仍是 $0.86\unit{V}$，上端是 $1.45-3\times0.0592/5=1.41\unit{V}$。电子数多的一端，三个 $0.0592/n$ 占去的少，突跃端点贴近它的条件电势。
+
+两个端点里都没有浓度。把两种溶液都稀释十倍，突跃不变，这一点和酸碱滴定不同。有不对称电对时，那一端要按它自己的能斯特方程代浓度计算，[[meth-dichromate]] 里有一个算好的例子。想让突跃变大，只能拉开两个条件电势。常用的办法是加入配位剂压低下端：滴定 $\ch{Fe^{2+}}$ 时加磷酸，$\ch{Fe^{3+}}$ 被结合，铁电对的条件电势降低。在 $1\unit{mol\cdot L^{-1}}$ 盐酸中它是 $0.70\unit{V}$，再加 $0.25\unit{mol\cdot L^{-1}}$ 磷酸就降到 $0.51\unit{V}$，突跃的下端从 $0.88\unit{V}$ 降到 $0.69\unit{V}$。
+@role
+下一张卡用它选指示剂。
+@end
+
+<div class="widget" data-w="c7-titration-curve" data-title="氧化还原滴定曲线" data-caption="选一个滴定体系，拖动滴定百分数，圆点沿曲线移动，下方说明这一点用哪个电对计算。浅色横带是滴定突跃（99.9% 到 100.1%），空心点是化学计量点。再选一种指示剂，它的变色范围画成一条窄带：落在突跃里是绿色，落在外面是红色，并给出由此带来的终点误差。"></div>
+
+## 7.7.3 指示剂 {#s77-indicator}
+
+@node def-redox-indicator | def | main | 氧化还原滴定中的三类指示剂 | deps: def-titration
+@note 自身指示剂（高锰酸钾）、专属指示剂（淀粉遇碘显蓝色）、氧化还原指示剂（本身的氧化型和还原型颜色不同）。
+@motive
+电势的突跃肉眼看不见，要找一种在突跃处变色的东西来报告[[def-titration|滴定终点]]。
+@stmt
+<div class="tbl"><table>
+<tr><th>类型</th><th>原理</th><th>例子</th></tr>
+<tr><td><b>自身指示剂</b></td><td>滴定剂本身有很深的颜色，反应后褪去</td><td>$\ch{MnO_4^-}$ 呈紫红色，$\ch{Mn^{2+}}$ 近无色。过量半滴高锰酸钾，溶液就显粉红色</td></tr>
+<tr><td><b>专属指示剂</b></td><td>本身不参加氧化还原，但能与某种反应物生成有特殊颜色的物质</td><td>可溶性淀粉遇 $\ch{I_2}$ 显深蓝色，$\ch{I_2}$ 被还原后蓝色消失</td></tr>
+<tr><td><b>氧化还原指示剂</b></td><td>本身是氧化剂或还原剂，氧化型和还原型颜色不同</td><td>二苯胺磺酸钠：氧化型紫红色，还原型无色</td></tr>
+</table></div>
+@role
+前两类只用于特定的滴定。第三类通用，选择时要算一算，见下一张卡。
+@end
+
+@node prop-redox-indicator-range | prop | main | 氧化还原指示剂的变色范围与选择 | deps: def-redox-indicator form-nernst-298 prop-redox-jump meth-indicator-choice
+@note 指示剂的变色范围是 φ°′(In) ± 0.0592/n 伏。选择指示剂时，使它的条件电势落在滴定突跃之内，并尽量接近计量点电势。
+@motive
+[[def-redox-indicator|氧化还原指示剂]]自己就是一个电对，它的颜色由溶液的电势决定。
+@stmt
+指示剂的半反应为 $\mathrm{In(Ox)}+n\e^-\rightleftharpoons\mathrm{In(Red)}$，条件电势为 $\ph^{\ominus\prime}_{\mathrm{In}}$。它的**变色范围**是
+$$\ph^{\ominus\prime}_{\mathrm{In}}\pm\frac{0.0592\unit{V}}{n}.$$
+选择原则与 [[meth-indicator-choice]] 相同：指示剂的变色点应落在[[prop-redox-jump|滴定突跃]]之内，并尽量靠近化学计量点的电势。
+@proof
+:: 溶液的电势与指示剂两种形态的浓度比满足 [[form-nernst-298]]：$\ph=\ph^{\ominus\prime}_{\mathrm{In}}+(0.0592/n)\lg[c(\mathrm{In(Ox)})/c(\mathrm{In(Red)})]$。
+
+:: 人眼的经验是：一种形态的浓度达到另一种的 $10$ 倍时，只看得见它的颜色。浓度比为 $10$ 时 $\ph=\ph^{\ominus\prime}_{\mathrm{In}}+0.0592/n$，为 $1/10$ 时 $\ph=\ph^{\ominus\prime}_{\mathrm{In}}-0.0592/n$。电势在这两个值之间时看到的是混合色，越过去就完成变色。
+
+:: 变色范围只有几十毫伏，比突跃窄得多。只要它落在突跃之内，变色时滴定分数就在 $0.999$ 到 $1.001$ 之间，终点误差不超过 $0.1\%$。 ∎
+@remark
+<div class="tbl"><table>
+<tr><th>指示剂</th><th>$\ph^{\ominus\prime}_{\mathrm{In}}$ / V（$c(\ch{H^+})=1\unit{mol\cdot L^{-1}}$）</th><th>氧化型颜色</th><th>还原型颜色</th></tr>
+<tr><td>亚甲基蓝</td><td>$0.53$</td><td>蓝</td><td>无色</td></tr>
+<tr><td>二苯胺磺酸钠</td><td>$0.84$</td><td>紫红</td><td>无色</td></tr>
+<tr><td>邻二氮菲–亚铁</td><td>$1.06$</td><td>浅蓝</td><td>红</td></tr>
+</table></div>
+
+用氧化剂滴定时电势由低到高，指示剂从还原型的颜色变到氧化型的颜色：邻二氮菲–亚铁由红色变浅蓝色，二苯胺磺酸钠由无色变紫红色（重铬酸钾法里底色是 $\ch{Cr^{3+}}$ 的绿色，看到的是绿色变紫色）。用还原剂滴定时方向相反。二苯胺磺酸钠转移 $2$ 个电子，变色范围是 $0.84\pm0.03\unit{V}$；邻二氮菲–亚铁转移 $1$ 个电子，是 $1.06\pm0.06\unit{V}$。
+
+铈滴定铁的突跃是 $0.86\sim1.26\unit{V}$，计量点 $1.06\unit{V}$，邻二氮菲–亚铁正合适。二苯胺磺酸钠的 $0.84\unit{V}$ 落在突跃下端之外，会提前变色；加了磷酸，铁电对的条件电势降低约 $0.2\unit{V}$（见上一张卡），突跃下端降到 $0.84\unit{V}$ 以下，它就落进了突跃。
+@role
+重铬酸钾法测铁用的就是“二苯胺磺酸钠加磷酸”这个组合。
+@end
+
+@example 例 13
+(1) 在 $1\unit{mol\cdot L^{-1}}$ 盐酸中用 $\ch{Fe^{3+}}$ 滴定 $\ch{Sn^{2+}}$，$\ph^{\ominus\prime}(\ch{Fe^{3+}/Fe^{2+}})=0.70\unit{V}$，$\ph^{\ominus\prime}(\ch{Sn^{4+}/Sn^{2+}})=0.14\unit{V}$。求化学计量点的电势和突跃范围。(2) 在 $1\unit{mol\cdot L^{-1}}$ 硫酸中用 $\ch{Ce^{4+}}$ 滴定 $\ch{Fe^{2+}}$，不加磷酸，用二苯胺磺酸钠（$\ph^{\ominus\prime}_{\mathrm{In}}=0.84\unit{V}$）作指示剂，终点误差多大？
+@solve
+**怎么想到的**　第 (1) 问两个电对的电子数不同，直接代公式，顺便看计量点偏向哪一端。第 (2) 问的指示剂在 $0.84\unit{V}$ 变色，这时还没到计量点，用铁电对反推滴定分数。
+
+**解**　(1) $n_1=1$，$n_2=2$：
+$$\ph_{\mathrm{sp}}=\frac{1\times0.70+2\times0.14}{1+2}=0.33\unit{V}.$$
+突跃从 $0.14+3\times0.0592/2=0.23\unit{V}$ 到 $0.70-3\times0.0592=0.52\unit{V}$。
+
+(2) $0.84=0.68+0.0592\lg\dfrac{a}{1-a}$，$\lg\dfrac{a}{1-a}=2.70$，$\dfrac{a}{1-a}=5.0\times10^{2}$，$a=0.998$。终点误差为 $-0.2\%$。
+
+**回头看**　突跃的中点是 $0.38\unit{V}$，计量点在 $0.33\unit{V}$，偏向转移 $2$ 个电子的锡电对。第 (2) 问的误差超出了滴定分析通常允许的 $0.1\%$，所以用二苯胺磺酸钠作指示剂滴定铁时必须加磷酸。
+@/example
+
+## 7.7.4 常用的氧化还原滴定法 {#s77-methods}
+
+@node meth-redox-pretreatment | meth | main | 滴定前的预处理：把待测组分变成同一种价态 | deps: def-titration thm-redox-direction cor-oxidant-strength
+@note 滴定前先用预氧化剂或预还原剂把待测组分全部转成一种价态。所用试剂要反应完全、有选择性，过量的部分容易除尽。
+@motive
+铁矿溶解以后，铁一部分是 $\ch{Fe^{3+}}$，一部分是 $\ch{Fe^{2+}}$。直接用氧化剂[[def-titration|滴定]]，只测得到 $\ch{Fe^{2+}}$ 那一部分。要测全铁，得先把铁全部变成 $\ch{Fe^{2+}}$。
+@stmt
+预处理用的氧化剂或还原剂要满足三条：把待测组分定量、较快地转成指定的价态；不与共存的其他组分反应；过量的部分容易除尽。
+
+<div class="tbl"><table>
+<tr><th>试剂</th><th>条件</th><th>用途</th><th>过量部分怎样除去</th></tr>
+<tr><td>$\ch{(NH_4)_2S_2O_8}$</td><td>酸性，$\ch{Ag^+}$ 催化，加热</td><td>$\ch{Mn^{2+}}$ 到 $\ch{MnO_4^-}$，$\ch{Cr^{3+}}$ 到 $\ch{Cr_2O_7^{2-}}$，$\ch{Ce^{3+}}$ 到 $\ch{Ce^{4+}}$</td><td>煮沸分解</td></tr>
+<tr><td>$\ch{H_2O_2}$</td><td>碱性</td><td>$\ch{Cr^{3+}}$ 到 $\ch{CrO_4^{2-}}$</td><td>煮沸分解</td></tr>
+<tr><td>$\ch{SnCl_2}$</td><td>热的盐酸溶液</td><td>$\ch{Fe^{3+}}$ 到 $\ch{Fe^{2+}}$</td><td>加 $\ch{HgCl_2}$ 氧化</td></tr>
+<tr><td>$\ch{TiCl_3}$</td><td>酸性</td><td>$\ch{Fe^{3+}}$ 到 $\ch{Fe^{2+}}$</td><td>滴加稀 $\ch{K_2Cr_2O_7}$ 溶液氧化</td></tr>
+<tr><td>锌汞齐还原器</td><td>酸性，试液流过装还原剂的柱子</td><td>$\ch{Fe^{3+}}$ 到 $\ch{Fe^{2+}}$，$\ch{Ti(IV)}$ 到 $\ch{Ti^{3+}}$，$\ch{Cr^{3+}}$ 到 $\ch{Cr^{2+}}$</td><td>流出柱子就与还原剂分开了</td></tr>
+<tr><td>银还原器</td><td>盐酸溶液，过柱子</td><td>$\ch{Fe^{3+}}$ 到 $\ch{Fe^{2+}}$，不还原 $\ch{Ti(IV)}$ 和 $\ch{Cr^{3+}}$</td><td>流出柱子就与还原剂分开了</td></tr>
+</table></div>
+@proof
+:: **转化完全。** 按 [[thm-redox-direction]] 和 [[cor-oxidant-strength]]，预氧化剂的电势要比待测电对高得多，预还原剂要低得多。$\ph\st(\ch{S_2O_8^{2-}/SO_4^{2-}})=2.01\unit{V}$，比 $\ch{MnO_4^-/Mn^{2+}}$ 的 $1.51\unit{V}$ 还高，所以它能把 $\ch{Mn^{2+}}$ 一直氧化到 $\ch{MnO_4^-}$。这个反应慢，要 $\ch{Ag^+}$ 催化并加热。
+
+:: **选择性。** 锌的电势是 $-0.763\unit{V}$，很低，铁、钛、铬一起被还原。银在盐酸中的电对是 $\ch{AgCl/Ag}$，$\ph\st=0.2223\unit{V}$，低于铁电对而高于 $\ch{Ti(IV)/Ti^{3+}}$ 的约 $0.1\unit{V}$，所以只还原 $\ch{Fe^{3+}}$。有钛共存时测铁，用银还原器。挑法与 [[meth-select-oxidant]] 里挑还原剂的规则相同。
+
+:: **过量部分要除尽。** 预氧化之后用还原剂滴定，预还原之后用氧化剂滴定，留在溶液里的预处理试剂都会与滴定剂反应，使结果偏高。过硫酸铵受热分解：$\ch{2S_2O_8^{2-} + 2H_2O}=\ch{4HSO_4^- + O_2\uparrow}$。$\ch{SnCl_2}$ 和 $\ch{TiCl_3}$ 的除法见 [[meth-dichromate]]。 ∎
+@role
+重铬酸钾法测铁的头两步就是预处理。
+@end
+
+@node meth-permanganate | meth | core | 高锰酸钾法 | deps: prop-potential-acidity thm-redox-direction emp-induced-reaction prop-redox-slow def-standard-solution prop-redox-rate-factors emp-autocatalysis def-redox-indicator def-titration-modes
+@note 在强酸性的 H₂SO₄ 介质中用 KMnO₄ 滴定，它自身作指示剂。溶液要煮沸、过滤、避光保存后再用 Na₂C₂O₄ 标定，标定在 75～85 ℃ 进行，先慢后快。可直接滴定 H₂O₂ 和 Fe²⁺，间接测定 Ca²⁺，返滴定测 COD。
+@motive
+高锰酸根是最强的常用氧化剂之一，颜色又深，能自己报告终点。麻烦也有三件：它的电势随酸度剧烈变化，溶液放着会慢慢分解，和草酸的反应起步很慢。高锰酸钾法的每一条操作规定，都是在对付其中的一件。
+@stmt
+**介质**　在强酸性的硫酸溶液中滴定，开始时酸度约 $0.5\sim1\unit{mol\cdot L^{-1}}$，半反应为
+$$\ch{MnO_4^- + 8H^+}+5\e^-\rightleftharpoons\ch{Mn^{2+} + 4H_2O}.$$
+不用盐酸，也不用硝酸调酸度。酸度不同，高锰酸根的还原产物不同：
+
+<div class="tbl"><table>
+<tr><th>介质</th><th>半反应</th><th>$\ph\st/\mathrm V$</th></tr>
+<tr><td>强酸性</td><td>$\ch{MnO_4^- + 8H^+}+5\e^-\rightleftharpoons\ch{Mn^{2+} + 4H_2O}$</td><td>$1.51$</td></tr>
+<tr><td>弱酸性、中性、弱碱性</td><td>$\ch{MnO_4^- + 2H_2O}+3\e^-\rightleftharpoons\ch{MnO_2 + 4OH^-}$</td><td>$0.59$</td></tr>
+<tr><td>强碱性（$c(\ch{OH^-})>2\unit{mol\cdot L^{-1}}$）</td><td>$\ch{MnO_4^-}+\e^-\rightleftharpoons\ch{MnO_4^{2-}}$</td><td>$0.564$</td></tr>
+</table></div>
+
+滴定无机还原剂都在强酸性溶液中进行。测定甲醇、甘油、甲酸这类有机物时改用强碱性溶液，因为高锰酸根氧化有机物在碱性中比在酸性中快。
+
+**指示剂**　高锰酸钾自身。计量点后稍过量，溶液呈粉红色，$30\unit{s}$ 不褪即为终点。
+
+**标准溶液**　不能直接配制。称取稍多于计算量的试剂，溶解后煮沸约 $1\unit{h}$（或在暗处放置一周以上），用微孔玻璃漏斗滤去 $\ch{MnO_2}$，贮于棕色瓶中，然后标定。
+
+**标定**　常用基准物质 $\ch{Na_2C_2O_4}$：
+$$\ch{2MnO_4^- + 5C_2O_4^{2-} + 16H^+}=\ch{2Mn^{2+} + 10CO_2 + 8H_2O}.$$
+溶液加热到 $75\sim85\,{}^\circ\mathrm{C}$ 趁热滴定，滴完时不低于 $60\,{}^\circ\mathrm{C}$。第一滴的紫色褪去以后再加第二滴，此后逐渐加快，近终点时放慢。
+
+**应用**　$\ch{H_2O_2}$ 在室温的硫酸溶液中直接滴定：$\ch{5H_2O_2 + 2MnO_4^- + 6H^+}=\ch{2Mn^{2+} + 5O_2 + 8H_2O}$。$\ch{Ca^{2+}}$ 先沉淀为 $\ch{CaC_2O_4}$（在酸性试液中加入草酸铵，再慢慢滴加稀氨水到 pH 约为 4，得到颗粒粗大的沉淀），过滤，洗去多余的草酸根，溶于稀硫酸，再滴定释放出的草酸。测铁时试样若用盐酸溶解，还原成 $\ch{Fe^{2+}}$ 以后要加硫酸锰、磷酸和硫酸的混合液再滴定。水的化学需氧量（COD）用返滴定：加入定量过量的高锰酸钾加热氧化水中的有机物，剩余的用定量过量的草酸钠还原，再用高锰酸钾回滴。结果折算成氧的质量浓度，$1$ 个 $\ch{O_2}$ 得 $4$ 个电子，所以 $n(\ch{O_2})=\tfrac54n(\ch{KMnO_4})$。这个办法只适合比较干净的水样。
+@proof
+:: **为什么要强酸性。** 由 [[prop-potential-acidity]]，$\ph=1.51-0.0947\,\mathrm{pH}$，酸度越高氧化能力越强。更要紧的是产物：酸不够时高锰酸根只被还原到 $\ch{MnO_2}$（7.2 节的表），每个锰只得 3 个电子，计量关系就乱了，棕色沉淀还遮住终点。
+
+:: **为什么不用盐酸和硝酸。** $\ph\st(\ch{MnO_4^-/Mn^{2+}})=1.51\unit{V}$ 高于 $\ph\st(\ch{Cl_2/Cl^-})=1.358\unit{V}$，按 [[thm-redox-direction]]，高锰酸根能氧化 $\ch{Cl^-}$。单独进行时这个反应很慢，滴定 $\ch{Fe^{2+}}$ 时却被诱导加快（[[emp-induced-reaction]]），多耗高锰酸钾，结果偏高。铁矿非用盐酸溶解不可时，滴定前要加硫酸锰、磷酸和硫酸的混合液：大量的 $\ch{Mn^{2+}}$ 抑制 $\ch{Cl^-}$ 被氧化这个受诱反应，磷酸把黄色的 $\ch{Fe^{3+}}$ 结合成无色的配合物，粉红色的终点才看得清。硝酸本身是氧化剂，会氧化被测的还原性物质，使结果偏低。
+
+:: **为什么不能直接配。** 试剂里含少量 $\ch{MnO_2}$，蒸馏水里也有微量还原性杂质，它们慢慢消耗高锰酸根。高锰酸根氧化水在热力学上可以进行，平时只是慢（[[prop-redox-slow]]），$\ch{MnO_2}$ 和光都会加快它。这样的试剂够不上 [[def-standard-solution|基准物质]]：先煮沸让还原性杂质反应完，再滤去 $\ch{MnO_2}$，避光保存。滤纸是还原性的有机物，所以要用玻璃漏斗。
+
+:: **标定的温度、酸度和节奏。** 室温下草酸根与高锰酸根反应很慢，按 [[prop-redox-rate-factors]] 加热，但超过 $90\,{}^\circ\mathrm{C}$ 草酸分解，所以取 $75\sim85\,{}^\circ\mathrm{C}$。酸度太低生成 $\ch{MnO_2}$，太高又促使草酸分解。开始时溶液里没有 $\ch{Mn^{2+}}$，反应慢；$\ch{Mn^{2+}}$ 生成以后[[emp-autocatalysis|自动催化]]，反应加快。开头滴快了，来不及反应的高锰酸根在热的酸性溶液里自己分解，$\ch{4MnO_4^- + 12H^+}=\ch{4Mn^{2+} + 5O_2 + 6H_2O}$，消耗的体积偏大，标出的浓度偏低。温度降到 $60\,{}^\circ\mathrm{C}$ 以下反应又慢下来，终点会提前出现。
+
+:: **终点。** $\ch{MnO_4^-}$ 的浓度只要约 $2\times10^{-6}\unit{mol\cdot L^{-1}}$，溶液就显粉红色，所以它是[[def-redox-indicator|自身指示剂]]，指示剂误差可以忽略。空气中的还原性物质会让粉红色慢慢褪去，所以以 $30\unit{s}$ 不褪为准。
+
+:: **应用。** 测钙是 [[def-titration-modes]] 里的间接滴定，测 COD 是返滴定。$\ch{H_2O_2}$ 受热分解，只能在室温下滴定，开头同样慢，靠生成的 $\ch{Mn^{2+}}$ 加快。 ∎
+@role
+7.7.5 节的例 14 用它标定和测铁。
+@end
+
+@node meth-dichromate | meth | main | 重铬酸钾法 | deps: def-standard-solution def-conditional-potential thm-redox-direction prop-potential-complex prop-redox-jump prop-redox-indicator-range
+@note K₂Cr₂O₇ 是基准物质，可直接配制，溶液稳定；室温下在 1 mol·L⁻¹ HCl 中不氧化 Cl⁻。测铁时先用 SnCl₂ 还原 Fe³⁺、HgCl₂ 除去过量 Sn²⁺，再在 H₂SO₄–H₃PO₄ 中以二苯胺磺酸钠为指示剂滴定。返滴定可测水样的 COD。
+@motive
+高锰酸钾的代价是溶液不稳定、不能在盐酸中用，可铁矿偏偏要用热的浓盐酸才溶得开。重铬酸钾的氧化能力弱一些，这两个麻烦它都没有。
+@stmt
+**特点**　$\ch{K_2Cr_2O_7}$ 容易提纯，在 $140\sim150\,{}^\circ\mathrm{C}$ 干燥后可以直接配制标准溶液，溶液长期保存浓度不变。在酸性溶液中
+$$\ch{Cr_2O_7^{2-} + 14H^+}+6\e^-\rightleftharpoons\ch{2Cr^{3+} + 7H_2O}.$$
+室温下它不氧化 $1\unit{mol\cdot L^{-1}}$ 盐酸中的 $\ch{Cl^-}$。产物 $\ch{Cr^{3+}}$ 呈绿色，终点要靠指示剂。
+
+**测铁**
+
+<ol>
+<li>试样用热的浓盐酸溶解。</li>
+<li>趁热滴加 $\ch{SnCl_2}$，把 $\ch{Fe^{3+}}$ 还原为 $\ch{Fe^{2+}}$：$\ch{2Fe^{3+} + Sn^{2+}}=\ch{2Fe^{2+} + Sn^{4+}}$。黄色刚褪去后再多加一两滴。</li>
+<li>冷却，一次加入 $\ch{HgCl_2}$ 溶液：$\ch{Sn^{2+} + 2HgCl_2}=\ch{Sn^{4+} + Hg_2Cl_2\downarrow + 2Cl^-}$，生成少量白色丝状沉淀。</li>
+<li>加 $\ch{H_2SO_4}$–$\ch{H_3PO_4}$ 混合酸和二苯胺磺酸钠，用 $\ch{K_2Cr_2O_7}$ 滴定到溶液呈紫色：
+$$\ch{Cr_2O_7^{2-} + 6Fe^{2+} + 14H^+}=\ch{2Cr^{3+} + 6Fe^{3+} + 7H_2O}.$$</li>
+</ol>
+
+**测 COD**　污染较重的水样用重铬酸钾法。水样中加入定量过量的 $\ch{K_2Cr_2O_7}$，在浓硫酸介质中以 $\ch{Ag_2SO_4}$ 为催化剂加热回流 $2\unit{h}$。冷却后以邻二氮菲–亚铁为指示剂，用硫酸亚铁铵标准溶液回滴剩余的 $\ch{Cr_2O_7^{2-}}$，溶液由黄色经蓝绿色变为红褐色即为终点。同样的操作做一份空白。空白与水样消耗的亚铁溶液体积分别为 $V_0$、$V_1$，水样体积为 $V_{\mathrm s}$，则
+$$\rho(\ch{O_2})=\frac{c(\ch{Fe^{2+}})\,(V_0-V_1)\times8.000\unit{g\cdot mol^{-1}}}{V_{\mathrm s}},$$
+其中 $8.000$ 是 $M(\ch{O_2})/4$，每个 $\ch{Fe^{2+}}$ 交出的 $1$ 个电子相当于 $\tfrac14$ 个 $\ch{O_2}$。回流时酸很浓、温度又高，$\ch{Cr_2O_7^{2-}}$ 能氧化 $\ch{Cl^-}$，与室温下稀盐酸中的情形不同，所以要加 $\ch{HgSO_4}$ 把 $\ch{Cl^-}$ 结合成难解离的氯化汞。
+@proof
+:: **为什么能直接配。** 组成固定，能提纯到很高纯度，干燥后不吸湿，满足 [[def-standard-solution]] 的条件。$\ch{Cr_2O_7^{2-}}$ 也不像高锰酸根那样和水、和微量有机物慢慢反应，所以溶液稳定。
+
+:: **为什么能在盐酸中用。** 查 [[def-conditional-potential]] 的表，$1\unit{mol\cdot L^{-1}}$ 盐酸中 $\ph^{\ominus\prime}(\ch{Cr_2O_7^{2-}/Cr^{3+}})=1.00\unit{V}$，比 $\ph\st(\ch{Cl_2/Cl^-})=1.358\unit{V}$ 低，按 [[thm-redox-direction]] 不能氧化 $\ch{Cl^-}$。盐酸太浓时，$\ch{H^+}$ 的 14 次方把铬电对的电势抬高，$\ch{Cl^-}$ 又把氯电对的电势压低，两者靠近，这一条就不可靠了，所以盐酸不宜太浓，也不要煮沸。
+
+:: **为什么 $\ch{SnCl_2}$ 要稍过量、又要除去。** 稍过量才能保证 $\ch{Fe^{3+}}$ 全部还原。$\ch{Sn^{4+}/Sn^{2+}}$ 的条件电势只有 $0.14\unit{V}$，剩下的 $\ch{Sn^{2+}}$ 会和 $\ch{Fe^{2+}}$ 一起被滴定，结果偏高，所以用 $\ch{HgCl_2}$ 把它氧化掉。生成的 $\ch{Hg_2Cl_2}$ 室温下不与重铬酸钾反应。$\ch{SnCl_2}$ 过量太多时，$\ch{Hg_2Cl_2}$ 会被进一步还原成黑色的汞，$\ch{Hg_2Cl_2 + Sn^{2+}}=\ch{2Hg + Sn^{4+} + 2Cl^-}$，汞要消耗重铬酸钾，这份试样只能重做。
+
+:: **为什么加磷酸。** $\ch{H_3PO_4}$ 与 $\ch{Fe^{3+}}$ 生成无色的配合物。按 [[prop-potential-complex]]，氧化型被配位，铁电对的条件电势从盐酸中的 $0.70\unit{V}$ 降到约 $0.51\unit{V}$。由 [[prop-redox-jump]]，突跃下端从 $0.70+0.18=0.88\unit{V}$ 降到 $0.69\unit{V}$，二苯胺磺酸钠的 $0.84\unit{V}$ 由突跃之外移到突跃之内，符合 [[prop-redox-indicator-range]] 的选择原则。$\ch{Fe^{3+}}$ 的黄色同时消失，紫色终点更容易看清。 ∎
+@remark
+不加磷酸会差多少，用 [[meth-redox-titration-curve]] 的式子算。指示剂在 $0.84\unit{V}$ 变色时，$\lg[c(\ch{Fe^{3+}})/c(\ch{Fe^{2+}})]=(0.84-0.70)/0.0592=2.36$，还有 $0.43\%$ 的 $\ch{Fe^{2+}}$ 没被滴定，终点误差约 $-0.43\%$。加了磷酸，这个比值是 $10^{(0.84-0.51)/0.0592}=3.8\times10^{5}$，误差可以忽略。
+
+铬电对的半反应里 $\ch{Cr^{3+}}$ 的系数是 2，[[form-equivalence-potential]] 的加权平均式要带上浓度项。用 $0.01667\unit{mol\cdot L^{-1}}$ $\ch{K_2Cr_2O_7}$ 滴定 $20.00\unit{mL}$ $0.1000\unit{mol\cdot L^{-1}}$ $\ch{Fe^{2+}}$，计量点时 $c(\ch{Cr^{3+}})=0.01667\unit{mol\cdot L^{-1}}$，浓度项是 $+0.012\unit{V}$：在盐酸中 $\ph_{\mathrm{sp}}=(6\times1.00+0.70)/7+0.012=0.97\unit{V}$，加磷酸后是 $(6\times1.00+0.51)/7+0.012=0.94\unit{V}$。突跃上端（$a=1.001$）用铬电对代浓度计算，$\ph=1.00+\dfrac{0.0592}{6}\lg\dfrac{c(\ch{Cr_2O_7^{2-}})}{c^2(\ch{Cr^{3+}})}=1.00+\dfrac{0.0592}{6}\lg\dfrac{8.33\times10^{-6}}{0.01666^2}=0.985\unit{V}$。
+
+汞盐有毒，现在多用无汞测铁法：先用 $\ch{SnCl_2}$ 还原大部分 $\ch{Fe^{3+}}$，再用 $\ch{TiCl_3}$ 还原剩下的，以钨酸钠被还原成蓝色表示 $\ch{Fe^{3+}}$ 已还原完，再滴加稀重铬酸钾溶液到蓝色刚好褪去，除去过量的 $\ch{Ti^{3+}}$。六价铬同样有毒，废液要还原成三价铬再处理。
+@role
+4.7 节例 7 用它的滴定度算过铁矿中的铁。
+@end
+
+@node meth-iodometry | meth | core | 碘量法 | deps: def-electrode-potential cor-oxidant-strength def-titration-modes form-redox-k def-redox-indicator prop-redox-rate-factors def-standard-solution prop-potential-precipitate | adeps: prop-potential-complex prop-redox-feasibility
+@note 直接碘量法用 I₂ 标准溶液滴定较强的还原剂（如维生素 C），pH 不超过 9；间接碘量法让氧化剂（如 Cu²⁺、漂白粉）与过量 I⁻ 反应析出 I₂，再在中性或弱酸性溶液中用 Na₂S₂O₃ 滴定。淀粉作指示剂，主要误差来自 I₂ 挥发和 I⁻ 被空气氧化。
+@motive
+$\ph\st(\ch{I_2/I^-})=0.5355\unit{V}$ 在电势表的中段：$\ch{I_2}$ 是不太强的氧化剂，$\ch{I^-}$ 是不太强的还原剂。一个电对两头都能用，可以测两大类物质。
+@stmt
+<div class="tbl"><table>
+<tr><th></th><th>直接碘量法</th><th>间接碘量法</th></tr>
+<tr><td>依据</td><td>$\ch{I_2}$ 的氧化性</td><td>$\ch{I^-}$ 的还原性</td></tr>
+<tr><td>测定对象</td><td>电势比 $0.5355\unit{V}$ 低得多的还原剂，如 $\ch{S^{2-}}$、$\ch{SO_3^{2-}}$、$\ch{Sn^{2+}}$、维生素 C</td><td>电势比 $0.5355\unit{V}$ 高的氧化剂，如 $\ch{Cr_2O_7^{2-}}$、$\ch{MnO_4^-}$、$\ch{H_2O_2}$、$\ch{Cu^{2+}}$</td></tr>
+<tr><td>做法</td><td>用 $\ch{I_2}$ 标准溶液直接滴定</td><td>加过量 KI，析出的 $\ch{I_2}$ 用 $\ch{Na_2S_2O_3}$ 标准溶液滴定</td></tr>
+<tr><td>酸度</td><td>酸性、中性或弱碱性，pH 不超过 9</td><td>用 $\ch{Na_2S_2O_3}$ 滴定的一步在中性或弱酸性溶液中</td></tr>
+<tr><td>淀粉</td><td>滴定前加入，出现蓝色为终点</td><td>近终点、溶液呈浅黄色时加入，蓝色消失为终点</td></tr>
+</table></div>
+
+间接法的滴定反应是 $\ch{I_2 + 2S_2O_3^{2-}}=\ch{2I^- + S_4O_6^{2-}}$。
+
+**条件**　除上表的酸度外，间接法还要求 KI 过量，室温下操作，用带塞的碘量瓶，析出 $\ch{I_2}$ 后在暗处放置，反应完立即滴定，滴定时不剧烈摇动。
+
+**$\ch{Na_2S_2O_3}$ 标准溶液**　不能直接配制。用新煮沸并冷却的蒸馏水溶解，加少量 $\ch{Na_2CO_3}$，贮于棕色瓶，放置一周左右再用 $\ch{K_2Cr_2O_7}$ 标定：在 $0.2\sim0.4\unit{mol\cdot L^{-1}}$ 的酸中加过量 KI，
+$$\ch{Cr_2O_7^{2-} + 6I^- + 14H^+}=\ch{2Cr^{3+} + 3I_2 + 7H_2O},$$
+暗处放置约 $5\unit{min}$，加水稀释后用 $\ch{Na_2S_2O_3}$ 滴定，终点由蓝色变为 $\ch{Cr^{3+}}$ 的亮绿色。也可以用基准物质 $\ch{KIO_3}$ 标定：$\ch{IO_3^- + 5I^- + 6H^+}=\ch{3I_2 + 3H_2O}$，这个反应很快，不必放置，终点由蓝色变为无色。
+
+**$\ch{I_2}$ 标准溶液**　直接法用。碘难溶于水又易挥发，要把它溶在浓的 KI 溶液里再稀释，贮于棕色瓶，用 $\ch{Na_2S_2O_3}$ 标准溶液标定。
+
+**测铜**（间接法）　用 $\ch{NH_4HF_2}$ 把溶液控制在 pH 3～4，加入大量过量的 KI，$\ch{2Cu^{2+} + 4I^-}=\ch{2CuI\downarrow + I_2}$，析出的 $\ch{I_2}$ 用 $\ch{Na_2S_2O_3}$ 滴定，接近终点时加 KSCN。
+
+**测漂白粉的有效氯**（间接法）　漂白粉里起作用的是次氯酸盐，遇酸放出氯气：$\ch{ClO^- + Cl^- + 2H^+}=\ch{Cl_2 + H_2O}$。能放出的 $\ch{Cl_2}$ 占试样质量的分数叫有效氯。测定时在酸性溶液中加过量 KI，$\ch{ClO^- + 2I^- + 2H^+}=\ch{Cl^- + I_2 + H_2O}$，再用 $\ch{Na_2S_2O_3}$ 滴定。$1$ 个 $\ch{ClO^-}$ 对应 $1$ 个 $\ch{Cl_2}$，也对应 $1$ 个 $\ch{I_2}$，所以 $n(\ch{Cl_2})=\tfrac12n(\ch{Na_2S_2O_3})$。
+
+**测维生素 C**（直接法）　维生素 C（$\ch{C_6H_8O_6}$）是较强的还原剂，被 $\ch{I_2}$ 定量氧化成脱氢抗坏血酸：$\ch{C_6H_8O_6 + I_2}=\ch{C_6H_6O_6 + 2HI}$。它在空气中也会被氧化，在碱性溶液中更快，所以用新煮沸并冷却的蒸馏水溶解，加稀醋酸，立即用 $\ch{I_2}$ 标准溶液滴定到淀粉显蓝色。
+@proof
+:: **能测什么。** 按 [[cor-oxidant-strength]]，$\ch{I_2}$ 能氧化电势比它低的电对的还原型，$\ch{I^-}$ 能被电势比它高的电对的氧化型氧化。$\ch{I_2}$ 的氧化能力不强，要定量地氧化一种还原剂，两者的电势得差得够多（[[prop-redox-feasibility]]），所以直接法的对象不多。间接法先把待测的氧化剂定量地换成 $\ch{I_2}$ 再滴定，是 [[def-titration-modes]] 里的置换滴定。
+
+:: **滴定反应为什么完全。** 查 [[def-electrode-potential]] 的表，$\ph\st(\ch{S_4O_6^{2-}/S_2O_3^{2-}})=0.08\unit{V}$。由 [[form-redox-k]]，$\lg\Ks=2\times(0.5355-0.08)/0.0592=15.4$，反应完全，而且很快。
+
+:: **淀粉为什么分先后加。** 淀粉遇 $\ch{I_2}$ 显深蓝色，本身不参加氧化还原，是[[def-redox-indicator|专属指示剂]]。直接法里 $\ch{I_2}$ 一过量就变蓝，可以一开始加。间接法开始时 $\ch{I_2}$ 很多，过早加入的淀粉会把大量 $\ch{I_2}$ 吸住，到终点时释放得慢，蓝色褪得迟钝，所以要等 $\ch{I_2}$ 大部分被滴定、溶液成浅黄色时再加。
+
+:: **酸度为什么这样定。** 碱性溶液中（pH 超过 9）$\ch{I_2}$ 歧化，$\ch{3I_2 + 6OH^-}=\ch{IO_3^- + 5I^- + 3H_2O}$；$\ch{S_2O_3^{2-}}$ 被氧化到硫酸根，$\ch{S_2O_3^{2-} + 4I_2 + 10OH^-}=\ch{2SO_4^{2-} + 8I^- + 5H_2O}$，一个 $\ch{S_2O_3^{2-}}$ 消耗的 $\ch{I_2}$ 从半个变成 4 个，计量关系全乱。直接法里没有 $\ch{S_2O_3^{2-}}$，只需防歧化，所以弱碱性也可以用。强酸性溶液中 $\ch{S_2O_3^{2-}}$ 分解，$\ch{S_2O_3^{2-} + 2H^+}=\ch{SO_2 + S\downarrow + H_2O}$；$\ch{I^-}$ 被空气氧化，$\ch{4I^- + O_2 + 4H^+}=\ch{2I_2 + 2H_2O}$，$\ch{H^+}$ 是反应物，酸度越高这个反应越快（[[prop-redox-rate-factors]]），光照和 $\ch{Cu^{2+}}$ 还会催化它。标定时 $\ch{Cr_2O_7^{2-}}$ 与 $\ch{I^-}$ 的反应要较高的酸度才够快，所以先在较浓的酸里反应，滴定前再稀释。
+
+:: **两大误差来源。** 一是 $\ch{I_2}$ 挥发，使间接法结果偏低。$\ch{I_2}$ 在水中溶解度小，过量的 KI 把它变成 $\ch{I_3^-}$ 留在溶液里，再加上不加热、用碘量瓶、不剧烈摇动。二是 $\ch{I^-}$ 被空气氧化，多出来的 $\ch{I_2}$ 使间接法结果偏高。对策是酸度不太高、避光、析出 $\ch{I_2}$ 后立即滴定。
+
+:: **$\ch{Na_2S_2O_3}$ 为什么要标定。** 结晶 $\ch{Na_2S_2O_3\cdot5H_2O}$ 易风化，常含杂质，够不上 [[def-standard-solution|基准物质]]。溶液也不稳定：溶进来的 $\ch{CO_2}$ 使溶液偏酸，$\ch{S_2O_3^{2-}}$ 分解；溶解的氧和细菌也会让它变质。煮沸的水除去了 $\ch{CO_2}$ 和氧，杀死了细菌；$\ch{Na_2CO_3}$ 使溶液呈弱碱性，抑制分解和细菌。放置到浓度稳定后再标定。
+
+:: **铜为什么能测。** 只看 $\ph\st(\ch{Cu^{2+}/Cu^+})=0.153\unit{V}$，$\ch{Cu^{2+}}$ 氧化不了 $\ch{I^-}$。可是 $\ch{Cu^+}$ 与 $\ch{I^-}$ 生成 $\ch{CuI}$ 沉淀，还原型的浓度被压到 $K_{\mathrm{sp}}(\ch{CuI})/c(\ch{I^-})$。按 [[prop-potential-precipitate]]，
+$$\ph=0.153+0.0592\lg\frac{c(\ch{Cu^{2+}})\,c(\ch{I^-})}{K_{\mathrm{sp}}(\ch{CuI})},\qquad \ph\st(\ch{Cu^{2+}/CuI})=0.153+0.0592\lg\frac{1}{1.27\times10^{-12}}=0.857\unit{V},$$
+与 7.3 节例 6 相同，高于 $0.5355\unit{V}$。由 [[form-redox-k]]，测铜反应的 $\lg\Ks=2\times(0.857-0.5355)/0.0592=10.9$。这个常数不算大，$c(\ch{I^-})$ 在表达式里又是四次方。设析出的 $\ch{I_2}$ 为 $0.005\unit{mol\cdot L^{-1}}$（不计 $\ch{I_3^-}$），滴定前 $c(\ch{I^-})=0.1\unit{mol\cdot L^{-1}}$ 时还剩 $0.26\%$ 的 $\ch{Cu^{2+}}$，$0.5\unit{mol\cdot L^{-1}}$ 时只剩 $0.01\%$，所以 KI 要大量过量。滴定中 $\ch{I_2}$ 被消耗，平衡还会继续右移。 ∎
+@remark
+测铜的酸度不能太低，否则 $\ch{Cu^{2+}}$ 水解；也不能太高，否则 $\ch{Cu^{2+}}$ 催化 $\ch{I^-}$ 被空气氧化。$\ch{CuI}$ 会吸附一些 $\ch{I_2}$，使终点提前、结果偏低。接近终点时加入 KSCN，让它转化为溶解度更小的 $\ch{CuSCN}$，把吸附的 $\ch{I_2}$ 放出来。KSCN 不能加早，$\ch{I_2}$ 还多的时候 $\ch{SCN^-}$ 会还原它，结果也偏低。
+
+$\ch{NH_4HF_2}$ 有两个作用。试样里常有铁，$\ch{Fe^{3+}}$ 也能氧化 $\ch{I^-}$（$\ch{2Fe^{3+} + 2I^-}=\ch{2Fe^{2+} + I_2}$），使结果偏高；$\ch{F^-}$ 把 $\ch{Fe^{3+}}$ 结合成稳定的 $\ch{[FeF_6]^{3-}}$，铁电对的电势降下来（[[prop-potential-complex]]），不再氧化 $\ch{I^-}$。同时 $\ch{HF}$ 和 $\ch{F^-}$ 组成缓冲溶液，把 pH 稳在 3～4。
+@role
+7.7.5 节的例 15 用它标定硫代硫酸钠并测铜。
+@end
+
+@box tease 小毒舌
+间接碘量法一开头就把淀粉倒进去，满瓶深蓝看着很有成就感。到了终点附近，被淀粉吸住的碘一点一点往外放，蓝色褪得拖泥带水，你一滴一滴补硫代硫酸钠，等它褪干净早已加过了头。淀粉要等溶液变成浅黄色再加。
+@/box
+
+## 7.7.5 氧化还原滴定的计算 {#s77-calc}
+
+@node meth-redox-titration-calc | meth | main | 氧化还原滴定的计量关系：数电子 | deps: form-titration-stoich prop-electron-balance meth-titration-calc
+@note 滴定剂每个化学式单元得（失）z_T 个电子，待测物每个化学式单元失（得）z_A 个电子，则 z_A·n(A) = z_T·n(T)。几步反应相接时，先变化又变回原状的中间物质不计，只数首尾两种物质的电子。
+@motive
+[[form-titration-stoich]] 要先写出配平的方程式才能读出 $a/t$。氧化还原方程式配起来费事，间接碘量法还要连写两三个。计算时真正要的只是一个比值，它可以从电子的得失直接读出来。
+@stmt
+设滴定剂 T 的每个化学式单元在反应中得到 $z_{\mathrm T}$ 个电子，待测物 A 的每个化学式单元失去 $z_{\mathrm A}$ 个电子（或者得失反过来），则在化学计量点
+$$z_{\mathrm A}\,n_{\mathrm A}=z_{\mathrm T}\,n_{\mathrm T},\qquad n_{\mathrm A}=\frac{z_{\mathrm T}}{z_{\mathrm A}}\,n_{\mathrm T}.$$
+$z$ 由氧化数的变化求出。几步反应相接时，中间物质如果最后回到原来的状态，例如间接碘量法里的碘，先由 $\ch{I^-}$ 变成 $\ch{I_2}$，滴定后又回到 $\ch{I^-}$，就不必管它，直接让首尾两种物质得失的电子相等。中间有不涉及电子转移的步骤（例如沉淀）时，按它的方程式系数接上。
+
+<div class="tbl"><table>
+<tr><th>测定</th><th>每个单元得失的电子</th><th>计量关系</th></tr>
+<tr><td>$\ch{KMnO_4}$ 测 $\ch{Fe^{2+}}$</td><td>$\ch{MnO_4^-}$ 得 5，$\ch{Fe^{2+}}$ 失 1</td><td>$n(\ch{Fe})=5n(\ch{KMnO_4})$</td></tr>
+<tr><td>$\ch{Na_2C_2O_4}$ 标定 $\ch{KMnO_4}$</td><td>$\ch{C_2O_4^{2-}}$ 失 2</td><td>$n(\ch{Na_2C_2O_4})=\tfrac52n(\ch{KMnO_4})$</td></tr>
+<tr><td>$\ch{KMnO_4}$ 测 $\ch{H_2O_2}$</td><td>$\ch{H_2O_2}$ 失 2</td><td>$n(\ch{H_2O_2})=\tfrac52n(\ch{KMnO_4})$</td></tr>
+<tr><td>$\ch{KMnO_4}$ 间接测 $\ch{Ca^{2+}}$</td><td>$\ch{Ca^{2+}}$ 与 $\ch{C_2O_4^{2-}}$ 1∶1 沉淀</td><td>$n(\ch{Ca})=\tfrac52n(\ch{KMnO_4})$</td></tr>
+<tr><td>$\ch{K_2Cr_2O_7}$ 测 $\ch{Fe^{2+}}$</td><td>$\ch{Cr_2O_7^{2-}}$ 得 6</td><td>$n(\ch{Fe})=6n(\ch{K_2Cr_2O_7})$</td></tr>
+<tr><td>$\ch{K_2Cr_2O_7}$ 标定 $\ch{Na_2S_2O_3}$</td><td>$\ch{S_2O_3^{2-}}$ 变成 $\tfrac12\ch{S_4O_6^{2-}}$ 失 1</td><td>$n(\ch{Na_2S_2O_3})=6n(\ch{K_2Cr_2O_7})$</td></tr>
+<tr><td>$\ch{KIO_3}$ 标定 $\ch{Na_2S_2O_3}$</td><td>$\ch{IO_3^-}$ 最后变成 $\ch{I^-}$ 得 6</td><td>$n(\ch{Na_2S_2O_3})=6n(\ch{KIO_3})$</td></tr>
+<tr><td>间接碘量法测 $\ch{Cu^{2+}}$</td><td>$\ch{Cu^{2+}}$ 变成 $\ch{CuI}$ 得 1</td><td>$n(\ch{Cu})=n(\ch{Na_2S_2O_3})$</td></tr>
+<tr><td>间接碘量法测有效氯</td><td>$\ch{ClO^-}$ 变成 $\ch{Cl^-}$ 得 2，折合 1 个 $\ch{Cl_2}$</td><td>$n(\ch{Cl_2})=\tfrac12n(\ch{Na_2S_2O_3})$</td></tr>
+<tr><td>直接碘量法测维生素 C</td><td>$\ch{C_6H_8O_6}$ 失 2，$\ch{I_2}$ 得 2</td><td>$n(\ch{C_6H_8O_6})=n(\ch{I_2})$</td></tr>
+</table></div>
+@proof
+:: 把滴定反应写成 $t\,\mathrm T+a\,\mathrm A\to$ 产物。按 [[prop-electron-balance]]，配平的方程式里得电子的总数等于失电子的总数：$t\,z_{\mathrm T}=a\,z_{\mathrm A}$，所以 $a/t=z_{\mathrm T}/z_{\mathrm A}$。代入 [[form-titration-stoich]] 的 $n_{\mathrm A}=\dfrac at\,n_{\mathrm T}$ 即得。
+
+:: 几步相接时，按 [[meth-titration-calc]]，各步的比值连乘。设第一步 A 与中间物质 M 反应，第二步 M 与 T 反应。对每一步用上一条：第一步 A 交出的电子全部由 M 接收，第二步 M 又把同样多的电子交给 T，因为 M 回到了原来的状态，它在两步里得失的电子数目相等、方向相反。连乘的结果就是 $z_{\mathrm A}n_{\mathrm A}=z_{\mathrm T}n_{\mathrm T}$，与 A 直接把电子交给 T 一样。 ∎
+@remark
+4.7 节提过的“等物质的量规则”，在氧化还原滴定里取 $\tfrac15\ch{KMnO_4}$、$\tfrac16\ch{K_2Cr_2O_7}$、$\ch{Na_2S_2O_3}$ 作基本单元，就是让每个基本单元恰好转移一个电子。两种算法是同一个关系。
+@role
+本节的两个例题和练手题都按它算。
+@end
+
+@example 例 14
+(1) 称取基准物质 $\ch{Na_2C_2O_4}$ $0.1902\unit{g}$，溶于稀硫酸，加热到 $75\sim85\,{}^\circ\mathrm{C}$ 后用 $\ch{KMnO_4}$ 溶液滴定，消耗 $28.38\unit{mL}$。求 $c(\ch{KMnO_4})$。$M(\ch{Na_2C_2O_4})=134.00\unit{g\cdot mol^{-1}}$。(2) 称取铁矿试样 $0.2800\unit{g}$，溶解后把铁全部还原为 $\ch{Fe^{2+}}$，在硫酸介质中用这种 $\ch{KMnO_4}$ 溶液滴定，消耗 $25.40\unit{mL}$。分别以 $\ch{Fe}$ 和 $\ch{Fe_2O_3}$ 表示铁的质量分数。$M(\ch{Fe})=55.85$，$M(\ch{Fe_2O_3})=159.69$。
+@solve
+**怎么想到的**　不必写出配平的方程式，按 [[meth-redox-titration-calc]] 数电子：$\ch{MnO_4^-}$ 得 5，$\ch{C_2O_4^{2-}}$ 失 2，$\ch{Fe^{2+}}$ 失 1。
+
+**解**　(1) $2n(\ch{Na_2C_2O_4})=5n(\ch{KMnO_4})$：
+$$c(\ch{KMnO_4})=\frac25\times\frac{0.1902}{134.00\times28.38\times10^{-3}}=0.02001\unit{mol\cdot L^{-1}}.$$
+(2) $n(\ch{Fe})=5n(\ch{KMnO_4})=5\times0.02001\times25.40\times10^{-3}=2.5413\times10^{-3}\unit{mol}$（中间结果多留一位，最后再修约），
+$$w(\ch{Fe})=\frac{2.5413\times10^{-3}\times55.85}{0.2800}=50.69\%,\qquad w(\ch{Fe_2O_3})=\frac{\tfrac12\times2.5413\times10^{-3}\times159.69}{0.2800}=72.47\%.$$
+
+**回头看**　两问的系数 $\tfrac25$ 和 $5$ 都来自电子数之比。以 $\ch{Fe_2O_3}$ 表示时多出的 $\tfrac12$，是两个铁原子组成一个 $\ch{Fe_2O_3}$，与电子无关。草酸钠称了 $0.19\unit{g}$，称量的相对误差约 $0.1\%$，这也是基准物质的用量不宜更少的原因。
+@/example
+
+@example 例 15
+(1) 准确称取 $\ch{K_2Cr_2O_7}$ $1.2258\unit{g}$，配成 $250.0\unit{mL}$ 溶液。移取 $25.00\unit{mL}$，酸化后加入过量 KI，暗处放置 $5\unit{min}$，稀释后用 $\ch{Na_2S_2O_3}$ 溶液滴定析出的 $\ch{I_2}$，消耗 $24.85\unit{mL}$。求 $c(\ch{Na_2S_2O_3})$。$M(\ch{K_2Cr_2O_7})=294.18\unit{g\cdot mol^{-1}}$。(2) 称取铜合金试样 $0.2500\unit{g}$，溶解后调到 pH 3～4，加入过量 KI，析出的 $\ch{I_2}$ 用这种 $\ch{Na_2S_2O_3}$ 溶液滴定，消耗 $25.13\unit{mL}$。求铜的质量分数，$M(\ch{Cu})=63.55\unit{g\cdot mol^{-1}}$。
+@solve
+**怎么想到的**　两问都是间接碘量法，碘先由 $\ch{I^-}$ 变成 $\ch{I_2}$，又被滴定回 $\ch{I^-}$，可以不管。只数首尾：$\ch{Cr_2O_7^{2-}}$ 得 6，$\ch{Cu^{2+}}$ 得 1，$\ch{S_2O_3^{2-}}$ 失 1。
+
+**解**　(1) 移取的那一份含 $\ch{K_2Cr_2O_7}$
+$$n=\frac{1.2258}{294.18}\times\frac{25.00}{250.0}=4.1668\times10^{-4}\unit{mol},$$
+$$c(\ch{Na_2S_2O_3})=\frac{6\times4.1668\times10^{-4}}{24.85\times10^{-3}}=0.1006\unit{mol\cdot L^{-1}}.$$
+(2) $n(\ch{Cu})=n(\ch{Na_2S_2O_3})=0.1006\times25.13\times10^{-3}=2.528\times10^{-3}\unit{mol}$，
+$$w(\ch{Cu})=\frac{2.528\times10^{-3}\times63.55}{0.2500}=64.26\%.$$
+
+**回头看**　第 (1) 问先称一大份配成溶液再移取，是因为直接称 $0.12\unit{g}$ 左右的重铬酸钾，称量误差就超过 $0.1\%$ 了。用方程式验算一遍：$1\unit{mol}$ $\ch{Cr_2O_7^{2-}}$ 析出 $3\unit{mol}$ $\ch{I_2}$，消耗 $6\unit{mol}$ $\ch{S_2O_3^{2-}}$；$2\unit{mol}$ $\ch{Cu^{2+}}$ 析出 $1\unit{mol}$ $\ch{I_2}$，消耗 $2\unit{mol}$ $\ch{S_2O_3^{2-}}$。和数电子的结果一样。
+@/example
+
+<div class="widget" data-w="c7-drill-titration" data-title="练手：计量点电势、突跃和滴定计算" data-caption="三类题轮着出：由两个条件电势求化学计量点电势，求突跃的上端或下端，以及高锰酸钾法、重铬酸钾法、碘量法的标定和测定计算。电势按条件电势计算，答案取到 0.01 V。"></div>
+
+@summary
+## 本节小结
+
+<div class="tbl"><table>
+<tr><th>拿到了什么</th><th>要点</th><th>身份</th></tr>
+<tr><td>[[prop-redox-feasibility]]</td><td>$\lg K'\ge3{(n_1+n_2)}$，$\ph^{\ominus\prime}_1-\ph^{\ominus\prime}_2\ge0.0592\unit{V}\times3{(n_1+n_2)}/(n_1n_2)$</td><td>推出来的</td></tr>
+<tr><td>[[meth-redox-titration-curve]]</td><td>计量点前用被滴定物电对，计量点后用滴定剂电对</td><td>推出来的</td></tr>
+<tr><td>[[form-equivalence-potential]]</td><td>$\ph_{\mathrm{sp}}=(n_1\ph^{\ominus\prime}_1+n_2\ph^{\ominus\prime}_2)/(n_1+n_2)$</td><td>推出来的，只管对称电对；不对称电对加浓度项</td></tr>
+<tr><td>[[prop-redox-jump]]</td><td>$\ph^{\ominus\prime}_2+3\times{0.0592/n_2}$ 到 $\ph^{\ominus\prime}_1-3\times{0.0592/n_1}$</td><td>推出来的</td></tr>
+<tr><td>[[prop-redox-indicator-range]]</td><td>$\ph^{\ominus\prime}_{\mathrm{In}}\pm0.0592/n$，落在突跃内</td><td>推出来的</td></tr>
+<tr><td>[[meth-redox-pretreatment]]</td><td>预氧化、预还原：完全、有选择性、过量易除</td><td>方法</td></tr>
+<tr><td>[[meth-permanganate]]</td><td>硫酸介质，自身指示剂，草酸钠标定，热、先慢后快</td><td>方法</td></tr>
+<tr><td>[[meth-dichromate]]</td><td>基准物质，可在盐酸中用，测铁加磷酸</td><td>方法</td></tr>
+<tr><td>[[meth-iodometry]]</td><td>直接法与间接法，淀粉，酸度，防挥发防氧化</td><td>方法</td></tr>
+<tr><td>[[meth-redox-titration-calc]]</td><td>$z_{\mathrm A}n_{\mathrm A}=z_{\mathrm T}n_{\mathrm T}$</td><td>推出来的</td></tr>
+</table></div>
+
+氧化还原滴定和酸碱滴定走的是同一条路：用平衡常数判断能不能滴，用能斯特方程算曲线，按突跃选指示剂，按计量关系算结果。三种方法的操作条件看着琐碎，追下去都落在电极电势、酸度、沉淀、配位和反应速率这几张卡上。
+
+第 7 章到此结束。第 8 章的配位滴定会把同一套办法再用一遍，纵坐标换成 pM。
+@/summary

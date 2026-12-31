@@ -1,0 +1,260 @@
+@section s55-buffer | line 5 | num 5.5 | title 缓冲溶液：加了酸碱，pH 却几乎不动 | short 5.5 缓冲溶液 | toc
+
+@intro
+### 这一节在全图里的位置
+
+往 $1\unit{L}$ 纯水里加 $0.010\unit{mol}$ 盐酸，pH 从 7 掉到 2。往 $1\unit{L}$ 含醋酸和醋酸钠各 $0.10\unit{mol}$ 的溶液里加同样多的盐酸，pH 只从 4.75 变到 4.67。后一种溶液叫缓冲溶液。
+
+它不需要新的原理。[[prop-common-ion-acid]] 的例 1 其实已经算过这种溶液的 pH。这一节把那个算法写成公式，再回答三个问题：它为什么能抗酸抗碱，能抗多少，怎样按要求配出来。后面的滴定和配位滴定都要靠它把酸度稳住。
+
+@chain prop-common-ion-acid def-buffer form-ph-buffer def-buffer-capacity form-buffer-capacity prop-buffer-range meth-buffer-prep
+
+**本节你会拿到**
+
+<ul>
+<li>缓冲溶液的组成和 pH 公式 $\mathrm{pH}=\mathrm pK_{\mathrm a}+\lg(c_{\mathrm b}/c_{\mathrm a})$。</li>
+<li>缓冲容量：衡量缓冲能力的量，在 $\mathrm{pH}=\mathrm pK_{\mathrm a}$ 时最大。</li>
+<li>缓冲范围 $\mathrm pK_{\mathrm a}\pm1$ 的来历，以及配制缓冲溶液的步骤。</li>
+</ul>
+@/intro
+
+## 5.5.1 组成和 pH {#s55-ph}
+
+@node def-buffer | def | core | 缓冲溶液 | deps: def-bronsted prop-common-ion-acid
+@note 能抵抗少量外加强酸、强碱或适当稀释而保持 pH 基本不变的溶液。通常由浓度都比较大的一对共轭酸碱组成：共轭碱抗酸，共轭酸抗碱。
+@motive
+很多反应只在很窄的 pH 范围内才按预期进行，而反应本身又常常放出或消耗 $\ch{H^+}$。血液的 pH 偏离 7.40 超过零点几，人就有危险。需要一种溶液，酸碱加进去，它能把冲击吸收掉。
+@stmt
+能够抵抗少量外加强酸、强碱或适当稀释，而保持 pH 基本不变的溶液，叫<b>缓冲溶液</b>。
+
+最常用的缓冲溶液由一对[[def-bronsted|共轭酸碱]]组成，两者的浓度都比较大，而且相差不悬殊。这一对物质叫<b>缓冲对</b>。
+
+<div class="tbl"><table>
+<tr><th>缓冲对</th><th>共轭酸（抗碱）</th><th>共轭碱（抗酸）</th><th>$\mathrm pK_{\mathrm a}$</th></tr>
+<tr><td>醋酸–醋酸钠</td><td>$\ch{HAc}$</td><td>$\ch{Ac^-}$</td><td>4.75</td></tr>
+<tr><td>磷酸二氢钠–磷酸氢二钠</td><td>$\ch{H_2PO_4^-}$</td><td>$\ch{HPO_4^{2-}}$</td><td>7.21</td></tr>
+<tr><td>氯化铵–氨水</td><td>$\ch{NH_4^+}$</td><td>$\ch{NH_3}$</td><td>9.25</td></tr>
+<tr><td>碳酸氢钠–碳酸钠</td><td>$\ch{HCO_3^-}$</td><td>$\ch{CO_3^{2-}}$</td><td>10.25</td></tr>
+</table></div>
+@remark
+它为什么能抗酸抗碱。以 $\ch{HAc}$–$\ch{NaAc}$ 为例，溶液里同时有大量的 $\ch{HAc}$ 和大量的 $\ch{Ac^-}$。
+
+<ul>
+<li>加入少量强酸：外来的 $\ch{H^+}$ 被 $\ch{Ac^-}$ 接走，$\ch{H^+ + Ac^-}\to\ch{HAc}$。强酸换成了等量的弱酸。</li>
+<li>加入少量强碱：外来的 $\ch{OH^-}$ 被 $\ch{HAc}$ 中和，$\ch{OH^- + HAc}\to\ch{Ac^- + H_2O}$。强碱换成了等量的弱碱。</li>
+</ul>
+
+两种情况下，变化的只是 $\ch{HAc}$ 与 $\ch{Ac^-}$ 的比例。只要两者原来都很多，比例就变不了多少。而 [[prop-common-ion-acid]] 的例 1 已经显示，这种溶液的 $[\ch{H^+}]$ 正是由这个比例决定的。
+
+较浓的强酸或强碱溶液也有缓冲作用，因为其中 $\ch{H^+}$ 或 $\ch{OH^-}$ 本来就多，少量外加的酸碱改变不了多少。它们只能用在 pH 小于 2 或大于 12 的两端，而且不抗稀释：稀释 10 倍，pH 就变 1。
+@role
+下一张卡 [[form-ph-buffer]] 把“pH 由比例决定”写成公式。
+@end
+
+@node form-ph-buffer | form | core | 缓冲溶液的 pH | deps: def-buffer def-ka prop-material-balance bor-electroneutrality def-ph
+@note 共轭酸浓度 ca、共轭碱浓度 cb 的缓冲溶液：[H⁺] = Ka·ca/cb，即 pH = pKa + lg(cb/ca)。条件是 ca、cb 都远大于 [H⁺] 和 [OH⁻]。
+@motive
+[[def-buffer]] 说 pH 取决于共轭酸碱的比例。配缓冲溶液的人需要一个可以倒过来用的式子：想要某个 pH，两种物质该按什么比例放。
+@stmt
+由浓度为 $c_{\mathrm a}$ 的弱酸 $\ch{HA}$ 和浓度为 $c_{\mathrm b}$ 的共轭碱（如 $\ch{NaA}$）组成的缓冲溶液，当 $c_{\mathrm a}$、$c_{\mathrm b}$ 都远大于 $[\ch{H^+}]$ 和 $[\ch{OH^-}]$ 时，
+$$[\ch{H^+}]=K_{\mathrm a}\,\frac{c_{\mathrm a}}{c_{\mathrm b}},\qquad \mathrm{pH}=\mathrm pK_{\mathrm a}+\lg\frac{c_{\mathrm b}}{c_{\mathrm a}}.$$
+$K_{\mathrm a}$ 是缓冲对中共轭酸的解离常数。
+@proof
+:: [[bor-electroneutrality]]：$[\ch{Na^+}]+[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$，而 $[\ch{Na^+}]=c_{\mathrm b}$，所以
+$$[\ch{A^-}]=c_{\mathrm b}+[\ch{H^+}]-[\ch{OH^-}].$$
+
+:: [[prop-material-balance]]：$[\ch{HA}]+[\ch{A^-}]=c_{\mathrm a}+c_{\mathrm b}$，代入上式得
+$$[\ch{HA}]=c_{\mathrm a}-[\ch{H^+}]+[\ch{OH^-}].$$
+
+:: 代入 [[def-ka]]：$[\ch{H^+}]=K_{\mathrm a}\dfrac{[\ch{HA}]}{[\ch{A^-}]}=K_{\mathrm a}\,\dfrac{c_{\mathrm a}-[\ch{H^+}]+[\ch{OH^-}]}{c_{\mathrm b}+[\ch{H^+}]-[\ch{OH^-}]}$。这一步是精确的。
+
+:: $c_{\mathrm a}$、$c_{\mathrm b}$ 远大于 $[\ch{H^+}]$、$[\ch{OH^-}]$ 时，分子分母里的后两项可略，得 $[\ch{H^+}]=K_{\mathrm a}c_{\mathrm a}/c_{\mathrm b}$。按 [[def-ph]] 取负对数即得第二式。 ∎
+@remark
+两种物质在同一杯溶液里，体积相同，所以 $c_{\mathrm b}/c_{\mathrm a}=n_{\mathrm b}/n_{\mathrm a}$，直接用物质的量之比更省事。
+
+稀释时两种浓度按同一比例减小，比值不变，pH 也就不变。这解释了定义里的“抗稀释”。但稀释不能无限进行：$0.10\unit{mol\cdot L^{-1}}$ 的 $\ch{HAc}$–$\ch{NaAc}$ 溶液稀释 100 倍，精确计算的 pH 从 4.75 变到 4.77；稀释 1000 倍，变到 4.87，这时 $c_{\mathrm a}$ 不再远大于 $[\ch{H^+}]$，公式的前提开始失效。
+
+$\ch{NH_3}$–$\ch{NH_4Cl}$ 这类缓冲对，公式里用 $\ch{NH_4^+}$ 的 $\mathrm pK_{\mathrm a}=9.25$，$c_{\mathrm b}$ 是 $\ch{NH_3}$ 的浓度，$c_{\mathrm a}$ 是 $\ch{NH_4^+}$ 的浓度。一律认共轭酸的 $\mathrm pK_{\mathrm a}$，就不必另记一个用 $\mathrm pK_{\mathrm b}$ 的公式。
+
+@added
+公式丢掉了什么，要看精确式：分子分母里被略去的是 $[\ch{H^+}]-[\ch{OH^-}]$。沿用“被丢的项不超过保留项的 5%”的约定，酸性缓冲溶液要求 $c_{\mathrm a}$、$c_{\mathrm b}$ 都不小于 $20[\ch{H^+}]$，碱性的要求都不小于 $20[\ch{OH^-}]$，这时 pH 的偏差不超过约 0.04。条件不满足时退一步：酸性溶液只略去 $[\ch{OH^-}]$，解二次方程 $[\ch{H^+}]=K_{\mathrm a}\dfrac{c_{\mathrm a}-[\ch{H^+}]}{c_{\mathrm b}+[\ch{H^+}]}$；碱性溶液只略去 $[\ch{H^+}]$，做法相同。上面稀释 1000 倍时 $c_{\mathrm a}$ 只有 $[\ch{H^+}]$ 的 7 倍，4.87 就是解这个二次方程得到的。
+
+公式还用浓度代替了活度，这一项带来的偏差见 [[meth-buffer-prep]] 的最后一步。
+@/added
+
+这个式子也可以从 [[form-distribution-fraction]] 的 $[\ch{A^-}]/[\ch{HA}]=10^{\,\mathrm{pH}-\mathrm pK_{\mathrm a}}$ 直接读出。区别在于那里的浓度是平衡浓度，这里证明了在缓冲溶液中可以用配制浓度代替它。
+@role
+[[form-titration-weak-acid]] 里，弱酸被滴定到化学计量点之前，溶液一直是缓冲溶液，pH 按它算。[[prop-indicator-ph-range]] 讨论指示剂变色时用的是同一个比例关系。
+@end
+
+@example 例 8
+$1.0\unit{L}$ 缓冲溶液中含 $\ch{HAc}$ 和 $\ch{NaAc}$ 各 $0.10\unit{mol}$。(1) 求它的 pH。(2) 向其中加入 $0.010\unit{mol}$ $\ch{HCl}$（忽略体积变化），求 pH。(3) 改为加入 $0.010\unit{mol}$ $\ch{NaOH}$，求 pH。
+@solve
+**怎么想到的**　外加的强酸或强碱先与缓冲对发生定量反应，改变两种成分的量。先做这道化学计量题，再把新的量代入 [[form-ph-buffer]]。
+
+**解**　(1) $[\ch{H^+}]=1.76\times10^{-5}\times\dfrac{0.10}{0.10}=1.76\times10^{-5}$，$\mathrm{pH}=4.75$。
+
+(2) $\ch{H^+ + Ac^-}\to\ch{HAc}$：$n(\ch{Ac^-})=0.10-0.010=0.09\unit{mol}$，$n(\ch{HAc})=0.10+0.010=0.11\unit{mol}$。
+$$[\ch{H^+}]=1.76\times10^{-5}\times\frac{0.11}{0.09}=2.15\times10^{-5},\qquad \mathrm{pH}=4.67.$$
+
+(3) $\ch{OH^- + HAc}\to\ch{Ac^- + H_2O}$：$n(\ch{HAc})=0.09\unit{mol}$，$n(\ch{Ac^-})=0.11\unit{mol}$。
+$$[\ch{H^+}]=1.76\times10^{-5}\times\frac{0.09}{0.11}=1.44\times10^{-5},\qquad \mathrm{pH}=4.84.$$
+
+**回头看**　pH 只变了 $0.09$。同样多的 $\ch{HCl}$ 或 $\ch{NaOH}$ 加到 $1.0\unit{L}$ 纯水里，pH 会变成 2.00 或 12.00，变化 5 个单位。
+@/example
+
+## 5.5.2 缓冲容量和缓冲范围 {#s55-capacity}
+
+@node def-buffer-capacity | def | main | 缓冲容量 β | deps: def-buffer def-ph
+@note 使 1 L 溶液的 pH 升高 dpH 所需加入的强碱的物质的量 db，两者之比 β = db/dpH 叫缓冲容量。β 越大，缓冲能力越强。
+@motive
+[[def-buffer]] 里说的是“少量”酸碱。多少算少量？两种缓冲溶液哪种更抗折腾？需要一个数来度量缓冲能力，它应该回答：要让 pH 动一个单位，得加多少酸或碱。
+@stmt
+使 $1\unit{L}$ 溶液的 [[def-ph|pH]] 增加 $\d\mathrm{pH}$，需要加入强碱 $\d b$（单位 $\unit{mol\cdot L^{-1}}$）；或者使 pH 减小 $\d\mathrm{pH}$，需要加入强酸 $\d a$。定义<b>缓冲容量</b>
+$$\beta=\frac{\d b}{\d\mathrm{pH}}=-\frac{\d a}{\d\mathrm{pH}}.$$
+@remark
+通俗地说，$\beta$ 就是“pH 每变 1 需要的酸碱量”，只是用极小的变化来定义，因为缓冲能力本身随 pH 变化。pH 变化不大时可以反过来估算：加入强碱 $\Delta b$ 引起 $\Delta\mathrm{pH}\approx\Delta b/\beta$。
+
+负号是因为加酸使 pH 减小，保证 $\beta$ 总是正数。
+@role
+下一张卡 [[form-buffer-capacity]] 把它算出来。
+@end
+
+@node form-buffer-capacity | form | main | 缓冲容量的公式和极大值 | deps: def-buffer-capacity form-distribution-fraction bor-electroneutrality def-kw
+@note 总浓度为 c 的共轭酸碱对：β = 2.303·c·δ(HA)·δ(A⁻)。pH = pKa（两种型体各半）时最大，β_max = 0.576c。
+@motive
+凭直觉，缓冲对的总量越多越耐折腾，两种成分一样多时最耐折腾，因为抗酸和抗碱的储备都充足。这两条直觉要用 [[def-buffer-capacity]] 的定义验证，并且要知道比例偏了以后能力掉得多快。
+@stmt
+缓冲对的总浓度为 $c=[\ch{HA}]+[\ch{A^-}]$ 时，在缓冲对起主要作用的 pH 范围内，
+$$\beta=2.303\,c\,\delta(\ch{HA})\,\delta(\ch{A^-})=2.303\,c\,\frac{K_{\mathrm a}[\ch{H^+}]}{([\ch{H^+}]+K_{\mathrm a})^2}.$$
+(1) $\beta$ 与总浓度 $c$ 成正比。
+
+(2) $[\ch{H^+}]=K_{\mathrm a}$，即 $\mathrm{pH}=\mathrm pK_{\mathrm a}$、$c_{\mathrm a}=c_{\mathrm b}$ 时 $\beta$ 最大，$\beta_{\max}=\dfrac{2.303}{4}\,c=0.576\,c$。
+@proof
+:: 设溶液中 $\ch{Na^+}$ 的浓度为 $b$，它等于配制时带入的和后来加入的强碱之和。[[bor-electroneutrality]]：$b+[\ch{H^+}]=[\ch{A^-}]+[\ch{OH^-}]$。由 [[form-distribution-fraction]]，$[\ch{A^-}]=\dfrac{cK_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}$；由 [[def-kw]]，$[\ch{OH^-}]=K_{\mathrm w}/[\ch{H^+}]$。所以
+$$b=\frac{cK_{\mathrm a}}{[\ch{H^+}]+K_{\mathrm a}}+\frac{K_{\mathrm w}}{[\ch{H^+}]}-[\ch{H^+}].$$
+
+:: 对 $[\ch{H^+}]$ 求导：$\dfrac{\d b}{\d[\ch{H^+}]}=-\dfrac{cK_{\mathrm a}}{([\ch{H^+}]+K_{\mathrm a})^2}-\dfrac{K_{\mathrm w}}{[\ch{H^+}]^2}-1$。
+
+:: 由 $\mathrm{pH}=-\lg[\ch{H^+}]=-\dfrac{\ln[\ch{H^+}]}{2.303}$，得 $\dfrac{\d[\ch{H^+}]}{\d\mathrm{pH}}=-2.303\,[\ch{H^+}]$。两式相乘：
+$$\beta=\frac{\d b}{\d\mathrm{pH}}=2.303\left(\frac{cK_{\mathrm a}[\ch{H^+}]}{([\ch{H^+}]+K_{\mathrm a})^2}+[\ch{OH^-}]+[\ch{H^+}]\right).$$
+
+:: 括号里第一项来自缓冲对，正好是 $c\,\delta(\ch{HA})\,\delta(\ch{A^-})$；后两项与缓冲对无关，来自水和强酸强碱本身。pH 在 4 到 10 之间时，后两项乘上 2.303 合计不超过 $2.3\times10^{-4}\unit{mol\cdot L^{-1}}$，而 $c=0.1\unit{mol\cdot L^{-1}}$ 的缓冲对在缓冲范围的边上也有 $0.019\unit{mol\cdot L^{-1}}$，所以可略，(1) 由此显然。pH 小于 2 或大于 12 时这两项反过来成为主角，[[def-buffer]] 里说较浓的强酸强碱也有缓冲作用，根据就在这两项。
+
+:: **极大值。** $\delta(\ch{HA})+\delta(\ch{A^-})=1$。两个和为 1 的正数，相等时乘积最大，为 $\tfrac14$。所以两种型体各占一半时 $\beta$ 最大，这时 $[\ch{H^+}]=K_{\mathrm a}$，$\beta_{\max}=2.303c/4$。 ∎
+@remark
+拿例 8 检验。$c=0.20$，$c_{\mathrm a}=c_{\mathrm b}$，$\beta=0.576\times0.20=0.115\unit{mol\cdot L^{-1}}$。加入 $0.010\unit{mol\cdot L^{-1}}$ 强酸，估计 $\Delta\mathrm{pH}\approx0.010/0.115=0.087$，与例 8 算出的 $0.09$ 一致。
+
+比例偏离 1:1 以后的情况：
+
+<div class="tbl"><table>
+<tr><th>$c_{\mathrm b}:c_{\mathrm a}$</th><th>pH</th><th>$\beta/c$</th><th>相当于最大值的</th></tr>
+<tr><td>1 : 1</td><td>$\mathrm pK_{\mathrm a}$</td><td>0.576</td><td>100%</td></tr>
+<tr><td>3 : 1 或 1 : 3</td><td>$\mathrm pK_{\mathrm a}\pm0.48$</td><td>0.432</td><td>75%</td></tr>
+<tr><td>10 : 1 或 1 : 10</td><td>$\mathrm pK_{\mathrm a}\pm1$</td><td>0.190</td><td>33%</td></tr>
+<tr><td>100 : 1 或 1 : 100</td><td>$\mathrm pK_{\mathrm a}\pm2$</td><td>0.023</td><td>4%</td></tr>
+</table></div>
+@role
+表的第三、四行就是下一张卡 [[prop-buffer-range]] 的依据。[[form-titration-weak-acid]] 的滴定曲线在半中和点附近最平坦，也是因为那里 $\beta$ 最大。
+@end
+
+<div class="widget" data-w="c5-buffer-capacity" data-title="缓冲容量随 pH 的变化" data-caption="粗线是溶液总的缓冲容量，细的彩色线是缓冲对单独的贡献，两者在两端分开的部分来自强酸、强碱本身。浅色带是 pKa ± 1 的缓冲范围。换一个缓冲对、改总浓度，看峰的位置和高度怎样变。磷酸盐和碳酸盐只画了所选这一对的贡献，多元酸其余各级在远处另有的峰没有画。"></div>
+
+@node prop-buffer-range | prop | main | 缓冲范围 pKa ± 1 | deps: form-buffer-capacity form-ph-buffer
+@note 缓冲对的两种成分之比在 1:10 到 10:1 之间时才有实用的缓冲能力，对应 pH = pKa ± 1，叫缓冲范围。
+@motive
+醋酸缓冲溶液能把 pH 稳在 4.75 附近。能不能多放些醋酸钠，让它稳在 pH 8？[[form-ph-buffer]] 说只要比例够悬殊就能凑出这个 pH，但凑出来的溶液还有没有缓冲能力是另一回事。
+@stmt
+缓冲溶液只在
+$$\mathrm{pH}=\mathrm pK_{\mathrm a}\pm1$$
+的范围内有实用的缓冲能力，这个范围叫<b>缓冲范围</b>。它对应两种成分的浓度比在 $1:10$ 到 $10:1$ 之间。
+@proof
+:: 由 [[form-ph-buffer]]，$c_{\mathrm b}/c_{\mathrm a}=10$ 时 $\mathrm{pH}=\mathrm pK_{\mathrm a}+1$，$c_{\mathrm b}/c_{\mathrm a}=1/10$ 时 $\mathrm{pH}=\mathrm pK_{\mathrm a}-1$。
+
+:: 这时一种型体占 $1/11$，另一种占 $10/11$。由 [[form-buffer-capacity]]，$\beta=2.303c\times\dfrac{1}{11}\times\dfrac{10}{11}=0.190c$，是最大值 $0.576c$ 的 $33\%$。
+
+:: 比例再悬殊十倍，$\beta$ 降到最大值的 $4\%$，较少的那种成分几乎一加酸碱就耗尽。通常把缓冲容量降到最大值三分之一处作为实用的界限，即 $\mathrm pK_{\mathrm a}\pm1$。 ∎
+@remark
+“$\pm1$”是约定的界限，不是一道悬崖。越靠近 $\mathrm pK_{\mathrm a}$ 越好，离开 1 个单位还能凑合用，离开 2 个单位基本无效。
+
+所以 pH 8 的缓冲溶液不能用醋酸来配，要换一个 $\mathrm pK_{\mathrm a}$ 在 8 附近的缓冲对。
+@role
+[[meth-buffer-prep]] 选缓冲对时首先看它。[[prop-indicator-ph-range]] 的变色范围 $\mathrm pK\pm1$ 出自同一个 $10:1$。
+@end
+
+@box bridge 串联
+例 3 用 $25\,{}^\circ\mathrm{C}$ 的常数算过，pH 为 7.40 时 $[\ch{HCO_3^-}]:[\ch{H_2CO_3}]\approx11:1$。体温下血浆中碳酸的表观 $\mathrm pK_{\mathrm{a1}}$ 是 6.10，血液里的实际比例约为 $20:1$，已经超出碳酸缓冲对的缓冲范围，抗酸有余，抗碱不足。它仍然管用，靠的是肺：$\ch{H_2CO_3}$ 多了可以变成二氧化碳呼出去，少了可以少呼一些。这是一个开放的系统，共轭酸的量由呼吸调节，不受烧杯里那种“用掉就没了”的限制。
+@/box
+
+## 5.5.3 怎样配制缓冲溶液 {#s55-prep}
+
+@node meth-buffer-prep | meth | main | 缓冲溶液的选择和配制 | deps: form-ph-buffer prop-buffer-range form-buffer-capacity
+@note 选 pKa 最接近目标 pH 的缓冲对；由 pH 公式算出两种成分的比例；总浓度取 0.05～0.5 mol·L⁻¹；可用两种成分直接混合，也可用强碱（强酸）部分中和弱酸（弱碱）得到。
+@motive
+实验方案上写着“在 pH 5.0 的缓冲溶液中进行”。手边有冰醋酸、醋酸钠、氨水、氯化铵、氢氧化钠。该取哪几样、各取多少？
+@stmt
+<ul>
+<li><b>选缓冲对。</b>共轭酸的 $\mathrm pK_{\mathrm a}$ 尽量接近目标 pH，至少在 $\mathrm{pH}\pm1$ 以内；缓冲对不能与溶液中的反应物发生副反应。</li>
+<li><b>算比例。</b>$\dfrac{c_{\mathrm b}}{c_{\mathrm a}}=10^{\,\mathrm{pH}-\mathrm pK_{\mathrm a}}=\dfrac{K_{\mathrm a}}{[\ch{H^+}]}$。</li>
+<li><b>定总浓度。</b>一般取 $0.05\sim0.5\unit{mol\cdot L^{-1}}$。太稀则缓冲容量不足，太浓则浪费，盐效应也变大。</li>
+<li><b>配制。</b>把共轭酸和共轭碱按比例混合；或者只取其中一种，用强碱（强酸）把它部分中和，就地生成另一种。</li>
+<li><b>校准。</b>要求严格时用 pH 计测量，再用少量酸碱微调。</li>
+</ul>
+@proof
+:: 第一步的依据是 [[prop-buffer-range]]：缓冲对只在 $\mathrm pK_{\mathrm a}\pm1$ 内有效，越接近 $\mathrm pK_{\mathrm a}$ 缓冲容量越大。
+
+:: 第二步是把 [[form-ph-buffer]] 倒过来解出比例。
+
+:: 第三步的依据是 [[form-buffer-capacity]]：缓冲容量与总浓度成正比。
+
+:: 第四步的第二种做法：用强碱中和弱酸，$\ch{HA + OH^-}\to\ch{A^- + H_2O}$ 定量进行，加入多少强碱就生成多少 $\ch{A^-}$，剩下的 $\ch{HA}$ 与生成的 $\ch{A^-}$ 构成缓冲对。
+
+:: 第五步是因为计算用浓度代替了活度（[[emp-salt-effect-acid]]），算出的 pH 与实测值可以相差零点零几到零点一。 ∎
+@remark
+<div class="tbl"><table>
+<tr><th>需要的 pH</th><th>常用缓冲对</th><th>$\mathrm pK_{\mathrm a}$</th></tr>
+<tr><td>4～6</td><td>$\ch{HAc}$–$\ch{NaAc}$</td><td>4.75</td></tr>
+<tr><td>4～6</td><td>六亚甲基四胺–$\ch{HCl}$</td><td>5.15</td></tr>
+<tr><td>6～8</td><td>$\ch{NaH_2PO_4}$–$\ch{Na_2HPO_4}$</td><td>7.21</td></tr>
+<tr><td>8～10</td><td>$\ch{NH_3}$–$\ch{NH_4Cl}$</td><td>9.25</td></tr>
+<tr><td>9～11</td><td>$\ch{NaHCO_3}$–$\ch{Na_2CO_3}$</td><td>10.25</td></tr>
+</table></div>
+
+第 8 章的配位滴定几乎每一个都要在缓冲溶液中进行，用得最多的就是表中的醋酸、六亚甲基四胺和氨三种体系。
+
+校准 pH 计用的是另一类缓冲溶液，叫标准缓冲溶液。它们的 pH 由精密实验测定，不靠上面的公式计算。常用的三种（$25\,{}^\circ\mathrm{C}$）：$0.05\unit{mol\cdot L^{-1}}$ 邻苯二甲酸氢钾，pH 4.01；$\ch{KH_2PO_4}$ 与 $\ch{Na_2HPO_4}$ 各 $0.025\unit{mol\cdot L^{-1}}$ 的混合溶液，pH 6.86；$0.01\unit{mol\cdot L^{-1}}$ 硼砂，pH 9.18。
+@role
+它是这一节的落点，把前面三张卡变成了可以照着做的步骤。
+@end
+
+@example 例 9
+用 $100\unit{mL}$ $0.20\unit{mol\cdot L^{-1}}$ $\ch{HAc}$ 溶液和 $0.10\unit{mol\cdot L^{-1}}$ $\ch{NaOH}$ 溶液配制 pH 为 $5.00$ 的缓冲溶液，需要加入多少毫升 $\ch{NaOH}$ 溶液？
+@solve
+**怎么想到的**　这是 [[meth-buffer-prep]] 的“部分中和”做法。加入的 $\ch{NaOH}$ 有多少，生成的 $\ch{Ac^-}$ 就有多少。先由目标 pH 求出两种成分的物质的量之比，再由醋酸的总量把两者各自解出来。
+
+**解**　$\dfrac{n(\ch{Ac^-})}{n(\ch{HAc})}=\dfrac{K_{\mathrm a}}{[\ch{H^+}]}=\dfrac{1.76\times10^{-5}}{1.0\times10^{-5}}=1.76$。
+
+醋酸的总量 $n=0.20\times100=20\unit{mmol}$，中和后分成两部分：
+$$n(\ch{Ac^-})=20\times\frac{1.76}{1+1.76}=12.8\unit{mmol},\qquad n(\ch{HAc})=20-12.8=7.2\unit{mmol}.$$
+需要 $\ch{NaOH}$ $12.8\unit{mmol}$，体积 $V=12.8/0.10=128\unit{mL}$。
+
+**回头看**　目标 pH 5.00 高于 $\mathrm pK_{\mathrm a}=4.75$，所以共轭碱应该多于共轭酸，$12.8>7.2$，方向正确。混合后总体积 $228\unit{mL}$，缓冲对总浓度 $20/228=0.088\unit{mol\cdot L^{-1}}$，落在常用的范围内。
+@/example
+
+## 随机练手 {#s55-drill}
+
+<div class="widget" data-w="c5-drill-buffer" data-title="练手：缓冲溶液的 pH 和配制" data-caption="四类题轮着出：算缓冲溶液的 pH，算加入少量强酸或强碱后的 pH，算配制时两种成分的比例，算部分中和所需强碱的体积。"></div>
+
+@summary
+## 本节小结
+
+<ul>
+<li>[[def-buffer]]：一对浓度都不小的共轭酸碱，共轭碱抗酸，共轭酸抗碱。</li>
+<li>[[form-ph-buffer]]：$\mathrm{pH}=\mathrm pK_{\mathrm a}+\lg(c_{\mathrm b}/c_{\mathrm a})$。</li>
+<li>[[form-buffer-capacity]]：$\beta=2.303\,c\,\delta(\ch{HA})\,\delta(\ch{A^-})$，$\mathrm{pH}=\mathrm pK_{\mathrm a}$ 时最大。</li>
+<li>[[prop-buffer-range]]：有效范围 $\mathrm pK_{\mathrm a}\pm1$。</li>
+<li>[[meth-buffer-prep]]：选 $\mathrm pK_{\mathrm a}$ 接近的缓冲对，算比例，定浓度。</li>
+</ul>
+
+缓冲溶液是让 pH 不动。下一节的指示剂正相反，要靠 pH 的变动来显色，用的却是同一个 $10:1$。
+@/summary

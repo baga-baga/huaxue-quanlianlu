@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>无机及分析化学全链路</title>
+<meta name="claude:search" content="一本可交互的无机及分析化学第一性原理讲义，覆盖物质的聚集状态、化学反应的一般原理、物质结构、定量分析基础、酸碱平衡与酸碱滴定、沉淀溶解平衡与沉淀滴定、氧化还原平衡与氧化还原滴定、配位化合物与配位滴定、仪器分析选介、重要元素及其化合物、常见离子的定性分析和化学中常用的分离方法。每个定义、定律和公式都一步步推出来，画成一张地铁图式的依赖图；读者可以逐节阅读、追溯任一结论到实验定律和约定这些起点、拖动互动图、做随机练习题和连线挑战，还可以选中任意一段文字在页内向 Claude 提问。类似化学教材、交互式讲义和知识图谱。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Serif+SC:wght@700;900&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="assets/style.css?v=__AV__">
+<script>window.TEX_MACROS = __MACROS__;</script>
+</head>
+<body>
+<header class="top">
+  <button class="btn menu-btn" id="menu" type="button" aria-label="打开路线目录">目录</button>
+  <button class="btn back-btn" id="back" type="button" hidden aria-label="返回上一个位置">‹ 返回</button>
+  <a class="brand" href="#home" aria-label="回到总览">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="var(--l2)" stroke-width="4"/><path d="M8 15h14" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></svg>
+    <span>无机及分析化学<span class="full"> · 第一性原理全链路</span></span>
+  </a>
+  <span class="sp"></span>
+  <div class="search"><input id="q" type="search" placeholder="搜站点：焓、吉布斯、活化能…  按 / 聚焦" autocomplete="off" aria-label="搜索站点与章节"><div class="search-res" id="qres"></div></div>
+  <a class="btn ask-btn" id="askbtn" href="#asks" aria-label="问答：我问过 Claude 的问题">问答<i></i></a>
+  <button class="btn hide-sm" type="button" data-chal="short" aria-pressed="false">挑战模式</button>
+  <a class="btn hide-sm" href="#map">地铁图</a>
+</header>
+<div class="layout">
+  <nav class="side" id="side" aria-label="章节路线"></nav>
+  <main class="main" id="main"><div class="doc"><div class="loading">正在铺轨……<div class="bar"><i></i></div></div></div></main>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<script src="data/graph.js?v=__GV__"></script>
+<script src="assets/plot.js?v=__AV__"></script>
+<script src="assets/map.js?v=__AV__"></script>
+<script src="assets/ask.js?v=__AV__"></script>
+<script src="assets/app.js?v=__AV__"></script>
+</body>
+</html>

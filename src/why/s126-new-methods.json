@@ -1,0 +1,38 @@
+{
+ "def-solid-phase-extraction": {
+  "ask": "一根小柱子凭什么顶得上一只分液漏斗？",
+  "w": "疏水组分在水和填料之间偏向填料，就留在柱上；换成甲醇，它又偏向溶剂，一两毫升就全带下来，分离和富集一次做完。",
+  "by": {
+   "def-extraction": "说明疏水组分倾向离开水相",
+   "def-partition-coefficient-chrom": "用分配系数大小决定留下还是流走"
+  }
+ },
+ "prop-membrane-separation": {
+  "ask": "同样是一张膜，为什么有的要加很大的压力？",
+  "w": "膜孔越小，水流过的阻力越大；反渗透膜连离子也拦住，两侧浓度差产生渗透压，外加压力得先盖过它，水才会倒流。",
+  "by": {
+   "def-osmotic-pressure": "说明多大压力恰好使渗透停止",
+   "law-vant-hoff-osmotic": "由粒子浓度估算渗透压的大小"
+  }
+ },
+ "def-supercritical-fluid-extraction": {
+  "ask": "为什么要把萃取剂弄到临界点以上？",
+  "w": "临界点以上的流体挤得像液体一样密，能溶解物质，又像气体一样容易流动，扩散也比在液体里快，减压后变回气体跑掉，不留溶剂。",
+  "by": {
+   "def-vapor-pressure": "引出气液密度相等的临界点",
+   "def-extraction": "说明溶质为什么会进入溶剂"
+  }
+ },
+ "prop-capillary-electrophoresis": {
+  "ask": "阴离子该往正极跑，怎么从负极那头流出来？",
+  "w": "石英管内壁带负电，近壁的液体带正电，加上电场后整管液体流向负极，比多数阴离子跑得还快，把它们一起带过去。各种离子的净速度不同，于是先后流出。",
+  "by": {
+   "law-electrokinetic": "提供电泳和电渗两种运动",
+   "mod-micelle": "说明表面电离后管壁带负电",
+   "def-zeta-potential": "说明酸度和盐怎样改变电渗流",
+   "bor-electric-work": "算出离子受的力和放出的热",
+   "form-plate-number": "把塔板数和谱带宽度联系起来",
+   "mod-van-deemter": "说明只剩分子扩散一项"
+  }
+ }
+}

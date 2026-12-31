@@ -1,0 +1,1457 @@
+[
+{
+"id": "bench-blue-green",
+"sec": "lab",
+"quote": "起点颜色是杯里原来的颜色",
+"steps": [
+[
+"CuSO4",
+5.0
+],
+[
+"FeCl3",
+1.0
+]
+],
+"expect": [
+{
+"says": "由蓝色变成绿色",
+"colour": "绿"
+}
+]
+},
+{
+"id": "bench-stay-colourless",
+"sec": "lab",
+"quote": "本来无色，不说褪色",
+"steps": [
+[
+"NaCl",
+1.0
+],
+[
+"HNO3",
+3.0
+],
+[
+"AgNO3",
+2.0
+],
+[
+"FeCl3",
+0.2
+]
+],
+"expect": [
+{
+"says": "^白色的沉淀增多。$"
+}
+]
+},
+{
+"id": "bench-deeper-red",
+"sec": "lab",
+"quote": "已经红了，再加铁盐只会更红",
+"steps": [
+[
+"H2O",
+10.0
+],
+[
+"HCl",
+0.5
+],
+[
+"FeCl3",
+0.05
+],
+[
+"KSCN",
+0.1
+],
+[
+"FeCl3",
+1.0
+]
+],
+"expect": [
+{
+"says": "变深",
+"colour": "红"
+}
+]
+},
+{
+"id": "bench-kmno4-fades",
+"sec": "lab",
+"quote": "高锰酸钾滴下去就褪",
+"steps": [
+[
+"H2O2",
+1.0
+],
+[
+"H2SO4",
+1.0
+],
+[
+"KMnO4",
+0.3
+]
+],
+"expect": [
+{
+"says": "加进去的紫红色褪去",
+"gas": "O2g"
+}
+]
+},
+{
+"id": "bench-chromate-dilute",
+"sec": "lab",
+"quote": "稀释不算反应",
+"steps": [
+[
+"NaCl",
+2.0
+],
+[
+"H2O",
+5.0
+],
+[
+"K2CrO4",
+0.4
+]
+],
+"expect": [
+{
+"says": "^溶液显黄色。$"
+}
+]
+},
+{
+"id": "bench-caox-hac",
+"sec": "lab",
+"quote": "草酸钙不溶于醋酸",
+"steps": [
+[
+"CaCl2",
+2.0
+],
+[
+"NH42Ox",
+2.0
+],
+[
+"HAc",
+1.0
+]
+],
+"expect": [
+{
+"says": "看不出变化",
+"ppt": "CaOx"
+}
+]
+},
+{
+"id": "bench-cds-dilute-hcl",
+"sec": "lab",
+"quote": "硫化镉不溶于稀酸",
+"steps": [
+[
+"CdNO3",
+1.0
+],
+[
+"Na2S",
+1.0
+],
+[
+"HCl",
+0.5
+]
+],
+"expect": [
+{
+"says": "看不出变化",
+"ppt": "CdS"
+}
+]
+},
+{
+"id": "bench-cds-conc-hcl",
+"sec": "lab",
+"quote": "硫化镉溶于热的浓盐酸，靠氯离子配位",
+"steps": [
+[
+"CdNO3",
+1.0
+],
+[
+"Na2S",
+1.0
+],
+[
+"HClc",
+3.0,
+{
+"temp": 80
+}
+]
+],
+"expect": [
+{
+"noppt": true,
+"eq": "CdS + 2H^+ + 4Cl^- = [CdCl_4]^{2-} + H_2S"
+}
+]
+},
+{
+"id": "bench-caco3-hac-bubbles",
+"sec": "lab",
+"quote": "方程式有气体，文字就要有气泡",
+"steps": [
+[
+"CaCl2",
+2.0
+],
+[
+"Na2CO3",
+2.0
+],
+[
+"HAc",
+2.0
+]
+],
+"expect": [
+{
+"says": "气泡",
+"noppt": true
+}
+]
+},
+{
+"id": "bench-boil-co2",
+"sec": "lab",
+"quote": "煮沸赶走二氧化碳",
+"steps": [
+[
+"H2O",
+5.0
+],
+[
+"Na2CO3",
+1.0
+],
+[
+"H2SO4",
+1.0
+],
+[
+"H2O",
+0.2,
+{
+"temp": 80
+}
+]
+],
+"expect": [
+{
+"says": "气泡",
+"eq": "H_2CO_3 = CO_2 + H_2O"
+}
+]
+},
+{
+"id": "bench-agcl-agscn",
+"sec": "lab",
+"quote": "白换白",
+"steps": [
+[
+"AgNO3",
+2.0
+],
+[
+"NaCl",
+2.0
+],
+[
+"KSCN",
+2.0
+]
+],
+"expect": [
+{
+"says": "还是白色",
+"eq": "AgCl + SCN^- = AgSCN + Cl^-"
+}
+]
+},
+{
+"id": "bench-fe-i-f",
+"sec": "lab",
+"quote": "氟离子配走三价铁，碘被还原回去",
+"steps": [
+[
+"FeCl3",
+1.0
+],
+[
+"KI",
+3.0
+],
+[
+"St",
+0.5
+],
+[
+"NaF",
+5.0
+]
+],
+"expect": [
+{
+"colour": "无色",
+"eq": "2Fe^{2+} + I_2 + 12F^- = 2[FeF_6]^{3-} + 2I^-"
+}
+]
+},
+{
+"id": "bench-fey-i2",
+"sec": "lab",
+"quote": "亚铁加 EDTA 能还原碘",
+"steps": [
+[
+"FeSO4",
+2.0
+],
+[
+"EDTA",
+3.0
+],
+[
+"NaAc",
+2.0
+],
+[
+"I2",
+0.5
+]
+],
+"expect": [
+{
+"says": "棕黄色褪去"
+}
+]
+},
+{
+"id": "bench-fc2-i2",
+"sec": "lab",
+"quote": "亚铁氰根还原碘",
+"steps": [
+[
+"FC2",
+3.0
+],
+[
+"I2",
+1.0
+]
+],
+"expect": [
+{
+"eq": "2[Fe(CN)_6]^{4-} + I_2 = 2[Fe(CN)_6]^{3-} + 2I^-"
+}
+]
+},
+{
+"id": "bench-kmno4-dil-hcl",
+"sec": "lab",
+"quote": "稀盐酸里高锰酸钾氧化氯离子慢得可以不计",
+"steps": [
+[
+"HCl",
+3.0
+],
+[
+"KMnO4",
+0.5,
+{
+"slow": true
+}
+]
+],
+"expect": [
+{
+"colour": "紫",
+"nogas": true
+}
+]
+},
+{
+"id": "bench-kmno4-ki-neutral",
+"sec": "lab",
+"quote": "中性里还原到二氧化锰",
+"steps": [
+[
+"KMnO4",
+0.5
+],
+[
+"KI",
+3.0,
+{
+"slow": true
+}
+]
+],
+"expect": [
+{
+"ppt": "MnO2"
+}
+]
+},
+{
+"id": "bench-cu-ammonia-air",
+"sec": "lab",
+"quote": "氨水里铜被空气氧化",
+"steps": [
+[
+"Cu0",
+0.2
+],
+[
+"NH3c",
+5.0,
+{
+"slow": true,
+"air": true
+}
+]
+],
+"expect": [
+{
+"colour": "深蓝",
+"eq": "2Cu + O_2 + 8NH_3 + 2H_2O = 2[Cu(NH_3)_4]^{2+} + 4OH^-"
+}
+]
+},
+{
+"id": "bench-cu-h2o2-acid",
+"sec": "lab",
+"quote": "稀硫酸加双氧水溶铜",
+"steps": [
+[
+"Cu0",
+0.02
+],
+[
+"H2SO4",
+3.0
+],
+[
+"H2O2",
+2.0,
+{
+"slow": true
+}
+]
+],
+"expect": [
+{
+"colour": "蓝",
+"eq": "Cu + H_2O_2 + 2H^+ = Cu^{2+} + 2H_2O"
+}
+]
+},
+{
+"id": "bench-nitrite-acid",
+"sec": "lab",
+"quote": "气体红棕，溶液近无色",
+"steps": [
+[
+"NaNO2",
+3.0
+],
+[
+"H2SO4",
+1.0
+]
+],
+"expect": [
+{
+"says": "红棕色",
+"colour": "无色"
+}
+]
+},
+{
+"id": "bench-hot-fe-conc-hno3",
+"sec": "lab",
+"quote": "红棕的是气体",
+"steps": [
+[
+"HNO3c",
+3.0
+],
+[
+"Fe0",
+0.3,
+{
+"temp": 80
+}
+]
+],
+"expect": [
+{
+"colour": "黄",
+"gas": "NO2gg"
+}
+]
+},
+{
+"id": "bench-cu-conc-hno3",
+"sec": "lab",
+"quote": "一放进去就冒红棕色气体",
+"steps": [
+[
+"HNO3c",
+3.0
+],
+[
+"Cu0",
+0.1
+]
+],
+"expect": [
+{
+"gas": "NO2gg",
+"colour": "蓝"
+}
+]
+},
+{
+"id": "bench-al-dil-hno3",
+"sec": "lab",
+"quote": "铝在冷的稀硝酸里不放氢",
+"steps": [
+[
+"HNO3",
+3.0
+],
+[
+"Al0",
+0.02,
+{
+"slow": true
+}
+]
+],
+"expect": [
+{
+"nogas": true
+}
+]
+},
+{
+"id": "bench-fecl3-cold-dilute",
+"sec": "lab",
+"quote": "冷水稀释只见黄色",
+"steps": [
+[
+"H2O",
+50.0
+],
+[
+"FeCl3",
+0.5
+]
+],
+"expect": [
+{
+"noppt": true,
+"colour": "黄"
+}
+]
+},
+{
+"id": "bench-feoh3-sol",
+"sec": "lab",
+"quote": "沸水里成溶胶",
+"steps": [
+[
+"H2O",
+10.0,
+{
+"temp": 95
+}
+],
+[
+"FeCl3",
+0.5
+]
+],
+"expect": [
+{
+"noppt": true,
+"colour": "红棕"
+}
+]
+},
+{
+"id": "bench-feoh3-coagulate",
+"sec": "lab",
+"quote": "加硫酸钠聚沉",
+"steps": [
+[
+"H2O",
+10.0,
+{
+"temp": 95
+}
+],
+[
+"FeCl3",
+0.5
+],
+[
+"Na2SO4",
+2.0
+]
+],
+"expect": [
+{
+"ppt": "FeOH3",
+"says": "红棕色絮状沉淀"
+}
+]
+},
+{
+"id": "bench-silica-sol",
+"sec": "lab",
+"quote": "稀硅酸钠倒进过量盐酸，看不到沉淀",
+"steps": [
+[
+"H2O",
+5.0
+],
+[
+"Na2SiO3",
+0.5
+],
+[
+"HCl",
+3.0
+]
+],
+"expect": [
+{
+"noppt": true,
+"says": "看不出变化"
+}
+]
+},
+{
+"id": "bench-fescn-f",
+"sec": "lab",
+"quote": "氟离子夺走铁",
+"steps": [
+[
+"H2O",
+10.0
+],
+[
+"HCl",
+0.5
+],
+[
+"FeCl3",
+0.05
+],
+[
+"KSCN",
+0.05
+],
+[
+"NaF",
+3.0
+]
+],
+"expect": [
+{
+"colour": "无色",
+"eq": "[Fe(SCN)]^{2+} + 6F^- = [FeF_6]^{3-} + SCN^-"
+}
+]
+},
+{
+"id": "bench-fef-acid",
+"sec": "lab",
+"quote": "氟配离子遇酸放出铁",
+"steps": [
+[
+"FeCl3",
+0.5
+],
+[
+"HCl",
+0.5
+],
+[
+"NaF",
+2.0
+],
+[
+"KSCN",
+0.5
+],
+[
+"H2SO4",
+4.0
+]
+],
+"expect": [
+{
+"colour": "红",
+"eq": "[FeF_6]^{3-} + SCN^- + 6H^+ = [Fe(SCN)]^{2+} + 6HF"
+}
+]
+},
+{
+"id": "bench-fescn-hcl",
+"sec": "lab",
+"quote": "盐酸里也显血红",
+"steps": [
+[
+"FeCl3",
+0.5
+],
+[
+"HCl",
+4.0
+],
+[
+"KSCN",
+0.5
+]
+],
+"expect": [
+{
+"colour": "血红"
+}
+]
+},
+{
+"id": "bench-ag2o-little-nh3",
+"sec": "lab",
+"quote": "少量氨水先出氧化银",
+"steps": [
+[
+"AgNO3",
+2.0
+],
+[
+"NH3",
+0.1
+]
+],
+"expect": [
+{
+"ppt": "Ag2O",
+"eq": "2Ag^+ + 2NH_3 + H_2O = Ag_2O + 2NH_4^+"
+}
+]
+},
+{
+"id": "bench-ammine-back",
+"sec": "lab",
+"quote": "酸化银氨溶液",
+"steps": [
+[
+"NaCl",
+0.5
+],
+[
+"KBr",
+0.5
+],
+[
+"KI",
+0.5
+],
+[
+"HNO3",
+0.5
+],
+[
+"AgNO3",
+2.0
+],
+[
+"NH42CO3",
+4.0
+],
+[
+"HNO3",
+5.0
+]
+],
+"expect": [
+{
+"eq": "[Ag(NH_3)_2]^+ + Cl^- + 2H^+ = AgCl + 2NH_4^+"
+}
+]
+},
+{
+"id": "bench-co-ammine-air",
+"sec": "lab",
+"quote": "空气氧化钴氨，不掺二氧化碳",
+"steps": [
+[
+"CoCl2",
+1.0
+],
+[
+"NH3c",
+9.0
+],
+[
+"H2O",
+0.05,
+{
+"slow": true,
+"air": true
+}
+]
+],
+"expect": [
+{
+"eq": "4[Co(NH_3)_6]^{2+} + O_2 + 2H_2O = 4[Co(NH_3)_6]^{3+} + 4OH^-"
+}
+]
+},
+{
+"id": "bench-cocl2-4m",
+"sec": "lab",
+"quote": "4 mol/L 氯离子里还是粉红",
+"steps": [
+[
+"CoCl2",
+2.0
+],
+[
+"HClc",
+1.0
+]
+],
+"expect": [
+{
+"colour": "粉红"
+}
+]
+},
+{
+"id": "bench-cocl2-9m",
+"sec": "lab",
+"quote": "9 mol/L 氯离子里变蓝",
+"steps": [
+[
+"CoCl2",
+1.0
+],
+[
+"HClc",
+3.0
+]
+],
+"expect": [
+{
+"colour": "蓝"
+}
+]
+},
+{
+"id": "bench-ferroin",
+"sec": "lab",
+"quote": "亚铁一过量，试亚铁灵变橘红",
+"steps": [
+[
+"K2Cr2O7",
+1.0
+],
+[
+"H2SO4",
+3.0
+],
+[
+"H2O",
+15.0
+],
+[
+"Fer",
+0.1
+],
+[
+"FeSO4",
+3.5
+]
+],
+"expect": [
+{
+"colour": "橘红"
+}
+]
+},
+{
+"id": "bench-cl2-order",
+"sec": "lab",
+"quote": "氯水先氧化亚铁，不越过它去做碘酸根",
+"steps": [
+[
+"FeSO4",
+3.0
+],
+[
+"KI",
+0.5
+],
+[
+"KSCN",
+0.5
+],
+[
+"CCl4",
+2.0
+],
+[
+"Cl2",
+0.4
+],
+[
+"Cl2",
+2.0
+]
+],
+"expect": [
+{
+"colour": "血红"
+}
+]
+},
+{
+"id": "bench-h2s-fc3",
+"sec": "lab",
+"quote": "有硫化氢也照样出深蓝",
+"steps": [
+[
+"FeSO4",
+1.0
+],
+[
+"HCl",
+0.5
+],
+[
+"H2S",
+0.5
+],
+[
+"FC3",
+1.0
+]
+],
+"expect": [
+{
+"ppt": "TB"
+}
+]
+},
+{
+"id": "bench-mg-reagent",
+"sec": "lab",
+"quote": "镁试剂一直是天蓝色",
+"steps": [
+[
+"MgCl2",
+1.0
+],
+[
+"NH4Cl",
+3.0
+],
+[
+"Mgn",
+1.0
+],
+[
+"NaOH",
+8.0
+]
+],
+"expect": [
+{
+"says": "天蓝色"
+}
+]
+},
+{
+"id": "bench-caso4-acetone",
+"sec": "lab",
+"quote": "有机溶剂让硫酸钙更难溶",
+"steps": [
+[
+"CaCl2",
+1.0
+],
+[
+"Na2SO4",
+1.0
+],
+[
+"Ace",
+3.0
+]
+],
+"expect": [
+{
+"says": "增多",
+"ppt": "CaSO4"
+}
+]
+},
+{
+"id": "bench-naac-hot-pp",
+"sec": "lab",
+"quote": "加热水解加深，酚酞更红",
+"steps": [
+[
+"NaAc",
+1.0
+],
+[
+"H2O",
+6.0
+],
+[
+"PP",
+0.05
+],
+[
+"H2O",
+0.05,
+{
+"temp": 90
+}
+]
+],
+"expect": [
+{
+"colour": "红",
+"says": "变成红色"
+}
+]
+},
+{
+"id": "bench-zn-agx",
+"sec": "lab",
+"quote": "锌把卤化银还原成银",
+"steps": [
+[
+"KI",
+0.2
+],
+[
+"KBr",
+1.0
+],
+[
+"AgNO3",
+1.3
+],
+[
+"H2SO4",
+0.5
+],
+[
+"Zn0",
+0.02,
+{
+"slow": true
+}
+]
+],
+"expect": [
+{
+"ppt": "Ag0"
+}
+]
+},
+{
+"id": "bench-i2-ki",
+"sec": "lab",
+"quote": "碘溶进碘化钾",
+"steps": [
+[
+"H2O",
+3.0
+],
+[
+"I2",
+0.5
+],
+[
+"CCl4",
+1.0
+],
+[
+"KI",
+3.0
+]
+],
+"expect": [
+{
+"eq": "I_2 + I^- = I_3^-"
+}
+]
+},
+{
+"id": "bench-taa",
+"sec": "lab",
+"quote": "硫代乙酰胺水解",
+"steps": [
+[
+"CdNO3",
+1.0
+],
+[
+"HCl",
+1.5
+],
+[
+"TAA",
+2.0
+],
+[
+"H2O",
+0.1,
+{
+"temp": 80
+}
+]
+],
+"expect": [
+{
+"ppt": "CdS",
+"eq": "CH_3CSNH_2 + H^+ + 2H_2O = HAc + NH_4^+ + H_2S"
+}
+]
+},
+{
+"id": "bench-hg-cu-hno3",
+"sec": "lab",
+"quote": "热硝酸只溶硫化铜",
+"steps": [
+[
+"HgCl2",
+1.0
+],
+[
+"CuSO4",
+1.0
+],
+[
+"H2S",
+2.1
+],
+[
+"HNO3",
+10.0,
+{
+"temp": 80
+}
+]
+],
+"expect": [
+{
+"ppt": "HgS",
+"says": "溶解了一部分"
+}
+]
+},
+{
+"id": "bench-mg-stays",
+"sec": "lab",
+"quote": "氨性缓冲溶液里剩一点碳酸根，镁不沉，加磷酸盐才沉",
+"steps": [
+[
+"MgCl2",
+0.5
+],
+[
+"NH42CO3",
+0.2
+],
+[
+"NH4Cl",
+1.0
+],
+[
+"NH3",
+1.0
+],
+[
+"Na2HPO4",
+1.0
+]
+],
+"expect": [
+{
+"step": 3,
+"noppt": true
+},
+{
+"step": 4,
+"ppt": "MgNP",
+"says": "白色晶形"
+}
+]
+},
+{
+"id": "bench-cooh2-h2o2",
+"sec": "lab",
+"quote": "氢氧化钴遇双氧水变棕褐",
+"steps": [
+[
+"CoCl2",
+1.0
+],
+[
+"HNO3",
+0.05
+],
+[
+"NaOH",
+0.1
+],
+[
+"H2O2",
+0.1
+]
+],
+"expect": [
+{
+"ppt": "CoOH3",
+"says": "棕褐"
+}
+]
+},
+{
+"id": "bench-hg2-nh3-black",
+"sec": "lab",
+"quote": "亚汞遇氨变灰黑",
+"steps": [
+[
+"Hg2NO3",
+1.0
+],
+[
+"HCl",
+0.5
+],
+[
+"NH3",
+6.0
+]
+],
+"expect": [
+{
+"says": "变成了灰黑色",
+"eq": "Hg_2Cl_2 + 2NH_3 = Hg + HgNH_2Cl + NH_4^+ + Cl^-"
+}
+]
+},
+{
+"id": "bench-i2-water-no-eq",
+"sec": "lab",
+"quote": "倒碘水不算反应",
+"steps": [
+[
+"NiSO4",
+5.0
+],
+[
+"I2",
+0.3
+]
+],
+"expect": [
+{
+"says": "变成棕黄色"
+}
+]
+},
+{
+"id": "bench-silica-visible",
+"sec": "lab",
+"quote": "0.05 mol/L 上下的硅酸根加酸看得见胶状沉淀",
+"steps": [
+[
+"Na2SiO3",
+0.3
+],
+[
+"H2O",
+2.0
+],
+[
+"H2SO4",
+1.0
+]
+],
+"expect": [
+{
+"ppt": "H2SiO3s"
+}
+]
+},
+{
+"id": "bench-indicator-not-in-eq",
+"sec": "lab",
+"quote": "指示剂变色不进双氧水的方程式",
+"steps": [
+[
+"H2O2",
+2.0
+],
+[
+"BTB",
+2.0
+],
+[
+"HCl",
+3.0
+]
+],
+"expect": [
+{
+"says": "由绿色变成黄色",
+"noeq": "In"
+}
+]
+},
+{
+"id": "bench-litmus-h2o2-naoh",
+"sec": "lab",
+"quote": "石蕊变蓝，方程式只写双氧水和碱",
+"steps": [
+[
+"H2O2",
+2.0
+],
+[
+"Lit",
+2.0
+],
+[
+"NaOH",
+3.0
+]
+],
+"expect": [
+{
+"says": "变成蓝色",
+"eq": "H_2O_2 + OH^- = HO_2^- + H_2O",
+"noeq": "In"
+}
+]
+},
+{
+"id": "bench-cro5-with-chlorine",
+"sec": "lab",
+"quote": "氯水和铬酸根各写各的",
+"steps": [
+[
+"H2O2",
+2.0
+],
+[
+"K2CrO4",
+2.0
+],
+[
+"Cl2",
+3.0
+]
+],
+"expect": [
+{
+"colour": "蓝",
+"eq": [
+"Cl_2 + H_2O_2 = 2Cl^- + O_2 + 2H^+",
+"2H_2O_2 + CrO_4^{2-} + 2H^+ = CrO_5 + 3H_2O"
+]
+}
+]
+},
+{
+"id": "bench-cro5-first-step",
+"sec": "lab",
+"quote": "重铬酸根遇双氧水先成过氧化铬",
+"steps": [
+[
+"K2Cr2O7",
+2.0
+],
+[
+"H2SO4",
+1.0
+],
+[
+"H2O2",
+1.0
+]
+],
+"expect": [
+{
+"colour": "蓝",
+"eq": "Cr_2O_7^{2-} + 4H_2O_2 + 2H^+ = 2CrO_5 + 5H_2O"
+}
+]
+},
+{
+"id": "bench-cro5-second-step",
+"sec": "lab",
+"quote": "过氧化铬放一会儿分解",
+"steps": [
+[
+"K2Cr2O7",
+2.0
+],
+[
+"H2SO4",
+1.0
+],
+[
+"H2O2",
+1.0
+],
+[
+"H2O",
+0.01,
+{
+"slow": true
+}
+]
+],
+"expect": [
+{
+"colour": "绿",
+"gas": "O2g",
+"eq": "4CrO_5 + 12H^+ = 4Cr^{3+} + 7O_2 + 6H_2O"
+}
+]
+}
+]

@@ -1,0 +1,20 @@
+{
+ "meth-balance-oxidation-number": {
+  "ask": "配平时为什么先管升降，别的原子往后放？",
+  "w": "升降总数相等只牵涉变价的几种物质，一步就能定下它们的系数比；其余部分不变价，靠数原子就能配齐，不会再打乱电子的账。",
+  "by": {
+   "prop-electron-balance": "给出升降相等这个等量关系",
+   "law-mass-conservation": "用来配其余的原子",
+   "def-oxidation-number": "算出每个原子升降多少"
+  }
+ },
+ "meth-balance-half-reaction": {
+  "ask": "没算氧化数，电子数怎么自己就出来了？",
+  "w": "半反应的原子配平以后，两边只可能差电荷，能补这个差额的只有电子，所以差几个电荷就转移几个电子；两半的电子再相消，总式必平。",
+  "by": {
+   "def-redox-couple": "把反应拆成两个半反应",
+   "law-mass-conservation": "配平每一半里的原子",
+   "law-charge-conservation": "定出电子数，并要求电子抵消"
+  }
+ }
+}

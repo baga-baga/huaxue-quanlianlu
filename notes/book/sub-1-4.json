@@ -1,0 +1,119 @@
+{
+"1.1": [
+ ["分散系", ["def-dispersion", "def-phase", "def-dispersion-classes"]]
+],
+"1.2": [
+ ["理想气体状态方程", ["law-ideal-gas", "form-gas-density"]],
+ ["道尔顿分压定律", ["law-dalton", "cor-partial-volume", "def-vapor-pressure", "meth-gas-over-water"]]
+],
+"1.3": [
+ ["物质的量及其单位", ["def-amount"]],
+ ["物质的量浓度", ["def-conc", "form-conc-convert", "form-dilution"]],
+ ["质量摩尔浓度", ["def-molality"]]
+],
+"1.4": [
+ ["溶液的蒸气压下降", ["def-colligative", "def-vapor-pressure", "law-raoult", "cor-vapor-lowering"]],
+ ["溶液的沸点升高与凝固点降低", ["def-boiling-freezing", "prop-bp-fp-shift", "form-bp-fp-shift", "meth-molar-mass-colligative"]],
+ ["溶液的渗透压力", ["def-osmotic-pressure", "law-vant-hoff-osmotic", "emp-colligative-electrolyte"]]
+],
+"1.5": [
+ ["溶胶的制备", ["def-colloid", "meth-sol-preparation"]],
+ ["溶胶的性质", ["law-brownian-motion", "law-tyndall", "law-electrokinetic"]],
+ ["胶团结构和电动电势", ["emp-adsorption", "mod-micelle", "def-zeta-potential"]],
+ ["溶胶的稳定性与聚沉作用", ["prop-sol-stability", "prop-coagulation-ways", "emp-schulze-hardy"]]
+],
+"2.1": [
+ ["化学反应进度", ["def-stoich-number", "def-extent", "prop-extent-indep"]],
+ ["系统和环境", ["def-system"]],
+ ["状态和状态函数", ["def-state-function", "prop-state-function-path"]],
+ ["过程与途径", ["def-process"]],
+ ["热和功", ["def-heat-work", "form-volume-work"]],
+ ["热力学能与热力学第一定律", ["def-internal-energy", "law-first", "prop-heat-work-path"]]
+],
+"2.2": [
+ ["化学反应热效应", ["def-reaction-heat", "thm-qv", "def-enthalpy", "thm-qp", "form-dh-du"]],
+ ["盖斯定律", ["thm-hess"]],
+ ["反应焓变的计算", ["def-standard-state", "def-molar-rxn-enthalpy", "meth-thermochem-eq", "def-formation-enthalpy", "form-rxn-enthalpy-from-formation"]]
+],
+"2.3": [
+ ["化学反应的自发性", ["def-spontaneous", "prop-enthalpy-not-enough"]],
+ ["熵", ["bor-boltzmann-entropy", "law-third", "def-standard-entropy", "prop-entropy-trends", "form-rxn-entropy"]],
+ ["化学反应方向的判据", ["def-gibbs", "form-dg", "thm-gibbs-criterion", "prop-four-cases"]],
+ ["标准摩尔生成吉布斯函数与标准摩尔反应吉布斯函数变", ["def-formation-gibbs", "form-rxn-gibbs", "meth-temp-approx"]]
+],
+"2.4": [
+ ["可逆反应与化学平衡", ["def-reversible"]],
+ ["平衡常数", ["law-equilibrium-constant", "def-k-standard", "thm-multi-eq", "def-conversion", "meth-equilibrium-calc"]],
+ ["平衡常数与标准摩尔吉布斯函数变", ["def-reaction-quotient", "thm-isotherm", "thm-k-gibbs", "cor-k-temperature-only", "thm-q-criterion"]],
+ ["影响化学平衡的因素——平衡移动原理", ["prop-shift-conc", "prop-shift-pressure", "thm-vant-hoff", "prop-shift-temp", "cor-le-chatelier"]]
+],
+"2.5": [
+ ["化学反应速率的概念", ["def-rate"]],
+ ["反应历程与基元反应", ["def-elementary", "emp-mass-action", "def-order", "meth-initial-rates", "prop-k-units"]],
+ ["反应速率理论", ["mod-collision", "def-activation-energy", "mod-transition-state", "prop-ea-enthalpy"]],
+ ["影响化学反应速率的因素", ["prop-rate-conc", "emp-arrhenius", "form-arrhenius-two-temp", "def-catalyst", "prop-catalyst"]]
+],
+"2.6": [
+ ["化学反应一般原理的应用", ["meth-condition-choice"]]
+],
+"3.1": [
+ ["氢原子光谱和玻尔理论", ["law-hydrogen-spectrum", "bor-photon", "mod-bohr", "form-bohr-levels", "thm-rydberg"]],
+ ["微观粒子的波粒二象性", ["bor-wave-particle", "bor-uncertainty"]],
+ ["氢原子核外电子的运动状态", ["bor-wavefunction", "bor-quantum-numbers", "thm-orbital-count", "def-electron-cloud", "def-radial-distribution"]]
+],
+"3.2": [
+ ["屏蔽效应和钻穿效应", ["mod-shielding", "emp-slater", "prop-penetration", "emp-energy-levels"]],
+ ["原子核外电子排布", ["bor-pauli", "thm-shell-capacity", "def-ground-state", "emp-hund", "meth-electron-configuration"]],
+ ["原子结构和元素周期律", ["thm-periodic-structure", "prop-radius-trend", "prop-ionization-trend", "def-electronegativity", "prop-electronegativity-trend"]]
+],
+"3.3": [
+ ["离子键", ["def-chemical-bond", "mod-ionic-bond", "prop-ionic-features"]],
+ ["共价键", ["mod-valence-bond", "prop-covalent-features", "def-sigma-pi", "def-coordinate-bond", "def-bond-parameters"]],
+ ["金属键", ["mod-metallic-bond", "mod-band-theory"]]
+],
+"3.4": [
+ ["杂化轨道理论", ["mod-hybridization", "form-hybrid-angle", "prop-sp-types", "prop-unequal-hybridization"]],
+ ["价层电子对互斥理论", ["mod-vsepr", "meth-vsepr"]],
+ ["分子间力和氢键", ["def-dipole-moment", "thm-polarity-geometry", "mod-intermolecular-forces", "mod-hydrogen-bond", "prop-hydrogen-bond-effects"]]
+],
+"3.5": [
+ ["原子晶体", ["def-crystal", "prop-molecular-atomic-crystal"]],
+ ["分子晶体", ["prop-dispersion-trend", "prop-molecular-atomic-crystal"]]
+],
+"3.6": [
+ ["决定离子化合物性质的因素——离子的特征", ["def-ion-features"]],
+ ["离子晶体的晶格能", ["def-lattice-energy", "thm-born-haber", "prop-lattice-energy-trend"]],
+ ["离子极化", ["mod-ion-polarization", "prop-polarization-effects"]]
+],
+"3.7": [
+ ["多键型晶体", ["prop-mixed-crystal"]]
+],
+"4.1": [
+ ["分析化学的任务和作用（4.1）", ["def-analytical-chemistry"]],
+ ["化学分析方法（4.2）", ["def-analysis-classes"]],
+ ["仪器分析方法（4.2）", ["def-analysis-classes"]],
+ ["定量分析的一般过程（4.3）", ["meth-analysis-procedure", "emp-sampling-mass", "meth-sample-decomposition"]],
+ ["分析结果的表示方法（4.3）", ["form-result-conversion"]]
+],
+"4.4": [
+ ["准确度和精密度", ["def-error", "def-deviation", "def-standard-deviation", "prop-accuracy-precision"]],
+ ["定量分析误差产生的原因", ["def-systematic-random"]],
+ ["误差的减免", ["form-min-sample", "meth-reduce-error"]]
+],
+"4.5": [
+ ["平均偏差和标准偏差", ["def-deviation", "def-standard-deviation", "thm-mean-sd", "prop-n-minus-one"]],
+ ["平均值的置信区间", ["bor-normal-distribution", "bor-t-distribution", "thm-confidence-interval"]],
+ ["可疑数据的取舍", ["meth-4d", "meth-q-test", "meth-grubbs-test"]],
+ ["分析结果的数据处理与报告", ["meth-t-test", "meth-f-test", "meth-data-report"]]
+],
+"4.6": [
+ ["有效数字", ["def-significant-figures", "meth-rounding"]],
+ ["有效数字的运算规则", ["prop-sigfig-addition", "prop-sigfig-multiplication", "prop-sigfig-log"]]
+],
+"4.7": [
+ ["滴定分析法的分类", ["def-titration"]],
+ ["滴定分析法对化学反应的要求和滴定方式", ["prop-titration-requirements", "def-titration-modes"]],
+ ["基准物质和标准溶液", ["def-standard-solution", "def-titer", "form-titer-conc"]],
+ ["滴定分析中的计算", ["form-titration-stoich", "meth-titration-calc"]]
+]
+}
