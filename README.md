@@ -1,5 +1,7 @@
 # 无机及分析化学全链路
 
+**网页版：[https://baga-baga.github.io/huaxue-quanlianlu/](https://baga-baga.github.io/huaxue-quanlianlu/)**
+
 跟着南京大学出版社《无机及分析化学》（许兴友、许冬冬、刘英红主编，2023 年版）走的学习软件，在手机浏览器里打开。
 
 - 实验台：97 瓶试剂随便往烧杯里倒，沉淀、颜色、气体、pH 和方程式当场算出来。书上的 239 个实验可以照着做，还有滴定台、盲样鉴定、原电池和碘钟。
@@ -36,7 +38,7 @@ npm test         # 题库格式、试剂数据、一千多条现象
 
 ## 发成网页
 
-仓库的 Settings → Pages，Source 选 Deploy from a branch，分支选 `main`，目录选 `/docs`。免费账号要把仓库设成公开才有这个功能。
+已经开好了，推到 `main` 以后网页会自动更新。设置在仓库的 Settings → Pages，分支是 `main`，目录是 `/docs`。免费账号把仓库改成私有，网页就会下线。
 
 ## 字体
 
